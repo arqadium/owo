@@ -2,7 +2,7 @@
 #ifndef MEDIA_H
 #define MEDIA_H
 
-#include <SDL2/SDL_TTF.h>
+#include <SDL2/SDL_ttf.h>
 
 #include <trig/main.h>
 #include <trig/err.h>

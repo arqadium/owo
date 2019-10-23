@@ -14,7 +14,7 @@ typedef struct game_options
 	SDL_Rect game_res;
 } game_options_t;
 
-const key_config_t default_keys;
-const SDL_Rect default_resolution;
+extern const key_config_t default_keys;
+extern const SDL_Rect default_resolution;
 
 #endif

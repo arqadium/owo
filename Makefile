@@ -1,18 +1,20 @@
 ##############################################################################
+##                              BLAST TRIGGER™                              ##
+##                                 A 2D RPG                                 ##
 ##                                                                          ##
-##                               BLAST TRIGGER                              ##
-##                                  A 2D RPG                                ##
-##                                                                          ##
-##                    Copyright © Arqadium LLC (@arqadium).                 ##
-##                                                                          ##
+##             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             ##
 ##############################################################################
 
-.PHONY: all clean lint
+include base.mk
 
 PROJECT := trig
 
+# <system> includes
+INCLUDES := src 3rdparty
+# "local" includes
+INCLUDEL :=
+
 ifeq ($(OS),Windows_NT)
-	CC := gcc
 	## Path to SDL libs
 	SDL2_PATH := $(USERPROFILE)/Documents/programs
 	LIBS := mingw32 SDL2main
@@ -25,13 +27,12 @@ CFILES := $(SRC)/main.c $(SRC)/media.c $(SRC)/options.c $(SRC)/scenes/intro.c \
 	$(SRC)/scenes/title.c
 HFILES := $(SRC)/main.h $(SRC)/media.h $(SRC)/options.h $(SRC)/err.h \
 	$(SRC)/scenes/intro.h $(SRC)/scenes/title.h $(SRC)/events.h
-OFILES := $(CFILES:.c=.o)
+OFILES := $(CFILES:.c=.c.o)
+GCNOFILES := $(CFILES:.c=.c.gcno)
+GCDAFILES := $(CFILES:.c=.c.gcna)
 
-LD := $(CC)
-STRIP := strip
-LIBS +=  SDL2 SDL2_image SDL2_ttf SDL2_mixer
+LIBS += SDL2 SDL2_image SDL2_ttf SDL2_mixer
 LIBDIRS :=
-INCLUDES := src
 FWORKS :=
 
 ifeq ($(CC),tcc)
@@ -56,8 +57,7 @@ ifeq ($(OS),Windows_NT)
 		endif
 	endif
 else
-	UNAME_S := $(shell uname -s)
-	ifeq ($(UNAME_S),Linux)
+	ifeq ($(UNAME),Linux)
 		## Linux specific libraries and flags
 		CFLAGS += -DOS_LINUX
 		LIBS += GL m pthread dl rt X11
@@ -73,9 +73,9 @@ else
 			CFLAGS += -DARCH_ARM
 		endif
 	endif
-	ifeq ($(UNAME_S),Darwin)
+	ifeq ($(UNAME),Darwin)
 		## macOS specific libraries and flags
-		CFLAGS += -DOS_MACOS -DARCH_AMD64 -m64 -mcpu=core2
+		CFLAGS += -DOS_MACOS -DARCH_AMD64
 		INCLUDES += /Library/Frameworks/SDL2.framework/Headers
 		INCLUDES += /Library/Frameworks/SDL2_image.framework/Headers
 		INCLUDES += /Library/Frameworks/SDL2_ttf.framework/Headers
@@ -88,8 +88,13 @@ endif
 ## Mostly no need to edit past this point
 
 LIB := $(patsubst %,-l%,$(LIBS)) $(patsubst %,-L%,$(LIBDIRS))
-INCLUDE := $(patsubst %,-I%,$(INCLUDES))
+INCLUDE := $(patsubst %,-isystem %,$(INCLUDES)) \
+	$(patsubst %,-iquote %,$(INCLUDEL))
 FRAMEWORKS := $(patsubst %,-framework %,$(FWORKS))
+LD := $(CC)
+LDFLAGS :=
+
+.PHONY: debug release check test-cov test-asan test-asand clean format strip
 
 ifeq ($(NDEBUG),1)
 	CFLAGS += -DNDEBUG=1 -O2 -Wall
@@ -97,20 +102,60 @@ else
 	CFLAGS += -O0 -g -w
 endif
 
-%.o: %.c
+debug: CFLAGS += -O0 -g3 -UNDEBUG
+debug: $(PROJECT)
+
+release: CFLAGS += -O2 -DNDEBUG=1
+release: strip
+release: $(PROJECT)
+
+check: CFLAGS += -Wextra -Werror -Os -DNDEBUG=1
+check: $(PROJECT)
+
+cov: CFLAGS += -O0 -g3 -UNDEBUG -fprofile-arcs -ftest-coverage
+cov: LDFLAGS += -fprofile-arcs
+cov: lib$(PROJECT).a
+	$(MAKE) -C test cov
+
+# address sanitised build for valgrind
+ifeq ($(CC),clang)
+asan: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O3 \
+	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
+	-fno-sanitize-recover=all
+else
+asan: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O3 \
+	-fno-common -fno-optimize-sibling-calls
+endif
+asan: LDFLAGS += -fsanitize=address
+asan: $(PROJECT)
+
+# -O1 flag for basic optimisations, but no inlining
+ifeq ($(CC),clang)
+asand: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
+	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
+	-fno-sanitize-recover=all
+else
+asand: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
+	-fno-common -fno-optimize-sibling-calls
+endif
+asand: LDFLAGS += -fsanitize=address
+asand: $(PROJECT)
+
+%.c.o: %.c
 	$(CC) -c -o $@ $(CFLAGS) $(INCLUDE) $<
 
 $(PROJECT): $(OFILES)
-	$(LD) $(LDFLAGS) -o $@ $^ $(LIB)
-ifeq ($(NDEBUG),1)
-	$(STRIP) -s $@
-endif
+	$(LD) $(LDFLAGS) -o $@ $(LIB) $^
 
 clean:
-	rm -f $(OFILES)
-	rm -f $(PROJECT)
+	$(RM) $(PROJECT)
+	$(RM) $(OFILES)
+	$(RM) $(GCNOFILES)
+	$(RM) $(GCDAFILES)
 
 lint:
 	for _file in $(CFILES) $(HFILES); do \
 		clang-format -i -style=file $$_file ; \
 	done
+
+strip: lib$(PROJECT).a lib$(PROJECT).$(SO)

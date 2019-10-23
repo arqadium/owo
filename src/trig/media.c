@@ -4,7 +4,7 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
-#include <SDL2/SDL_TTF.h>
+#include <SDL2/SDL_ttf.h>
 
 #include <trig/main.h>
 #include <trig/err.h>
@@ -163,7 +163,7 @@ err_t load_text( game_state_t* s,
 	g->tex_w = 0;
 	g->tex_h = 0;
 
-	SDL_QueryTexture( tex, NULL, NULL, &g->tex_w, &g->tex_h );
+	SDL_QueryTexture( tex, NULL, NULL, (int*)&g->tex_w, (int*)&g->tex_h );
 
 	g->path = malloc( strlen( path ) + 1 );
 	assert( g->path != NULL );

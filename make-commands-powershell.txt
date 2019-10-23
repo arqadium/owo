@@ -1,0 +1,3 @@
+(mingw32-make clean) -and (mingw32-make lint) -and (mingw32-make)
+
+./trig.exe

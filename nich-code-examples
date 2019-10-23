@@ -1,0 +1,36 @@
+
+void my_function( void );
+
+struct my_struct
+{
+  int a, b, c;
+};
+
+enum my_e {};
+
+void my_func( enum my_e );
+void my_function2( struct my_struct *in )
+{
+  do_sth( in->a );
+  do_sth( (*in).a );
+};
+
+typedef struct my_struct my_struct_t;
+
+void impl( void )
+{
+  my_struct_t str;
+  my_function2( str );
+}
+
+typedef struct
+{
+  //...
+}
+mine_t;
+
+void impl2( void )
+{
+  struct { int a, b, c; } str;
+  my_function( str );
+}

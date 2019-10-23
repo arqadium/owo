@@ -158,4 +158,4 @@ lint:
 		clang-format -i -style=file $$_file ; \
 	done
 
-strip: lib$(PROJECT).a lib$(PROJECT).$(SO)
+strip: $(PROJECT)

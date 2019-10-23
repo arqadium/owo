@@ -1,3 +1,12 @@
+/****************************************************************************\
+ *                              BLAST TRIGGER™                              *
+ *                                 A 2D RPG                                 *
+ *                                                                          *
+ *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+\****************************************************************************/
+
+#ifndef INC_TRIG__EVENTS_H
+#define INC_TRIG__EVENTS_H
 
 #define TRIG_DECL_CALLBACK( NAME, FINI )                  \
 	uint32_t fire_##NAME( uint32_t interval, void* param ) \
@@ -14,3 +23,5 @@
 		return 0;                                           \
 	}                                                      \
 	struct dummy
+
+#endif /* INC_TRIG__EVENTS_H */

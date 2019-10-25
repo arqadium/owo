@@ -62,6 +62,11 @@ endif
 endif
 endif # uname -s
 
+# Deterministic builds
+SOURCE_DATE_EPOCH := 0
+ZERO_AR_DATE := 1
+CFLAGS := -ffile-prefix-map=OLD=NEW -frandom-seed
+
 export UNAME
 export SO
 export CC
@@ -69,5 +74,8 @@ export CXX
 export CPP
 export AR
 export STRIP
+export CFLAGS
+export ZERO_AR_DATE
+export SOURCE_DATE_EPOCH
 
 endif # not WinNT

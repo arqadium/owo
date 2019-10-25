@@ -5,21 +5,18 @@
  *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
 \****************************************************************************/
 
-/** =========================== ERROR HEADER =============================== *
- * Game Errors Header
- */
+#ifndef INC__TRIG_ERR_H
+#define INC__TRIG_ERR_H
 
-#ifndef ERR_H
-#define ERR_H
-
-typedef enum
+enum
 {
 	ERR_SUCCESS = 0,
 	ERR_NULLREF,
 	ERR_SDL_FAIL,
 	ERR_SDLIMG_FAIL,
-	ERR_SDLTTF_FAIL,
-	ERR_THEORAPLAY_FAIL
-} err_t;
+	ERR_SDLTTF_FAIL
+};
 
-#endif
+
+
+#endif /* INC__TRIG_ERR_H */

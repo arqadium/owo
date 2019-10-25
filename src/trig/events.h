@@ -5,8 +5,8 @@
  *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
 \****************************************************************************/
 
-#ifndef INC_TRIG__EVENTS_H
-#define INC_TRIG__EVENTS_H
+#ifndef INC__TRIG_EVENTS_H
+#define INC__TRIG_EVENTS_H
 
 #define TRIG_DECL_CALLBACK( NAME, FINI )                  \
 	uint32_t fire_##NAME( uint32_t interval, void* param ) \
@@ -24,4 +24,4 @@
 	}                                                      \
 	struct dummy
 
-#endif /* INC_TRIG__EVENTS_H */
+#endif /* INC__TRIG_EVENTS_H */

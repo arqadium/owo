@@ -27,39 +27,55 @@
 
 int main( int ac, char* av[] )
 {
-	game_state_t state = {.game_name = GAME_NAME,
-		.opts =
-			{
-				.key_config = default_keys,
-				.game_res   = default_resolution,
-			},
-		.gfxs    = NULL,
-		.gfxs_sz = 0};
+	struct game_state state = {NULL,
+	  NULL,
+	  k_default_keys,
+	  k_default_res,
+	  NULL,
+	  NULL,
+	  0,
+	  NULL,
+	  NULL,
+	  0,
+	  NULL,
+	  NULL,
+	  0,
+	  NULL,
+	  NULL,
+	  0,
+	  NULL,
+	  NULL,
+	  0,
+	  NULL,
+	  NULL,
+	  0,
+	  GAME_NAME};
 
 	if( SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER ) < 0 )
 	{
 		fprintf( stderr,
-			"SDL could not initialize! SDL_Error: %s\n",
-			SDL_GetError( ) );
+		  "SDL could not initialize! SDL_Error: %s\n",
+		  SDL_GetError( ) );
 	}
 
 	if( TTF_Init( ) < 0 )
 	{
 		fprintf( stderr,
-			"TTF could not initialize! TTF_Error: %s\n",
-			TTF_GetError( ) );
+		  "TTF could not initialize! TTF_Error: %s\n",
+		  TTF_GetError( ) );
 	}
 
 	state.window = SDL_CreateWindow( state.game_name,
-		state.opts.game_res.x,
-		state.opts.game_res.y,
-		state.opts.game_res.w,
-		state.opts.game_res.h,
-		0 );
+	  state.opts.game_res.x,
+	  state.opts.game_res.y,
+	  state.opts.game_res.w,
+	  state.opts.game_res.h,
+	  0 );
 
 	if( state.window == NULL )
 	{
-		fprintf( stderr, "Could not create window: %s\n", SDL_GetError( ) );
+		fprintf(
+		  stderr, "Could not create window: %s\n", SDL_GetError( ) );
 		return 2;
 	}
 	else
@@ -72,22 +88,23 @@ int main( int ac, char* av[] )
 	if( !( IMG_Init( imgFlags ) & imgFlags ) )
 	{
 		fprintf( stderr,
-			"SDL_image could not initialize! SDL_image Error: %s\n",
-			IMG_GetError( ) );
+		  "SDL_image could not initialize! SDL_image Error: %s\n",
+		  IMG_GetError( ) );
 		return 2;
 	}
 
 	state.renderer =
-		SDL_CreateRenderer( state.window, -1, SDL_RENDERER_SOFTWARE );
+	  SDL_CreateRenderer( state.window, -1, SDL_RENDERER_SOFTWARE );
 
 	if( state.renderer == NULL )
 	{
-		fprintf( stderr, "Failed to create renderer: %s\n", SDL_GetError( ) );
+		fprintf(
+		  stderr, "Failed to create renderer: %s\n", SDL_GetError( ) );
 		return 2;
 	}
 
 	SDL_RenderSetLogicalSize(
-		state.renderer, state.opts.game_res.w, state.opts.game_res.h );
+	  state.renderer, state.opts.game_res.w, state.opts.game_res.h );
 
 	SDL_SetRenderDrawColor( state.renderer, 222, 222, 222, 255 );
 
@@ -158,7 +175,8 @@ int main( int ac, char* av[] )
 			d.w = state.gfxs[i]->dstrect.w * res_ratio_w;
 			d.h = state.gfxs[i]->dstrect.h * res_ratio_h;
 
-			SDL_RenderCopy( state.renderer, state.gfxs[i]->tex, &s, &d );
+			SDL_RenderCopy(
+			  state.renderer, state.gfxs[i]->tex, &s, &d );
 		}
 
 		SDL_RenderPresent( state.renderer );

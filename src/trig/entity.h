@@ -10,7 +10,17 @@
 
 #include <stddef.h>
 
-struct gfx
+struct point2
+{
+	int x, y;
+};
+
+struct bound2
+{
+	unsigned l, w;
+};
+
+struct gfx_rast
 {
 	SDL_Texture* tex;
 	unsigned tex_w, tex_h;
@@ -18,28 +28,24 @@ struct gfx
 	int nom_x, nom_y;
 };
 
-struct text
+struct gfx_vec
 {
-	char *content;
+	unsigned nom_w, nom_h;
+	int nom_x, nom_y;
+};
+
+struct str
+{
+	char *content; /* UTF-8 always */
 	size_t len;
 };
 
 enum
 {
 	NTT_TYPE_NONE = 0,
-	NTT_TYPE_GFX,
+	NTT_TYPE_RAST,
+	NTT_TYPE_VEC,
 	NTT_TYPE_TEXT
-};
-
-struct ntt
-{
-	unsigned id;
-	unsigned short type;
-	union
-	{
-		struct gfx gfx;
-		struct text text;
-	};
 };
 
 #endif /* INC__TRIG_ENTITY_H */

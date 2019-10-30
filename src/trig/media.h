@@ -25,8 +25,8 @@ struct gfx
 	int nom_x, nom_y;
 };
 
-err_t load_image_file( game_state_t*, const char*, struct gfx* );
-err_t register_gfx( game_state_t*, struct gfx* );
+int load_image_file( game_state_t*, const char*, struct gfx* );
+int register_gfx( game_state_t*, struct gfx* );
 void unload_gfx( struct gfx** );
 
 #endif /* INC__TRIG_MEDIA_H */

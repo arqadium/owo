@@ -24,9 +24,9 @@ endif
 
 SRC := src/trig
 CFILES := $(SRC)/main.c $(SRC)/media.c $(SRC)/options.c $(SRC)/scenes/intro.c \
-	$(SRC)/scenes/title.c
-HFILES := $(SRC)/main.h $(SRC)/media.h $(SRC)/options.h $(SRC)/err.h \
-	$(SRC)/scenes/intro.h $(SRC)/scenes/title.h $(SRC)/events.h
+	$(SRC)/scenes/title.c $(SRC)/log.c $(SRC)/err.c
+HFILES := $(SRC)/media.h $(SRC)/options.h $(SRC)/err.h $(SRC)/scenes/intro.h \
+	$(SRC)/scenes/title.h $(SRC)/events.h $(SRC)/log.h
 OFILES := $(CFILES:.c=.c.o)
 GCNOFILES := $(CFILES:.c=.c.gcno)
 GCDAFILES := $(CFILES:.c=.c.gcna)
@@ -153,7 +153,7 @@ clean:
 	$(RM) $(GCNOFILES)
 	$(RM) $(GCDAFILES)
 
-lint:
+format:
 	for _file in $(CFILES) $(HFILES); do \
 		clang-format -i -style=file $$_file ; \
 	done

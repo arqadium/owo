@@ -43,7 +43,8 @@ void init_intro( game_state_t* s )
 	arq_logo->dstrect.w = ( NOM_RES_W / 1.25 );
 
 	ratio = (float)( arq_logo->tex_h ) / (float)( arq_logo->tex_w );
-	arq_logo->dstrect.h = (unsigned)( ( (float)arq_logo->dstrect.w ) * ratio );
+	arq_logo->dstrect.h =
+	  (unsigned)( ( (float)arq_logo->dstrect.w ) * ratio );
 	arq_logo->dstrect.x = ( NOM_RES_W / 2 ) - ( arq_logo->dstrect.w / 2 );
 	arq_logo->dstrect.y = ( NOM_RES_H / 2 ) - ( arq_logo->dstrect.h / 2 );
 	SET_EMPTY_RECT( arq_logo->srcrect );

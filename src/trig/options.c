@@ -10,22 +10,22 @@
 #include <SDL2/SDL.h>
 
 const struct keycfg k_default_keys = {
-	SDLK_w, /* up */
-	SDLK_s, /* down */
-	SDLK_a, /* left */
-	SDLK_d, /* right */
-	SDLK_l, /* A */
-	SDLK_k, /* B */
-	SDLK_i, /* X */
-	SDLK_j, /* Y */
-	SDLK_f, /* Select */
-	SDLK_h, /* Start */
-	SDLK_q, /* L */
-	SDLK_p, /* R */
-	SDLK_w, /* ZL */
-	SDLK_o, /* ZR */
-	SDLK_EQUALS, /* plus */
-	SDLK_MINUS /* minus */
+  SDLK_w, /* up */
+  SDLK_s, /* down */
+  SDLK_a, /* left */
+  SDLK_d, /* right */
+  SDLK_l, /* A */
+  SDLK_k, /* B */
+  SDLK_i, /* X */
+  SDLK_j, /* Y */
+  SDLK_f, /* Select */
+  SDLK_h, /* Start */
+  SDLK_q, /* L */
+  SDLK_p, /* R */
+  SDLK_w, /* ZL */
+  SDLK_o, /* ZR */
+  SDLK_EQUALS, /* plus */
+  SDLK_MINUS /* minus */
 };
 
-const struct { unsigned w, h; } k_default_res = { 1280, 720 };
+const struct bound2 k_default_res = {1280, 720};

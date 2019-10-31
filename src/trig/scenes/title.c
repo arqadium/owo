@@ -19,8 +19,8 @@ void init_title( game_state_t* s )
 	gfx_t* game_logo;
 	gfx_t* start_text;
 
-	SDL_Color white = {255, 255, 255, 255}; // white
-	SDL_Color black = {0, 0, 0, 255}; // black
+	SDL_Color white = {255, 255, 255, 255}; /* white */
+	SDL_Color black = {0, 0, 0, 255}; /* black */
 
 	assert( s != NULL );
 

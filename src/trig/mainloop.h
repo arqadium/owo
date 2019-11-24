@@ -1,0 +1,69 @@
+/****************************************************************************\
+ *                              BLAST TRIGGER™                              *
+ *                                 A 2D RPG                                 *
+ *                                                                          *
+ *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+\****************************************************************************/
+
+#ifndef INC__TRIG_MAINLOOP_H
+#define INC__TRIG_MAINLOOP_H
+
+#define NOM_RES_W 640
+#define NOM_RES_H 360
+
+struct game_state;
+
+#include <trig/geometry.h>
+#include <trig/media.h>
+
+typedef void ( *PFN_init_cb )( struct game_state* );
+typedef void ( *PFN_fini_cb )( struct game_state* );
+
+struct game_state
+{
+	SDL_Window* win;
+	SDL_Renderer* ren;
+
+	struct keycfg keyconf;
+	struct bound2 real_res;
+	const char* game_name;
+
+	/* *** entity data ***
+	 * this is a relational-style table series containing all graphics entity
+	 * data, both raster and vector. everything is keyed by ntt_id
+	 *
+	 * defaults when no data is present:
+	 *   rast_tex & vect_data: no image, not rendered
+	 *   nomlw: internal length/width used instead
+	 *   intlw: no size data, not rendered (does NOT borrow nomlw)
+	 *   xypos: (0, 0)
+	 *   zindex: undefined, may be rendered in any order
+	 */
+
+	/* raster graphics */
+	unsigned* rast_ntt_id;
+	SDL_Texture** rast_tex;
+	size_t rast_sz;
+	/* vector graphics */
+	unsigned* vect_ntt_id;
+	struct pvdata* vect_data;
+	size_t vect_sz;
+	/* nominal length/width */
+	unsigned* nomlw_ntt_id;
+	struct bound2* nomlw;
+	size_t nomlw_sz;
+	/* internal length/width */
+	unsigned* intlw_ntt_id;
+	struct bound2* intlw;
+	size_t intlw_sz;
+	/* X/Y position */
+	unsigned* xypos_ntt_id;
+	struct point2* xypos;
+	size_t xypos_sz;
+	/* Z index */
+	unsigned* zindex_ntt_id;
+	int* zindex;
+	size_t zindex_sz;
+};
+
+#endif /* INC__TRIG_MAINLOOP_H */

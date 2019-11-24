@@ -13,12 +13,13 @@
 #include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <trig/main.h>
+#include <trig/mainloop.h>
 #include <trig/err.h>
 #include <trig/options.h>
 #include <trig/scenes/intro.h>
 
-#define GAME_NAME "Blast Trigger"
+static const char* k_game_name = "Blast Trigger";
+static const int k_sdlimg_flags = IMG_INIT_JPG | IMG_INIT_PNG;
 
 /** ============================ F U N C T I O N ============================ *
  * TITLE:       Main
@@ -27,43 +28,39 @@
 
 int main( int ac, char* av[] )
 {
-	struct game_state state = {NULL,
-	  NULL,
-	  k_default_keys,
-	  k_default_res,
-	  NULL,
-	  NULL,
-	  0,
-	  NULL,
-	  NULL,
-	  0,
-	  NULL,
-	  NULL,
-	  0,
-	  NULL,
-	  NULL,
-	  0,
-	  NULL,
-	  NULL,
-	  0,
-	  NULL,
-	  NULL,
-	  0,
-	  GAME_NAME};
+	struct game_state state;
+	int r;
+	SDL_Event init_ev;
 
-	if( SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER ) < 0 )
-	{
-		fprintf( stderr,
-		  "SDL could not initialize! SDL_Error: %s\n",
-		  SDL_GetError( ) );
-	}
+	state = {
+	  /* */ NULL,
+	  /* */ NULL,
+	  /* */ k_default_keys,
+	  /* */ k_default_res,
+	  /* */ k_game_name,
+	  /* */ NULL,
+	  /* */ NULL,
+	  /* */ 0,
+	  /* */ NULL,
+	  /* */ NULL,
+	  /* */ 0,
+	  /* */ NULL,
+	  /* */ NULL,
+	  /* */ 0,
+	  /* */ NULL,
+	  /* */ NULL,
+	  /* */ 0,
+	  /* */ NULL,
+	  /* */ NULL,
+	  /* */ 0,
+	  /* */ NULL,
+	  /* */ NULL,
+	  /* */ 0
+	};
 
-	if( TTF_Init( ) < 0 )
-	{
-		fprintf( stderr,
-		  "TTF could not initialize! TTF_Error: %s\n",
-		  TTF_GetError( ) );
-	}
+	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
+	ASSERT_SDLRET( r < 0 );
+	ASSERT_TTFRET( TTF_Init( ) < 0 );
 
 	state.window = SDL_CreateWindow( state.game_name,
 	  state.opts.game_res.x,
@@ -72,45 +69,20 @@ int main( int ac, char* av[] )
 	  state.opts.game_res.h,
 	  0 );
 
-	if( state.window == NULL )
-	{
-		fprintf(
-		  stderr, "Could not create window: %s\n", SDL_GetError( ) );
-		return 2;
-	}
-	else
-	{
-		fprintf( stderr, "Window successfully created!\n" );
-	}
+	ASSERT_SDLRET( state.window != NULL );
+	ASSERT_IMGRET( IMG_Init( k_sdlimg_flags ) & k_sdlimg_flags );
 
-	const int imgFlags = IMG_INIT_JPG | IMG_INIT_PNG;
-
-	if( !( IMG_Init( imgFlags ) & imgFlags ) )
-	{
-		fprintf( stderr,
-		  "SDL_image could not initialize! SDL_image Error: %s\n",
-		  IMG_GetError( ) );
-		return 2;
-	}
-
-	state.renderer =
-	  SDL_CreateRenderer( state.window, -1, SDL_RENDERER_SOFTWARE );
-
-	if( state.renderer == NULL )
-	{
-		fprintf(
-		  stderr, "Failed to create renderer: %s\n", SDL_GetError( ) );
-		return 2;
-	}
+	state.ren =
+	  SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
+	ASSERT_SDLRET( state.ren != NULL );
 
 	SDL_RenderSetLogicalSize(
-	  state.renderer, state.opts.game_res.w, state.opts.game_res.h );
+	  state.ren, state.real_res.w, state.real_res.l );
 
-	SDL_SetRenderDrawColor( state.renderer, 222, 222, 222, 255 );
+	SDL_SetRenderDrawColor( state.ren, 222, 222, 222, 255 );
 
-	SDL_RenderClear( state.renderer );
+	SDL_RenderClear( state.ren );
 
-	SDL_Event init_ev;
 	init_ev.type       = SDL_USEREVENT;
 	init_ev.user.code  = 1;
 	init_ev.user.data1 = (void*)( &init_intro );

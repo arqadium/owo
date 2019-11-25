@@ -13,6 +13,9 @@
 
 struct game_state;
 
+#include <stddef.h>
+
+#include <SDL2/SDL.h>
 #include <trig/geometry.h>
 #include <trig/media.h>
 
@@ -27,6 +30,7 @@ struct game_state
 	struct keycfg keyconf;
 	struct bound2 real_res;
 	const char* game_name;
+	float res_ratio_w, res_ratio_h;
 
 	/* *** entity data ***
 	 * this is a relational-style table series containing all graphics entity
@@ -34,7 +38,7 @@ struct game_state
 	 *
 	 * defaults when no data is present:
 	 *   rast_tex & vect_data: no image, not rendered
-	 *   nomlw: internal length/width used instead
+	 *   nomlw: internal width/height used instead
 	 *   intlw: no size data, not rendered (does NOT borrow nomlw)
 	 *   xypos: (0, 0)
 	 *   zindex: undefined, may be rendered in any order
@@ -42,20 +46,20 @@ struct game_state
 
 	/* raster graphics */
 	unsigned* rast_ntt_id;
-	SDL_Texture** rast_tex;
+	SDL_Texture** rast;
 	size_t rast_sz;
 	/* vector graphics */
 	unsigned* vect_ntt_id;
-	struct pvdata* vect_data;
+	struct pvdata* vect;
 	size_t vect_sz;
-	/* nominal length/width */
-	unsigned* nomlw_ntt_id;
-	struct bound2* nomlw;
-	size_t nomlw_sz;
-	/* internal length/width */
-	unsigned* intlw_ntt_id;
-	struct bound2* intlw;
-	size_t intlw_sz;
+	/* nominal width/height */
+	unsigned* nomwh_ntt_id;
+	struct bound2* nomwh;
+	size_t nomwh_sz;
+	/* internal width/height */
+	unsigned* intwh_ntt_id;
+	struct bound2* intwh;
+	size_t intwh_sz;
 	/* X/Y position */
 	unsigned* xypos_ntt_id;
 	struct point2* xypos;
@@ -65,5 +69,7 @@ struct game_state
 	int* zindex;
 	size_t zindex_sz;
 };
+
+int mainloop( struct game_state* );
 
 #endif /* INC__TRIG_MAINLOOP_H */

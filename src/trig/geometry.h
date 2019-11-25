@@ -15,7 +15,7 @@ struct point2
 
 struct bound2
 {
-	unsigned l, w;
+	unsigned w, h;
 };
 
 #endif /* INC__TRIG_GEOMETRY_H */

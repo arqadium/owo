@@ -60,21 +60,23 @@ int main( int ac, char* av[] )
 	ASSERT_SDLRET( r < 0 );
 	ASSERT_TTFRET( TTF_Init( ) < 0 );
 
-	state.window = SDL_CreateWindow( state.game_name,
-	  state.opts.game_res.x,
-	  state.opts.game_res.y,
-	  state.opts.game_res.w,
-	  state.opts.game_res.h,
+	state.win = SDL_CreateWindow( state.game_name,
+	  0, 0,
+	  state.real_res.w,
+	  state.real_res.h,
 	  0 );
 
-	ASSERT_SDLRET( state.window != NULL );
+	ASSERT_SDLRET( state.win != NULL );
 	ASSERT_IMGRET( IMG_Init( k_sdlimg_flags ) & k_sdlimg_flags );
 
 	state.ren = SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
 	ASSERT_SDLRET( state.ren != NULL );
 
+	state.res_ratio_w = (float)(state.real_res.w) / NOM_RES_W;
+	state.res_ratio_h = (float)(state.real_res.h) / NOM_RES_H;
+	
 	SDL_RenderSetLogicalSize(
-	  state.ren, state.real_res.w, state.real_res.l );
+	  state.ren, state.real_res.w, state.real_res.h );
 
 	SDL_SetRenderDrawColor( state.ren, 222, 222, 222, 255 );
 
@@ -131,6 +133,7 @@ int main( int ac, char* av[] )
 			{
 				continue;
 			}
+
 			res_ratio_w = state.opts.game_res.w / NOM_RES_W;
 			res_ratio_h = state.opts.game_res.h / NOM_RES_H;
 

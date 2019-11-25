@@ -7,6 +7,8 @@
 
 /** =========================== INTRO SCREEN ================================ *
  * Game Intro Screens including logo, FMV, etc.
+ *
+ * FMV := full metal vasectomy
  */
 
 #include <assert.h>

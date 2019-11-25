@@ -18,7 +18,7 @@
 #include <trig/options.h>
 #include <trig/scenes/intro.h>
 
-static const char* k_game_name = "Blast Trigger";
+static const char* k_game_name  = "Blast Trigger";
 static const int k_sdlimg_flags = IMG_INIT_JPG | IMG_INIT_PNG;
 
 /** ============================ F U N C T I O N ============================ *
@@ -32,8 +32,7 @@ int main( int ac, char* av[] )
 	int r;
 	SDL_Event init_ev;
 
-	state = {
-	  /* */ NULL,
+	state = {/* */ NULL,
 	  /* */ NULL,
 	  /* */ k_default_keys,
 	  /* */ k_default_res,
@@ -55,8 +54,7 @@ int main( int ac, char* av[] )
 	  /* */ 0,
 	  /* */ NULL,
 	  /* */ NULL,
-	  /* */ 0
-	};
+	  /* */ 0};
 
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
 	ASSERT_SDLRET( r < 0 );
@@ -72,8 +70,7 @@ int main( int ac, char* av[] )
 	ASSERT_SDLRET( state.window != NULL );
 	ASSERT_IMGRET( IMG_Init( k_sdlimg_flags ) & k_sdlimg_flags );
 
-	state.ren =
-	  SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
+	state.ren = SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
 	ASSERT_SDLRET( state.ren != NULL );
 
 	SDL_RenderSetLogicalSize(

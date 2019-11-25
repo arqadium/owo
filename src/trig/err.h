@@ -51,44 +51,62 @@ enum
 #define IMPL_ASSERT_SDL( v, r ) \
 	do \
 	{
-		if( (v) == 0 ) { } else { \
-			fprintf( stderr, "SDL error: %s\n", SDL_GetError( ) ); \
-			if(r) { \
-				return r; \
-			} \
-		} \
-	} while(0)
+if( ( v ) == 0 )
+{
+}
+else
+{
+	fprintf( stderr, "SDL error: %s\n", SDL_GetError( ) );
+	if( r )
+	{
+		return r;
+	}
+}
+}
+while( 0 )
 
 #define IMPL_ASSERT_SDLIMG( v, r ) \
 	do \
 	{
-		if( (v) == 0 ) { } else { \
-			fprintf( stderr, "SDL_image error: %s\n", IMG_GetError( ) ); \
-			if(r) { \
-				return r; \
-			} \
-		} \
-	} while(0)
+	if( ( v ) == 0 )
+	{
+	}
+	else
+	{
+		fprintf( stderr, "SDL_image error: %s\n", IMG_GetError( ) );
+		if( r )
+		{
+			return r;
+		}
+	}
+}
+while( 0 )
 
 #define IMPL_ASSERT_SDLTTF( v, r ) \
 	do \
 	{
-		if( (v) == 0 ) { } else { \
-			fprintf( stderr, "SDL_TTF error: %s\n", TTF_GetError( ) ); \
-			if(r) { \
-				return r; \
-			} \
-		} \
-	} while(0)
+	if( ( v ) == 0 )
+	{
+	}
+	else
+	{
+		fprintf( stderr, "SDL_TTF error: %s\n", TTF_GetError( ) );
+		if( r )
+		{
+			return r;
+		}
+	}
+}
+while( 0 )
 
-#define ASSERT_SDL(v) IMPL_ASSERT_SDL(v, 0)
-#define ASSERT_SDLRET(v) IMPL_ASSERT_SDL(v, 1)
-#define ASSERT_IMG(v) IMPL_ASSERT_IMG(v, 0)
-#define ASSERT_IMGRET(v) IMPL_ASSERT_IMG(v, 1)
-#define ASSERT_TTF(v) IMPL_ASSERT_TTF(v, 0)
-#define ASSERT_TTFRET(v) IMPL_ASSERT_TTF(v, 1)
+#define ASSERT_SDL( v ) IMPL_ASSERT_SDL( v, 0 )
+#define ASSERT_SDLRET( v ) IMPL_ASSERT_SDL( v, 1 )
+#define ASSERT_IMG( v ) IMPL_ASSERT_IMG( v, 0 )
+#define ASSERT_IMGRET( v ) IMPL_ASSERT_IMG( v, 1 )
+#define ASSERT_TTF( v ) IMPL_ASSERT_TTF( v, 0 )
+#define ASSERT_TTFRET( v ) IMPL_ASSERT_TTF( v, 1 )
 
-extern void trig_assert_fail(
-  const char*, const char*, unsigned, const char* );
+	extern void trig_assert_fail(
+	  const char*, const char*, unsigned, const char* );
 
 #endif /* INC__TRIG_ERR_H */

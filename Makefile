@@ -64,10 +64,10 @@ else
 		INCLUDES += /usr/include/SDL2
 		UNAME_M := $(shell uname -m)
 		ifeq ($(UNAME_M),x86_64)
-			CFLAGS += -DARCH_AMD64 -m64 -mcpu=nocona
+			CFLAGS += -DARCH_AMD64 -m64 -march=nocona
 		endif
 		ifneq ($(filter %86,$(UNAME_M)),)
-			CFLAGS += -DARCH_IA32 -m32 -mcpu=pentiumpro
+			CFLAGS += -DARCH_IA32 -m32 -march=pentiumpro
 		endif
 		ifneq ($(filter arm%,$(UNAME_M)),)
 			CFLAGS += -DARCH_ARM

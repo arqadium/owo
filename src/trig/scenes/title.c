@@ -19,14 +19,12 @@ void init_title( game_state_t* s )
 	gfx_t* game_logo;
 	gfx_t* start_text;
 
-	SDL_Color white = {255, 255, 255, 255}; // white
-	SDL_Color black = {0, 0, 0, 255}; // black
+	SDL_Color white = {255, 255, 255, 255}; /* white */
+	SDL_Color black = {0, 0, 0, 255}; /* black */
 
 	assert( s != NULL );
 
 	printf( "Initialising title...\n" );
-
-#if 0
 
 	game_logo = malloc( sizeof( gfx_t ) );
 	assert( game_logo != NULL );
@@ -35,8 +33,8 @@ void init_title( game_state_t* s )
 	printf( "Game logo loaded\n" );
 
 	SET_FULL_RECT( game_logo->dstrect );
-	game_logo->dstrect.w = 640 / 4;
-	game_logo->dstrect.h = 360 / 4;
+	game_logo->dstrect.w = 640;
+	game_logo->dstrect.h = 360;
 	game_logo->dstrect.x = 0;
 	game_logo->dstrect.y = 0;
 	SET_EMPTY_RECT( game_logo->srcrect );
@@ -44,8 +42,6 @@ void init_title( game_state_t* s )
 	register_gfx( s, game_logo );
 
 	printf( "Game logo registered\n" );
-
-#endif
 
 	start_text = malloc( sizeof( gfx_t ) );
 	assert( start_text != NULL );

@@ -12,9 +12,19 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <trig/main.h>
+#include <trig/mainloop.h>
 #include <trig/err.h>
 #include <trig/options.h>
+
+/*
+ *	load image data from a file into memory as a 32-bit RGBA bitmap
+ */
+
+int read_imgf( const char *fpath, struct raster *ret)
+{
+	/* create renderer, use SDL_image to load onto surf, render to texture */
+	return 0;
+}
 
 /** ============================ F U N C T I O N ============================ *
  * TITLE:       Load Image

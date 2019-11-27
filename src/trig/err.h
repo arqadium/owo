@@ -25,6 +25,7 @@ enum
 	           : trig_assert_fail( #cnd, __FILE__, __LINE__, __func__ ) )
 #endif /* defined(NDEBUG) */
 
+#define ASSERT_RET( cnd ) do{if(cnd){}else{return;}}while(0)
 #define ASSERT_RETNEG1( cnd ) \
 	do \
 	{ \
@@ -50,53 +51,53 @@ enum
 
 #define IMPL_ASSERT_SDL( v, r ) \
 	do \
-	{
-if( ( v ) == 0 )
-{
-}
-else
-{
-	fprintf( stderr, "SDL error: %s\n", SDL_GetError( ) );
-	if( r )
-	{
-		return r;
-	}
-}
-}
+	{ \
+if( ( v ) == 0 ) \
+{ \
+} \
+else \
+{ \
+	fprintf( stderr, "SDL error: %s\n", SDL_GetError( ) ); \
+	if( r ) \
+	{ \
+		return r; \
+	} \
+} \
+} \
 while( 0 )
 
 #define IMPL_ASSERT_SDLIMG( v, r ) \
 	do \
-	{
-	if( ( v ) == 0 )
-	{
-	}
-	else
-	{
-		fprintf( stderr, "SDL_image error: %s\n", IMG_GetError( ) );
-		if( r )
-		{
-			return r;
-		}
-	}
-}
+	{ \
+if( ( v ) == 0 ) \
+{ \
+} \
+else \
+{ \
+	fprintf( stderr, "SDL_image error: %s\n", IMG_GetError( ) ); \
+	if( r ) \
+	{ \
+		return r; \
+	} \
+} \
+} \
 while( 0 )
 
 #define IMPL_ASSERT_SDLTTF( v, r ) \
 	do \
-	{
-	if( ( v ) == 0 )
-	{
-	}
-	else
-	{
-		fprintf( stderr, "SDL_TTF error: %s\n", TTF_GetError( ) );
-		if( r )
-		{
-			return r;
-		}
-	}
-}
+	{ \
+if( ( v ) == 0 ) \
+{ \
+} \
+else \
+{ \
+	fprintf( stderr, "SDL_TTF error: %s\n", TTF_GetError( ) ); \
+	if( r ) \
+	{ \
+		return r; \
+	} \
+} \
+} \
 while( 0 )
 
 #define ASSERT_SDL( v ) IMPL_ASSERT_SDL( v, 0 )

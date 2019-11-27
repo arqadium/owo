@@ -8,33 +8,52 @@
 #include "mainloop.h"
 
 #include <SDL2/SDL.h>
+#include <trig/err.h>
+#include <trig/helpers.h>
 
 static void user_event( SDL_Event* e )
 {
 	if(e->user.code == 1)
 	{
 		void ( *p )( void* ) = ev.user.data1;
+		ASSERT_RET(ev.user.data1 != NULL);
 		p( ev.user.data2 );
 	}
 }
 
-static OPTION(unsigned) lookup_nomwh( struct game_state* s, unsigned ntt_id )
+#define DECL_LOOKUP_FN(VAR) \
+	static OPTION(unsigned) lookup_##VAR ( struct game_state* s, unsigned ntt_id ) { \
+		OPTION(unsigned) ret; \
+		ret.is = 0; \
+		for(ret.val = 0; ret.val < s->VAR##_sz; ++ret.val) { \
+			if(s->VAR##_ntt_id[ret.val] == ntt_id) { \
+				ret.is = 1; break; \
+			} \
+		} \
+	return ret; \
+	} struct dummy
+
+DECL_LOOKUP_FN(nomwh);
+DECL_LOOKUP_FN(intwh);
+DECL_LOOKUP_FN(xypos);
+DECL_LOOKUP_FN(zindex);
+
+static unsigned char load_intwh( struct game_state* s, unsigned ntt, SDL_Rect* rect )
 {
-	OPTION(unsigned) ret;
+	OPTION(unsigned) intwh;
 
-	ret.is = 0;
+	ASSERT_RET( s != NULL );
+	ASSERT_RET( rect != NULL );
 
-	for(ret.val = 0; ret.val < s->nomwh_sz; ++ret.val)
+	intwh = lookup_intwh( s, ntt );
+
+	if(intwh.is) 
 	{
-		if(s->nomwh_ntt_id[ret.val] == ntt_id )
-		{
-			ret.is = 1;
-
-			break;
-		}
+		rect->w = s->intwh[intwh.val].w;
+		rect->h = s->intwh[intwh.val].h;
 	}
 
-	return ret;
+	return intwh.is == 0 ? 0 : 1;
 }
 
 int mainloop( struct game_state* s )
@@ -73,14 +92,9 @@ int mainloop( struct game_state* s )
 		ntt = s->rast_ntt_id[i];
 		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
 
-		{
-			OPTION(unsigned) intwh;
-
-			intwh = lookup_intwh( s, ntt );
-
-			if(intwh.is) {
-				src.w = 
-			}
+		if(load_intwh( s, ntt, &src )) {
+			/* returned truthy, internal w/h values absent. cannot render */
+			continue;
 		}
 
 		{
@@ -88,9 +102,44 @@ int mainloop( struct game_state* s )
 
 			nomwh = lookup_nomwh( s, ntt );
 
-			if(nomwh.is) {
-				
+			if(nomwh.is)
+			{
+				dst.w = s->nomwh[nomwh.val].w;
+				dst.h = s->nomwh[nomwh.val].h;
+			}
+			else
+			{
+				/* fallback to internal width and height */
+				load_intwh( s, ntt, &dst );
 			}
 		}
+
+		{
+			OPTION(unsigned) xypos;
+
+			xypos = lookup_xypos( s, ntt );
+
+			if(xypos.is) {
+				dst.x = s->xypos[xypos.val].x;
+				dst.y = s->xypos[xypos.val].y;
+			}
+		}
+
+		{
+			OPTION(unsigned) zindex;
+
+			zindex = lookup_zindex( s, ntt );
+
+			if(zindex.is) {
+				/* handle z-indexing ordering later */
+			}
+		}
+
+		SDL_RenderCopy( s->ren, s->rast[i], &src, &dst );
 	}
+
+	SDL_RenderPresent( s->ren );
+	SDL_Delay( 16 ); /* TODO: Remove this for proper v-buffering later */
+
+	return 0;
 }

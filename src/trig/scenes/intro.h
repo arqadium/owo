@@ -12,9 +12,9 @@
 #ifndef INC__TRIG_SCENES_INTRO_H
 #define INC__TRIG_SCENES_INTRO_H
 
-#include <trig/main.h>
+#include <trig/mainloop.h>
 
-void init_intro( game_state_t* );
-void fini_intro( game_state_t* );
+void init_intro( struct game_state* );
+void fini_intro( struct game_state* );
 
 #endif /* INC__TRIG_SCENES_INTRO_H */

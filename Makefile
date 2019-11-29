@@ -64,11 +64,14 @@ HFILES    := \
 CPPFILES  :=
 HPPFILES  :=
 OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
+# address-sanitisation metadata
 GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
 GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 
+# this defines all our usual targets
 include targets.mk
 
+# in-tree 3rd party library targets
 $(LODEPNG):
 	$(MAKE) -C 3rdparty/lodepng
 

@@ -11,8 +11,6 @@
 #define NOM_RES_W 640
 #define NOM_RES_H 360
 
-struct game_state;
-
 #include <stddef.h>
 
 #include <SDL2/SDL.h>
@@ -45,14 +43,22 @@ struct game_state
 	 *   zindex: undefined, may be rendered in any order
 	 */
 
+	/* used ntt IDs */
+	unsigned* ntt_ids;
+	size_t ntt_ids_sz;
+
 	/* raster graphics */
 	unsigned* rast_ntt_id;
-	SDL_Texture** rast;
+	struct raster* rast;
 	size_t rast_sz;
 	/* vector graphics */
 	unsigned* vect_ntt_id;
 	struct pvdata* vect;
 	size_t vect_sz;
+	/* texture cache */
+	unsigned* tex_ntt_id;
+	SDL_Texture** tex;
+	size_t tex_sz;
 	/* nominal width/height */
 	unsigned* nomwh_ntt_id;
 	struct bound2* nomwh;
@@ -69,6 +75,8 @@ struct game_state
 	unsigned* zindex_ntt_id;
 	int* zindex;
 	size_t zindex_sz;
+	/* Z index ordering */
+	unsigned* zindex_ord;
 	/* text */
 	unsigned* text_ntt_id;
 	char** text;

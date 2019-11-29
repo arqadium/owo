@@ -5,6 +5,8 @@
  *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
 \****************************************************************************/
 
+#include "title.h"
+
 #include <assert.h>
 #include <stdio.h>
 
@@ -14,7 +16,17 @@
 const char* title_logo_path = "res/gfx/test-gfx-big-16-9.png";
 const char* system_font     = "res/ttf/MPLUS1p-Regular.ttf";
 
-void init_title( game_state_t* s )
+void init_title( struct game_state* s )
+{
+	struct raster big;
+	int r;
+
+	r = read_imgf( title_logo_path, &big );
+
+	ASSERT_RET( r == 0 );
+}
+
+void init_title( struct game_state* s )
 {
 	gfx_t* game_logo;
 	gfx_t* start_text;

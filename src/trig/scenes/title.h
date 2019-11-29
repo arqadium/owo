@@ -8,6 +8,6 @@
 #ifndef INC__TRIG_SCENES_TITLE_H
 #define INC__TRIG_SCENES_TITLE_H
 
-void init_title( game_state_t* );
+void init_title( struct game_state* );
 
 #endif /* INC__TRIG_SCENES_TITLE_H */

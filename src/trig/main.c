@@ -32,21 +32,24 @@ int main( int ac, char* av[] )
 	int r;
 	SDL_Event init_ev;
 
-	state.win = NULL;
-	state.ren = NULL;
-	state.keyconf = k_default_keys;
-	state.real_res = k_default_res;
+	state.win         = NULL;
+	state.ren         = NULL;
+	state.keyconf     = k_default_keys;
+	state.real_res    = k_default_res;
 	state.res_ratio_w = state.res_ratio_h = 0.0f;
-#define INIT_TABLE(VAR) do {\
-	state.VAR##_ntt_id = NULL; \
-	state.VAR = NULL; \
-	state.VAR##_sz = 0; }while(0)
-	INIT_TABLE(rast);
-	INIT_TABLE(vect);
-	INIT_TABLE(nomwh);
-	INIT_TABLE(intwh);
-	INIT_TABLE(xypos);
-	INIT_TABLE(zindex);
+#define INIT_TABLE( VAR ) \
+	do \
+	{ \
+		state.VAR##_ntt_id = NULL; \
+		state.VAR          = NULL; \
+		state.VAR##_sz     = 0; \
+	} while( 0 )
+	INIT_TABLE( rast );
+	INIT_TABLE( vect );
+	INIT_TABLE( nomwh );
+	INIT_TABLE( intwh );
+	INIT_TABLE( xypos );
+	INIT_TABLE( zindex );
 #undef INIT_TABLE
 
 	/* set up SDL */
@@ -54,11 +57,8 @@ int main( int ac, char* av[] )
 	ASSERT_SDLRET( r < 0 );
 	ASSERT_TTFRET( TTF_Init( ) < 0 );
 
-	state.win = SDL_CreateWindow( state.game_name,
-	  0, 0,
-	  state.real_res.w,
-	  state.real_res.h,
-	  0 );
+	state.win = SDL_CreateWindow(
+	  state.game_name, 0, 0, state.real_res.w, state.real_res.h, 0 );
 
 	ASSERT_SDLRET( state.win != NULL );
 	ASSERT_IMGRET( IMG_Init( k_sdlimg_flags ) & k_sdlimg_flags );
@@ -66,11 +66,11 @@ int main( int ac, char* av[] )
 	state.ren = SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
 	ASSERT_SDLRET( state.ren != NULL );
 
-	/* this is to give game programmers nominal units to work with, separating
-	 * conceptually real asset sizes and screen resolutions, for lowest common
-	 * denominator */
-	state.res_ratio_w = (float)(state.real_res.w) / NOM_RES_W;
-	state.res_ratio_h = (float)(state.real_res.h) / NOM_RES_H;
+	/* this is to give game programmers nominal units to work with,
+	 * separating conceptually real asset sizes and screen resolutions, for
+	 * lowest common denominator */
+	state.res_ratio_w = (float)( state.real_res.w ) / NOM_RES_W;
+	state.res_ratio_h = (float)( state.real_res.h ) / NOM_RES_H;
 
 	/* default setting, SDL housekeeping */
 	SDL_RenderSetLogicalSize(
@@ -89,7 +89,8 @@ int main( int ac, char* av[] )
 	SDL_PushEvent( &init_ev );
 
 	/* core game loop */
-	while(!mainloop( &state ));
+	while( !mainloop( &state ) )
+		;
 
 	SDL_DestroyRenderer( state.ren );
 	SDL_DestroyWindow( state.win );

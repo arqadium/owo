@@ -8,46 +8,55 @@
 #include "mainloop.h"
 
 #include <SDL2/SDL.h>
+
 #include <trig/err.h>
 #include <trig/helpers.h>
 
 static void user_event( SDL_Event* e )
 {
-	if(e->user.code == 1)
+	if( e->user.code == 1 )
 	{
-		void ( *p )( void* ) = ev.user.data1;
-		ASSERT_RET(ev.user.data1 != NULL);
-		p( ev.user.data2 );
+		void ( *p )( void* ) = e->user.data1;
+		ASSERT_RET( e->user.data1 != NULL );
+		p( e->user.data2 );
 	}
 }
 
-#define DECL_LOOKUP_FN(VAR) \
-	static OPTION(unsigned) lookup_##VAR ( struct game_state* s, unsigned ntt_id ) { \
-		OPTION(unsigned) ret; \
+#define DECL_LOOKUP_FN( VAR ) \
+	static OPTION( unsigned ) \
+	  lookup_##VAR( struct game_state* s, unsigned ntt_id ) \
+	{ \
+		OPTION( unsigned ) ret; \
 		ret.is = 0; \
-		for(ret.val = 0; ret.val < s->VAR##_sz; ++ret.val) { \
-			if(s->VAR##_ntt_id[ret.val] == ntt_id) { \
-				ret.is = 1; break; \
+		for( ret.val = 0; ret.val < s->VAR##_sz; ++ret.val ) \
+		{ \
+			if( s->VAR##_ntt_id[ret.val] == ntt_id ) \
+			{ \
+				ret.is = 1; \
+				break; \
 			} \
 		} \
-	return ret; \
-	} struct dummy
+		return ret; \
+	} \
+	struct dummy
 
-DECL_LOOKUP_FN(nomwh);
-DECL_LOOKUP_FN(intwh);
-DECL_LOOKUP_FN(xypos);
-DECL_LOOKUP_FN(zindex);
+DECL_LOOKUP_FN( nomwh );
+DECL_LOOKUP_FN( intwh );
+DECL_LOOKUP_FN( xypos );
+DECL_LOOKUP_FN( zindex );
+DECL_LOOKUP_FN( text );
 
-static unsigned char load_intwh( struct game_state* s, unsigned ntt, SDL_Rect* rect )
+static unsigned char load_intwh(
+  struct game_state* s, unsigned ntt, SDL_Rect* rect )
 {
-	OPTION(unsigned) intwh;
+	OPTION( unsigned ) intwh;
 
 	ASSERT_RET( s != NULL );
 	ASSERT_RET( rect != NULL );
 
 	intwh = lookup_intwh( s, ntt );
 
-	if(intwh.is) 
+	if( intwh.is )
 	{
 		rect->w = s->intwh[intwh.val].w;
 		rect->h = s->intwh[intwh.val].h;
@@ -63,7 +72,7 @@ int mainloop( struct game_state* s )
 
 	while( SDL_PollEvent( &ev ) )
 	{
-		switch(ev.type)
+		switch( ev.type )
 		{
 		case SDL_QUIT:
 		case SDL_KEYDOWN:
@@ -79,30 +88,34 @@ int mainloop( struct game_state* s )
 	SDL_RenderClear( s->ren );
 
 	/* render all the raster graphics */
-	for(i = 0; i < s->rast_sz; ++i)
+	for( i = 0; i < s->rast_sz; ++i )
 	{
 		SDL_Rect src, dst;
 		int e;
 		unsigned ntt;
 
-		if(s->rast_ntt_id == 0) {
+		if( s->rast_ntt_id == 0 )
+		{
 			continue;
 		}
 
-		ntt = s->rast_ntt_id[i];
-		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
+		ntt   = s->rast_ntt_id[i];
+		src.x = src.y =
+		  0; /* nonzero for atlas textures, not implemented */
 
-		if(load_intwh( s, ntt, &src )) {
-			/* returned truthy, internal w/h values absent. cannot render */
+		if( load_intwh( s, ntt, &src ) )
+		{
+			/* returned truthy, internal w/h values absent. cannot
+			 * render */
 			continue;
 		}
 
 		{
-			OPTION(unsigned) nomwh;
+			OPTION( unsigned ) nomwh;
 
 			nomwh = lookup_nomwh( s, ntt );
 
-			if(nomwh.is)
+			if( nomwh.is )
 			{
 				dst.w = s->nomwh[nomwh.val].w;
 				dst.h = s->nomwh[nomwh.val].h;
@@ -115,23 +128,14 @@ int mainloop( struct game_state* s )
 		}
 
 		{
-			OPTION(unsigned) xypos;
+			OPTION( unsigned ) xypos;
 
 			xypos = lookup_xypos( s, ntt );
 
-			if(xypos.is) {
+			if( xypos.is )
+			{
 				dst.x = s->xypos[xypos.val].x;
 				dst.y = s->xypos[xypos.val].y;
-			}
-		}
-
-		{
-			OPTION(unsigned) zindex;
-
-			zindex = lookup_zindex( s, ntt );
-
-			if(zindex.is) {
-				/* handle z-indexing ordering later */
 			}
 		}
 

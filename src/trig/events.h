@@ -9,7 +9,7 @@
 #define INC__TRIG_EVENTS_H
 
 #define TRIG_DECL_CALLBACK( NAME, FINI ) \
-	uint32_t fire_##NAME( uint32_t interval, void* param ) \
+	unsigned fire_##NAME( unsigned interval, void* param ) \
 	{ \
 		SDL_Event ev; \
 		ev.type       = SDL_USEREVENT; \

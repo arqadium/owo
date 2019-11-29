@@ -18,6 +18,7 @@ struct game_state;
 #include <SDL2/SDL.h>
 #include <trig/geometry.h>
 #include <trig/media.h>
+#include <trig/options.h>
 
 typedef void ( *PFN_init_cb )( struct game_state* );
 typedef void ( *PFN_fini_cb )( struct game_state* );
@@ -33,8 +34,8 @@ struct game_state
 	float res_ratio_w, res_ratio_h;
 
 	/* *** entity data ***
-	 * this is a relational-style table series containing all graphics entity
-	 * data, both raster and vector. everything is keyed by ntt_id
+	 * this is a relational-style table series containing all graphics
+	 * entity data, both raster and vector. everything is keyed by ntt_id
 	 *
 	 * defaults when no data is present:
 	 *   rast_tex & vect_data: no image, not rendered
@@ -68,6 +69,10 @@ struct game_state
 	unsigned* zindex_ntt_id;
 	int* zindex;
 	size_t zindex_sz;
+	/* text */
+	unsigned* text_ntt_id;
+	char** text;
+	size_t text_sz;
 };
 
 int mainloop( struct game_state* );

@@ -15,7 +15,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#include <trig/main.h>
+#include <trig/mainloop.h>
 #include <trig/err.h>
 #include <trig/events.h>
 #include <trig/media.h>

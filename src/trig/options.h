@@ -8,6 +8,8 @@
 #ifndef INC__TRIG_OPTIONS_H
 #define INC__TRIG_OPTIONS_H
 
+#include <trig/geometry.h>
+
 struct keycfg
 {
 	short up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr,

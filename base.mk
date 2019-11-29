@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
 ifneq ($(OS),Windows_NT)
+A     := a
+EXE   :=
 UNAME := $(shell uname -s)
 ifeq ($(strip $(UNAME)),Darwin)
 # macOS
@@ -60,22 +62,46 @@ ifeq "$(origin STRIP)" "default"
 STRIP := strip
 endif
 endif
-endif # uname -s
 
 # Deterministic builds
 SOURCE_DATE_EPOCH := 0
 ZERO_AR_DATE := 1
-CFLAGS := -ffile-prefix-map=OLD=NEW -frandom-seed
+CFLAGS := -ffile-prefix-map=OLD=NEW -std=c89
+CXXFLAGS := -frandom-seed -std=c++98
+LDFLAGS :=
+
+ifeq ($(CC),clang)
+CFLAGS += -frandom-seed
+endif
+
+export ZERO_AR_DATE
+export SOURCE_DATE_EPOCH
+
+endif # non-WinNT
+else
+
+UNAME    := Windows
+CFLAGS   :=
+CXXFLAGS :=
+LDFLAGS  :=
+EXE      := .exe
+SO       := dll
+A        := lib
+
+endif # uname -s
+
+FMT := clang-format$(EXE)
 
 export UNAME
 export SO
+export A
+export EXE
+export FMT
 export CC
 export CXX
 export CPP
 export AR
 export STRIP
 export CFLAGS
-export ZERO_AR_DATE
-export SOURCE_DATE_EPOCH
-
-endif # not WinNT
+export CXXFLAGS
+export LDFLAGS

@@ -17,10 +17,15 @@ typedef signed short s16;
 typedef signed int s32;
 typedef signed long long s64;
 
-#define OPTION(TYPE) struct opt_##TYPE
-#define DECL_OPT(TYPE) OPTION(TYPE) { TYPE val; unsigned char is; }; \
-   struct dummy
+#define OPTION( TYPE ) struct opt_##TYPE
+#define DECL_OPT( TYPE ) \
+	OPTION( TYPE ) \
+	{ \
+		TYPE val; \
+		unsigned char is; \
+	}; \
+	struct dummy
 
-DECL_OPT(unsigned);
+DECL_OPT( unsigned );
 
 #endif /* INC__TRIG_HELPERS_H */

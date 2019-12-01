@@ -8,12 +8,12 @@
 include base.mk
 
 PROJECT := trig
-EXEFILE := $(PROJECT)$(EXE)
+EXEFILE := 1
 SOFILE  :=
 AFILE   :=
 
 # <system> includes
-INCLUDES := src 3rdparty
+INCLUDES := src
 # "local" includes
 INCLUDEL :=
 
@@ -22,12 +22,12 @@ LIBS      := SDL2 SDL2_ttf
 LIBDIRS   :=
 
 # ‘3P’ are in-tree dependencies
-LODEPNG := 3rdparty/lodepng/liblodepng.$(A)
-NANOSVG := 3rdparty/nanosvg/libnanosvg.$(A)
-3PLIBS  := $(LODEPNG) $(NANOSVG)
+3PLIBDIR := 3rdparty
+3PLIBS   := lodepng mt19937
+INCLUDES += $(3PLIBDIR)
 
 # frameworks (macOS only)
-FWORKS  := OpenGL OpenAL Cocoa
+FWORKS := OpenGL OpenAL Cocoa
 
 ifeq ($(UNAME),Windows)
 	LIBS     += mingw32 SDL2main opengl32 gdi32 winmm
@@ -50,15 +50,19 @@ CFILES    := \
 	src/trig/mainloop.c \
 	src/trig/media.c \
 	src/trig/options.c \
+	src/trig/tables.c \
 	src/trig/scenes/intro.c \
 	src/trig/scenes/title.c
 HFILES    := \
 	src/trig/err.h \
 	src/trig/events.h \
+	src/trig/geometry.h \
+	src/trig/helpers.h \
 	src/trig/log.h \
 	src/trig/mainloop.h \
 	src/trig/media.h \
 	src/trig/options.h \
+	src/trig/tables.h \
 	src/trig/scenes/intro.h \
 	src/trig/scenes/title.h
 CPPFILES  :=
@@ -68,12 +72,53 @@ OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
 GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
 GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 
+.PHONY: default clean distclean format
+
+default: debug
+
+# our 3rd-party dependencies
+$(3PLIBDIR)/lodepng/liblodepng_dbg.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng debug
+$(3PLIBDIR)/lodepng/liblodepng_rel.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng release
+$(3PLIBDIR)/lodepng/liblodepng_chk.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng check
+$(3PLIBDIR)/lodepng/liblodepng_cov.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng cov
+$(3PLIBDIR)/lodepng/liblodepng_asan.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng asan
+
+$(3PLIBDIR)/mt19937/libmt19937_dbg.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 debug
+$(3PLIBDIR)/mt19937/libmt19937_rel.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 release
+$(3PLIBDIR)/mt19937/libmt19937_chk.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 check
+$(3PLIBDIR)/mt19937/libmt19937_cov.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 cov
+$(3PLIBDIR)/mt19937/libmt19937_asan.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 asan
+
 # this defines all our usual targets
 include targets.mk
 
-# in-tree 3rd party library targets
-$(LODEPNG):
-	$(MAKE) -C 3rdparty/lodepng
+clean:
+	$(RM) $(TARGETS_DBG)
+	$(RM) $(TARGETS_REL)
+	$(RM) $(TARGETS_CHK)
+	$(RM) $(TARGETS_COV)
+	$(RM) $(TARGETS_ASAN)
+	$(RM) $(OFILES)
+	$(RM) $(GCNOFILES)
+	$(RM) $(GCDAFILES)
 
-$(NANOSVG):
-	$(MAKE) -C 3rdparty/nanosvg
+distclean: clean
+	$(MAKE) -C $(3PLIBDIR)/lodepng clean
+	$(MAKE) -C $(3PLIBDIR)/mt19937 clean
+
+format:
+	for _file in $(CFILES) $(HFILES) $(CPPFILES) $(HPPFILES); do \
+		$(FMT) -i -style=file $$_file ; \
+	done
+	$(MAKE) -C $(3PLIBDIR)/lodepng format
+	$(MAKE) -C $(3PLIBDIR)/mt19937 format

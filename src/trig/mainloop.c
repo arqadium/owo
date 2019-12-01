@@ -139,7 +139,9 @@ int mainloop( struct game_state* s )
 			}
 		}
 
+#if 0
 		SDL_RenderCopy( s->ren, s->rast[i], &src, &dst );
+#endif
 	}
 
 	SDL_RenderPresent( s->ren );

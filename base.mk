@@ -67,11 +67,13 @@ endif
 SOURCE_DATE_EPOCH := 0
 ZERO_AR_DATE := 1
 CFLAGS := -ffile-prefix-map=OLD=NEW -std=c89
-CXXFLAGS := -frandom-seed -std=c++98
+CXXFLAGS := -std=c++11
 LDFLAGS :=
+ARFLAGS := -rcs
 
 ifeq ($(CC),clang)
 CFLAGS += -frandom-seed
+CXXFLAGS += -frandom-seed
 endif
 
 export ZERO_AR_DATE

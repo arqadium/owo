@@ -18,6 +18,8 @@
 #include <trig/media.h>
 #include <trig/options.h>
 
+struct game_state;
+
 typedef void ( *PFN_init_cb )( struct game_state* );
 typedef void ( *PFN_fini_cb )( struct game_state* );
 

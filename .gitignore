@@ -5,7 +5,7 @@
 /notes.txt
 /.vscode
 
-/trig
+/trig_*
 *.o
 *.obj
 *.a

@@ -16,14 +16,19 @@
 const char* title_logo_path = "res/gfx/test-gfx-big-16-9.png";
 const char* system_font     = "res/ttf/MPLUS1p-Regular.ttf";
 
+unsigned title_logo_ntt = 0;
+
 void init_title( struct game_state* s )
 {
 	struct raster big;
 	int r;
 
 	r = read_imgf( title_logo_path, &big );
+	title_logo_ntt = new_nttid( s );
+	ASSERT_RET( title_logo_ntt != 0 );
 
 	ASSERT_RET( r == 0 );
+	tbl_add_rast( s, big, title_logo_ntt );
 }
 
 void init_title( struct game_state* s )

@@ -17,7 +17,7 @@ static void user_event( SDL_Event* e )
 	if( e->user.code == 1 )
 	{
 		void ( *p )( void* ) = e->user.data1;
-		ASSERT_RET( e->user.data1 != NULL );
+		ASSERT( e->user.data1 != NULL );
 		p( e->user.data2 );
 	}
 }
@@ -51,8 +51,8 @@ static unsigned char load_intwh(
 {
 	OPTION( unsigned ) intwh;
 
-	ASSERT_RET( s != NULL );
-	ASSERT_RET( rect != NULL );
+	ASSERT( s != NULL );
+	ASSERT( rect != NULL );
 
 	intwh = lookup_intwh( s, ntt );
 

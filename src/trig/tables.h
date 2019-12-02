@@ -23,7 +23,7 @@ int tbl_add_nomwh( struct game_state*, struct bound2*, unsigned );
 int tbl_add_intwh( struct game_state*, struct bound2*, unsigned );
 int tbl_add_xypos( struct game_state*, struct point2*, unsigned );
 int tbl_add_zindex( struct game_state*, int*, unsigned );
-int tbl_add_text( struct game_state*, char*, unsigned );
+int tbl_add_text( struct game_state*, char**, unsigned );
 
 void tbl_del_rast( struct game_state*, unsigned );
 #if 0

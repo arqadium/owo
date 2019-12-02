@@ -10,6 +10,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 
+#include <trig/err.h>
+
 int trig_print( const char* fmt, ... )
 {
 	va_list args;

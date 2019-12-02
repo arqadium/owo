@@ -9,7 +9,6 @@
 #include <stdio.h>
 
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_ttf.h>
 
@@ -18,8 +17,7 @@
 #include <trig/options.h>
 #include <trig/scenes/intro.h>
 
-static const char* k_game_name  = "Blast Trigger";
-static const int k_sdlimg_flags = IMG_INIT_JPG | IMG_INIT_PNG;
+static const char* k_game_name = "Blast Trigger";
 
 /** ============================ F U N C T I O N ============================ *
  * TITLE:       Main
@@ -54,14 +52,13 @@ int main( int ac, char* av[] )
 
 	/* set up SDL */
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
-	ASSERT_SDLRET( r < 0 );
-	ASSERT_TTFRET( TTF_Init( ) < 0 );
+	ASSERT_SDLRET( r >= 0 );
+	ASSERT_TTFRET( TTF_Init( ) >= 0 );
 
 	state.win = SDL_CreateWindow(
 	  state.game_name, 0, 0, state.real_res.w, state.real_res.h, 0 );
 
 	ASSERT_SDLRET( state.win != NULL );
-	ASSERT_IMGRET( IMG_Init( k_sdlimg_flags ) & k_sdlimg_flags );
 
 	state.ren = SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
 	ASSERT_SDLRET( state.ren != NULL );
@@ -81,9 +78,9 @@ int main( int ac, char* av[] )
 	SDL_RenderClear( state.ren );
 
 	/* set up our initial event */
-	init_ev.type       = SDL_USEREVENT;
-	init_ev.user.code  = 1;
-	init_ev.user.data1 = (void*)( &init_intro );
+	init_ev.type      = SDL_USEREVENT;
+	init_ev.user.code = 1;
+	/* init_ev.user.data1 = (void*)( &init_intro ); */
 	init_ev.user.data2 = (void*)( &state );
 
 	SDL_PushEvent( &init_ev );
@@ -94,7 +91,6 @@ int main( int ac, char* av[] )
 
 	SDL_DestroyRenderer( state.ren );
 	SDL_DestroyWindow( state.win );
-	IMG_Quit( );
 	TTF_Quit( );
 	SDL_Quit( );
 

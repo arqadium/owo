@@ -20,7 +20,6 @@ unsigned new_nttid( struct game_state* s )
 	struct mt_prng* rng;
 
 	ASSERT( s != NULL );
-	ASSERT( ret != NULL );
 
 	rng     = mt_prng_init( );
 	ntt_ids = s->ntt_ids_sz == 0 ? NULL : s->ntt_ids;
@@ -99,6 +98,7 @@ void del_nttid( struct game_state* s, unsigned ntt )
 
 void free_nttid( struct game_state* s, unsigned ntt )
 {
+#if 0
 	tbl_del_rast( s, ntt );
 	tbl_del_vect( s, ntt );
 	tbl_del_nomwh( s, ntt );
@@ -106,6 +106,7 @@ void free_nttid( struct game_state* s, unsigned ntt )
 	tbl_del_xypos( s, ntt );
 	tbl_del_zindex( s, ntt );
 	tbl_del_text( s, ntt );
+#endif
 }
 
 #define IMPL_TBL_ADD( NAME, STRUCT ) \
@@ -127,7 +128,7 @@ void free_nttid( struct game_state* s, unsigned ntt )
 			if( s->NAME##_ntt_id[i] == 0 ) \
 			{ \
 				s->NAME##_ntt_id[i] = ntt; \
-				s->NAME[i]          = v; \
+				s->NAME[i]          = *v; \
 				return 0; \
 			} \
 		} \
@@ -165,6 +166,4 @@ IMPL_TBL_ADD( xypos, struct point2 );
 IMPL_TBL_ADD( zindex, int );
 IMPL_TBL_ADD( text, char* );
 
-void tbl_del_rast( struct game_state* s, unsigned ntt )
-{
-}
+void tbl_del_rast( struct game_state* s, unsigned ntt ) {}

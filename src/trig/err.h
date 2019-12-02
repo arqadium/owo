@@ -21,8 +21,8 @@ enum
 #define ASSERT( cnd ) ( (void)0 )
 #else /* !defined(NDEBUG) */
 #define ASSERT( cnd ) \
-	( ( expr ) ? (void)0 \
-	           : trig_assert_fail( #cnd, __FILE__, __LINE__, __func__ ) )
+	( ( cnd ) ? (void)0 \
+	          : trig_assert_fail( #cnd, __FILE__, __LINE__, __func__ ) )
 #endif /* defined(NDEBUG) */
 
 #define ASSERT_RET( cnd ) \
@@ -59,50 +59,58 @@ enum
 		} \
 	} while( 0 )
 
-#define IMPL_ASSERT_SDL( v, r ) \
+#define IMPL_ASSERT_SDL( v, r, file, line ) \
 	do \
 	{ \
-		if( ( v ) == 0 ) \
-		{ \
-		} \
-		else \
-		{ \
-			fprintf( \
-			  stderr, "SDL error: %s\n", SDL_GetError( ) ); \
-			if( r ) \
-			{ \
-				return r; \
-			} \
-		} \
-	} while( 0 )
-
-#define IMPL_ASSERT_SDLTTF( v, r ) \
-	do \
-	{ \
-		if( ( v ) == 0 ) \
-		{ \
-		} \
-		else \
-		{ \
-			fprintf( \
-			  stderr, "SDL_TTF error: %s\n", TTF_GetError( ) ); \
-			if( r ) \
-			{ \
-				return r; \
-			} \
-		} \
-	} while( 0 )
-
-#define IMPL_ASSERT_LODEPNG( v, r ) \
-	do \
-	{ \
-		if( ( v ) == 0 ) \
+		if( v ) \
 		{ \
 		} \
 		else \
 		{ \
 			fprintf( stderr, \
-			  "LodePNG error: %s\n", \
+			  "SDL error @ %s L%u: %s\n", \
+			  file, \
+			  line, \
+			  SDL_GetError( ) ); \
+			if( r ) \
+			{ \
+				return r; \
+			} \
+		} \
+	} while( 0 )
+
+#define IMPL_ASSERT_TTF( v, r, file, line ) \
+	do \
+	{ \
+		if( v ) \
+		{ \
+		} \
+		else \
+		{ \
+			fprintf( stderr, \
+			  "SDL_TTF error @ %s L%u: %s\n", \
+			  file, \
+			  line, \
+			  TTF_GetError( ) ); \
+			if( r ) \
+			{ \
+				return r; \
+			} \
+		} \
+	} while( 0 )
+
+#define IMPL_ASSERT_LODEPNG( v, r, file, line ) \
+	do \
+	{ \
+		if( v) \
+		{ \
+		} \
+		else \
+		{ \
+			fprintf( stderr, \
+			  "LodePNG error @ %s L%u: %s\n", \
+			  file, \
+			  line, \
 			  lodepng_error_text( v ) ); \
 			if( r ) \
 			{ \
@@ -111,12 +119,12 @@ enum
 		} \
 	} while( 0 )
 
-#define ASSERT_SDL( v ) IMPL_ASSERT_SDL( v, 0 )
-#define ASSERT_SDLRET( v ) IMPL_ASSERT_SDL( v, 1 )
-#define ASSERT_LODEPNG( v ) IMPL_ASSERT_LODEPNG( v, 0 )
-#define ASSERT_LODEPNGRET( v ) IMPL_ASSERT_LODEPNG( v, 1 )
-#define ASSERT_TTF( v ) IMPL_ASSERT_TTF( v, 0 )
-#define ASSERT_TTFRET( v ) IMPL_ASSERT_TTF( v, 1 )
+#define ASSERT_SDL( v ) IMPL_ASSERT_SDL( v, 0, __FILE__, __LINE__ )
+#define ASSERT_SDLRET( v ) IMPL_ASSERT_SDL( v, 1, __FILE__, __LINE__ )
+#define ASSERT_LODEPNG( v ) IMPL_ASSERT_LODEPNG( v, 0, __FILE__, __LINE__ )
+#define ASSERT_LODEPNGRET( v ) IMPL_ASSERT_LODEPNG( v, 1, __FILE__, __LINE__ )
+#define ASSERT_TTF( v ) IMPL_ASSERT_TTF( v, 0, __FILE__, __LINE__ )
+#define ASSERT_TTFRET( v ) IMPL_ASSERT_TTF( v, 1, __FILE__, __LINE__ )
 
 extern void trig_assert_fail(
   const char*, const char*, unsigned, const char* );

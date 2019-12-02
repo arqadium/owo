@@ -8810,7 +8810,7 @@ static unsigned getPaletteTranslucency(
 			key = 1;
 			i   = ( size_t )(
                           -1 ); /*restart from beginning, to detect earlier
-			                 opaque colors with key's value*/
+			                   opaque colors with key's value*/
 		}
 		else if( palette[4 * i + 3] != 255 )
 			return 2;

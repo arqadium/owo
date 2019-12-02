@@ -50,9 +50,9 @@ CFILES    := \
 	src/trig/mainloop.c \
 	src/trig/media.c \
 	src/trig/options.c \
-	src/trig/tables.c \
-	src/trig/scenes/intro.c \
-	src/trig/scenes/title.c
+	src/trig/tables.c
+	#src/trig/scenes/intro.c
+	#src/trig/scenes/title.c
 HFILES    := \
 	src/trig/err.h \
 	src/trig/events.h \
@@ -77,27 +77,30 @@ GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 default: debug
 
 # our 3rd-party dependencies
-$(3PLIBDIR)/lodepng/liblodepng_dbg.$(A):
+liblodepng_dbg.$(A):
 	$(MAKE) -C $(3PLIBDIR)/lodepng debug
-$(3PLIBDIR)/lodepng/liblodepng_rel.$(A):
+liblodepng_rel.$(A):
 	$(MAKE) -C $(3PLIBDIR)/lodepng release
-$(3PLIBDIR)/lodepng/liblodepng_chk.$(A):
+liblodepng_chk.$(A):
 	$(MAKE) -C $(3PLIBDIR)/lodepng check
-$(3PLIBDIR)/lodepng/liblodepng_cov.$(A):
+liblodepng_cov.$(A):
 	$(MAKE) -C $(3PLIBDIR)/lodepng cov
-$(3PLIBDIR)/lodepng/liblodepng_asan.$(A):
+liblodepng_asan.$(A):
 	$(MAKE) -C $(3PLIBDIR)/lodepng asan
 
-$(3PLIBDIR)/mt19937/libmt19937_dbg.$(A):
+libmt19937_dbg.$(A):
 	$(MAKE) -C $(3PLIBDIR)/mt19937 debug
-$(3PLIBDIR)/mt19937/libmt19937_rel.$(A):
+libmt19937_rel.$(A):
 	$(MAKE) -C $(3PLIBDIR)/mt19937 release
-$(3PLIBDIR)/mt19937/libmt19937_chk.$(A):
+libmt19937_chk.$(A):
 	$(MAKE) -C $(3PLIBDIR)/mt19937 check
-$(3PLIBDIR)/mt19937/libmt19937_cov.$(A):
+libmt19937_cov.$(A):
 	$(MAKE) -C $(3PLIBDIR)/mt19937 cov
-$(3PLIBDIR)/mt19937/libmt19937_asan.$(A):
+libmt19937_asan.$(A):
 	$(MAKE) -C $(3PLIBDIR)/mt19937 asan
+
+# force C++ linker because of mt19937
+LD := $(CXX)
 
 # this defines all our usual targets
 include targets.mk

@@ -8,11 +8,11 @@ INCLUDE := $(patsubst %,-isystem %,$(INCLUDES)) \
 	$(patsubst %,-iquote %,$(INCLUDEL))
 FWORK := $(patsubst %,-framework %,$(FWORKS))
 
-3PLIB_DBG  := $(patsubst %,$(3PLIBDIR)/%/lib%_dbg.$(A),$(3PLIBS))
-3PLIB_REL  := $(patsubst %,$(3PLIBDIR)/%/lib%_rel.$(A),$(3PLIBS))
-3PLIB_CHK  := $(patsubst %,$(3PLIBDIR)/%/lib%_chk.$(A),$(3PLIBS))
-3PLIB_COV  := $(patsubst %,$(3PLIBDIR)/%/lib%_cov.$(A),$(3PLIBS))
-3PLIB_ASAN := $(patsubst %,$(3PLIBDIR)/%/lib%_asan.$(A),$(3PLIBS))
+3PLIB_DBG  := $(patsubst %,lib%_dbg.$(A),$(3PLIBS))
+3PLIB_REL  := $(patsubst %,lib%_rel.$(A),$(3PLIBS))
+3PLIB_CHK  := $(patsubst %,lib%_chk.$(A),$(3PLIBS))
+3PLIB_COV  := $(patsubst %,lib%_cov.$(A),$(3PLIBS))
+3PLIB_ASAN := $(patsubst %,lib%_asan.$(A),$(3PLIBS))
 
 TARGETS_DBG  :=
 TARGETS_REL  :=
@@ -20,22 +20,28 @@ TARGETS_CHK  :=
 TARGETS_COV  :=
 TARGETS_ASAN :=
 
+ifneq ($(PROJDIR),)
+PATHPRE := $(PROJDIR)/
+else
+PATHPRE :=
+endif
+
 # specify all target filenames
-EXEFILE_DBG  := $(PROJECT)_dbg$(EXE)
-EXEFILE_REL  := $(PROJECT)_rel$(EXE)
-EXEFILE_CHK  := $(PROJECT)_chk$(EXE)
-EXEFILE_COV  := $(PROJECT)_cov$(EXE)
-EXEFILE_ASAN := $(PROJECT)_asan$(EXE)
-SOFILE_DBG   := $(PROJECT)_dbg.$(SO)
-SOFILE_REL   := $(PROJECT)_rel.$(SO)
-SOFILE_CHK   := $(PROJECT)_chk.$(SO)
-SOFILE_COV   := $(PROJECT)_cov.$(SO)
-SOFILE_ASAN  := $(PROJECT)_asan.$(SO)
-AFILE_DBG    := $(PROJECT)_dbg.$(A)
-AFILE_REL    := $(PROJECT)_rel.$(A)
-AFILE_CHK    := $(PROJECT)_chk.$(A)
-AFILE_COV    := $(PROJECT)_cov.$(A)
-AFILE_ASAN   := $(PROJECT)_asan.$(A)
+EXEFILE_DBG  := $(PATHPRE)$(PROJECT)_dbg$(EXE)
+EXEFILE_REL  := $(PATHPRE)$(PROJECT)_rel$(EXE)
+EXEFILE_CHK  := $(PATHPRE)$(PROJECT)_chk$(EXE)
+EXEFILE_COV  := $(PATHPRE)$(PROJECT)_cov$(EXE)
+EXEFILE_ASAN := $(PATHPRE)$(PROJECT)_asan$(EXE)
+SOFILE_DBG   := $(PATHPRE)lib$(PROJECT)_dbg.$(SO)
+SOFILE_REL   := $(PATHPRE)lib$(PROJECT)_rel.$(SO)
+SOFILE_CHK   := $(PATHPRE)lib$(PROJECT)_chk.$(SO)
+SOFILE_COV   := $(PATHPRE)lib$(PROJECT)_cov.$(SO)
+SOFILE_ASAN  := $(PATHPRE)lib$(PROJECT)_asan.$(SO)
+AFILE_DBG    := $(PATHPRE)lib$(PROJECT)_dbg.$(A)
+AFILE_REL    := $(PATHPRE)lib$(PROJECT)_rel.$(A)
+AFILE_CHK    := $(PATHPRE)lib$(PROJECT)_chk.$(A)
+AFILE_COV    := $(PATHPRE)lib$(PROJECT)_cov.$(A)
+AFILE_ASAN   := $(PATHPRE)lib$(PROJECT)_asan.$(A)
 
 ifeq ($(strip $(EXEFILE)),1)
 TARGETS_DBG  += $(EXEFILE_DBG)
@@ -60,9 +66,9 @@ TARGETS_ASAN += $(AFILE_ASAN)
 endif
 
 ifeq ($(strip $(CPPFILES)),)
-	LD := $(CC)
+	LD ?= $(CC)
 else
-	LD := $(CXX)
+	LD ?= $(CXX)
 endif
 
 .PHONY: debug release check cov asan asan
@@ -124,34 +130,34 @@ $(AFILE_ASAN): $(OFILES) $(3PLIB_ASAN)
 
 # Shared library builds
 $(SOFILE_DBG): $(OFILES) $(3PLIB_DBG)
-	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIB_DBG) $(OFILES)
 
 $(SOFILE_REL): $(OFILES) $(3PLIB_REL)
-	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIB_REL) $(OFILES)
 	$(STRIP) -s $(OFILES)
 
 $(SOFILE_CHK): $(OFILES) $(3PLIB_CHK)
-	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIB_CHK) $(OFILES)
 
 $(SOFILE_COV): $(OFILES) $(3PLIB_COV)
-	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIB_COV) $(OFILES)
 
 $(SOFILE_ASAN): $(OFILES) $(3PLIB_ASAN)
-	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -shared -o $@ $(LIB) $(3PLIB_ASAN) $(OFILES)
 
 # Executable builds
 $(EXEFILE_DBG): $(OFILES) $(3PLIB_DBG)
-	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIB_DBG) $(OFILES)
 
 $(EXEFILE_REL): $(OFILES) $(3PLIB_REL)
-	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIB_REL) $(OFILES)
 	$(STRIP) -s $(OFILES)
 
 $(EXEFILE_CHK): $(OFILES) $(3PLIB_CHK)
-	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIB_CHK) $(OFILES)
 
 $(EXEFILE_COV): $(OFILES) $(3PLIB_COV)
-	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIB_COV) $(OFILES)
 
 $(EXEFILE_ASAN): $(OFILES) $(3PLIB_ASAN)
-	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIBS) $(OFILES)
+	$(LD) $(LDFLAGS) -o $@ $(LIB) $(3PLIB_ASAN) $(OFILES)

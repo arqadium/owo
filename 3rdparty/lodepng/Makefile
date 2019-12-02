@@ -7,6 +7,7 @@
 
 include ../../base.mk
 
+PROJDIR := ../..
 PROJECT := lodepng
 EXEFILE :=
 SOFILE  :=

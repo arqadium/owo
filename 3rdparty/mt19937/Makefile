@@ -7,6 +7,7 @@
 
 include ../../base.mk
 
+PROJDIR := ../..
 PROJECT := mt19937
 EXEFILE :=
 SOFILE  :=
@@ -41,6 +42,8 @@ OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
 # address-sanitisation metadata
 GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
 GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
+
+default: debug
 
 # this defines all our usual targets
 include ../../targets.mk

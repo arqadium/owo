@@ -80,7 +80,7 @@ int main( int ac, char* av[] )
 	/* set up our initial event */
 	init_ev.type      = SDL_USEREVENT;
 	init_ev.user.code = 1;
-	/* init_ev.user.data1 = (void*)( &init_intro ); */
+	init_ev.user.data1 = (void*)( &init_intro );
 	init_ev.user.data2 = (void*)( &state );
 
 	SDL_PushEvent( &init_ev );

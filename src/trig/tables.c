@@ -11,6 +11,7 @@
 
 #include <mt19937/random.h>
 #include <trig/err.h>
+#include <trig/helpers.h>
 #include <trig/mainloop.h>
 
 unsigned new_nttid( struct game_state* s )
@@ -166,4 +167,44 @@ IMPL_TBL_ADD( xypos, struct point2 );
 IMPL_TBL_ADD( zindex, int );
 IMPL_TBL_ADD( text, char* );
 
-void tbl_del_rast( struct game_state* s, unsigned ntt ) {}
+#define IMPL_TBL_DEL( NAME ) \
+	void tbl_del_##NAME( struct game_state* s, unsigned ntt ) \
+	{ \
+		unsigned i, index; \
+		size_t item_sz, tmpsz; \
+		void* new_items; \
+		ptri tsrc, tdst; \
+		ASSERT( s != NULL ); \
+		index = 0; \
+		for( i = 0; i < s->NAME##_sz; ++i ) \
+		{ \
+			if( s->NAME##_ntt_id[i] == ntt ) \
+			{ \
+				index = i; \
+				break; \
+			} \
+		} \
+		if( index == 0 ) \
+		{ \
+			/* No entity with this ID was found, we’re done */ \
+			return; \
+		} \
+		item_sz   = sizeof( *( s->NAME ) ); \
+		new_items = malloc( item_sz * ( s->NAME##_sz - 1 ) ); \
+		ASSERT( new_items != NULL ); \
+		tmpsz = s->NAME##_sz - index - 1; \
+		tdst  = ( ptri )( new_items ) + ( ( tmpsz + 1 ) * item_sz ); \
+		tsrc  = ( ptri )( s->NAME ) + ( ( index + 1 ) * item_sz ); \
+		memcpy( new_items, s->NAME, tmpsz* item_sz ); \
+		memcpy( (void*)tdst, (void*)tsrc, s->NAME##_sz - tmpsz + 1 ); \
+	}
+
+IMPL_TBL_DEL( rast );
+#if 0
+IMPL_TBL_DEL(vect, struct pvdata);
+#endif
+IMPL_TBL_DEL( nomwh );
+IMPL_TBL_DEL( intwh );
+IMPL_TBL_DEL( xypos );
+IMPL_TBL_DEL( zindex );
+IMPL_TBL_DEL( text );

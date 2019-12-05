@@ -64,6 +64,20 @@ int read_imgf( const char* fpath, struct raster* ret )
 	return 0;
 }
 
+void rast2tex( SDL_Renderer* ren, struct raster* ras, SDL_Texture** tex )
+{
+	SDL_Texture* ret;
+
+	ASSERT(ras !=NULL);
+	ASSERT(tex != NULL);
+
+	ret = SDL_CreateTexture( ren, SDL_PIXELFORMAT_ABGR8888,
+		SDL_TEXTUREACCESS_STATIC, ras->w, ras->h );
+	SDL_UpdateTexture( ret, NULL, ras->data, ras->w * 4 );
+
+	*tex = ret;
+}
+
 #if 0
 /** ============================ F U N C T I O N ============================ *
  * TITLE:       Text

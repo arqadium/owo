@@ -10,6 +10,7 @@
 
 #include <stddef.h>
 
+#include <SDL2/SDL.h>
 #include <trig/helpers.h>
 
 struct raster
@@ -20,5 +21,6 @@ struct raster
 
 int read_img( u8*, size_t, struct raster* );
 int read_imgf( const char*, struct raster* );
+void rast2tex( SDL_Renderer*, struct raster*, SDL_Texture** );
 
 #endif /* INC__TRIG_MEDIA_H */

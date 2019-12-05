@@ -50,9 +50,9 @@ CFILES    := \
 	src/trig/mainloop.c \
 	src/trig/media.c \
 	src/trig/options.c \
-	src/trig/tables.c
-	#src/trig/scenes/intro.c
-	#src/trig/scenes/title.c
+	src/trig/tables.c \
+	src/trig/scenes/intro.c \
+	src/trig/scenes/title.c
 HFILES    := \
 	src/trig/err.h \
 	src/trig/events.h \

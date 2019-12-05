@@ -40,6 +40,8 @@ static void user_event( SDL_Event* e )
 	} \
 	struct dummy
 
+DECL_LOOKUP_FN( rast );
+DECL_LOOKUP_FN( tex );
 DECL_LOOKUP_FN( nomwh );
 DECL_LOOKUP_FN( intwh );
 DECL_LOOKUP_FN( xypos );
@@ -62,7 +64,7 @@ static unsigned char load_intwh(
 		rect->h = s->intwh[intwh.val].h;
 	}
 
-	return intwh.is == 0 ? 0 : 1;
+	return intwh.is == 0 ? 1 : 0;
 }
 
 int mainloop( struct game_state* s )
@@ -87,19 +89,19 @@ int mainloop( struct game_state* s )
 
 	SDL_RenderClear( s->ren );
 
-	/* render all the raster graphics */
-	for( i = 0; i < s->rast_sz; ++i )
+	/* render all the Textures  */
+	for( i = 0; i < s->tex_sz; ++i )
 	{
 		SDL_Rect src, dst;
 		int e;
 		unsigned ntt;
 
-		if( s->rast_ntt_id == 0 )
+		if( s->tex_ntt_id == 0 )
 		{
 			continue;
 		}
 
-		ntt   = s->rast_ntt_id[i];
+		ntt   = s->tex_ntt_id[i];
 		src.x = src.y =
 		  0; /* nonzero for atlas textures, not implemented */
 
@@ -117,8 +119,8 @@ int mainloop( struct game_state* s )
 
 			if( nomwh.is )
 			{
-				dst.w = s->nomwh[nomwh.val].w;
-				dst.h = s->nomwh[nomwh.val].h;
+				dst.w = s->nomwh[nomwh.val].w * s->res_ratio_w;
+				dst.h = s->nomwh[nomwh.val].h * s->res_ratio_h;
 			}
 			else
 			{
@@ -137,15 +139,56 @@ int mainloop( struct game_state* s )
 				dst.x = s->xypos[xypos.val].x;
 				dst.y = s->xypos[xypos.val].y;
 			}
+			else
+			{
+				dst.x = 0;
+				dst.y = 0;
+			}
 		}
 
-#if 0
-		SDL_RenderCopy( s->ren, s->rast[i], &src, &dst );
-#endif
+		SDL_RenderCopy( s->ren, s->tex[i], &src, &dst );
 	}
 
 	SDL_RenderPresent( s->ren );
 	SDL_Delay( 16 ); /* TODO: Remove this for proper v-buffering later */
 
 	return 0;
+}
+
+void upd8_tex_cache( struct game_state* s )
+{
+	OPTION( unsigned ) rast_i;
+	unsigned i;
+
+	ASSERT( s != NULL );
+
+	if(s->tex_ntt_id != NULL)
+	{
+		free(s->tex_ntt_id);
+	}
+	if(s->tex != NULL)
+	{
+		for(i = 0; i < s->tex_sz; ++i)
+		{
+			SDL_DestroyTexture( s->tex[i] );
+		}
+
+		free( s->tex );
+	}
+
+	s->tex_sz = s->rast_sz;
+
+	s->tex_ntt_id = malloc( s->tex_sz * sizeof(unsigned ));
+	s->tex = malloc( s->tex_sz * sizeof(SDL_Texture*));
+
+	for(i = 0; i < s->rast_sz; ++i)
+	{
+		SDL_Texture* tex;
+
+		s->tex_ntt_id[i] = s->rast_ntt_id[i];
+
+		rast2tex( s->ren, &(s->rast[i]), &tex );
+
+		s->tex[i] = tex;
+	}
 }

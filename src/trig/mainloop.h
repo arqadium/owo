@@ -85,6 +85,7 @@ struct game_state
 	size_t text_sz;
 };
 
+void upd8_tex_cache( struct game_state* );
 int mainloop( struct game_state* );
 
 #endif /* INC__TRIG_MAINLOOP_H */

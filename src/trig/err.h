@@ -102,7 +102,7 @@ enum
 #define IMPL_ASSERT_LODEPNG( v, r, file, line ) \
 	do \
 	{ \
-		if( v) \
+		if( v ) \
 		{ \
 		} \
 		else \

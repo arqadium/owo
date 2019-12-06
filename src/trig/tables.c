@@ -99,15 +99,15 @@ void del_nttid( struct game_state* s, unsigned ntt )
 
 void free_nttid( struct game_state* s, unsigned ntt )
 {
-#if 0
 	tbl_del_rast( s, ntt );
+#if 0
 	tbl_del_vect( s, ntt );
+#endif
 	tbl_del_nomwh( s, ntt );
 	tbl_del_intwh( s, ntt );
 	tbl_del_xypos( s, ntt );
 	tbl_del_zindex( s, ntt );
 	tbl_del_text( s, ntt );
-#endif
 }
 
 #define IMPL_TBL_ADD( NAME, STRUCT ) \

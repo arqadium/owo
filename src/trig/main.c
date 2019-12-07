@@ -35,6 +35,8 @@ int main( int ac, char* av[] )
 	state.keyconf     = k_default_keys;
 	state.real_res    = k_default_res;
 	state.res_ratio_w = state.res_ratio_h = 0.0f;
+	state.ntt_ids = NULL;
+	state.ntt_ids_sz = 0;
 #define INIT_TABLE( VAR ) \
 	do \
 	{ \
@@ -44,10 +46,12 @@ int main( int ac, char* av[] )
 	} while( 0 )
 	INIT_TABLE( rast );
 	INIT_TABLE( vect );
+	INIT_TABLE( tex );
 	INIT_TABLE( nomwh );
 	INIT_TABLE( intwh );
 	INIT_TABLE( xypos );
 	INIT_TABLE( zindex );
+	INIT_TABLE( text );
 #undef INIT_TABLE
 
 	/* set up SDL */

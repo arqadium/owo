@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+## This Makefile provides multi-platform build normalisation for the C and C++
+## compilation toolchains. It is included at the top of the main Makefile.
 
 ifneq ($(OS),Windows_NT)
 A     := a
@@ -63,7 +65,7 @@ STRIP := strip
 endif
 endif
 
-# Deterministic builds
+# Deterministic build flags, for both clang and GCC
 SOURCE_DATE_EPOCH := 0
 ZERO_AR_DATE := 1
 CFLAGS := -ffile-prefix-map=OLD=NEW -std=c89

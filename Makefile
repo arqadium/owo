@@ -7,21 +7,28 @@
 
 include base.mk
 
+# name of project. used in output binary naming
 PROJECT := trig
+
+# put a ‘1’ for the desired target types to compile
 EXEFILE := 1
 SOFILE  :=
 AFILE   :=
 
+# space-separated path list for #includes
 # <system> includes
 INCLUDES := src
 # "local" includes
 INCLUDEL :=
 
+# space-separated library name list for linking
 # libraries
 LIBS      := SDL2 SDL2_ttf
 LIBDIRS   :=
 
 # ‘3P’ are in-tree dependencies
+# 3PLIBDIR is the base directory
+# 3PLIBS is the folder names in the base directory for each library
 3PLIBDIR := 3rdparty
 3PLIBS   := lodepng mt19937
 INCLUDES += $(3PLIBDIR)
@@ -35,7 +42,7 @@ ifeq ($(UNAME),Windows)
 	INCLUDES += $(USERPROFILE)/sysroot/include
 endif
 ifeq ($(UNAME),Linux)
-	LIBS     += GL m pthread dl rt X11
+	LIBS     += m X11
 endif
 ifeq ($(UNAME),Darwin)
 	INCLUDES += /Library/Frameworks/SDL2.framework/Headers

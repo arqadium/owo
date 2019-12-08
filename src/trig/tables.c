@@ -110,11 +110,12 @@ void free_nttid( struct game_state* s, unsigned ntt )
 	tbl_del_text( s, ntt );
 }
 
-#define IMPL_TBL_ADD( NAME, STRUCT ) \
-	int tbl_add_##NAME( struct game_state* s, STRUCT* v, unsigned ntt ) \
+#define IMPL_TBL_ADD( NAME, STRUCT )\
+	int tbl_add_##NAME( struct game_state* s, STRUCT* v, unsigned ntt )\
 	{ \
 		unsigned i; \
 		ASSERT( v != NULL ); \
+		ASSERT( s != NULL); \
 		/* make sure the ntt ID isn’t already used */ \
 		for( i = 0; i < s->NAME##_sz; ++i ) \
 		{ \
@@ -128,14 +129,18 @@ void free_nttid( struct game_state* s, unsigned ntt )
 		{ \
 			if( s->NAME##_ntt_id[i] == 0 ) \
 			{ \
+				STRUCT* ptr; \
 				s->NAME##_ntt_id[i] = ntt; \
-				s->NAME[i]          = *v; \
+				ptr = malloc( sizeof(STRUCT)); \
+				ASSERT(ptr!=NULL); \
+				memcpy( ptr, v, sizeof(STRUCT)); \
+				s->NAME[i]          = ptr; \
 				return 0; \
 			} \
 		} \
 		{ \
-			unsigned* ntt_ids; \
-			STRUCT* vals; \
+			unsigned* ntt_ids;\
+			STRUCT** vals;\
 			ntt_ids = \
 			  s->NAME##_sz == 0 ? NULL : s->NAME##_ntt_id; \
 			vals = s->NAME##_sz == 0 ? NULL : s->NAME; \
@@ -144,12 +149,13 @@ void free_nttid( struct game_state* s, unsigned ntt )
 			  sizeof( unsigned ) * ( s->NAME##_sz + 1 ) ); \
 			ASSERT( ntt_ids != NULL ); \
 			vals = realloc( \
-			  vals, sizeof( STRUCT ) * ( s->NAME##_sz + 1 ) ); \
+			  vals, sizeof( STRUCT* ) * ( s->NAME##_sz + 1 ) ); \
 			ASSERT( vals != NULL ); \
 			ntt_ids[s->NAME##_sz] = ntt; \
 			s->NAME##_ntt_id      = ntt_ids; \
-			memcpy( \
-			  &( vals[s->NAME##_sz] ), v, sizeof( STRUCT ) ); \
+			vals[s->NAME##_sz] = malloc( sizeof(STRUCT)); \
+			ASSERT( vals[s->NAME##_sz] != NULL); \
+			memcpy( vals[s->NAME##_sz], v, sizeof( STRUCT ) ); \
 			s->NAME = vals; \
 			s->NAME##_sz++; \
 		} \
@@ -171,10 +177,11 @@ IMPL_TBL_ADD( text, char* );
 	void tbl_del_##NAME( struct game_state* s, unsigned ntt ) \
 	{ \
 		unsigned i, index; \
-		size_t item_sz, tmpsz; \
+		size_t item_sz, firs_sz; \
 		void* new_items; \
-		ptri tsrc, tdst; \
+		ptri firs_src, firs_dst; \
 		ASSERT( s != NULL ); \
+		ASSERT_RET( ntt != 0 ); \
 		index = 0; \
 		for( i = 0; i < s->NAME##_sz; ++i ) \
 		{ \
@@ -189,14 +196,11 @@ IMPL_TBL_ADD( text, char* );
 			/* No entity with this ID was found, we’re done */ \
 			return; \
 		} \
-		item_sz   = sizeof( *( s->NAME ) ); \
-		new_items = malloc( item_sz * ( s->NAME##_sz - 1 ) ); \
-		ASSERT( new_items != NULL ); \
-		tmpsz = s->NAME##_sz - index - 1; \
-		tdst  = ( ptri )( new_items ) + ( ( tmpsz + 1 ) * item_sz ); \
-		tsrc  = ( ptri )( s->NAME ) + ( ( index + 1 ) * item_sz ); \
-		memcpy( new_items, s->NAME, tmpsz* item_sz ); \
-		memcpy( (void*)tdst, (void*)tsrc, s->NAME##_sz - tmpsz + 1 ); \
+		if(s->NAME[index] != NULL) { \
+			free(s->NAME[index]); \
+			s->NAME[index] = NULL; \
+			s->NAME##_ntt_id = 0; \
+		} \
 	}
 
 IMPL_TBL_DEL( rast );

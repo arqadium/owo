@@ -17,7 +17,16 @@
 static const char* tilogo_path = "res/gfx/test-gfx-big-16-9.png";
 static const char* system_font = "res/ttf/MPLUS1p-Regular.ttf";
 
-unsigned tilogo_ntt = 0;
+static unsigned tilogo_ntt = 0;
+
+void free_title( struct game_state* s )
+{
+	if(tilogo_ntt != 0)
+	{
+		free_nttid( s, tilogo_ntt );
+		del_nttid( s, tilogo_ntt );
+	}
+}
 
 void init_title( struct game_state* s )
 {
@@ -34,7 +43,7 @@ void init_title( struct game_state* s )
 
 	ASSERT_RET( r == 0 );
 	tbl_add_rast( s, &big, tilogo_ntt );
-	upd8_tex_cache( s );
+	upd8_texcache( s );
 	wh.w = big.w;
 	wh.h = big.h;
 	tbl_add_intwh( s, &wh, tilogo_ntt );

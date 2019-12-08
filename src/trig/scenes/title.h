@@ -10,6 +10,7 @@
 
 #include <trig/mainloop.h>
 
+void free_title( struct game_state* s );
 void init_title( struct game_state* );
 
 #endif /* INC__TRIG_SCENES_TITLE_H */

@@ -33,10 +33,12 @@ int main( int ac, char* av[] )
 	state.win         = NULL;
 	state.ren         = NULL;
 	state.keyconf     = k_default_keys;
-	state.real_res    = k_default_res;
+	state.real_res.w  = k_default_res.w;
+	state.real_res.h  = k_default_res.h;
 	state.res_ratio_w = state.res_ratio_h = 0.0f;
 	state.ntt_ids = NULL;
 	state.ntt_ids_sz = 0;
+	state.game_name  = k_game_name;
 #define INIT_TABLE( VAR ) \
 	do \
 	{ \
@@ -93,6 +95,9 @@ int main( int ac, char* av[] )
 	while( !mainloop( &state ) )
 		;
 
+	free_intro( &state );
+	free_title( &state );
+	del_texcache( &state );
 	SDL_DestroyRenderer( state.ren );
 	SDL_DestroyWindow( state.win );
 	TTF_Quit( );

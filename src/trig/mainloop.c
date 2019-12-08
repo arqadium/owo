@@ -60,8 +60,8 @@ static unsigned char load_intwh(
 
 	if( intwh.is )
 	{
-		rect->w = s->intwh[intwh.val].w;
-		rect->h = s->intwh[intwh.val].h;
+		rect->w = s->intwh[intwh.val]->w;
+		rect->h = s->intwh[intwh.val]->h;
 	}
 
 	return intwh.is == 0 ? 1 : 0;
@@ -119,8 +119,8 @@ int mainloop( struct game_state* s )
 
 			if( nomwh.is )
 			{
-				dst.w = s->nomwh[nomwh.val].w * s->res_ratio_w;
-				dst.h = s->nomwh[nomwh.val].h * s->res_ratio_h;
+				dst.w = s->nomwh[nomwh.val]->w * s->res_ratio_w;
+				dst.h = s->nomwh[nomwh.val]->h * s->res_ratio_h;
 			}
 			else
 			{
@@ -136,8 +136,8 @@ int mainloop( struct game_state* s )
 
 			if( xypos.is )
 			{
-				dst.x = s->xypos[xypos.val].x;
-				dst.y = s->xypos[xypos.val].y;
+				dst.x = s->xypos[xypos.val]->x;
+				dst.y = s->xypos[xypos.val]->y;
 			}
 			else
 			{
@@ -155,9 +155,8 @@ int mainloop( struct game_state* s )
 	return 0;
 }
 
-void upd8_tex_cache( struct game_state* s )
+void del_texcache( struct game_state* s )
 {
-	OPTION( unsigned ) rast_i;
 	unsigned i;
 
 	ASSERT( s != NULL );
@@ -175,6 +174,15 @@ void upd8_tex_cache( struct game_state* s )
 
 		free( s->tex );
 	}
+}
+
+void upd8_texcache( struct game_state* s )
+{
+	unsigned i;
+
+	ASSERT( s != NULL );
+
+	del_texcache( s );
 
 	s->tex_sz = s->rast_sz;
 
@@ -187,7 +195,7 @@ void upd8_tex_cache( struct game_state* s )
 
 		s->tex_ntt_id[i] = s->rast_ntt_id[i];
 
-		rast2tex( s->ren, &(s->rast[i]), &tex );
+		rast2tex( s->ren, s->rast[i], &tex );
 
 		s->tex[i] = tex;
 	}

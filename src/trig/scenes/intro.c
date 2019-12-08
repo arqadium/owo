@@ -27,6 +27,15 @@
 static const char* logofile_path = "res/gfx/arqadium-logo.png";
 unsigned arqlogo_ntt;
 
+void free_intro( struct game_state* s )
+{
+	if(arqlogo_ntt != 0)
+	{
+		free_nttid( s, arqlogo_ntt );
+		del_nttid( s, arqlogo_ntt );
+	}
+}
+
 void fini_intro( struct game_state* );
 
 TRIG_DECL_CALLBACK( init_title, fini_intro );
@@ -46,7 +55,7 @@ void init_intro( struct game_state* s )
 
 	ASSERT_RET( r == 0 );
 	tbl_add_rast( s, &big, arqlogo_ntt );
-	upd8_tex_cache( s );
+	upd8_texcache( s );
 	wh.w = big.w;
 	wh.h = big.h;
 	tbl_add_intwh( s, &wh, arqlogo_ntt );

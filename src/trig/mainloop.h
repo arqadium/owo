@@ -51,11 +51,11 @@ struct game_state
 
 	/* raster graphics */
 	unsigned* rast_ntt_id;
-	struct raster* rast;
+	struct raster** rast;
 	size_t rast_sz;
 	/* vector graphics */
 	unsigned* vect_ntt_id;
-	struct pvdata* vect;
+	struct pvdata** vect;
 	size_t vect_sz;
 	/* texture cache */
 	unsigned* tex_ntt_id;
@@ -63,29 +63,30 @@ struct game_state
 	size_t tex_sz;
 	/* nominal width/height */
 	unsigned* nomwh_ntt_id;
-	struct bound2* nomwh;
+	struct bound2** nomwh;
 	size_t nomwh_sz;
 	/* internal width/height */
 	unsigned* intwh_ntt_id;
-	struct bound2* intwh;
+	struct bound2** intwh;
 	size_t intwh_sz;
 	/* X/Y position */
 	unsigned* xypos_ntt_id;
-	struct point2* xypos;
+	struct point2** xypos;
 	size_t xypos_sz;
 	/* Z index */
 	unsigned* zindex_ntt_id;
-	int* zindex;
+	int** zindex;
 	size_t zindex_sz;
 	/* Z index ordering */
 	unsigned* zindex_ord;
 	/* text */
 	unsigned* text_ntt_id;
-	char** text;
+	char*** text;
 	size_t text_sz;
 };
 
-void upd8_tex_cache( struct game_state* );
+void del_texcache( struct game_state* );
+void upd8_texcache( struct game_state* );
 int mainloop( struct game_state* );
 
 #endif /* INC__TRIG_MAINLOOP_H */

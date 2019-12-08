@@ -4,6 +4,7 @@
 /res
 /notes.txt
 /.vscode
+vgcore*
 
 /trig_*
 *.o

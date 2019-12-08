@@ -16,6 +16,7 @@
 #include <trig/err.h>
 #include <trig/options.h>
 #include <trig/scenes/intro.h>
+#include <trig/scenes/title.h>
 
 static const char* k_game_name = "Blast Trigger";
 

@@ -14,7 +14,7 @@
 
 #include <trig/mainloop.h>
 
-void free_intro( struct game_state* s );
+void free_intro( struct game_state* );
 void init_intro( struct game_state* );
 void fini_intro( struct game_state* );
 

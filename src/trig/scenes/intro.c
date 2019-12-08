@@ -58,9 +58,11 @@ void init_intro( struct game_state* s )
 	upd8_texcache( s );
 	wh.w = big.w;
 	wh.h = big.h;
+	printf( "w: %u - h: %u\n", wh.w, wh.h );
 	tbl_add_intwh( s, &wh, arqlogo_ntt );
 	wh.w = NOM_RES_W;
 	wh.h = NOM_RES_H;
+	printf( "w: %u - h: %u\n", wh.w, wh.h );
 	tbl_add_nomwh( s, &wh, arqlogo_ntt );
 	xy.x = xy.y = 0;
 	tbl_add_xypos( s, &xy, arqlogo_ntt );

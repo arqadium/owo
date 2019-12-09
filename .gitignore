@@ -6,7 +6,7 @@
 /.vscode
 vgcore*
 
-/trig_*
+/btrigger_*
 *.o
 *.obj
 *.a

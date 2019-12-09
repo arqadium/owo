@@ -45,6 +45,7 @@ void init_intro( struct game_state* s )
 	struct raster big;
 	struct bound2 wh;
 	struct point2 xy;
+	float propor;
 	int r;
 
 	printf( "init_intro() fired\n" );
@@ -58,13 +59,15 @@ void init_intro( struct game_state* s )
 	upd8_texcache( s );
 	wh.w = big.w;
 	wh.h = big.h;
+	propor = (float)(wh.h) / (float)(wh.w);
 	printf( "w: %u - h: %u\n", wh.w, wh.h );
 	tbl_add_intwh( s, &wh, arqlogo_ntt );
 	wh.w = NOM_RES_W;
-	wh.h = NOM_RES_H;
+	wh.h = NOM_RES_H * propor * 2;
 	printf( "w: %u - h: %u\n", wh.w, wh.h );
 	tbl_add_nomwh( s, &wh, arqlogo_ntt );
-	xy.x = xy.y = 0;
+	xy.x = 0;
+	xy.y = (NOM_RES_H / 2) - (wh.h / 2);
 	tbl_add_xypos( s, &xy, arqlogo_ntt );
 
 	int i = SDL_AddTimer( 2500, fire_init_title, (void*)( s ) );

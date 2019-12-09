@@ -18,7 +18,20 @@
 #include <trig/mainloop.h>
 #include <trig/err.h>
 #include <trig/options.h>
+#if 0
+/*
+ * create rectangle with colour
+ */
+int create_rect( u32 col, struct bound2* wh, struct raster* ret )
+{
+	unsigned i;
 
+	ASSERT( wh != NULL );
+	ASSERT( ret != NULL );
+
+	/* ... */
+}
+#endif
 /*
  * decode image data from memory
  */

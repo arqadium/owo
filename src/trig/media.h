@@ -19,6 +19,7 @@ struct raster
 	u32 w, h;
 };
 
+int create_rect( u32, struct bound2*, struct raster* );
 int read_img( u8*, size_t, struct raster* );
 int read_imgf( const char*, struct raster* );
 void rast2tex( SDL_Renderer*, struct raster*, SDL_Texture** );

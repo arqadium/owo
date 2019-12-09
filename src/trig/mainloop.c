@@ -60,8 +60,8 @@ static unsigned char load_intwh(
 
 	if( intwh.is )
 	{
-		rect->w = s->intwh[intwh.val]->w;
-		rect->h = s->intwh[intwh.val]->h;
+		rect->w = s->intwh[intwh.val]->w * s->res_ratio_w;
+		rect->h = s->intwh[intwh.val]->h * s->res_ratio_h;
 	}
 
 	return intwh.is == 0 ? 1 : 0;
@@ -136,8 +136,8 @@ int mainloop( struct game_state* s )
 
 			if( xypos.is )
 			{
-				dst.x = s->xypos[xypos.val]->x;
-				dst.y = s->xypos[xypos.val]->y;
+				dst.x = s->xypos[xypos.val]->x * s->res_ratio_w;
+				dst.y = s->xypos[xypos.val]->y * s->res_ratio_h;
 			}
 			else
 			{

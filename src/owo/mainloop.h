@@ -23,6 +23,12 @@ struct game_state;
 typedef void ( *PFN_init_cb )( struct game_state* );
 typedef void ( *PFN_fini_cb )( struct game_state* );
 
+struct struct ntt_group
+{
+	unsigned* ntt;
+	size_t ntt_sz;
+};
+
 struct game_state
 {
 	SDL_Window* win;
@@ -79,6 +85,9 @@ struct game_state
 	size_t zindex_sz;
 	/* Z index ordering */
 	unsigned* zindex_ord;
+	/* TODO: Implement a table for graphics entity grouping */
+	struct ntt_group* gnttgrp;
+	size_t gnttgrp_sz;
 	/* text */
 	unsigned* text_ntt_id;
 	char*** text;

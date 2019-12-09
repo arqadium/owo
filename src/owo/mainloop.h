@@ -23,7 +23,7 @@ struct game_state;
 typedef void ( *PFN_init_cb )( struct game_state* );
 typedef void ( *PFN_fini_cb )( struct game_state* );
 
-struct struct ntt_group
+struct ntt_group
 {
 	unsigned* ntt;
 	size_t ntt_sz;

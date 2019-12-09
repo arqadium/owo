@@ -5,22 +5,27 @@
  *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
 \****************************************************************************/
 
+#include "options.h"
+
 #include <SDL2/SDL.h>
 
-#include <trig/options.h>
+const struct keycfg k_default_keys = {
+  SDLK_w, /* up */
+  SDLK_s, /* down */
+  SDLK_a, /* left */
+  SDLK_d, /* right */
+  SDLK_l, /* A */
+  SDLK_k, /* B */
+  SDLK_i, /* X */
+  SDLK_j, /* Y */
+  SDLK_f, /* Select */
+  SDLK_h, /* Start */
+  SDLK_q, /* L */
+  SDLK_p, /* R */
+  SDLK_w, /* ZL */
+  SDLK_o, /* ZR */
+  SDLK_EQUALS, /* plus */
+  SDLK_MINUS /* minus */
+};
 
-const key_config_t default_keys = {.gen_key_up = SDLK_w,
-	.gen_key_down                               = SDLK_s,
-	.gen_key_left                               = SDLK_a,
-	.gen_key_right                              = SDLK_d,
-	.gen_key_a                                  = SDLK_l,
-	.gen_key_b                                  = SDLK_k,
-	.gen_key_y                                  = SDLK_j,
-	.gen_key_x                                  = SDLK_i,
-	.gen_key_select                             = SDLK_f,
-	.gen_key_start                              = SDLK_h,
-	.gen_key_l                                  = SDLK_q,
-	.gen_key_r                                  = SDLK_o};
-
-const SDL_Rect default_resolution = {
-	SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 1280, 720};
+const struct bound2 k_default_res = {1280, 720};

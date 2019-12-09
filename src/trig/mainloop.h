@@ -1,0 +1,92 @@
+/****************************************************************************\
+ *                              BLAST TRIGGER™                              *
+ *                                 A 2D RPG                                 *
+ *                                                                          *
+ *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+\****************************************************************************/
+
+#ifndef INC__TRIG_MAINLOOP_H
+#define INC__TRIG_MAINLOOP_H
+
+#define NOM_RES_W 640
+#define NOM_RES_H 360
+
+#include <stddef.h>
+
+#include <SDL2/SDL.h>
+#include <trig/geometry.h>
+#include <trig/media.h>
+#include <trig/options.h>
+
+struct game_state;
+
+typedef void ( *PFN_init_cb )( struct game_state* );
+typedef void ( *PFN_fini_cb )( struct game_state* );
+
+struct game_state
+{
+	SDL_Window* win;
+	SDL_Renderer* ren;
+
+	struct keycfg keyconf;
+	struct bound2 real_res;
+	const char* game_name;
+	float res_ratio_w, res_ratio_h;
+
+	/* *** entity data ***
+	 * this is a relational-style table series containing all graphics
+	 * entity data, both raster and vector. everything is keyed by ntt_id
+	 *
+	 * defaults when no data is present:
+	 *   rast_tex & vect_data: no image, not rendered
+	 *   nomlw: internal width/height used instead
+	 *   intlw: no size data, not rendered (does NOT borrow nomlw)
+	 *   xypos: (0, 0)
+	 *   zindex: undefined, may be rendered in any order
+	 */
+
+	/* used ntt IDs */
+	unsigned* ntt_ids;
+	size_t ntt_ids_sz;
+
+	/* raster graphics */
+	unsigned* rast_ntt_id;
+	struct raster** rast;
+	size_t rast_sz;
+	/* vector graphics */
+	unsigned* vect_ntt_id;
+	struct pvdata** vect;
+	size_t vect_sz;
+	/* texture cache */
+	unsigned* tex_ntt_id;
+	SDL_Texture** tex;
+	size_t tex_sz;
+	/* nominal width/height */
+	unsigned* nomwh_ntt_id;
+	struct bound2** nomwh;
+	size_t nomwh_sz;
+	/* internal width/height */
+	unsigned* intwh_ntt_id;
+	struct bound2** intwh;
+	size_t intwh_sz;
+	/* X/Y position */
+	unsigned* xypos_ntt_id;
+	struct point2** xypos;
+	size_t xypos_sz;
+	/* Z index */
+	unsigned* zindex_ntt_id;
+	int** zindex;
+	size_t zindex_sz;
+	/* Z index ordering */
+	unsigned* zindex_ord;
+	/* text */
+	unsigned* text_ntt_id;
+	char*** text;
+	size_t text_sz;
+};
+
+void del_texcache( struct game_state* );
+void upd8_texcache( struct game_state* );
+int mainloop( struct game_state* );
+
+#endif /* INC__TRIG_MAINLOOP_H */

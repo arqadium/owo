@@ -1,0 +1,42 @@
+Θώθ Game Engine Contributor’s Guide
+
+This engine is written in ANSI C, as specified in document ISO 9899:1990.
+
+
+
+§1. PROGRAMMING PARADIGMS
+--------------------------
+
+A mixture of procedural programming and functional programming is applied.
+Object-oriented programming is eliminated in project code, and handled
+carefully with libraries using it.
+
+This conceptual table illustrates the duality of the code, in ascending order
+of abstraction:
+
+	+----------------------+---------------------------------------+
+	| Model level          | Relationship                          |
+	+----------------------+---------------------------------------+
+	| Programmer’s [Lv. 1] | Code file (.c)  <->  Header file (.h) |
+	| Engineer’s   [Lv. 2] | Implementation  <->  Interface        |
+	| Architect’s  [Lv. 3] | Computation     <->  Coordination     |
+	+----------------------+---------------------------------------+
+
+§2. APPLICATION OF MODULARITY
+------------------------------
+
+Modules are in play with Θώθ, using Brian Will’s distinction of ‘state modules’
+and ‘logic modules’. This status is affixed onto every interface (header file)
+when possible, for coordination.
+
+Summary of Will’s video:
+  - ‘state modules’: internally and externally stateful
+  - ‘logic modules’: internally stateless (pure functions)
+  - ‘data types’: conceptually separate from the state and logic dichotomy
+  - ‘public interface’: what the module opts to expose to other modules
+  - ‘private implementation’: converse of the public interface
+
+The interface relationship model applies just as well in the absence of an API.
+This project treats C code files and their associated header files as a pair
+jointly comprising a module. Sometimes modules may lack a C code file. Note
+that each C code file corresponds to one compilation unit (CU).

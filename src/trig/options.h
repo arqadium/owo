@@ -5,23 +5,18 @@
  *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
 \****************************************************************************/
 
-#ifndef OPTIONS_H
-#define OPTIONS_H
+#ifndef INC__TRIG_OPTIONS_H
+#define INC__TRIG_OPTIONS_H
 
-typedef struct key_config
+#include <trig/geometry.h>
+
+struct keycfg
 {
-	short gen_key_up, gen_key_down, gen_key_left, gen_key_right, gen_key_a,
-		gen_key_b, gen_key_y, gen_key_x, gen_key_select, gen_key_start,
-		gen_key_l, gen_key_r;
-} key_config_t;
+	short up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr,
+	  plus, minus;
+};
 
-typedef struct game_options
-{
-	key_config_t key_config;
-	SDL_Rect game_res;
-} game_options_t;
+extern const struct keycfg k_default_keys;
+extern const struct bound2 k_default_res;
 
-extern const key_config_t default_keys;
-extern const SDL_Rect default_resolution;
-
-#endif
+#endif /* INC__TRIG_OPTIONS_H */

@@ -7,155 +7,128 @@
 
 include base.mk
 
+# name of project. used in output binary naming
 PROJECT := trig
 
+# put a ‘1’ for the desired target types to compile
+EXEFILE := 1
+SOFILE  :=
+AFILE   :=
+
+# space-separated path list for #includes
 # <system> includes
-INCLUDES := src 3rdparty
+INCLUDES := src
 # "local" includes
 INCLUDEL :=
 
-ifeq ($(OS),Windows_NT)
-	## Path to SDL libs
-	SDL2_PATH := $(USERPROFILE)/Documents/programs
-	LIBS := mingw32 SDL2main
-else
-	LIBS :=
+# space-separated library name list for linking
+# libraries
+LIBS      := SDL2 SDL2_ttf
+LIBDIRS   :=
+
+# ‘3P’ are in-tree dependencies
+# 3PLIBDIR is the base directory
+# 3PLIBS is the folder names in the base directory for each library
+3PLIBDIR := 3rdparty
+3PLIBS   := lodepng mt19937
+INCLUDES += $(3PLIBDIR)
+
+# frameworks (macOS only)
+FWORKS := OpenGL OpenAL Cocoa
+
+ifeq ($(UNAME),Windows)
+	LIBS     += mingw32 SDL2main opengl32 gdi32 winmm
+	LIBDIRS  += $(USERPROFILE)/sysroot/lib
+	INCLUDES += $(USERPROFILE)/sysroot/include
+endif
+ifeq ($(UNAME),Linux)
+	LIBS     += m X11
+endif
+ifeq ($(UNAME),Darwin)
+	INCLUDES += /Library/Frameworks/SDL2.framework/Headers
+	INCLUDES += /Library/Frameworks/SDL2_ttf.framework/Headers
+	INCLUDES += /usr/local/include/SDL2/src
 endif
 
-SRC := src/trig
-CFILES := $(SRC)/main.c $(SRC)/media.c $(SRC)/options.c $(SRC)/scenes/intro.c \
-	$(SRC)/scenes/title.c
-HFILES := $(SRC)/main.h $(SRC)/media.h $(SRC)/options.h $(SRC)/err.h \
-	$(SRC)/scenes/intro.h $(SRC)/scenes/title.h $(SRC)/events.h
-OFILES := $(CFILES:.c=.c.o)
-GCNOFILES := $(CFILES:.c=.c.gcno)
-GCDAFILES := $(CFILES:.c=.c.gcna)
+CFILES    := \
+	src/trig/err.c \
+	src/trig/log.c \
+	src/trig/main.c \
+	src/trig/mainloop.c \
+	src/trig/media.c \
+	src/trig/options.c \
+	src/trig/tables.c \
+	src/trig/scenes/intro.c \
+	src/trig/scenes/title.c
+HFILES    := \
+	src/trig/err.h \
+	src/trig/events.h \
+	src/trig/geometry.h \
+	src/trig/helpers.h \
+	src/trig/log.h \
+	src/trig/mainloop.h \
+	src/trig/media.h \
+	src/trig/options.h \
+	src/trig/tables.h \
+	src/trig/scenes/intro.h \
+	src/trig/scenes/title.h
+CPPFILES  :=
+HPPFILES  :=
+OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
+# address-sanitisation metadata
+GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
+GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 
-LIBS += SDL2 SDL2_image SDL2_ttf SDL2_mixer
-LIBDIRS :=
-FWORKS :=
+.PHONY: default clean distclean format
 
-ifeq ($(CC),tcc)
-CFLAGS := -std=c89 -DSDL_MAIN_HANDLED
-else
-CFLAGS := -ansi
-endif
+default: debug
 
-ifeq ($(OS),Windows_NT)
-	## Windows specific libraries and flags
-	CFLAGS += -DOS_WIN32
-	LIBS += opengl32 gdi32 winmm
-	LIBDIRS += $(SDL2_PATH)/lib
-	INCLUDES += $(SDL2_PATH)/include
-	ifeq ($(PROCESSOR_ARCHITEW6432),AMD64)
-		CFLAGS += -DARCH_AMD64
-	else
-		ifeq ($(PROCESSOR_ARCHITECTURE),AMD64)
-			CFLAGS += -DARCH_AMD64
-		else
-			CFLAGS += -DARCH_IA32
-		endif
-	endif
-else
-	ifeq ($(UNAME),Linux)
-		## Linux specific libraries and flags
-		CFLAGS += -DOS_LINUX
-		LIBS += GL m pthread dl rt X11
-		INCLUDES += /usr/include/SDL2
-		UNAME_M := $(shell uname -m)
-		ifeq ($(UNAME_M),x86_64)
-			CFLAGS += -DARCH_AMD64 -m64 -march=nocona
-		endif
-		ifneq ($(filter %86,$(UNAME_M)),)
-			CFLAGS += -DARCH_IA32 -m32 -march=pentiumpro
-		endif
-		ifneq ($(filter arm%,$(UNAME_M)),)
-			CFLAGS += -DARCH_ARM
-		endif
-	endif
-	ifeq ($(UNAME),Darwin)
-		## macOS specific libraries and flags
-		CFLAGS += -DOS_MACOS -DARCH_AMD64
-		INCLUDES += /Library/Frameworks/SDL2.framework/Headers
-		INCLUDES += /Library/Frameworks/SDL2_image.framework/Headers
-		INCLUDES += /Library/Frameworks/SDL2_ttf.framework/Headers
-		INCLUDES += /Library/Frameworks/SDL2_mixer.framework/Headers
-		INCLUDES += /usr/local/include/SDL2/src
-		FWORKS += OpenGL OpenAL Cocoa
-	endif
-endif
+# our 3rd-party dependencies
+liblodepng_dbg.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng debug
+liblodepng_rel.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng release
+liblodepng_chk.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng check
+liblodepng_cov.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng cov
+liblodepng_asan.$(A):
+	$(MAKE) -C $(3PLIBDIR)/lodepng asan
 
-## Mostly no need to edit past this point
+libmt19937_dbg.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 debug
+libmt19937_rel.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 release
+libmt19937_chk.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 check
+libmt19937_cov.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 cov
+libmt19937_asan.$(A):
+	$(MAKE) -C $(3PLIBDIR)/mt19937 asan
 
-LIB := $(patsubst %,-l%,$(LIBS)) $(patsubst %,-L%,$(LIBDIRS))
-INCLUDE := $(patsubst %,-isystem %,$(INCLUDES)) \
-	$(patsubst %,-iquote %,$(INCLUDEL))
-FRAMEWORKS := $(patsubst %,-framework %,$(FWORKS))
-LD := $(CC)
-LDFLAGS :=
+# force C++ linker because of mt19937
+LD := $(CXX)
 
-.PHONY: debug release check test-cov test-asan test-asand clean format strip
-
-ifeq ($(NDEBUG),1)
-	CFLAGS += -DNDEBUG=1 -O2 -Wall
-else
-	CFLAGS += -O0 -g -w
-endif
-
-debug: CFLAGS += -O0 -g3 -UNDEBUG
-debug: $(PROJECT)
-
-release: CFLAGS += -O2 -DNDEBUG=1
-release: strip
-release: $(PROJECT)
-
-check: CFLAGS += -Wextra -Werror -Os -DNDEBUG=1
-check: $(PROJECT)
-
-cov: CFLAGS += -O0 -g3 -UNDEBUG -fprofile-arcs -ftest-coverage
-cov: LDFLAGS += -fprofile-arcs
-cov: lib$(PROJECT).a
-	$(MAKE) -C test cov
-
-# address sanitised build for valgrind
-ifeq ($(CC),clang)
-asan: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O3 \
-	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
-	-fno-sanitize-recover=all
-else
-asan: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O3 \
-	-fno-common -fno-optimize-sibling-calls
-endif
-asan: LDFLAGS += -fsanitize=address
-asan: $(PROJECT)
-
-# -O1 flag for basic optimisations, but no inlining
-ifeq ($(CC),clang)
-asand: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
-	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
-	-fno-sanitize-recover=all
-else
-asand: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
-	-fno-common -fno-optimize-sibling-calls
-endif
-asand: LDFLAGS += -fsanitize=address
-asand: $(PROJECT)
-
-%.c.o: %.c
-	$(CC) -c -o $@ $(CFLAGS) $(INCLUDE) $<
-
-$(PROJECT): $(OFILES)
-	$(LD) $(LDFLAGS) -o $@ $(LIB) $^
+# this defines all our usual targets
+include targets.mk
 
 clean:
-	$(RM) $(PROJECT)
+	$(RM) $(TARGETS_DBG)
+	$(RM) $(TARGETS_REL)
+	$(RM) $(TARGETS_CHK)
+	$(RM) $(TARGETS_COV)
+	$(RM) $(TARGETS_ASAN)
 	$(RM) $(OFILES)
 	$(RM) $(GCNOFILES)
 	$(RM) $(GCDAFILES)
 
-lint:
-	for _file in $(CFILES) $(HFILES); do \
-		clang-format -i -style=file $$_file ; \
-	done
+distclean: clean
+	$(MAKE) -C $(3PLIBDIR)/lodepng clean
+	$(MAKE) -C $(3PLIBDIR)/mt19937 clean
 
-strip: $(PROJECT)
+format:
+	for _file in $(CFILES) $(HFILES) $(CPPFILES) $(HPPFILES); do \
+		$(FMT) -i -style=file $$_file ; \
+	done
+	$(MAKE) -C $(3PLIBDIR)/lodepng format
+	$(MAKE) -C $(3PLIBDIR)/mt19937 format

@@ -5,132 +5,104 @@
  *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
 \****************************************************************************/
 
+#include "media.h"
+
 #include <assert.h>
 #include <stdio.h>
 
+#include <lodepng/lodepng.h>
+
 #include <SDL2/SDL.h>
-#include <SDL2/SDL_image.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <trig/main.h>
+#include <trig/mainloop.h>
 #include <trig/err.h>
 #include <trig/options.h>
+#if 0
+/*
+ * create rectangle with colour
+ */
+int create_rect( u32 col, struct bound2* wh, struct raster* ret )
+{
+	unsigned i;
 
-/** ============================ F U N C T I O N ============================ *
- * TITLE:       Load Image
- * DESCRIPTION: Helper to load graphics
+	ASSERT( wh != NULL );
+	ASSERT( ret != NULL );
+
+	/* ... */
+}
+#endif
+/*
+ * decode image data from memory
  */
 
-err_t load_image_file( game_state_t* s, const char* path, gfx_t* gfx )
+int read_img( u8* img, size_t img_sz, struct raster* ret )
 {
-	SDL_Texture* tex;
-	SDL_Surface* surf;
+	u32 e, w, h;
+	u8* data = NULL;
 
-	if( !s || !path || !gfx )
-	{
-		return ERR_NULLREF;
-	}
+	ASSERT_RETNEG1( img != NULL );
+	ASSERT_RETNEG1( img_sz != 0 );
 
-	surf = IMG_Load( path );
+	e = lodepng_decode32( &data, &w, &h, img, img_sz );
 
-	if( !surf )
-	{
-		fprintf( stderr, "IMG_Load: %s\n", IMG_GetError( ) );
-		return ERR_SDLIMG_FAIL;
-	}
+	ASSERT_LODEPNGRET( !e );
 
-	tex = SDL_CreateTextureFromSurface( s->renderer, surf );
+	ret->data = data;
+	ret->w    = w;
+	ret->h    = h;
 
-	if( !tex )
-	{
-		fprintf( stderr, "SDL_CreateTextureFromSurface: %s\n", SDL_GetError( ) );
-		return ERR_SDL_FAIL;
-	}
-
-	gfx->tex   = tex;
-	gfx->tex_w = surf->w;
-	gfx->tex_h = surf->h;
-
-	gfx->path = malloc( strlen( path ) + 1 );
-	assert( gfx->path != NULL );
-	strcpy( gfx->path, path );
-
-	SDL_FreeSurface( surf );
-	surf = NULL;
-
-	return ERR_SUCCESS;
+	return 0;
 }
 
-err_t register_gfx( game_state_t* s, gfx_t* g )
+/*
+ *	decode image data from a file
+ */
+
+int read_imgf( const char* fpath, struct raster* ret )
 {
+	/* create renderer, use SDL_image to load onto surf, render to texture
+	 */
+	u32 e, w, h;
+	u8* data = NULL;
 
-	int i, alloc;
+	e = lodepng_decode32_file( &data, &w, &h, fpath );
 
-	if( !s || !g )
-	{
-		return ERR_NULLREF;
-	}
+	ASSERT_LODEPNGRET( !e );
 
-	alloc = -1;
+	ret->data = data;
+	ret->w    = w;
+	ret->h    = h;
 
-	for( i = 0; i < s->gfxs_sz; ++i )
-	{
-		if( s->gfxs[i] == NULL )
-		{
-			alloc = i;
-			break;
-		}
-	}
-
-	if( alloc == -1 )
-	{
-		gfx_t** newgfx =
-			realloc( s->gfxs, sizeof( gfx_t* ) * ( s->gfxs_sz + 1 ) );
-		assert( newgfx != NULL );
-		s->gfxs = newgfx;
-		alloc   = s->gfxs_sz++;
-	}
-
-	s->gfxs[alloc] = g;
-
-	s->gfxs[alloc]->tex       = g->tex;
-	s->gfxs[alloc]->srcrect.w = g->srcrect.w_isset ? g->srcrect.w : g->tex_w;
-	s->gfxs[alloc]->srcrect.h = g->srcrect.h_isset ? g->srcrect.h : g->tex_h;
-	s->gfxs[alloc]->dstrect.w = g->dstrect.w_isset ? g->dstrect.w : g->tex_w;
-	s->gfxs[alloc]->dstrect.h = g->dstrect.h_isset ? g->dstrect.h : g->tex_h;
-
-	s->gfxs[alloc]->srcrect.x = g->srcrect.x_isset ? g->srcrect.x : 0;
-	s->gfxs[alloc]->srcrect.y = g->srcrect.y_isset ? g->srcrect.y : 0;
-	s->gfxs[alloc]->dstrect.x = g->dstrect.x_isset ? g->dstrect.x : 0;
-	s->gfxs[alloc]->dstrect.y = g->dstrect.y_isset ? g->dstrect.y : 0;
-
-	assert( s->gfxs[alloc] != NULL );
-
-	return ERR_SUCCESS;
+	return 0;
 }
 
-void unload_gfx( gfx_t** gfx )
+void rast2tex( SDL_Renderer* ren, struct raster* ras, SDL_Texture** tex )
 {
-	gfx_t* g = *gfx;
-	SDL_DestroyTexture( g->tex );
-	free( g->path );
-	g->path = NULL;
-	g->tex  = NULL;
-	free( *gfx );
-	*gfx = NULL;
+	SDL_Texture* ret;
+
+	ASSERT(ras !=NULL);
+	ASSERT(tex != NULL);
+
+	ret = SDL_CreateTexture( ren, SDL_PIXELFORMAT_ABGR8888,
+		SDL_TEXTUREACCESS_STATIC, ras->w, ras->h );
+	SDL_UpdateTexture( ret, NULL, ras->data, ras->w * 4 );
+
+	*tex = ret;
 }
 
+#if 0
 /** ============================ F U N C T I O N ============================ *
  * TITLE:       Text
  * DESCRIPTION: Helper to render text
  */
 
 err_t load_text( game_state_t* s,
-	const char* path,
-	int sz,
-	const char* txt,
-	SDL_Color clr,
-	gfx_t* g )
+  const char* path,
+  int sz,
+  const char* txt,
+  SDL_Color clr,
+  gfx_t* g )
 {
 	TTF_Font* fnt;
 	SDL_Texture* tex;
@@ -153,7 +125,8 @@ err_t load_text( game_state_t* s,
 
 	if( !surf )
 	{
-		fprintf( stderr, "TTF_RenderText_Solid: %s\n", TTF_GetError( ) );
+		fprintf(
+		  stderr, "TTF_RenderText_Solid: %s\n", TTF_GetError( ) );
 		return ERR_SDLTTF_FAIL;
 	}
 
@@ -161,7 +134,9 @@ err_t load_text( game_state_t* s,
 
 	if( !tex )
 	{
-		fprintf( stderr, "SDL_CreateTextureFromSurface: %s\n", SDL_GetError( ) );
+		fprintf( stderr,
+		  "SDL_CreateTextureFromSurface: %s\n",
+		  SDL_GetError( ) );
 		return ERR_SDL_FAIL;
 	}
 
@@ -182,22 +157,4 @@ err_t load_text( game_state_t* s,
 	return ERR_SUCCESS;
 }
 
-/** ============================ F U N C T I O N
- * ============================ TITLE:       Audio DESCRIPTION: Helper to
- * decode and play audio
- */
-
-/** ============================ F U N C T I O N
- * ============================ TITLE:       Video DESCRIPTION: Helper to
- * decode and play video
- */
-
-#if 0
-err_t load_video( game_state_t* s, const char* path, vid_t* vid )
-{
-	if( !s || !path || !vid )
-	{
-		return ERR_NULLREF;
-	}
-}
-#endif
+#endif /* 0 */

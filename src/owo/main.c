@@ -1,8 +1,8 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
 #include <assert.h>
@@ -19,11 +19,6 @@
 #include <trig/scenes/title.h>
 
 static const char* k_game_name = "Blast Trigger";
-
-/** ============================ F U N C T I O N ============================ *
- * TITLE:       Main
- * DESCRIPTION: Functions that instantiate the game
- */
 
 int main( int ac, char* av[] )
 {

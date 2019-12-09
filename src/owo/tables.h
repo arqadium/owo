@@ -1,12 +1,12 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__TRIG_TABLES_H
-#define INC__TRIG_TABLES_H
+#ifndef INC__OWO_TABLES_H
+#define INC__OWO_TABLES_H
 
 #include <trig/mainloop.h>
 
@@ -35,4 +35,4 @@ void tbl_del_xypos( struct game_state*, unsigned );
 void tbl_del_zindex( struct game_state*, unsigned );
 void tbl_del_text( struct game_state*, unsigned );
 
-#endif /* INC__TRIG_TABLES_H */
+#endif /* INC__OWO_TABLES_H */

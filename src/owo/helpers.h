@@ -1,12 +1,12 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__TRIG_HELPERS_H
-#define INC__TRIG_HELPERS_H
+#ifndef INC__OWO_HELPERS_H
+#define INC__OWO_HELPERS_H
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -30,4 +30,4 @@ typedef u64 ptri;
 
 DECL_OPT( unsigned );
 
-#endif /* INC__TRIG_HELPERS_H */
+#endif /* INC__OWO_HELPERS_H */

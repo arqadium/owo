@@ -1,12 +1,12 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__TRIG_MEDIA_H
-#define INC__TRIG_MEDIA_H
+#ifndef INC__OWO_MEDIA_H
+#define INC__OWO_MEDIA_H
 
 #include <stddef.h>
 
@@ -24,4 +24,4 @@ int read_img( u8*, size_t, struct raster* );
 int read_imgf( const char*, struct raster* );
 void rast2tex( SDL_Renderer*, struct raster*, SDL_Texture** );
 
-#endif /* INC__TRIG_MEDIA_H */
+#endif /* INC__OWO_MEDIA_H */

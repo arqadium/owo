@@ -1,17 +1,11 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
 #include "intro.h"
-
-/** =========================== INTRO SCREEN ================================ *
- * Game Intro Screens including logo, FMV, etc.
- *
- * FMV := full metal vasectomy
- */
 
 #include <assert.h>
 #include <stdio.h>

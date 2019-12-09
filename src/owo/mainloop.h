@@ -1,12 +1,12 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__TRIG_MAINLOOP_H
-#define INC__TRIG_MAINLOOP_H
+#ifndef INC__OWO_MAINLOOP_H
+#define INC__OWO_MAINLOOP_H
 
 #define NOM_RES_W 640
 #define NOM_RES_H 360
@@ -89,4 +89,4 @@ void del_texcache( struct game_state* );
 void upd8_texcache( struct game_state* );
 int mainloop( struct game_state* );
 
-#endif /* INC__TRIG_MAINLOOP_H */
+#endif /* INC__OWO_MAINLOOP_H */

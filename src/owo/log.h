@@ -1,15 +1,15 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__TRIG_LOG_H
-#define INC__TRIG_LOG_H
+#ifndef INC__OWO_LOG_H
+#define INC__OWO_LOG_H
 
 int trig_print( const char* fmt, ... );
 int trig_pwarn( const char* fmt, ... );
 int trig_perror( const char* fmt, ... );
 
-#endif /* INC__TRIG_LOG_H */
+#endif /* INC__OWO_LOG_H */

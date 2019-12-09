@@ -1,14 +1,14 @@
 ##############################################################################
-##                              BLAST TRIGGER™                              ##
-##                                 A 2D RPG                                 ##
+##                             Θώθ Game Engine®                             ##
 ##                                                                          ##
-##             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             ##
+##                      Copyright © 2019 ARQADIUM, LLC                      ##
+##                           All rights reserved.                           ##
 ##############################################################################
 
 include base.mk
 
 # name of project. used in output binary naming
-PROJECT := trig
+PROJECT := btrigger
 
 # put a ‘1’ for the desired target types to compile
 EXEFILE := 1
@@ -42,7 +42,7 @@ ifeq ($(UNAME),Windows)
 	INCLUDES += $(USERPROFILE)/sysroot/include
 endif
 ifeq ($(UNAME),Linux)
-	LIBS     += m X11
+	#LIBS     += m X11
 endif
 ifeq ($(UNAME),Darwin)
 	INCLUDES += /Library/Frameworks/SDL2.framework/Headers
@@ -51,27 +51,27 @@ ifeq ($(UNAME),Darwin)
 endif
 
 CFILES    := \
-	src/trig/err.c \
-	src/trig/log.c \
-	src/trig/main.c \
-	src/trig/mainloop.c \
-	src/trig/media.c \
-	src/trig/options.c \
-	src/trig/tables.c \
-	src/trig/scenes/intro.c \
-	src/trig/scenes/title.c
+	src/owo/err.c \
+	src/owo/log.c \
+	src/owo/main.c \
+	src/owo/mainloop.c \
+	src/owo/media.c \
+	src/owo/options.c \
+	src/owo/tables.c \
+	src/owo/scenes/intro.c \
+	src/owo/scenes/title.c
 HFILES    := \
-	src/trig/err.h \
-	src/trig/events.h \
-	src/trig/geometry.h \
-	src/trig/helpers.h \
-	src/trig/log.h \
-	src/trig/mainloop.h \
-	src/trig/media.h \
-	src/trig/options.h \
-	src/trig/tables.h \
-	src/trig/scenes/intro.h \
-	src/trig/scenes/title.h
+	src/owo/err.h \
+	src/owo/events.h \
+	src/owo/geometry.h \
+	src/owo/helpers.h \
+	src/owo/log.h \
+	src/owo/mainloop.h \
+	src/owo/media.h \
+	src/owo/options.h \
+	src/owo/tables.h \
+	src/owo/scenes/intro.h \
+	src/owo/scenes/title.h
 CPPFILES  :=
 HPPFILES  :=
 OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)

@@ -1,12 +1,12 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__TRIG_ERR_H
-#define INC__TRIG_ERR_H
+#ifndef INC__OWO_ERR_H
+#define INC__OWO_ERR_H
 
 enum
 {
@@ -129,4 +129,4 @@ enum
 extern void trig_assert_fail(
   const char*, const char*, unsigned, const char* );
 
-#endif /* INC__TRIG_ERR_H */
+#endif /* INC__OWO_ERR_H */

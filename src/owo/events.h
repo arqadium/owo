@@ -1,12 +1,12 @@
 /****************************************************************************\
- *                              BLAST TRIGGER™                              *
- *                                 A 2D RPG                                 *
+ *                             Θώθ Game Engine®                             *
  *                                                                          *
- *             ©©© Copy Right ©©© 2019 Arqadium LLC (@arqadium)             *
+ *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__TRIG_EVENTS_H
-#define INC__TRIG_EVENTS_H
+#ifndef INC__OWO_EVENTS_H
+#define INC__OWO_EVENTS_H
 
 #define TRIG_DECL_CALLBACK( NAME, FINI ) \
 	unsigned fire_##NAME( unsigned interval, void* param ) \
@@ -24,4 +24,4 @@
 	} \
 	struct dummy
 
-#endif /* INC__TRIG_EVENTS_H */
+#endif /* INC__OWO_EVENTS_H */

@@ -8,7 +8,7 @@
 #ifndef INC__OWO_SCENES_TITLE_H
 #define INC__OWO_SCENES_TITLE_H
 
-#include <trig/mainloop.h>
+#include <owo/mainloop.h>
 
 void free_title( struct game_state* );
 void init_title( struct game_state* );

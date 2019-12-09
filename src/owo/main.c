@@ -12,11 +12,11 @@
 #include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <trig/mainloop.h>
-#include <trig/err.h>
-#include <trig/options.h>
-#include <trig/scenes/intro.h>
-#include <trig/scenes/title.h>
+#include <owo/mainloop.h>
+#include <owo/err.h>
+#include <owo/options.h>
+#include <owo/scenes/intro.h>
+#include <owo/scenes/title.h>
 
 static const char* k_game_name = "Blast Trigger";
 

@@ -15,9 +15,9 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <trig/mainloop.h>
-#include <trig/err.h>
-#include <trig/options.h>
+#include <owo/mainloop.h>
+#include <owo/err.h>
+#include <owo/options.h>
 #if 0
 /*
  * create rectangle with colour

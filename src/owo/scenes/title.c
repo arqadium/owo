@@ -10,9 +10,9 @@
 #include <assert.h>
 #include <stdio.h>
 
-#include <trig/err.h>
-#include <trig/media.h>
-#include <trig/tables.h>
+#include <owo/err.h>
+#include <owo/media.h>
+#include <owo/tables.h>
 
 static const char* tilogo_path = "res/gfx/test-gfx-big-16-9.png";
 static const char* system_font = "res/ttf/MPLUS1p-Regular.ttf";

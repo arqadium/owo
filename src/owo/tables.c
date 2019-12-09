@@ -10,9 +10,9 @@
 #include <limits.h>
 
 #include <mt19937/random.h>
-#include <trig/err.h>
-#include <trig/helpers.h>
-#include <trig/mainloop.h>
+#include <owo/err.h>
+#include <owo/helpers.h>
+#include <owo/mainloop.h>
 
 unsigned new_nttid( struct game_state* s )
 {

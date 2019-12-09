@@ -9,8 +9,8 @@
 
 #include <SDL2/SDL.h>
 
-#include <trig/err.h>
-#include <trig/helpers.h>
+#include <owo/err.h>
+#include <owo/helpers.h>
 
 static void user_event( SDL_Event* e )
 {

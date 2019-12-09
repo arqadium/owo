@@ -11,12 +11,12 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#include <trig/mainloop.h>
-#include <trig/err.h>
-#include <trig/events.h>
-#include <trig/media.h>
-#include <trig/scenes/title.h>
-#include <trig/tables.h>
+#include <owo/mainloop.h>
+#include <owo/err.h>
+#include <owo/events.h>
+#include <owo/media.h>
+#include <owo/scenes/title.h>
+#include <owo/tables.h>
 
 static const char* logofile_path = "res/gfx/arqadium-logo.png";
 unsigned arqlogo_ntt;

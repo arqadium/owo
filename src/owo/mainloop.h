@@ -14,9 +14,9 @@
 #include <stddef.h>
 
 #include <SDL2/SDL.h>
-#include <trig/geometry.h>
-#include <trig/media.h>
-#include <trig/options.h>
+#include <owo/geometry.h>
+#include <owo/media.h>
+#include <owo/options.h>
 
 struct game_state;
 

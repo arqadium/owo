@@ -10,7 +10,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-#include <trig/err.h>
+#include <owo/err.h>
 
 int trig_print( const char* fmt, ... )
 {

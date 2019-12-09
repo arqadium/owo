@@ -8,7 +8,7 @@
 #ifndef INC__OWO_SCENES_INTRO_H
 #define INC__OWO_SCENES_INTRO_H
 
-#include <trig/mainloop.h>
+#include <owo/mainloop.h>
 
 void free_intro( struct game_state* );
 void init_intro( struct game_state* );

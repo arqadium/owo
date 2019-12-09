@@ -8,7 +8,7 @@
 #include "err.h"
 
 #include <stdlib.h>
-#include <trig/log.h>
+#include <owo/log.h>
 
 void trig_assert_fail(
   const char* expr, const char* file, unsigned line, const char* func )

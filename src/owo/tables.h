@@ -8,7 +8,7 @@
 #ifndef INC__OWO_TABLES_H
 #define INC__OWO_TABLES_H
 
-#include <trig/mainloop.h>
+#include <owo/mainloop.h>
 
 unsigned new_nttid( struct game_state* );
 int check_nttid( struct game_state*, unsigned );

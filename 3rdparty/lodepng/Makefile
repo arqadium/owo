@@ -43,6 +43,9 @@ OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
 GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
 GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 
+CFLAGS += -DLODEPNG_NO_COMPILE_ENCODER=1
+CXXFLAGS += -DLODEPNG_NO_COMPILE_ENCODER=1
+
 # this defines all our usual targets
 include ../../targets.mk
 

@@ -15,8 +15,8 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <owo/mainloop.h>
 #include <owo/err.h>
+#include <owo/mainloop.h>
 #include <owo/options.h>
 #if 0
 /*
@@ -81,12 +81,16 @@ void rast2tex( SDL_Renderer* ren, struct raster* ras, SDL_Texture** tex )
 {
 	SDL_Texture* ret;
 
-	ASSERT(ras !=NULL);
-	ASSERT(tex != NULL);
+	ASSERT( ras != NULL );
+	ASSERT( tex != NULL );
 
-	ret = SDL_CreateTexture( ren, SDL_PIXELFORMAT_ABGR8888,
-		SDL_TEXTUREACCESS_STATIC, ras->w, ras->h );
+	ret = SDL_CreateTexture( ren,
+	  SDL_PIXELFORMAT_RGBA32,
+	  SDL_TEXTUREACCESS_STATIC,
+	  ras->w,
+	  ras->h );
 	SDL_UpdateTexture( ret, NULL, ras->data, ras->w * 4 );
+	SDL_SetTextureBlendMode( ret, SDL_BLENDMODE_BLEND );
 
 	*tex = ret;
 }

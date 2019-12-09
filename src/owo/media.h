@@ -11,6 +11,7 @@
 #include <stddef.h>
 
 #include <SDL2/SDL.h>
+#include <owo/geometry.h>
 #include <owo/helpers.h>
 
 struct raster

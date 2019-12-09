@@ -12,8 +12,8 @@
 #include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <owo/mainloop.h>
 #include <owo/err.h>
+#include <owo/mainloop.h>
 #include <owo/options.h>
 #include <owo/scenes/intro.h>
 #include <owo/scenes/title.h>
@@ -32,9 +32,9 @@ int main( int ac, char* av[] )
 	state.real_res.w  = k_default_res.w;
 	state.real_res.h  = k_default_res.h;
 	state.res_ratio_w = state.res_ratio_h = 0.0f;
-	state.ntt_ids = NULL;
-	state.ntt_ids_sz = 0;
-	state.game_name  = k_game_name;
+	state.ntt_ids                         = NULL;
+	state.ntt_ids_sz                      = 0;
+	state.game_name                       = k_game_name;
 #define INIT_TABLE( VAR ) \
 	do \
 	{ \
@@ -80,8 +80,8 @@ int main( int ac, char* av[] )
 	SDL_RenderClear( state.ren );
 
 	/* set up our initial event */
-	init_ev.type      = SDL_USEREVENT;
-	init_ev.user.code = 1;
+	init_ev.type       = SDL_USEREVENT;
+	init_ev.user.code  = 1;
 	init_ev.user.data1 = (void*)( &init_intro );
 	init_ev.user.data2 = (void*)( &state );
 

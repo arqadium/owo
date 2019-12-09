@@ -21,7 +21,7 @@ static unsigned tilogo_ntt = 0;
 
 void free_title( struct game_state* s )
 {
-	if(tilogo_ntt != 0)
+	if( tilogo_ntt != 0 )
 	{
 		free_nttid( s, tilogo_ntt );
 		del_nttid( s, tilogo_ntt );

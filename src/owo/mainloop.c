@@ -119,8 +119,10 @@ int mainloop( struct game_state* s )
 
 			if( nomwh.is )
 			{
-				dst.w = s->nomwh[nomwh.val]->w * s->res_ratio_w;
-				dst.h = s->nomwh[nomwh.val]->h * s->res_ratio_h;
+				dst.w =
+				  s->nomwh[nomwh.val]->w * s->res_ratio_w;
+				dst.h =
+				  s->nomwh[nomwh.val]->h * s->res_ratio_h;
 			}
 			else
 			{
@@ -136,8 +138,10 @@ int mainloop( struct game_state* s )
 
 			if( xypos.is )
 			{
-				dst.x = s->xypos[xypos.val]->x * s->res_ratio_w;
-				dst.y = s->xypos[xypos.val]->y * s->res_ratio_h;
+				dst.x =
+				  s->xypos[xypos.val]->x * s->res_ratio_w;
+				dst.y =
+				  s->xypos[xypos.val]->y * s->res_ratio_h;
 			}
 			else
 			{
@@ -161,13 +165,13 @@ void del_texcache( struct game_state* s )
 
 	ASSERT( s != NULL );
 
-	if(s->tex_ntt_id != NULL)
+	if( s->tex_ntt_id != NULL )
 	{
-		free(s->tex_ntt_id);
+		free( s->tex_ntt_id );
 	}
-	if(s->tex != NULL)
+	if( s->tex != NULL )
 	{
-		for(i = 0; i < s->tex_sz; ++i)
+		for( i = 0; i < s->tex_sz; ++i )
 		{
 			SDL_DestroyTexture( s->tex[i] );
 		}
@@ -186,10 +190,10 @@ void upd8_texcache( struct game_state* s )
 
 	s->tex_sz = s->rast_sz;
 
-	s->tex_ntt_id = malloc( s->tex_sz * sizeof(unsigned ));
-	s->tex = malloc( s->tex_sz * sizeof(SDL_Texture*));
+	s->tex_ntt_id = malloc( s->tex_sz * sizeof( unsigned ) );
+	s->tex        = malloc( s->tex_sz * sizeof( SDL_Texture* ) );
 
-	for(i = 0; i < s->rast_sz; ++i)
+	for( i = 0; i < s->rast_sz; ++i )
 	{
 		SDL_Texture* tex;
 

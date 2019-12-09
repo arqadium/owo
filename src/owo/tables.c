@@ -110,12 +110,12 @@ void free_nttid( struct game_state* s, unsigned ntt )
 	tbl_del_text( s, ntt );
 }
 
-#define IMPL_TBL_ADD( NAME, STRUCT )\
-	int tbl_add_##NAME( struct game_state* s, STRUCT* v, unsigned ntt )\
+#define IMPL_TBL_ADD( NAME, STRUCT ) \
+	int tbl_add_##NAME( struct game_state* s, STRUCT* v, unsigned ntt ) \
 	{ \
 		unsigned i; \
 		ASSERT( v != NULL ); \
-		ASSERT( s != NULL); \
+		ASSERT( s != NULL ); \
 		/* make sure the ntt ID isn’t already used */ \
 		for( i = 0; i < s->NAME##_sz; ++i ) \
 		{ \
@@ -131,16 +131,16 @@ void free_nttid( struct game_state* s, unsigned ntt )
 			{ \
 				STRUCT* ptr; \
 				s->NAME##_ntt_id[i] = ntt; \
-				ptr = malloc( sizeof(STRUCT)); \
-				ASSERT(ptr!=NULL); \
-				memcpy( ptr, v, sizeof(STRUCT)); \
-				s->NAME[i]          = ptr; \
+				ptr = malloc( sizeof( STRUCT ) ); \
+				ASSERT( ptr != NULL ); \
+				memcpy( ptr, v, sizeof( STRUCT ) ); \
+				s->NAME[i] = ptr; \
 				return 0; \
 			} \
 		} \
 		{ \
-			unsigned* ntt_ids;\
-			STRUCT** vals;\
+			unsigned* ntt_ids; \
+			STRUCT** vals; \
 			ntt_ids = \
 			  s->NAME##_sz == 0 ? NULL : s->NAME##_ntt_id; \
 			vals = s->NAME##_sz == 0 ? NULL : s->NAME; \
@@ -153,8 +153,8 @@ void free_nttid( struct game_state* s, unsigned ntt )
 			ASSERT( vals != NULL ); \
 			ntt_ids[s->NAME##_sz] = ntt; \
 			s->NAME##_ntt_id      = ntt_ids; \
-			vals[s->NAME##_sz] = malloc( sizeof(STRUCT)); \
-			ASSERT( vals[s->NAME##_sz] != NULL); \
+			vals[s->NAME##_sz]    = malloc( sizeof( STRUCT ) ); \
+			ASSERT( vals[s->NAME##_sz] != NULL ); \
 			memcpy( vals[s->NAME##_sz], v, sizeof( STRUCT ) ); \
 			s->NAME = vals; \
 			s->NAME##_sz++; \
@@ -196,9 +196,10 @@ IMPL_TBL_ADD( text, char* );
 			/* No entity with this ID was found, we’re done */ \
 			return; \
 		} \
-		if(s->NAME[index] != NULL) { \
-			free(s->NAME[index]); \
-			s->NAME[index] = NULL; \
+		if( s->NAME[index] != NULL ) \
+		{ \
+			free( s->NAME[index] ); \
+			s->NAME[index]   = NULL; \
 			s->NAME##_ntt_id = 0; \
 		} \
 	}

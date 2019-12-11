@@ -8,6 +8,7 @@
 #ifndef INC__OWO_MAINLOOP_H
 #define INC__OWO_MAINLOOP_H
 
+/* Nominal screen resolution */
 #define NOM_RES_W 640
 #define NOM_RES_H 360
 
@@ -41,10 +42,12 @@ struct game_state
 
 	/* *** entity data ***
 	 * this is a relational-style table series containing all graphics
-	 * entity data, both raster and vector. everything is keyed by ntt_id
+	 * entity data, both raster and vector. everything is keyed by *_ntt_id.
+	 * some fields are marked [cache] and are used and maintained by the engine
+	 * loop internally, not meant to be addressed by the user directly.
 	 *
 	 * defaults when no data is present:
-	 *   rast_tex & vect_data: no image, not rendered
+	 *   rast, vect: no image, not rendered
 	 *   nomlw: internal width/height used instead
 	 *   intlw: no size data, not rendered (does NOT borrow nomlw)
 	 *   xypos: (0, 0)
@@ -63,7 +66,7 @@ struct game_state
 	unsigned* vect_ntt_id;
 	struct pvdata** vect;
 	size_t vect_sz;
-	/* texture cache */
+	/* [cache] texture data */
 	unsigned* tex_ntt_id;
 	SDL_Texture** tex;
 	size_t tex_sz;
@@ -83,7 +86,7 @@ struct game_state
 	unsigned* zindex_ntt_id;
 	int** zindex;
 	size_t zindex_sz;
-	/* Z index ordering */
+	/* [cache] Z index ordering */
 	unsigned* zindex_ord;
 	/* TODO: Implement a table for graphics entity grouping */
 	struct ntt_group* gnttgrp;

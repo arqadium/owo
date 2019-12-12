@@ -171,7 +171,7 @@ IMPL_TBL_ADD( nomwh, struct bound2 );
 IMPL_TBL_ADD( intwh, struct bound2 );
 IMPL_TBL_ADD( xypos, struct point2 );
 IMPL_TBL_ADD( zindex, int );
-IMPL_TBL_ADD( text, char* );
+IMPL_TBL_ADD( text, const char* );
 
 #define IMPL_TBL_DEL( NAME ) \
 	void tbl_del_##NAME( struct game_state* s, unsigned ntt ) \

@@ -93,7 +93,7 @@ struct game_state
 	size_t gnttgrp_sz;
 	/* text */
 	unsigned* text_ntt_id;
-	char*** text;
+	const char*** text;
 	size_t text_sz;
 };
 

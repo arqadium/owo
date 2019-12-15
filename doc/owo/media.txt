@@ -1,0 +1,30 @@
+MEDIA
+======
+
+Module for loading & generating media, incl. graphics, audio, ...
+
+§1. STRUCT RASTER
+------------------
+
+Stores 2D raster image data. This is fed into the rendering engine and cached
+internally.
+
+§2. CREATE_RECT
+----------------
+
+Create a flat rectangle filled with a given colour.
+
+RETURNS: 0 on success, nonzero on failure
+PARAMETERS:
+	1. RGBA32 colour to fill the rectangle with.
+	2. [ref] Internal width and height of the rectangle.
+	3. [ref] Structure to store the pixel data in.
+
+§3. RAST2TEX
+-------------
+
+RETURNS: Converts a raster image to a hardware-accelerated SDL texture.
+PARAMETERS:
+	1. SDL rendering context.
+	2. [ref] Raster object containing pixel data.
+	3. [ref][NEW] Texture object created.

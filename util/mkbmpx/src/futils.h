@@ -5,11 +5,13 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__MKBMPX_FROMPNG_H
-#define INC__MKBMPX_FROMPNG_H
+#ifndef INC__MKBMPX_FUTILS_H
+#define INC__MKBMPX_FUTILS_H
 
-#include "fformat.h"
+#include <stddef.h>
 
-int bmpx_frompng( )
+long bmpx_filesz( const char* );
+int bmpx_buffile( const char*, unsigned char*, size_t );
+int bmpx_loadfile( const char*, unsigned char**, size_t* );
 
-#endif /* INC__MKBMPX_FROMPNG_H */
+#endif /* INC__MKBMPX_FUTILS_H */

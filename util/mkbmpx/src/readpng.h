@@ -5,6 +5,13 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include "frompng.h"
+#ifndef INC__MKBMPX_FROMPNG_H
+#define INC__MKBMPX_FROMPNG_H
 
-#include <lodepng/lodepng.h>
+/* STATE MODULE */
+
+#include "fformat.h"
+
+int bmpx_readpng32( const char*, struct bmpx_image* );
+
+#endif /* INC__MKBMPX_FROMPNG_H */

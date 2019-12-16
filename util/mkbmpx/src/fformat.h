@@ -30,7 +30,7 @@
  *     from the file entirely
  * Note 2: palette size may range from 1 to 65,536 colours; if the colour
  *     space does not use a palette, this field is present but its value is
- *     ignored
+ *     ignored. stored as the value - 1 in a 16-bit unsigned int
  * Note 3: storage of this data is bit-packed; the number of bits used is the
  *     smallest power of 2 that can hold the number of colours specified in
  *     the header, and filler bits are used at the end to the next whole byte

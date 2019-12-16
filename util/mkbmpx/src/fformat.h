@@ -52,10 +52,12 @@ enum
 	/* 8 bits/px */
 	BMPX_COLSPC_8PAL,
 	BMPX_COLSPC_8PAL_D,
+	/* 16 bits/px */
+	BMPX_COLSPC_16PAL,
+	/* 8 bits/px */
 	/* R 2-bit, G 2-bit, B 3-bit */
 	BMPX_COLSPC_RGB223,
 	/* 16 bits/px */
-	BMPX_COLSPC_16PAL,
 	/* the bits for each channel are in the mnemonic */
 	BMPX_COLSPC_RGB555,
 	BMPX_COLSPC_RGB565,
@@ -78,8 +80,8 @@ struct bmpx_image
 	unsigned char ver, colspc;
 	unsigned short palsz, w, h;
 	unsigned crc32;
-	void* pal;
-	void* img;
+	const unsigned char* pal;
+	const unsigned char* img;
 };
 
 #endif /* INC__MKBMPX_FFORMAT_H */

@@ -44,6 +44,23 @@ API. This project treats C code files and their associated header files as a
 pair jointly comprising a module. Sometimes modules may lack a C code file.
 Note that each C code file corresponds to one compilation unit (CU).
 
+4. It should be noted that functions modifying state passed to them, even by
+call parameters, count as stateful. The rationale for this is that basic
+hygiene will easily lead to containment of global state into the call stack,
+which is good for state management but does nothing to isolate and reduce the
+amount of state given to functions; pure functions are a cornerstone of the
+functional programming paradigm that keeps code easy to work with and reason
+about.
+
+5. To preserve the integrity of the logic-state module divide, an API-level
+rule is in place using the const modifier. While primitives may be passed as
+arguments as-is, all struct types (which are passed by pointer reference) must
+have their contents declared const. Additionally, any pointer-type variables
+within must also have their contents declared const, and so on; otherwise,
+they may not be passed into logic modules. All pointer types (to arrays or
+otherwise) must additionally have their contents (i.e. the object pointed to)
+be declared const as well, even within structs.
+
 §3. HABITS & HYGIENE BUCKET LIST
 ---------------------------------
 

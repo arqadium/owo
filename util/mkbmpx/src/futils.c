@@ -15,6 +15,7 @@
 
 /* returns negative value on error. This should be pure C compatible, so no
  * fstat. */
+/* PURE FUNCTION */
 long bmpx_filesz( const char* fname )
 {
 	FILE* f;

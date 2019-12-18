@@ -13,31 +13,35 @@
 #include <stdio.h>
 
 #include "fformat.h"
+#include "helpers.h"
 
-int bmpx_readpng32( const char* fname, struct bmpx_image* ret )
+/* PURE FUNCTION */
+OPTION(bmpx_image) bmpx_readpng32( const char* fname )
 {
+	OPTION(bmpx_image) ret;
 	unsigned e, w, h;
 	unsigned char* d;
 
 	assert( fname != NULL );
-	assert( ret != NULL );
+
+	ret.is = 0;
 
 	e = lodepng_decode32_file( &d, &w, &h, fname );
 
 	if(e)
 	{
-		fprintf( stderr, "error %u: %s\n", e, lodepng_error_text( e ) );
-
-		return 1;
+		return ret;
 	}
 
-	ret->ver = 1;
-	ret->colspc = BMPX_COLSPC_RGBA32;
-	ret->palsz = 0;
-	ret->w = w > USHRT_MAX ? USHRT_MAX : (unsigned short)(w);
-	ret->h = h > USHRT_MAX ? USHRT_MAX : (unsigned short)(h);
-	ret->pal = NULL;
-	ret->img = (void*)(d);
+	ret.val.ver = 1;
+	ret.val.colspc = BMPX_COLSPC_RGBA32;
+	ret.val.palsz = 0;
+	ret.val.w = w > USHRT_MAX ? USHRT_MAX : (unsigned short)(w);
+	ret.val.h = h > USHRT_MAX ? USHRT_MAX : (unsigned short)(h);
+	ret.val.pal = NULL;
+	ret.val.img = (const unsigned char*)d;
 
-	return 0;
+	ret.is = 1;
+
+	return ret;
 }

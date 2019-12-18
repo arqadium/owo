@@ -20,15 +20,6 @@ INCLUDE := $(patsubst %,-isystem %,$(INCLUDES)) \
 	$(patsubst %,-iquote %,$(INCLUDEL))
 FWORK := $(patsubst %,-framework %,$(FWORKS))
 
-# Transform 3rd-party library names for linkage
-# NOTE: The libraries must end up in the same directory as the depending
-# executable! See the $(PROJDIR) variable below.
-3PLIB_DBG  := $(patsubst %,lib%_dbg.$(A),$(3PLIBS))
-3PLIB_REL  := $(patsubst %,lib%_rel.$(A),$(3PLIBS))
-3PLIB_CHK  := $(patsubst %,lib%_chk.$(A),$(3PLIBS))
-3PLIB_COV  := $(patsubst %,lib%_cov.$(A),$(3PLIBS))
-3PLIB_ASAN := $(patsubst %,lib%_asan.$(A),$(3PLIBS))
-
 # Populated below
 TARGETS_DBG  :=
 TARGETS_REL  :=
@@ -47,6 +38,15 @@ PATHPRE := $(PROJDIR)/
 else
 PATHPRE :=
 endif
+
+# Transform 3rd-party library names for linkage
+# NOTE: The libraries must end up in the same directory as the depending
+# executable! See the $(PROJDIR) variable below.
+3PLIB_DBG  := $(patsubst %,$(PATHPRE)lib%_dbg.$(A),$(3PLIBS))
+3PLIB_REL  := $(patsubst %,$(PATHPRE)lib%_rel.$(A),$(3PLIBS))
+3PLIB_CHK  := $(patsubst %,$(PATHPRE)lib%_chk.$(A),$(3PLIBS))
+3PLIB_COV  := $(patsubst %,$(PATHPRE)lib%_cov.$(A),$(3PLIBS))
+3PLIB_ASAN := $(patsubst %,$(PATHPRE)lib%_asan.$(A),$(3PLIBS))
 
 # specify all target filenames
 EXEFILE_DBG  := $(PATHPRE)$(PROJECT)_dbg$(EXE)
@@ -90,9 +90,9 @@ endif
 # Use ?= so that this can be overridden. This is useful when some projects in
 # a solution need $(CXX) linkage when the main project lacks any $(CPPFILES)
 ifeq ($(strip $(CPPFILES)),)
-	LD ?= $(CC)
+	LD := $(CC)
 else
-	LD ?= $(CXX)
+	LD := $(CXX)
 endif
 
 .PHONY: debug release check cov asan

@@ -8,6 +8,7 @@
 #include "serialise.h"
 
 #include <assert.h>
+#include <stddef.h>
 
 static int colspc_ispal( unsigned v )
 {
@@ -84,18 +85,16 @@ static long long getbufsz( const struct bmpx_image* img )
 		/* do the same for the image data */
 		bpp2 = img->w * img->h;
 		/* round up to nearest power of two */
-		palsz = ((img->palsz & (1 << msb)) | (1 << msb));
+		palsz = (img->palsz & (1 << msb)) | (1 << msb);
 		bpp2 *= msb;
 		/* add buffer bits (again) */
 		bpp2 = ((bpp2 >> 3) << 3) < bpp2 ? (bpp2 >> 3) + 1 : bpp2 >> 3;
-
-		ret +=
 	}
 
 	return ret;
 }
 
-int bmpx_tobuf( const struct bmpx_image*, unsigned char* )
+int bmpx_tobuf( const struct bmpx_image* img, unsigned char* out )
 {
 	return 0;
 }

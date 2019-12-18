@@ -68,8 +68,8 @@ endif
 # Deterministic build flags, for both clang and GCC
 SOURCE_DATE_EPOCH := 0
 ZERO_AR_DATE := 1
-CFLAGS := -ffile-prefix-map=OLD=NEW -std=c89
-CXXFLAGS := -std=c++11
+CFLAGS := -ffile-prefix-map=OLD=NEW -std=c89 -x c
+CXXFLAGS := -std=c++11 -x c++
 LDFLAGS :=
 ARFLAGS := -rcs
 

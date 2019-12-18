@@ -7,6 +7,7 @@
 
 #include "readpng.h"
 
+#include <assert.h>
 #include <limits.h>
 #include <lodepng/lodepng.h>
 #include <stdio.h>
@@ -33,8 +34,8 @@ int bmpx_readpng32( const char* fname, struct bmpx_image* ret )
 	ret->ver = 1;
 	ret->colspc = BMPX_COLSPC_RGBA32;
 	ret->palsz = 0;
-	ret->w = w > MAX_USHORT ? MAX_USHORT : (unsigned short)(w);
-	ret->h = h > MAX_USHORT ? MAX_USHORT : (unsigned short)(h);
+	ret->w = w > USHRT_MAX ? USHRT_MAX : (unsigned short)(w);
+	ret->h = h > USHRT_MAX ? USHRT_MAX : (unsigned short)(h);
 	ret->pal = NULL;
 	ret->img = (void*)(d);
 

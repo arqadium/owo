@@ -1,25 +1,30 @@
 /****************************************************************************\
- *                             Θώθ Game Engine®                             *
+ *                                mkbmpx CLI                                *
  *                                                                          *
  *                      Copyright © 2019 ARQADIUM, LLC                      *
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__OWO_HELPERS_H
-#define INC__OWO_HELPERS_H
+#ifndef INC__MKBMPX_HELPERS_H
+#define INC__MKBMPX_HELPERS_H
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned long long u64;
-typedef signed char s8;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
+/* TYPES MODULE */
 
-typedef u64 ptri;
+/* ***
+ *
+ */
 
+#include "fformat.h"
+
+/* Scala-style Option construct, used for returning maybes. */
 #define OPTION( TYPE ) struct opt_##TYPE
+#define DECL_OPTX( TYPE ) \
+	OPTION( TYPE ) \
+	{ \
+		struct TYPE val; \
+		unsigned char is; \
+	}; \
+	struct dummy
 #define DECL_OPT( TYPE ) \
 	OPTION( TYPE ) \
 	{ \
@@ -28,6 +33,14 @@ typedef u64 ptri;
 	}; \
 	struct dummy
 
-DECL_OPT( unsigned );
+/* Syntax sugar for making arrays of data. */
+#define ARRAY( TYPE ) struct arr_##TYPE
+#define DECL_ARRAY( TYPE ) \
+	ARRAY( TYPE ) { TYPE* val; size_t sz;}; struct dummy
+#define DECL_ARRAYX( TYPE ) \
+	ARRAY( TYPE ) { struct TYPE* val; size_t sz; }; struct dummy
 
-#endif /* INC__OWO_HELPERS_H */
+DECL_OPTX( bmpx_image );
+DECL_ARRAY( unsigned char );
+
+#endif /* INC__MKBMPX_HELPERS_H */

@@ -1,0 +1,16 @@
+HELPERS
+========
+
+This module provides constructs for a few better types in C. It is NOT
+GENERIC. read through the bodies below so you don’t accidentally break them!
+(Anyone who does genericism in C has more time than I do...)
+
+Two kinds of macros are provided for each construct: one as a shorthand for
+using the type (noun), and another for declaring that type (must be done
+before use). There is also another declaration macro, suffixed with an X, that
+is used for struct types. You don’t need typedefs here :)
+
+You’re on your own for creating code to use these. This is not OOP.
+
+§1. #OPTION
+------------

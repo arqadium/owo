@@ -10,13 +10,8 @@
 
 /* TYPES MODULE */
 
-/* ***
- *
- */
-
 #include "fformat.h"
 
-/* Scala-style Option construct, used for returning maybes. */
 #define OPTION( TYPE ) struct opt_##TYPE
 #define DECL_OPTX( TYPE ) \
 	OPTION( TYPE ) \
@@ -33,11 +28,10 @@
 	}; \
 	struct dummy
 
-/* Syntax sugar for making arrays of data. */
 #define ARRAY( TYPE ) struct arr_##TYPE
-#define DECL_ARRAY( TYPE ) \
+#define DECL_ARY( TYPE ) \
 	ARRAY( TYPE ) { TYPE* val; size_t sz;}; struct dummy
-#define DECL_ARRAYX( TYPE ) \
+#define DECL_ARRX( TYPE ) \
 	ARRAY( TYPE ) { struct TYPE* val; size_t sz; }; struct dummy
 
 DECL_OPTX( bmpx_image );

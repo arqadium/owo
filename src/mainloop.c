@@ -5,7 +5,7 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include "mainloop.h"
+#include <owo/mainloop.h>
 
 #include <SDL2/SDL.h>
 

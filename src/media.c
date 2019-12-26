@@ -5,7 +5,7 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include "media.h"
+#include <owo/media.h>
 
 #include <assert.h>
 #include <stdio.h>

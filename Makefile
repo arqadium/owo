@@ -13,11 +13,11 @@ PROJECT := owo
 # put a ‘1’ for the desired target types to compile
 EXEFILE :=
 SOFILE  := 1
-AFILE   := 1
+AFILE   :=
 
 # space-separated path list for #includes
 # <system> includes
-INCLUDES := src
+INCLUDES := include
 # "local" includes
 INCLUDEL :=
 
@@ -50,18 +50,18 @@ ifeq ($(UNAME),Darwin)
 endif
 
 CFILES    := \
-	src/owo/init.c \
-	src/owo/mainloop.c \
-	src/owo/media.c \
-	src/owo/options.c \
-	src/owo/tables.c
+	src/init.c \
+	src/mainloop.c \
+	src/media.c \
+	src/options.c \
+	src/tables.c
 HFILES    := \
-	src/owo/events.h \
-	src/owo/init.h \
-	src/owo/mainloop.h \
-	src/owo/media.h \
-	src/owo/options.h \
-	src/owo/tables.h
+	include/owo/events.h \
+	include/owo/init.h \
+	include/owo/mainloop.h \
+	include/owo/media.h \
+	include/owo/options.h \
+	include/owo/tables.h
 CPPFILES  :=
 HPPFILES  :=
 OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)

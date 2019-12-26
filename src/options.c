@@ -5,7 +5,7 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include "options.h"
+#include <owo/options.h>
 
 #include <SDL2/SDL.h>
 

@@ -5,7 +5,7 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include "tables.h"
+#include <owo/tables.h>
 
 #include <limits.h>
 

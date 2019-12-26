@@ -5,7 +5,7 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include "init.h"
+#include <owo/init.h>
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>

@@ -1,6 +1,8 @@
 #!/usr/bin/git
 # -*- coding: utf-8 -*-
 
+/3rdparty/*
+!/3rdparty/.touched
 /res
 /notes.txt
 /.vscode

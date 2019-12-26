@@ -72,6 +72,8 @@ UNI_STATIC unsigned char load_intlw(
 	return intlw.is == 0 ? 1 : 0;
 }
 
+#define MAINLOOP_QUIT do { fprintf(stdout,"\n");fprintf(stderr,"\n");fflush(stdout);fflush(stderr);return 1;}while(0)
+
 UNI_API int owo_mainloop( struct owo_state* s )
 {
 	SDL_Event ev;
@@ -84,7 +86,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		case SDL_QUIT:
 		case SDL_KEYDOWN:
 		case SDL_MOUSEBUTTONDOWN:
-			return 1;
+			MAINLOOP_QUIT;
 		case SDL_USEREVENT:
 			user_event( &ev );
 		default:

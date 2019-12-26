@@ -12,8 +12,8 @@ PROJECT := owo
 
 # put a ‘1’ for the desired target types to compile
 EXEFILE :=
-SOFILE  := 1
-AFILE   :=
+SOFILE  :=
+AFILE   := 1
 
 # space-separated path list for #includes
 # <system> includes
@@ -50,6 +50,7 @@ ifeq ($(UNAME),Darwin)
 endif
 
 CFILES    := \
+	src/events.c \
 	src/init.c \
 	src/mainloop.c \
 	src/media.c \

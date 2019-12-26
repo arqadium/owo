@@ -8,31 +8,75 @@
 #include <owo/events.h>
 
 #include <SDL2/SDL.h>
+#include <unilib/err.h>
 
-struct owo_event
+static SDL_sem* sem1 = NULL;
+static SDL_sem* sem2 = NULL;
+static SDL_mutex* mut = NULL;
+
+static SDL_Event e;
+
+static unsigned push_event2( unsigned iv, void* s )
 {
-	SDL_Event e;
-};
+	SDL_SemWait( sem1 );
 
-UNI_API UNI_OPTIONP( owo_event ) owo_event_init( const struct owo_event_initopts* opts )
-{
-	UNI_OPTIONP( owo_event ) ret;
+	if(SDL_LockMutex( mut ) == 0)
+	{
+		e.user.data2 = s;
 
-	ASSERT_NOP( opts != NULL, ret);
+		SDL_UnlockMutex( mut );
+	}
 
-	ret.is = 1;
-	ret.val = malloc( sizeof(struct owo_event ));
-	ASSERT_NOP(ret.val != NULL,ret);
+	SDL_SemPost( sem2 );
 
-	ret.val->e.type = SDL_USEREVENT;
-	ret.val->e.user.code = 1;
-	ret.val->e.user.data1 = opts->init_cb;
-	ret.val->e.user.data2 = s;
+	return 0;
 }
 
-UNI_API void owo_event_push( struct owo_event* ev )
+static unsigned push_event1( unsigned iv, void* cb )
 {
-	ASSERT_RET( ev != NULL );
+	if(SDL_LockMutex( mut ) == 0)
+	{
+		e.type = SDL_USEREVENT;
+		e.user.code = 1;
+		e.user.data1 = cb;
 
-	SDL_PushEvent( &(ev->e));
+		SDL_UnlockMutex( mut );
+	}
+
+	SDL_SemPost( sem1 );
+	SDL_SemWait( sem2 );
+
+	if(SDL_LockMutex( mut ) == 0)
+	{
+		SDL_PushEvent( &e );
+		SDL_UnlockMutex( mut );
+	}
+
+	return 0;
+}
+
+UNI_API int owo_event_push( PFN_event_cb cb, struct owo_state* s,
+unsigned delay )
+{
+	ASSERT_RETNEG1( cb != NULL );
+	ASSERT_RETNEG1( s != NULL );
+
+	if( sem1 == NULL || sem2 == NULL )
+	{
+		sem1 = SDL_CreateSemaphore( 1 );
+		ASSERT_RETNEG1( sem1 != NULL );
+		sem2 = SDL_CreateSemaphore( 1 );
+		ASSERT_RETNEG1( sem2 != NULL );
+	}
+
+	if( mut == NULL )
+	{
+		mut = SDL_CreateMutex( );
+		ASSERT_RETNEG1( mut != NULL );
+	}
+
+	SDL_AddTimer( delay, push_event1, cb );
+	SDL_AddTimer( delay, push_event2, s );
+
+	return 0;
 }

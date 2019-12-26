@@ -8,12 +8,12 @@
 include base.mk
 
 # name of project. used in output binary naming
-PROJECT := btrigger
+PROJECT := owo
 
 # put a ‘1’ for the desired target types to compile
-EXEFILE := 1
-SOFILE  :=
-AFILE   :=
+EXEFILE :=
+SOFILE  := 1
+AFILE   := 1
 
 # space-separated path list for #includes
 # <system> includes
@@ -50,21 +50,18 @@ ifeq ($(UNAME),Darwin)
 endif
 
 CFILES    := \
-	src/owo/main.c \
+	src/owo/init.c \
 	src/owo/mainloop.c \
 	src/owo/media.c \
 	src/owo/options.c \
-	src/owo/tables.c \
-	src/owo/scenes/intro.c \
-	src/owo/scenes/title.c
+	src/owo/tables.c
 HFILES    := \
 	src/owo/events.h \
+	src/owo/init.h \
 	src/owo/mainloop.h \
 	src/owo/media.h \
 	src/owo/options.h \
-	src/owo/tables.h \
-	src/owo/scenes/intro.h \
-	src/owo/scenes/title.h
+	src/owo/tables.h
 CPPFILES  :=
 HPPFILES  :=
 OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
@@ -88,11 +85,7 @@ clean:
 	$(RM) $(GCDAFILES)
 
 distclean: clean
-	$(RM) $(TARGETS_DBG)
-	$(RM) $(TARGETS_REL)
-	$(RM) $(TARGETS_CHK)
-	$(RM) $(TARGETS_COV)
-	$(RM) $(TARGETS_ASAN)
+	$(RM) $(TARGETS)
 
 format:
 	for _file in $(CFILES) $(HFILES) $(CPPFILES) $(HPPFILES); do \

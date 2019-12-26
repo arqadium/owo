@@ -8,8 +8,10 @@
 #ifndef INC__OWO_EVENTS_H
 #define INC__OWO_EVENTS_H
 
+#include <unilib/decl.h>
+
 #define TRIG_DECL_CALLBACK( NAME, FINI ) \
-	unsigned fire_##NAME( unsigned interval, void* param ) \
+	UNI_STATIC unsigned fire_##NAME( unsigned interval, void* param ) \
 	{ \
 		SDL_Event ev; \
 		ev.type       = SDL_USEREVENT; \
@@ -22,6 +24,6 @@
 		SDL_PushEvent( &ev ); \
 		return 0; \
 	} \
-	struct dummy
+	struct _dummy
 
 #endif /* INC__OWO_EVENTS_H */

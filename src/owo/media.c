@@ -22,7 +22,7 @@
 /*
  * create rectangle with colour
  */
-int create_rect( u32 col, struct bound2* wh, struct raster* ret )
+int owo_create_rect( u32 col, struct bound2* wh, struct raster* ret )
 {
 	unsigned i;
 
@@ -36,7 +36,7 @@ int create_rect( u32 col, struct bound2* wh, struct raster* ret )
  * decode image data from memory
  */
 
-int read_img( u8* img, size_t img_sz, struct raster* ret )
+UNI_API int owo_read_img( u8* img, size_t img_sz, struct owo_raster* ret )
 {
 	u32 e, l, w;
 	u8* data = NULL;
@@ -59,7 +59,7 @@ int read_img( u8* img, size_t img_sz, struct raster* ret )
  *	decode image data from a file
  */
 
-int read_imgf( const char* fpath, struct raster* ret )
+UNI_API int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 {
 	/* create renderer, use SDL_image to load onto surf, render to texture
 	 */
@@ -77,7 +77,7 @@ int read_imgf( const char* fpath, struct raster* ret )
 	return 0;
 }
 
-void rast2tex( SDL_Renderer* ren, struct raster* ras, SDL_Texture** tex )
+UNI_API void owo_rast2tex( SDL_Renderer* ren, struct owo_raster* ras, SDL_Texture** tex )
 {
 	SDL_Texture* ret;
 

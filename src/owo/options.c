@@ -9,7 +9,7 @@
 
 #include <SDL2/SDL.h>
 
-const struct keycfg k_default_keys = {
+const struct owo_keycfg owo_default_keys = {
   SDLK_w, /* up */
   SDLK_s, /* down */
   SDLK_a, /* left */
@@ -28,4 +28,4 @@ const struct keycfg k_default_keys = {
   SDLK_MINUS /* minus */
 };
 
-const struct bound2 k_default_res = {1280, 720};
+const struct bound2 owo_default_res = {1280, 720};

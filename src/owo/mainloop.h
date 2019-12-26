@@ -9,8 +9,8 @@
 #define INC__OWO_MAINLOOP_H
 
 /* Nominal screen resolution */
-#define NOM_RES_L 640
-#define NOM_RES_W 360
+#define OWO_NOM_RES_L 640
+#define OWO_NOM_RES_W 360
 
 #include <stddef.h>
 
@@ -18,24 +18,25 @@
 #include <owo/media.h>
 #include <owo/options.h>
 #include <unilib/geometry.h>
+#include <unilib/decl.h>
 
-struct game_state;
+struct owo_state;
 
-typedef void ( *PFN_init_cb )( struct game_state* );
-typedef void ( *PFN_fini_cb )( struct game_state* );
+typedef void ( *PFN_init_cb )( struct owo_state* );
+typedef void ( *PFN_fini_cb )( struct owo_state* );
 
-struct ntt_group
+struct owo_ntt_group
 {
 	unsigned* ntt;
 	size_t ntt_sz;
 };
 
-struct game_state
+struct owo_state
 {
 	SDL_Window* win;
 	SDL_Renderer* ren;
 
-	struct keycfg keyconf;
+	struct owo_keycfg keyconf;
 	struct bound2 real_res;
 	const char* game_name;
 	float res_ratio_l, res_ratio_w;
@@ -61,7 +62,7 @@ struct game_state
 
 	/* raster graphics */
 	unsigned* rast_ntt_id;
-	struct raster** rast;
+	struct owo_raster** rast;
 	size_t rast_sz;
 	/* vector graphics */
 	unsigned* vect_ntt_id;
@@ -90,7 +91,7 @@ struct game_state
 	/* [cache] Z index ordering */
 	unsigned* zindex_ord;
 	/* TODO: Implement a table for graphics entity grouping */
-	struct ntt_group* gnttgrp;
+	struct owo_ntt_group* gnttgrp;
 	size_t gnttgrp_sz;
 	/* text */
 	unsigned* text_ntt_id;
@@ -98,8 +99,8 @@ struct game_state
 	size_t text_sz;
 };
 
-void del_texcache( struct game_state* );
-void upd8_texcache( struct game_state* );
-int mainloop( struct game_state* );
+UNI_API void owo_del_tex_cache( struct owo_state* );
+UNI_API void owo_upd8_tex_cache( struct owo_state* );
+UNI_API int owo_mainloop( struct owo_state* );
 
 #endif /* INC__OWO_MAINLOOP_H */

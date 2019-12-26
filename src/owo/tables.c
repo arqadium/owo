@@ -13,7 +13,7 @@
 #include <owo/mainloop.h>
 #include <unilib/err.h>
 
-unsigned new_nttid( struct game_state* s )
+UNI_API unsigned owo_new_nttid( struct owo_state* s )
 {
 	unsigned ntt, i;
 	unsigned* ntt_ids;
@@ -25,7 +25,7 @@ unsigned new_nttid( struct game_state* s )
 	ntt_ids = s->ntt_ids_sz == 0 ? NULL : s->ntt_ids;
 
 	/* get a random entity ID that’s not in use */
-	for( ntt = mt_range_u32( rng, 1, UINT_MAX - 1 ); check_nttid( s, ntt );
+	for( ntt = mt_range_u32( rng, 1, UINT_MAX - 1 ); owo_check_nttid( s, ntt );
 	     ntt = mt_range_u32( rng, 1, UINT_MAX - 1 ) )
 		;
 
@@ -52,7 +52,7 @@ unsigned new_nttid( struct game_state* s )
 	return ntt;
 }
 
-int check_nttid( struct game_state* s, unsigned ntt )
+UNI_API int owo_check_nttid( struct owo_state* s, unsigned ntt )
 {
 	unsigned i;
 
@@ -74,7 +74,7 @@ int check_nttid( struct game_state* s, unsigned ntt )
 	return 0;
 }
 
-void del_nttid( struct game_state* s, unsigned ntt )
+UNI_API void owo_del_nttid( struct owo_state* s, unsigned ntt )
 {
 	unsigned i;
 
@@ -96,21 +96,21 @@ void del_nttid( struct game_state* s, unsigned ntt )
 	}
 }
 
-void free_nttid( struct game_state* s, unsigned ntt )
+UNI_API void owo_free_nttid( struct owo_state* s, unsigned ntt )
 {
-	tbl_del_rast( s, ntt );
+	owo_tbl_del_rast( s, ntt );
 #if 0
 	tbl_del_vect( s, ntt );
 #endif
-	tbl_del_nomlw( s, ntt );
-	tbl_del_intlw( s, ntt );
-	tbl_del_xypos( s, ntt );
-	tbl_del_zindex( s, ntt );
-	tbl_del_text( s, ntt );
+	owo_tbl_del_nomlw( s, ntt );
+	owo_tbl_del_intlw( s, ntt );
+	owo_tbl_del_xypos( s, ntt );
+	owo_tbl_del_zindex( s, ntt );
+	owo_tbl_del_text( s, ntt );
 }
 
 #define IMPL_TBL_ADD( NAME, STRUCT ) \
-	int tbl_add_##NAME( struct game_state* s, STRUCT* v, unsigned ntt ) \
+	UNI_API int owo_tbl_add_##NAME( struct owo_state* s, STRUCT* v, unsigned ntt ) \
 	{ \
 		unsigned i; \
 		ASSERT( v != NULL ); \
@@ -162,7 +162,7 @@ void free_nttid( struct game_state* s, unsigned ntt )
 	} \
 	struct dummy
 
-IMPL_TBL_ADD( rast, struct raster );
+IMPL_TBL_ADD( rast, struct owo_raster );
 #if 0
 IMPL_TBL_ADD(vect, struct pvdata);
 #endif
@@ -173,7 +173,7 @@ IMPL_TBL_ADD( zindex, int );
 IMPL_TBL_ADD( text, const char* );
 
 #define IMPL_TBL_DEL( NAME ) \
-	void tbl_del_##NAME( struct game_state* s, unsigned ntt ) \
+	UNI_API void owo_tbl_del_##NAME( struct owo_state* s, unsigned ntt ) \
 	{ \
 		unsigned i, index; \
 		size_t item_sz, firs_sz; \

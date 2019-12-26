@@ -10,13 +10,13 @@
 
 #include <unilib/geometry.h>
 
-struct keycfg
+struct owo_keycfg
 {
 	short up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr,
 	  plus, minus;
 };
 
-extern const struct keycfg k_default_keys;
-extern const struct bound2 k_default_res;
+extern const struct owo_keycfg owo_default_keys;
+extern const struct bound2 owo_default_res;
 
 #endif /* INC__OWO_OPTIONS_H */

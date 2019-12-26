@@ -11,10 +11,12 @@
 
 #include <unilib/err.h>
 #include <unilib/option.h>
+#include <unilib/decl.h>
+#include <owo/media.h>
 
 UNI_DECL_OPT( unsigned );
 
-static void user_event( SDL_Event* e )
+UNI_STATIC void user_event( SDL_Event* e )
 {
 	if( e->user.code == 1 )
 	{
@@ -25,8 +27,8 @@ static void user_event( SDL_Event* e )
 }
 
 #define DECL_LOOKUP_FN( VAR ) \
-	static UNI_OPTION( unsigned ) \
-	  lookup_##VAR( struct game_state* s, unsigned ntt_id ) \
+	UNI_STATIC UNI_OPTION( unsigned ) \
+	  lookup_##VAR( struct owo_state* s, unsigned ntt_id ) \
 	{ \
 		UNI_OPTION( unsigned ) ret; \
 		ret.is = 0; \
@@ -40,7 +42,7 @@ static void user_event( SDL_Event* e )
 		} \
 		return ret; \
 	} \
-	struct dummy
+	struct _dummy
 
 DECL_LOOKUP_FN( rast );
 DECL_LOOKUP_FN( tex );
@@ -50,8 +52,8 @@ DECL_LOOKUP_FN( xypos );
 DECL_LOOKUP_FN( zindex );
 DECL_LOOKUP_FN( text );
 
-static unsigned char load_intlw(
-  struct game_state* s, unsigned ntt, SDL_Rect* rect )
+UNI_STATIC unsigned char load_intlw(
+  struct owo_state* s, unsigned ntt, SDL_Rect* rect )
 {
 	UNI_OPTION( unsigned ) intlw;
 
@@ -69,7 +71,7 @@ static unsigned char load_intlw(
 	return intlw.is == 0 ? 1 : 0;
 }
 
-int mainloop( struct game_state* s )
+UNI_API int owo_mainloop( struct owo_state* s )
 {
 	SDL_Event ev;
 	int i;
@@ -161,7 +163,7 @@ int mainloop( struct game_state* s )
 	return 0;
 }
 
-void del_texcache( struct game_state* s )
+void owo_del_tex_cache( struct owo_state* s )
 {
 	unsigned i;
 
@@ -182,13 +184,13 @@ void del_texcache( struct game_state* s )
 	}
 }
 
-void upd8_texcache( struct game_state* s )
+UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 {
 	unsigned i;
 
 	ASSERT( s != NULL );
 
-	del_texcache( s );
+	owo_del_tex_cache( s );
 
 	s->tex_sz = s->rast_sz;
 
@@ -201,7 +203,7 @@ void upd8_texcache( struct game_state* s )
 
 		s->tex_ntt_id[i] = s->rast_ntt_id[i];
 
-		rast2tex( s->ren, s->rast[i], &tex );
+		owo_rast2tex( s->ren, s->rast[i], &tex );
 
 		s->tex[i] = tex;
 	}

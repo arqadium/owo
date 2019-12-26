@@ -10,8 +10,9 @@
 #include <limits.h>
 
 #include <mt19937/random.h>
-#include <owo/mainloop.h>
 #include <unilib/err.h>
+
+#include "mainloop.h"
 
 UNI_API unsigned owo_new_nttid( struct owo_state* s )
 {

@@ -5,14 +5,15 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include <owo/mainloop.h>
+#include "mainloop.h"
 
 #include <SDL2/SDL.h>
 
 #include <unilib/err.h>
 #include <unilib/option.h>
 #include <unilib/decl.h>
-#include <owo/media.h>
+
+#include "media.h"
 
 UNI_DECL_OPT( unsigned );
 

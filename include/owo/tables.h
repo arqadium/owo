@@ -5,8 +5,8 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__OWO_TABLES_H
-#define INC__OWO_TABLES_H
+#ifndef INC_API__OWO_TABLES_H
+#define INC_API__OWO_TABLES_H
 
 #include <owo/mainloop.h>
 #include <owo/media.h>
@@ -37,4 +37,4 @@ UNI_API void owo_tbl_del_xypos( struct owo_state*, unsigned );
 UNI_API void owo_tbl_del_zindex( struct owo_state*, unsigned );
 UNI_API void owo_tbl_del_text( struct owo_state*, unsigned );
 
-#endif /* INC__OWO_TABLES_H */
+#endif /* INC_API__OWO_TABLES_H */

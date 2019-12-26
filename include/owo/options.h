@@ -5,8 +5,8 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__OWO_OPTIONS_H
-#define INC__OWO_OPTIONS_H
+#ifndef INC_API__OWO_OPTIONS_H
+#define INC_API__OWO_OPTIONS_H
 
 #include <unilib/geometry.h>
 
@@ -19,4 +19,4 @@ struct owo_keycfg
 extern const struct owo_keycfg owo_default_keys;
 extern const struct bound2 owo_default_res;
 
-#endif /* INC__OWO_OPTIONS_H */
+#endif /* INC_API__OWO_OPTIONS_H */

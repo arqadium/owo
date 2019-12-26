@@ -5,19 +5,16 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#include <owo/media.h>
-
-#include <assert.h>
-#include <stdio.h>
+#include "media.h"
 
 #include <lodepng/lodepng.h>
-
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
-
-#include <owo/mainloop.h>
 #include <owo/options.h>
 #include <unilib/err.h>
+
+#include "mainloop.h"
+
 #if 0
 /*
  * create rectangle with colour

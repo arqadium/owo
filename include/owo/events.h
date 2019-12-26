@@ -5,8 +5,8 @@
  *                           All rights reserved.                           *
 \****************************************************************************/
 
-#ifndef INC__OWO_EVENTS_H
-#define INC__OWO_EVENTS_H
+#ifndef INC_API__OWO_EVENTS_H
+#define INC_API__OWO_EVENTS_H
 
 #include <unilib/decl.h>
 
@@ -26,4 +26,4 @@
 	} \
 	struct _dummy
 
-#endif /* INC__OWO_EVENTS_H */
+#endif /* INC_API__OWO_EVENTS_H */

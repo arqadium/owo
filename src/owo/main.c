@@ -58,13 +58,23 @@ int main( int ac, char* av[] )
 	ASSERT_SDLRET( r >= 0 );
 	ASSERT_TTFRET( TTF_Init( ) >= 0 );
 
-	state.win = SDL_CreateWindow(
-	  state.game_name, 0, 0, state.real_res.l, state.real_res.w, 0 );
+	state.win = SDL_CreateWindow( state.game_name,
+	  0,
+	  0,
+	  state.real_res.l,
+	  state.real_res.w,
+	  SDL_WINDOW_ALLOW_HIGHDPI );
 
 	ASSERT_SDLRET( state.win != NULL );
 
-	state.ren = SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
-	ASSERT_SDLRET( state.ren != NULL );
+	state.ren = SDL_CreateRenderer( state.win, -1, SDL_RENDERER_ACCELERATED );
+
+	if( state.ren == NULL )
+	{
+		state.ren = SDL_CreateRenderer( state.win, -1, SDL_RENDERER_SOFTWARE );
+
+		ASSERT_SDLRET( state.ren != NULL );
+	}
 
 	/* this is to give game programmers nominal units to work with,
 	 * separating conceptually real asset sizes and screen resolutions, for

@@ -124,7 +124,7 @@ int mainloop( struct game_state* s )
 				dst.w =
 				  s->nomlw[nomlw.val]->l * s->res_ratio_l;
 				dst.h =
-				  s->nomlw[nomlw.val]->l * s->res_ratio_l;
+				  s->nomlw[nomlw.val]->w * s->res_ratio_w;
 			}
 			else
 			{

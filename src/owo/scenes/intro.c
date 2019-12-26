@@ -57,9 +57,10 @@ void init_intro( struct game_state* s )
 	tbl_add_intlw( s, &lw, arqlogo_ntt );
 	lw.l = NOM_RES_L;
 	lw.w = big.w * propor;
+	/* printf( "lw.l := %u\nlw.w := %u\n", lw.l, lw.w ); */
 	tbl_add_nomlw( s, &lw, arqlogo_ntt );
 	xy.x = 0;
-	xy.y = ( NOM_RES_L / 2 ) - ( lw.w / 2 );
+	xy.y = ( NOM_RES_W / 2 ) - ( lw.w / 2 );
 	tbl_add_xypos( s, &xy, arqlogo_ntt );
 
 	int i = SDL_AddTimer( 4000, fire_init_title, (void*)( s ) );

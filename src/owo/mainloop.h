@@ -9,15 +9,15 @@
 #define INC__OWO_MAINLOOP_H
 
 /* Nominal screen resolution */
-#define NOM_RES_W 640
-#define NOM_RES_H 360
+#define NOM_RES_L 640
+#define NOM_RES_W 360
 
 #include <stddef.h>
 
 #include <SDL2/SDL.h>
-#include <owo/geometry.h>
 #include <owo/media.h>
 #include <owo/options.h>
+#include <unilib/geometry.h>
 
 struct game_state;
 
@@ -38,13 +38,14 @@ struct game_state
 	struct keycfg keyconf;
 	struct bound2 real_res;
 	const char* game_name;
-	float res_ratio_w, res_ratio_h;
+	float res_ratio_l, res_ratio_w;
 
 	/* *** entity data ***
 	 * this is a relational-style table series containing all graphics
-	 * entity data, both raster and vector. everything is keyed by *_ntt_id.
-	 * some fields are marked [cache] and are used and maintained by the engine
-	 * loop internally, not meant to be addressed by the user directly.
+	 * entity data, both raster and vector. everything is keyed by
+	 * *_ntt_id. some fields are marked [cache] and are used and maintained
+	 * by the engine loop internally, not meant to be addressed by the user
+	 * directly.
 	 *
 	 * defaults when no data is present:
 	 *   rast, vect: no image, not rendered
@@ -71,13 +72,13 @@ struct game_state
 	SDL_Texture** tex;
 	size_t tex_sz;
 	/* nominal width/height */
-	unsigned* nomwh_ntt_id;
-	struct bound2** nomwh;
-	size_t nomwh_sz;
+	unsigned* nomlw_ntt_id;
+	struct bound2** nomlw;
+	size_t nomlw_sz;
 	/* internal width/height */
-	unsigned* intwh_ntt_id;
-	struct bound2** intwh;
-	size_t intwh_sz;
+	unsigned* intlw_ntt_id;
+	struct bound2** intlw;
+	size_t intlw_sz;
 	/* X/Y position */
 	unsigned* xypos_ntt_id;
 	struct point2** xypos;

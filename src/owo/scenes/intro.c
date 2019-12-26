@@ -11,12 +11,12 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-#include <owo/err.h>
 #include <owo/events.h>
 #include <owo/mainloop.h>
 #include <owo/media.h>
 #include <owo/scenes/title.h>
 #include <owo/tables.h>
+#include <unilib/err.h>
 
 static const char* logofile_path = "res/gfx/arqadium-logo.png";
 unsigned arqlogo_ntt;
@@ -37,7 +37,7 @@ TRIG_DECL_CALLBACK( init_title, fini_intro );
 void init_intro( struct game_state* s )
 {
 	struct raster big;
-	struct bound2 wh;
+	struct bound2 lw;
 	struct point2 xy;
 	float propor;
 	int r;
@@ -51,15 +51,15 @@ void init_intro( struct game_state* s )
 	ASSERT_RET( r == 0 );
 	tbl_add_rast( s, &big, arqlogo_ntt );
 	upd8_texcache( s );
-	wh.w   = big.w;
-	wh.h   = big.h;
-	propor = (float)( NOM_RES_W ) / (float)( wh.w );
-	tbl_add_intwh( s, &wh, arqlogo_ntt );
-	wh.w = NOM_RES_W;
-	wh.h = big.h * propor;
-	tbl_add_nomwh( s, &wh, arqlogo_ntt );
+	lw.l   = big.l;
+	lw.w   = big.w;
+	propor = (float)( NOM_RES_L ) / (float)( lw.l );
+	tbl_add_intlw( s, &lw, arqlogo_ntt );
+	lw.l = NOM_RES_L;
+	lw.w = big.w * propor;
+	tbl_add_nomlw( s, &lw, arqlogo_ntt );
 	xy.x = 0;
-	xy.y = ( NOM_RES_H / 2 ) - ( wh.h / 2 );
+	xy.y = ( NOM_RES_L / 2 ) - ( lw.w / 2 );
 	tbl_add_xypos( s, &xy, arqlogo_ntt );
 
 	int i = SDL_AddTimer( 4000, fire_init_title, (void*)( s ) );

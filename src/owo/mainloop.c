@@ -9,8 +9,10 @@
 
 #include <SDL2/SDL.h>
 
-#include <owo/err.h>
-#include <owo/helpers.h>
+#include <unilib/err.h>
+#include <unilib/option.h>
+
+UNI_DECL_OPT( unsigned );
 
 static void user_event( SDL_Event* e )
 {
@@ -23,10 +25,10 @@ static void user_event( SDL_Event* e )
 }
 
 #define DECL_LOOKUP_FN( VAR ) \
-	static OPTION( unsigned ) \
+	static UNI_OPTION( unsigned ) \
 	  lookup_##VAR( struct game_state* s, unsigned ntt_id ) \
 	{ \
-		OPTION( unsigned ) ret; \
+		UNI_OPTION( unsigned ) ret; \
 		ret.is = 0; \
 		for( ret.val = 0; ret.val < s->VAR##_sz; ++ret.val ) \
 		{ \
@@ -42,29 +44,29 @@ static void user_event( SDL_Event* e )
 
 DECL_LOOKUP_FN( rast );
 DECL_LOOKUP_FN( tex );
-DECL_LOOKUP_FN( nomwh );
-DECL_LOOKUP_FN( intwh );
+DECL_LOOKUP_FN( nomlw );
+DECL_LOOKUP_FN( intlw );
 DECL_LOOKUP_FN( xypos );
 DECL_LOOKUP_FN( zindex );
 DECL_LOOKUP_FN( text );
 
-static unsigned char load_intwh(
+static unsigned char load_intlw(
   struct game_state* s, unsigned ntt, SDL_Rect* rect )
 {
-	OPTION( unsigned ) intwh;
+	UNI_OPTION( unsigned ) intlw;
 
 	ASSERT( s != NULL );
 	ASSERT( rect != NULL );
 
-	intwh = lookup_intwh( s, ntt );
+	intlw = lookup_intlw( s, ntt );
 
-	if( intwh.is )
+	if( intlw.is )
 	{
-		rect->w = s->intwh[intwh.val]->w * s->res_ratio_w;
-		rect->h = s->intwh[intwh.val]->h * s->res_ratio_h;
+		rect->w = s->intlw[intlw.val]->l * s->res_ratio_l;
+		rect->h = s->intlw[intlw.val]->w * s->res_ratio_w;
 	}
 
-	return intwh.is == 0 ? 1 : 0;
+	return intlw.is == 0 ? 1 : 0;
 }
 
 int mainloop( struct game_state* s )
@@ -105,7 +107,7 @@ int mainloop( struct game_state* s )
 		src.x = src.y =
 		  0; /* nonzero for atlas textures, not implemented */
 
-		if( load_intwh( s, ntt, &src ) )
+		if( load_intlw( s, ntt, &src ) )
 		{
 			/* returned truthy, internal w/h values absent. cannot
 			 * render */
@@ -113,35 +115,35 @@ int mainloop( struct game_state* s )
 		}
 
 		{
-			OPTION( unsigned ) nomwh;
+			UNI_OPTION( unsigned ) nomlw;
 
-			nomwh = lookup_nomwh( s, ntt );
+			nomlw = lookup_nomlw( s, ntt );
 
-			if( nomwh.is )
+			if( nomlw.is )
 			{
 				dst.w =
-				  s->nomwh[nomwh.val]->w * s->res_ratio_w;
+				  s->nomlw[nomlw.val]->l * s->res_ratio_l;
 				dst.h =
-				  s->nomwh[nomwh.val]->h * s->res_ratio_h;
+				  s->nomlw[nomlw.val]->l * s->res_ratio_l;
 			}
 			else
 			{
 				/* fallback to internal width and height */
-				load_intwh( s, ntt, &dst );
+				load_intlw( s, ntt, &dst );
 			}
 		}
 
 		{
-			OPTION( unsigned ) xypos;
+			UNI_OPTION( unsigned ) xypos;
 
 			xypos = lookup_xypos( s, ntt );
 
 			if( xypos.is )
 			{
 				dst.x =
-				  s->xypos[xypos.val]->x * s->res_ratio_w;
+				  s->xypos[xypos.val]->x * s->res_ratio_l;
 				dst.y =
-				  s->xypos[xypos.val]->y * s->res_ratio_h;
+				  s->xypos[xypos.val]->y * s->res_ratio_w;
 			}
 			else
 			{

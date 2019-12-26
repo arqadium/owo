@@ -12,11 +12,11 @@
 #include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <owo/err.h>
 #include <owo/mainloop.h>
 #include <owo/options.h>
 #include <owo/scenes/intro.h>
 #include <owo/scenes/title.h>
+#include <unilib/err.h>
 
 static const char* k_game_name = "Blast Trigger";
 
@@ -29,12 +29,13 @@ int main( int ac, char* av[] )
 	state.win         = NULL;
 	state.ren         = NULL;
 	state.keyconf     = k_default_keys;
+	state.real_res.l  = k_default_res.l;
 	state.real_res.w  = k_default_res.w;
-	state.real_res.h  = k_default_res.h;
-	state.res_ratio_w = state.res_ratio_h = 0.0f;
-	state.ntt_ids                         = NULL;
-	state.ntt_ids_sz                      = 0;
-	state.game_name                       = k_game_name;
+	state.res_ratio_l = 0.0f;
+	state.res_ratio_w = 0.0f;
+	state.ntt_ids     = NULL;
+	state.ntt_ids_sz  = 0;
+	state.game_name   = k_game_name;
 #define INIT_TABLE( VAR ) \
 	do \
 	{ \
@@ -45,8 +46,8 @@ int main( int ac, char* av[] )
 	INIT_TABLE( rast );
 	INIT_TABLE( vect );
 	INIT_TABLE( tex );
-	INIT_TABLE( nomwh );
-	INIT_TABLE( intwh );
+	INIT_TABLE( nomlw );
+	INIT_TABLE( intlw );
 	INIT_TABLE( xypos );
 	INIT_TABLE( zindex );
 	INIT_TABLE( text );
@@ -58,7 +59,7 @@ int main( int ac, char* av[] )
 	ASSERT_TTFRET( TTF_Init( ) >= 0 );
 
 	state.win = SDL_CreateWindow(
-	  state.game_name, 0, 0, state.real_res.w, state.real_res.h, 0 );
+	  state.game_name, 0, 0, state.real_res.l, state.real_res.w, 0 );
 
 	ASSERT_SDLRET( state.win != NULL );
 
@@ -68,12 +69,12 @@ int main( int ac, char* av[] )
 	/* this is to give game programmers nominal units to work with,
 	 * separating conceptually real asset sizes and screen resolutions, for
 	 * lowest common denominator */
+	state.res_ratio_l = (float)( state.real_res.l ) / NOM_RES_L;
 	state.res_ratio_w = (float)( state.real_res.w ) / NOM_RES_W;
-	state.res_ratio_h = (float)( state.real_res.h ) / NOM_RES_H;
 
 	/* default setting, SDL housekeeping */
 	SDL_RenderSetLogicalSize(
-	  state.ren, state.real_res.w, state.real_res.h );
+	  state.ren, state.real_res.l, state.real_res.w );
 
 	SDL_SetRenderDrawColor( state.ren, 222, 222, 222, 255 );
 

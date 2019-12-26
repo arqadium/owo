@@ -10,9 +10,8 @@
 #include <limits.h>
 
 #include <mt19937/random.h>
-#include <owo/err.h>
-#include <owo/helpers.h>
 #include <owo/mainloop.h>
+#include <unilib/err.h>
 
 unsigned new_nttid( struct game_state* s )
 {
@@ -103,8 +102,8 @@ void free_nttid( struct game_state* s, unsigned ntt )
 #if 0
 	tbl_del_vect( s, ntt );
 #endif
-	tbl_del_nomwh( s, ntt );
-	tbl_del_intwh( s, ntt );
+	tbl_del_nomlw( s, ntt );
+	tbl_del_intlw( s, ntt );
 	tbl_del_xypos( s, ntt );
 	tbl_del_zindex( s, ntt );
 	tbl_del_text( s, ntt );
@@ -167,8 +166,8 @@ IMPL_TBL_ADD( rast, struct raster );
 #if 0
 IMPL_TBL_ADD(vect, struct pvdata);
 #endif
-IMPL_TBL_ADD( nomwh, struct bound2 );
-IMPL_TBL_ADD( intwh, struct bound2 );
+IMPL_TBL_ADD( nomlw, struct bound2 );
+IMPL_TBL_ADD( intlw, struct bound2 );
 IMPL_TBL_ADD( xypos, struct point2 );
 IMPL_TBL_ADD( zindex, int );
 IMPL_TBL_ADD( text, const char* );
@@ -208,8 +207,8 @@ IMPL_TBL_DEL( rast );
 #if 0
 IMPL_TBL_DEL(vect, struct pvdata);
 #endif
-IMPL_TBL_DEL( nomwh );
-IMPL_TBL_DEL( intwh );
+IMPL_TBL_DEL( nomlw );
+IMPL_TBL_DEL( intlw );
 IMPL_TBL_DEL( xypos );
 IMPL_TBL_DEL( zindex );
 IMPL_TBL_DEL( text );

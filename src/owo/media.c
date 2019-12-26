@@ -15,9 +15,9 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 
-#include <owo/err.h>
 #include <owo/mainloop.h>
 #include <owo/options.h>
+#include <unilib/err.h>
 #if 0
 /*
  * create rectangle with colour
@@ -38,19 +38,19 @@ int create_rect( u32 col, struct bound2* wh, struct raster* ret )
 
 int read_img( u8* img, size_t img_sz, struct raster* ret )
 {
-	u32 e, w, h;
+	u32 e, l, w;
 	u8* data = NULL;
 
 	ASSERT_RETNEG1( img != NULL );
 	ASSERT_RETNEG1( img_sz != 0 );
 
-	e = lodepng_decode32( &data, &w, &h, img, img_sz );
+	e = lodepng_decode32( &data, &l, &w, img, img_sz );
 
 	ASSERT_LODEPNGRET( !e );
 
 	ret->data = data;
+	ret->l    = l;
 	ret->w    = w;
-	ret->h    = h;
 
 	return 0;
 }
@@ -63,16 +63,16 @@ int read_imgf( const char* fpath, struct raster* ret )
 {
 	/* create renderer, use SDL_image to load onto surf, render to texture
 	 */
-	u32 e, w, h;
+	u32 e, l, w;
 	u8* data = NULL;
 
-	e = lodepng_decode32_file( &data, &w, &h, fpath );
+	e = lodepng_decode32_file( &data, &l, &w, fpath );
 
 	ASSERT_LODEPNGRET( !e );
 
 	ret->data = data;
+	ret->l    = l;
 	ret->w    = w;
-	ret->h    = h;
 
 	return 0;
 }
@@ -87,9 +87,9 @@ void rast2tex( SDL_Renderer* ren, struct raster* ras, SDL_Texture** tex )
 	ret = SDL_CreateTexture( ren,
 	  SDL_PIXELFORMAT_RGBA32,
 	  SDL_TEXTUREACCESS_STATIC,
-	  ras->w,
-	  ras->h );
-	SDL_UpdateTexture( ret, NULL, ras->data, ras->w * 4 );
+	  ras->l,
+	  ras->w );
+	SDL_UpdateTexture( ret, NULL, ras->data, ras->l * 4 );
 	SDL_SetTextureBlendMode( ret, SDL_BLENDMODE_BLEND );
 
 	*tex = ret;

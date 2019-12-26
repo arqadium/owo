@@ -10,9 +10,9 @@
 #include <assert.h>
 #include <stdio.h>
 
-#include <owo/err.h>
 #include <owo/media.h>
 #include <owo/tables.h>
+#include <unilib/err.h>
 
 static const char* tilogo_path = "res/gfx/test-gfx-big-16-9.png";
 static const char* system_font = "res/ttf/MPLUS1p-Regular.ttf";
@@ -31,7 +31,7 @@ void free_title( struct game_state* s )
 void init_title( struct game_state* s )
 {
 	struct raster big;
-	struct bound2 wh;
+	struct bound2 lw;
 	struct point2 xy;
 	int r;
 
@@ -44,12 +44,12 @@ void init_title( struct game_state* s )
 	ASSERT_RET( r == 0 );
 	tbl_add_rast( s, &big, tilogo_ntt );
 	upd8_texcache( s );
-	wh.w = big.w;
-	wh.h = big.h;
-	tbl_add_intwh( s, &wh, tilogo_ntt );
-	wh.w = NOM_RES_W;
-	wh.h = NOM_RES_H;
-	tbl_add_nomwh( s, &wh, tilogo_ntt );
+	lw.l = big.l;
+	lw.w = big.w;
+	tbl_add_intlw( s, &lw, tilogo_ntt );
+	lw.l = NOM_RES_L;
+	lw.w = NOM_RES_W;
+	tbl_add_nomlw( s, &lw, tilogo_ntt );
 	xy.x = xy.y = 0;
 	tbl_add_xypos( s, &xy, tilogo_ntt );
 }

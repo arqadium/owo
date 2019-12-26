@@ -8,7 +8,7 @@
 #ifndef INC__OWO_OPTIONS_H
 #define INC__OWO_OPTIONS_H
 
-#include <owo/geometry.h>
+#include <unilib/geometry.h>
 
 struct keycfg
 {

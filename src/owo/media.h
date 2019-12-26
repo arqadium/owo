@@ -11,13 +11,13 @@
 #include <stddef.h>
 
 #include <SDL2/SDL.h>
-#include <owo/geometry.h>
-#include <owo/helpers.h>
+#include <unilib/geometry.h>
+#include <unilib/shand.h>
 
 struct raster
 {
 	u8* data;
-	u32 w, h;
+	u32 l, w;
 };
 
 int create_rect( u32, struct bound2*, struct raster* );

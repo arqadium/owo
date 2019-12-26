@@ -8,8 +8,7 @@
 /.vscode
 vgcore*
 
-/btrigger_*
-/mkbmpx_*
+/btrigger*
 *.o
 *.obj
 *.a

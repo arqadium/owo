@@ -100,9 +100,11 @@ UNI_API UNI_OPTIONP(owo_state) owo_init( const struct owo_init_opts* opts )
 
 void owo_fini( struct owo_state* s )
 {
+	ASSERT_RET( s != NULL );
 	owo_del_tex_cache( s );
 	SDL_DestroyRenderer( s->ren );
 	SDL_DestroyWindow( s->win );
 	TTF_Quit( );
 	SDL_Quit( );
+	free( s );
 }

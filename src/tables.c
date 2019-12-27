@@ -42,8 +42,7 @@ UNI_API unsigned owo_new_nttid( struct owo_state* s )
 	}
 
 	/* no free space, so allocate space for the new ID */
-	ntt_ids =
-	  realloc( ntt_ids, sizeof( unsigned ) * ( s->ntt_ids_sz + 1 ) );
+	ntt_ids = realloc( ntt_ids, sizeof( unsigned ) * ( s->ntt_ids_sz + 1 ) );
 	ASSERT( ntt_ids != NULL );
 
 	ntt_ids[s->ntt_ids_sz] = ntt;
@@ -111,7 +110,8 @@ UNI_API void owo_free_nttid( struct owo_state* s, unsigned ntt )
 }
 
 #define IMPL_TBL_ADD( NAME, STRUCT ) \
-	UNI_API int owo_tbl_add_##NAME( struct owo_state* s, STRUCT* v, unsigned ntt ) \
+	UNI_API int owo_tbl_add_##NAME( \
+	   struct owo_state* s, STRUCT* v, unsigned ntt ) \
 	{ \
 		unsigned i; \
 		ASSERT( v != NULL ); \
@@ -131,7 +131,7 @@ UNI_API void owo_free_nttid( struct owo_state* s, unsigned ntt )
 			{ \
 				STRUCT* ptr; \
 				s->NAME##_ntt_id[i] = ntt; \
-				ptr = malloc( sizeof( STRUCT ) ); \
+				ptr                 = malloc( sizeof( STRUCT ) ); \
 				ASSERT( ptr != NULL ); \
 				memcpy( ptr, v, sizeof( STRUCT ) ); \
 				s->NAME[i] = ptr; \
@@ -141,15 +141,13 @@ UNI_API void owo_free_nttid( struct owo_state* s, unsigned ntt )
 		{ \
 			unsigned* ntt_ids; \
 			STRUCT** vals; \
-			ntt_ids = \
-			  s->NAME##_sz == 0 ? NULL : s->NAME##_ntt_id; \
-			vals = s->NAME##_sz == 0 ? NULL : s->NAME; \
+			ntt_ids = s->NAME##_sz == 0 ? NULL : s->NAME##_ntt_id; \
+			vals    = s->NAME##_sz == 0 ? NULL : s->NAME; \
 			/* no free space, so allocate space for the new ID */ \
-			ntt_ids = realloc( ntt_ids, \
-			  sizeof( unsigned ) * ( s->NAME##_sz + 1 ) ); \
+			ntt_ids = \
+			   realloc( ntt_ids, sizeof( unsigned ) * ( s->NAME##_sz + 1 ) ); \
 			ASSERT( ntt_ids != NULL ); \
-			vals = realloc( \
-			  vals, sizeof( STRUCT* ) * ( s->NAME##_sz + 1 ) ); \
+			vals = realloc( vals, sizeof( STRUCT* ) * ( s->NAME##_sz + 1 ) ); \
 			ASSERT( vals != NULL ); \
 			ntt_ids[s->NAME##_sz] = ntt; \
 			s->NAME##_ntt_id      = ntt_ids; \

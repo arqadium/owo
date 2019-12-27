@@ -9,9 +9,9 @@
 
 #include <SDL2/SDL.h>
 
+#include <unilib/decl.h>
 #include <unilib/err.h>
 #include <unilib/option.h>
-#include <unilib/decl.h>
 
 #include "media.h"
 
@@ -29,7 +29,7 @@ UNI_STATIC void user_event( SDL_Event* e )
 
 #define DECL_LOOKUP_FN( VAR ) \
 	UNI_STATIC UNI_OPTION( unsigned ) \
-	  lookup_##VAR( struct owo_state* s, unsigned ntt_id ) \
+	   lookup_##VAR( struct owo_state* s, unsigned ntt_id ) \
 	{ \
 		UNI_OPTION( unsigned ) ret; \
 		ret.is = 0; \
@@ -54,7 +54,7 @@ DECL_LOOKUP_FN( zindex );
 DECL_LOOKUP_FN( text );
 
 UNI_STATIC unsigned char load_intlw(
-  struct owo_state* s, unsigned ntt, SDL_Rect* rect )
+   struct owo_state* s, unsigned ntt, SDL_Rect* rect )
 {
 	UNI_OPTION( unsigned ) intlw;
 
@@ -72,7 +72,15 @@ UNI_STATIC unsigned char load_intlw(
 	return intlw.is == 0 ? 1 : 0;
 }
 
-#define MAINLOOP_QUIT do { fprintf(stdout,"\n");fprintf(stderr,"\n");fflush(stdout);fflush(stderr);return 1;}while(0)
+#define MAINLOOP_QUIT \
+	do \
+	{ \
+		fprintf( stdout, "\n" ); \
+		fprintf( stderr, "\n" ); \
+		fflush( stdout ); \
+		fflush( stderr ); \
+		return 1; \
+	} while( 0 )
 
 UNI_API int owo_mainloop( struct owo_state* s )
 {
@@ -109,8 +117,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		}
 
 		ntt   = s->tex_ntt_id[i];
-		src.x = src.y =
-		  0; /* nonzero for atlas textures, not implemented */
+		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
 
 		if( load_intlw( s, ntt, &src ) )
 		{
@@ -126,10 +133,8 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 			if( nomlw.is )
 			{
-				dst.w =
-				  s->nomlw[nomlw.val]->l * s->res_ratio_l;
-				dst.h =
-				  s->nomlw[nomlw.val]->w * s->res_ratio_w;
+				dst.w = s->nomlw[nomlw.val]->l * s->res_ratio_l;
+				dst.h = s->nomlw[nomlw.val]->w * s->res_ratio_w;
 			}
 			else
 			{
@@ -145,10 +150,8 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 			if( xypos.is )
 			{
-				dst.x =
-				  s->xypos[xypos.val]->x * s->res_ratio_l;
-				dst.y =
-				  s->xypos[xypos.val]->y * s->res_ratio_w;
+				dst.x = s->xypos[xypos.val]->x * s->res_ratio_l;
+				dst.y = s->xypos[xypos.val]->y * s->res_ratio_w;
 			}
 			else
 			{

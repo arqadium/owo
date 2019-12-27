@@ -12,8 +12,8 @@
 
 struct owo_keycfg
 {
-	short up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr,
-	  plus, minus;
+	short up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr, plus,
+	   minus;
 };
 
 extern const struct owo_keycfg owo_default_keys;

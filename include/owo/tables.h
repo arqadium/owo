@@ -17,7 +17,8 @@ UNI_API int owo_check_nttid( struct owo_state*, unsigned );
 UNI_API void owo_del_nttid( struct owo_state*, unsigned );
 UNI_API void owo_free_nttid( struct owo_state*, unsigned );
 
-UNI_API int owo_tbl_add_rast( struct owo_state*, struct owo_raster*, unsigned );
+UNI_API int owo_tbl_add_rast(
+   struct owo_state*, struct owo_raster*, unsigned );
 #if 0
 UNI_API int owo_tbl_add_vect( struct owo_state*, struct pvdata*, unsigned );
 #endif

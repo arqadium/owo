@@ -7,9 +7,9 @@
 
 #include "media.h"
 
-#include <lodepng/lodepng.h>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
+#include <lodepng/lodepng.h>
 #include <owo/options.h>
 #include <unilib/err.h>
 
@@ -74,18 +74,16 @@ UNI_API int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 	return 0;
 }
 
-UNI_API void owo_rast2tex( SDL_Renderer* ren, struct owo_raster* ras, SDL_Texture** tex )
+UNI_API void owo_rast2tex(
+   SDL_Renderer* ren, struct owo_raster* ras, SDL_Texture** tex )
 {
 	SDL_Texture* ret;
 
 	ASSERT( ras != NULL );
 	ASSERT( tex != NULL );
 
-	ret = SDL_CreateTexture( ren,
-	  SDL_PIXELFORMAT_RGBA32,
-	  SDL_TEXTUREACCESS_STATIC,
-	  ras->l,
-	  ras->w );
+	ret = SDL_CreateTexture(
+	   ren, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, ras->l, ras->w );
 	SDL_UpdateTexture( ret, NULL, ras->data, ras->l * 4 );
 	SDL_SetTextureBlendMode( ret, SDL_BLENDMODE_BLEND );
 

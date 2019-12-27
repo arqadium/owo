@@ -10,21 +10,21 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_ttf.h>
-#include <unilib/err.h>
-#include <unilib/decl.h>
-#include <unilib/option.h>
 #include <owo/options.h>
+#include <unilib/decl.h>
+#include <unilib/err.h>
+#include <unilib/option.h>
 
 #include "mainloop.h"
 
-UNI_API UNI_OPTIONP(owo_state) owo_init( const struct owo_init_opts* opts )
+UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 {
-	UNI_OPTIONP(owo_state) state;
+	UNI_OPTIONP( owo_state ) state;
 	int r;
 
 	state.is = 1;
 
-	state.val = malloc( sizeof(struct owo_state) );
+	state.val = malloc( sizeof( struct owo_state ) );
 	ASSERT_NOP( state.val != NULL, state );
 	state.val->win         = NULL;
 	state.val->ren         = NULL;
@@ -59,19 +59,21 @@ UNI_API UNI_OPTIONP(owo_state) owo_init( const struct owo_init_opts* opts )
 	ASSERT_NOP( TTF_Init( ) >= 0, state );
 
 	state.val->win = SDL_CreateWindow( state.val->game_name,
-	  0,
-	  0,
-	  state.val->real_res.l,
-	  state.val->real_res.w,
-	  SDL_WINDOW_ALLOW_HIGHDPI );
+	   0,
+	   0,
+	   state.val->real_res.l,
+	   state.val->real_res.w,
+	   SDL_WINDOW_ALLOW_HIGHDPI );
 
 	ASSERT_SDLNOP( state.val->win != NULL, state );
 
-	state.val->ren = SDL_CreateRenderer( state.val->win, -1, SDL_RENDERER_ACCELERATED );
+	state.val->ren =
+	   SDL_CreateRenderer( state.val->win, -1, SDL_RENDERER_ACCELERATED );
 
 	if( state.val->ren == NULL )
 	{
-		state.val->ren = SDL_CreateRenderer( state.val->win, -1, SDL_RENDERER_SOFTWARE );
+		state.val->ren =
+		   SDL_CreateRenderer( state.val->win, -1, SDL_RENDERER_SOFTWARE );
 
 		ASSERT_SDLNOP( state.val->ren != NULL, state );
 	}
@@ -84,7 +86,7 @@ UNI_API UNI_OPTIONP(owo_state) owo_init( const struct owo_init_opts* opts )
 
 	/* default setting, SDL housekeeping */
 	SDL_RenderSetLogicalSize(
-	  state.val->ren, state.val->real_res.l, state.val->real_res.w );
+	   state.val->ren, state.val->real_res.l, state.val->real_res.w );
 
 	SDL_SetRenderDrawColor( state.val->ren, 222, 222, 222, 255 );
 
@@ -94,7 +96,7 @@ UNI_API UNI_OPTIONP(owo_state) owo_init( const struct owo_init_opts* opts )
 	return state;
 
 #if 0
-	
+
 #endif
 }
 

@@ -16,8 +16,8 @@
 
 #include <owo/media.h>
 #include <owo/options.h>
-#include <unilib/geometry.h>
 #include <unilib/decl.h>
+#include <unilib/geometry.h>
 
 struct owo_state;
 

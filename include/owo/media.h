@@ -10,9 +10,9 @@
 
 #include <stddef.h>
 
+#include <unilib/decl.h>
 #include <unilib/geometry.h>
 #include <unilib/shand.h>
-#include <unilib/decl.h>
 
 struct owo_raster
 {

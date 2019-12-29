@@ -1,0 +1,18 @@
+MAINLOOP
+=========
+
+Module for managing the main loop of the game engine.
+
+§1. #OWO_NOM_RES_L
+-------------------
+
+Nominal screen resolution, length (from top to bottom). Use this for all
+graphics positioning calculations, as the engine will handle upscaling it to
+the real resolution being run.
+
+§2. #OWO_NOM_RES_W
+-------------------
+
+Nominal screen resolution, width (from left to right). Use this for all
+graphics positioning calculations, as the engine will handle upscaling it to
+the real resolution being run.

@@ -20,6 +20,6 @@ struct owo_init_opts
 	const char* win_title;
 };
 
-UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts );
+UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* );
 
 #endif /* INC_API__OWO_INIT_H */

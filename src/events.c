@@ -10,6 +10,32 @@
 #include <SDL2/SDL.h>
 #include <unilib/err.h>
 
+/* This events system is a clean build on top of the event queue built into
+ * SDL2.
+ * SDL’s event system presents a shortcoming: for a system that can queue
+ * SDL_Events and use SDL_AddTimer for timing them, the caller is limited to
+ * passing one pointer’s size of data as a single argument. This is a problem
+ * because our engine passes two pointers: one pointer to the function to
+ * call, and one pointer to the struct owo_state*. To resolve this delimma,
+ * we had to either (1) conjure a memory management system that would do
+ * thread-safe heap allocations for structs containing both of these pointers,
+ * or (2) pass the arguments through the call stack in some other way.
+ *
+ * Implementing such thread-safe heap management amounted to a complete rework
+ * of SDL’s event system, as did the messier alternative of tweaking function
+ * signatures to take more than one user argument. There was no way user state
+ * could be stored statically without keeping queues and stuff SDL already
+ * provided. We chose to do something a little more creative: use two timers
+ * in the body of our provided function, synchronise their execution with
+ * semaphores, and synchronise the data with a mutex.
+ *
+ * While this approach uses static variables, it should still perform well
+ * because of the coincidence of timing: both timers are added right after
+ * another, so the runtime will keep them in close temporal proximity. The
+ * functions they will fire and call synchronise no matter which one fires
+ * first.
+ */
+
 static SDL_sem* sem1  = NULL;
 static SDL_sem* sem2  = NULL;
 static SDL_mutex* mut = NULL;

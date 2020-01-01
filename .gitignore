@@ -7,6 +7,9 @@
 /notes.txt
 /.vscode
 vgcore*
+*_test
+*.gcno
+*.gcda
 
 /btrigger*
 *.o

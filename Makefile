@@ -70,7 +70,16 @@ OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
 GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
 GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 
-.PHONY: default clean distclean format
+TES_CFILES    := \
+	test/src/tes.c
+TES_HFILES    :=
+TES_CPPFILES  :=
+TES_HPPFILES  :=
+TES_OFILES    := $(TES_CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
+TES_GCNOFILES := $(TES_CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
+TES_GCDAFILES := $(TES_CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
+
+.PHONY: default
 
 default: debug
 
@@ -79,16 +88,3 @@ CCLD := $(CXX)
 
 # this defines all our usual targets
 include targets.mk
-
-clean:
-	$(RM) $(OFILES)
-	$(RM) $(GCNOFILES)
-	$(RM) $(GCDAFILES)
-
-distclean: clean
-	$(RM) $(TARGETS)
-
-format:
-	for _file in $(CFILES) $(HFILES) $(CPPFILES) $(HPPFILES); do \
-		$(FMT) -i -style=file $$_file ; \
-	done

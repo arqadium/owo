@@ -132,6 +132,9 @@ clean:
 	$(RM) $(OFILES)
 	$(RM) $(GCNOFILES)
 	$(RM) $(GCDAFILES)
+	$(RM) $(TES_OFILES)
+	$(RM) $(TES_GCNOFILES)
+	$(RM) $(TES_GCDAFILES)
 
 format:
 	for _file in $(CFILES) $(HFILES) $(CPPFILES) $(HPPFILES); do \

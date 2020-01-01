@@ -19,7 +19,7 @@ AFILE   := 1
 # <system> includes
 INCLUDES := include
 # "local" includes
-INCLUDEL :=
+INCLUDEL := src
 
 # space-separated library name list for linking
 # libraries

@@ -75,11 +75,13 @@ struct owo_state
 	unsigned* zindex_ntt_id;
 	int** zindex;
 	size_t zindex_sz;
-	/* [cache] Z index ordering */
-	unsigned* zindex_ord;
+	/* [cache] Z index ordering
+	 * this keys the zindex[] array above as an index */
+	size_t* zindex_ord;
+	size_t zindex_ord_sz;
 	/* TODO: Implement a table for graphics entity grouping */
-	struct owo_ntt_group* gnttgrp;
-	size_t gnttgrp_sz;
+	struct owo_ntt_group* nttgrp;
+	size_t nttgrp_sz;
 	/* text */
 	unsigned* text_ntt_id;
 	const char*** text;

@@ -9,8 +9,8 @@
 #define INC_API__OWO_MAINLOOP_H
 
 /* Nominal screen resolution */
-#define OWO_NOM_RES_L 640
-#define OWO_NOM_RES_W 360
+#define OWO_NOM_RES_L 360
+#define OWO_NOM_RES_W 640
 
 #include <stddef.h>
 
@@ -23,8 +23,10 @@ struct owo_state;
 
 typedef void ( *PFN_event_cb )( struct owo_state* );
 
+UNI_API void owo_get_rast( struct owo_state*, unsigned, struct owo_raster** );
 UNI_API void owo_del_tex_cache( struct owo_state* );
 UNI_API void owo_upd8_tex_cache( struct owo_state* );
+UNI_API void owo_upd8_zorder_cache( struct owo_state* );
 UNI_API int owo_mainloop( struct owo_state* );
 
 #endif /* INC_API__OWO_MAINLOOP_H */

@@ -20,9 +20,7 @@ struct owo_raster
 	u32 l, w;
 };
 
-#if 0
-UNI_API int owo_create_rect( u32, struct bound2*, struct owo_raster* );
-#endif
+UNI_API void owo_create_rect( u32, struct bound2*, struct owo_raster* );
 UNI_API int owo_read_img( u8*, size_t, struct owo_raster* );
 UNI_API int owo_read_imgf( const char*, struct owo_raster* );
 

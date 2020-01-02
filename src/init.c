@@ -22,7 +22,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	UNI_OPTIONP( owo_state ) state;
 	int r;
 
-	state.is = 1;
+	state.is = 0;
 
 	state.val = malloc( sizeof( struct owo_state ) );
 	ASSERT_NOP( state.val != NULL, state );
@@ -35,7 +35,11 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.val->res_ratio_w = 0.0f;
 	state.val->ntt_ids     = NULL;
 	state.val->ntt_ids_sz  = 0;
+	state.val->nttgrp     = NULL;
+	state.val->nttgrp_sz  = 0;
 	state.val->game_name   = opts->win_title == NULL ? "OwO" : opts->win_title;
+	state.val->zindex_ord  = NULL;
+	state.val->zindex_ord_sz = 0;
 #define INIT_TABLE( VAR ) \
 	do \
 	{ \
@@ -81,8 +85,8 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	/* this is to give game programmers nominal units to work with,
 	 * separating conceptually real asset sizes and screen resolutions, for
 	 * lowest common denominator */
-	state.val->res_ratio_l = (float)( state.val->real_res.l ) / OWO_NOM_RES_L;
-	state.val->res_ratio_w = (float)( state.val->real_res.w ) / OWO_NOM_RES_W;
+	state.val->res_ratio_l = (float)( state.val->real_res.l ) / OWO_NOM_RES_W;
+	state.val->res_ratio_w = (float)( state.val->real_res.w ) / OWO_NOM_RES_L;
 
 	/* default setting, SDL housekeeping */
 	SDL_RenderSetLogicalSize(
@@ -100,7 +104,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 #endif
 }
 
-void owo_fini( struct owo_state* s )
+UNI_API void owo_fini( struct owo_state* s )
 {
 	ASSERT_RET( s != NULL );
 	owo_del_tex_cache( s );

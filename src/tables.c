@@ -20,7 +20,10 @@ UNI_API unsigned owo_new_nttid( struct owo_state* s )
 	unsigned* ntt_ids;
 	struct mt_prng* rng;
 
-	ASSERT( s != NULL );
+	if( s == NULL )
+	{
+		return 0;
+	}
 
 	rng     = mt_prng_init( );
 	ntt_ids = s->ntt_ids_sz == 0 ? NULL : s->ntt_ids;
@@ -171,6 +174,7 @@ IMPL_TBL_ADD( xypos, struct point2 );
 IMPL_TBL_ADD( zindex, int );
 IMPL_TBL_ADD( text, const char* );
 
+/* XXX: This culprit! */
 #define IMPL_TBL_DEL( NAME ) \
 	UNI_API void owo_tbl_del_##NAME( struct owo_state* s, unsigned ntt ) \
 	{ \
@@ -194,6 +198,7 @@ IMPL_TBL_ADD( text, const char* );
 			/* No entity with this ID was found, we’re done */ \
 			return; \
 		} \
+		ASSERT_RET( s->NAME != NULL ); \
 		if( s->NAME[index] != NULL ) \
 		{ \
 			free( s->NAME[index] ); \

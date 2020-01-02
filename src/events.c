@@ -9,6 +9,7 @@
 
 #include <SDL2/SDL.h>
 #include <unilib/err.h>
+#include <tes/program.h>
 
 /* This events system is a clean build on top of the event queue built into
  * SDL2.
@@ -36,13 +37,13 @@
  * first.
  */
 
-static SDL_sem* sem1  = NULL;
-static SDL_sem* sem2  = NULL;
-static SDL_mutex* mut = NULL;
+TES_STATIC SDL_sem* sem1  = NULL;
+TES_STATIC SDL_sem* sem2  = NULL;
+TES_STATIC SDL_mutex* mut = NULL;
 
-static SDL_Event e;
+TES_STATIC SDL_Event e;
 
-static unsigned push_event2( unsigned iv, void* s )
+TES_STATIC unsigned push_event2( unsigned iv, void* s )
 {
 	SDL_SemWait( sem1 );
 
@@ -58,7 +59,7 @@ static unsigned push_event2( unsigned iv, void* s )
 	return 0;
 }
 
-static unsigned push_event1( unsigned iv, void* cb )
+TES_STATIC unsigned push_event1( unsigned iv, void* cb )
 {
 	if( SDL_LockMutex( mut ) == 0 )
 	{

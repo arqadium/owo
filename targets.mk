@@ -16,7 +16,8 @@
 ## TES_CPPFILES, TES_HFILES, TES_HPPFILES, TES_GCNOFILES, TES_GCDAFILES
 
 # Add 3rd-party includes
-INCLUDES += $(patsubst %,$(3PLIBDIR)/%lib/include,$(3PLIBS))
+INCLUDES += $(patsubst %,$(3PLIBDIR)/%lib/include,$(3PLIBS)) \
+	$(3PLIBDIR)/teslib/include
 
 # Add 3rd-party library directories
 LIBDIRS += $(patsubst %,$(3PLIBDIR)/%lib,$(3PLIBS))
@@ -74,7 +75,7 @@ cov: CFLAGS += -O0 -g3 -UNDEBUG -fprofile-arcs -ftest-coverage
 cov: LDFLAGS += -fprofile-arcs
 cov: REALSTRIP := ':' ; # : is a no-op
 ifeq ($(strip $(NO_TES)),)
-cov: CFLAGS += -DTES_BUILD=1 -isystem $(3PLIBDIR)/teslib/include
+cov: CFLAGS += -DTES_BUILD=1
 cov: LDFLAGS += -L$(3PLIBDIR)/teslib
 cov: LIB += -ltes
 cov: $(TESTARGET)
@@ -94,7 +95,7 @@ endif
 asan: LDFLAGS += -fsanitize=address
 asan: REALSTRIP := ':' ; # : is a no-op
 ifeq ($(strip $(NO_TES)),)
-asan: CFLAGS += -DTES_BUILD=1 -isystem $(3PLIBDIR)/teslib/include
+asan: CFLAGS += -DTES_BUILD=1
 asan: LDFLAGS += -L$(3PLIBDIR)/teslib
 asan: LIB += -ltes
 asan: $(TESTARGET)

@@ -12,23 +12,38 @@
 #include <lodepng/lodepng.h>
 #include <owo/options.h>
 #include <unilib/err.h>
+#include <unilib/shand.h>
+#include <unilib/log.h>
 
 #include "mainloop.h"
 
-#if 0
 /*
  * create rectangle with colour
  */
-int owo_create_rect( u32 col, struct bound2* wh, struct raster* ret )
+UNI_API void owo_create_rect(
+   u32 col, struct bound2* lw, struct owo_raster* ret )
 {
-	unsigned i;
-
-	ASSERT( wh != NULL );
+	ASSERT( lw != NULL );
 	ASSERT( ret != NULL );
 
-	/* ... */
+	ret->data = malloc( sizeof( u32 ) * lw->l * lw->w );
+	ASSERT( ret->data != NULL );
+
+	ret->l = lw->l;
+	ret->w = lw->w;
+
+	{
+		unsigned i;
+		unsigned* d;
+		const u32 sz = lw->l * lw->w;
+
+		d = (u32*)( ret->data );
+
+		for( i = 0; i < sz; d[i++] = col )
+			;
+	}
 }
-#endif
+
 /*
  * decode image data from memory
  */

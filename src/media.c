@@ -78,7 +78,7 @@ UNI_API int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 	u32 e, l, w;
 	u8* data = NULL;
 
-	e = lodepng_decode32_file( &data, &l, &w, fpath );
+	e = lodepng_decode32_file( &data, &w, &l, fpath );
 
 	ASSERT_LODEPNGRET( !e );
 
@@ -98,8 +98,8 @@ UNI_API void owo_rast2tex(
 	ASSERT( tex != NULL );
 
 	ret = SDL_CreateTexture(
-	   ren, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, ras->l, ras->w );
-	SDL_UpdateTexture( ret, NULL, ras->data, ras->l * 4 );
+	   ren, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, ras->w, ras->l );
+	SDL_UpdateTexture( ret, NULL, ras->data, ras->w * 4 );
 	SDL_SetTextureBlendMode( ret, SDL_BLENDMODE_BLEND );
 
 	*tex = ret;

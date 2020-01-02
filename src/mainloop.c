@@ -35,6 +35,10 @@ TES_STATIC void user_event( SDL_Event* e )
 	{ \
 		UNI_OPTION( unsigned ) ret; \
 		ret.is = 0; \
+		if( ntt_id == 0 ) \
+		{ \
+			return ret; \
+		} \
 		for( ret.val = 0; ret.val < s->VAR##_sz; ++ret.val ) \
 		{ \
 			if( s->VAR##_ntt_id[ret.val] == ntt_id ) \
@@ -67,8 +71,8 @@ TES_STATIC unsigned char load_intlw(
 
 	if( intlw.is )
 	{
-		rect->w = s->intlw[intlw.val]->l * s->res_ratio_l;
-		rect->h = s->intlw[intlw.val]->w * s->res_ratio_w;
+		rect->w = s->intlw[intlw.val]->w * s->res_ratio_w;
+		rect->h = s->intlw[intlw.val]->l * s->res_ratio_l;
 	}
 
 	return intlw.is == 0 ? 1 : 0;
@@ -202,8 +206,8 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 			if( nomlw.is )
 			{
-				dst.w = s->nomlw[nomlw.val]->l * s->res_ratio_l;
-				dst.h = s->nomlw[nomlw.val]->w * s->res_ratio_w;
+				dst.w = s->nomlw[nomlw.val]->w * s->res_ratio_w;
+				dst.h = s->nomlw[nomlw.val]->l * s->res_ratio_l;
 			}
 			else
 			{
@@ -219,8 +223,8 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 			if( xypos.is )
 			{
-				dst.x = s->xypos[xypos.val]->x * s->res_ratio_l;
-				dst.y = s->xypos[xypos.val]->y * s->res_ratio_w;
+				dst.x = s->xypos[xypos.val]->x * s->res_ratio_w;
+				dst.y = s->xypos[xypos.val]->y * s->res_ratio_l;
 			}
 			else
 			{
@@ -287,6 +291,13 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 
 		s->tex_ntt_id[i] = s->rast_ntt_id[i];
 
+		if(s->tex_ntt_id[i] == 0)
+		{
+			s->tex[i] = NULL;
+
+			continue;
+		}
+
 		owo_rast2tex( s->ren, s->rast[i], &tex );
 
 		s->tex[i] = tex;
@@ -344,7 +355,7 @@ UNI_API void owo_upd8_zorder_cache( struct owo_state* s )
 				}
 			}
 
-			if(gonext)
+			if(gonext || s->zindex[i] == NULL)
 			{
 				continue;
 			}

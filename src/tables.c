@@ -178,22 +178,21 @@ IMPL_TBL_ADD( text, const char* );
 #define IMPL_TBL_DEL( NAME ) \
 	UNI_API void owo_tbl_del_##NAME( struct owo_state* s, unsigned ntt ) \
 	{ \
-		unsigned i, index; \
-		size_t item_sz, firs_sz; \
+		unsigned i, index, found; \
 		void* new_items; \
-		ptri firs_src, firs_dst; \
 		ASSERT( s != NULL ); \
 		ASSERT_RET( ntt != 0 ); \
-		index = 0; \
+		index = found = 0; \
 		for( i = 0; i < s->NAME##_sz; ++i ) \
 		{ \
 			if( s->NAME##_ntt_id[i] == ntt ) \
 			{ \
 				index = i; \
+				found = 1; \
 				break; \
 			} \
 		} \
-		if( index == 0 ) \
+		if( !found ) \
 		{ \
 			/* No entity with this ID was found, we’re done */ \
 			return; \
@@ -203,7 +202,7 @@ IMPL_TBL_ADD( text, const char* );
 		{ \
 			free( s->NAME[index] ); \
 			s->NAME[index]   = NULL; \
-			s->NAME##_ntt_id = 0; \
+			s->NAME##_ntt_id[index] = 0; \
 		} \
 	}
 

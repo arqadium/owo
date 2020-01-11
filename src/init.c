@@ -38,8 +38,6 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.val->nttgrp     = NULL;
 	state.val->nttgrp_sz  = 0;
 	state.val->game_name   = opts->win_title == NULL ? "OwO" : opts->win_title;
-	state.val->zindex_ord  = NULL;
-	state.val->zindex_ord_sz = 0;
 #define INIT_TABLE( VAR ) \
 	do \
 	{ \

@@ -31,7 +31,7 @@ TES_STATIC void user_event( SDL_Event* e )
 
 #define DECL_LOOKUP_FN( VAR ) \
 	TES_STATIC UNI_OPTION( unsigned ) \
-	   lookup_##VAR( struct owo_state* s, unsigned ntt_id ) \
+	   lookup_##VAR( struct owo_state* s, owo_ntt_t ntt_id ) \
 	{ \
 		UNI_OPTION( unsigned ) ret; \
 		ret.is = 0; \
@@ -60,7 +60,7 @@ DECL_LOOKUP_FN( zindex );
 DECL_LOOKUP_FN( text );
 
 TES_STATIC unsigned char load_intlw(
-   struct owo_state* s, unsigned ntt, SDL_Rect* rect )
+   struct owo_state* s, owo_ntt_t ntt, SDL_Rect* rect )
 {
 	UNI_OPTION( unsigned ) intlw;
 
@@ -109,7 +109,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 	}
 
 	SDL_RenderClear( s->ren );
-
+#if 0
 	/* render the unordered textures  */
 	for( i = 0; i < s->tex_sz; ++i )
 	{
@@ -176,9 +176,9 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 		SDL_RenderCopy( s->ren, s->tex[i], &src, &dst );
 	}
-
+#endif
 	/* render ordered textures */
-	for( i = 0; i < s->zindex_ord_sz; ++i )
+	for( i = 0; i < s->zindex_sz; ++i )
 	{
 		SDL_Rect src, dst;
 		int e;
@@ -189,7 +189,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 			continue;
 		}
 
-		ntt   = s->zindex_ntt_id[s->zindex_ord[i]];
+		ntt   = s->zindex_ntt_id[i];
 		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
 
 		if( load_intlw( s, ntt, &src ) )
@@ -280,10 +280,8 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 
 	owo_del_tex_cache( s );
 
-	s->tex_sz = s->rast_sz;
-
-	s->tex_ntt_id = malloc( s->tex_sz * sizeof( unsigned ) );
-	s->tex        = malloc( s->tex_sz * sizeof( SDL_Texture* ) );
+	s->tex_ntt_id = malloc( s->rast_sz * sizeof( unsigned ) );
+	s->tex        = malloc( s->rast_sz * sizeof( SDL_Texture* ) );
 
 	for( i = 0; i < s->rast_sz; ++i )
 	{
@@ -302,81 +300,93 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 
 		s->tex[i] = tex;
 	}
+
+	s->tex_sz = i;
 }
 
-UNI_API void owo_upd8_zorder_cache( struct owo_state* s )
+UNI_API void owo_upd8_zindex_order( struct owo_state* s )
 {
-	unsigned i0, indices_i;
-	unsigned* indices_done;
+	owo_ntt_t* new_zindex_ntt_id;
+	int** new_zindex;
+	ptri i, new_i, sz, done_i;
+	ptri* indices_done;
+	int low;
 
 	ASSERT( s != NULL );
 
-	ASSERT_RET( s->zindex_sz > 0 );
-
-	if(s->zindex_ord != NULL && s->zindex_ord_sz < s->zindex_sz)
+	if(s->zindex_sz <= 0)
 	{
-		free( s->zindex_ord );
-		s->zindex_ord = NULL;
+		return;
 	}
 
-	if(s->zindex_ord == NULL)
+	sz = s->zindex_sz;
+	low = INT_MAX;
+	done_i = 0;
+
+	new_zindex_ntt_id = malloc( sizeof(owo_ntt_t) * sz );
+	ASSERT_RET( s != NULL );
+	new_zindex = malloc( sizeof(int*) * sz );
+	ASSERT_RET( s != NULL );
+	indices_done = malloc( sizeof(ptri) * sz );
+	ASSERT_RET( s != NULL );
+
+	/* loop through the new array-to-be */
+	for(new_i = 0; new_i < sz; ++new_i)
 	{
-		s->zindex_ord = malloc( sizeof(size_t) * s->zindex_sz );
-		ASSERT( s->zindex_ord != NULL );
-		s->zindex_ord_sz = s->zindex_sz;
-	}
+		ptri cur_i;
+		int already;
 
-	indices_done = malloc( sizeof(unsigned) * s->zindex_sz );
-	ASSERT( indices_done != NULL );
-	indices_i = 0;
-
-	for(i0 = 0; i0 < s->zindex_ord_sz; ++i0)
-	{
-		unsigned i, cur_i;
-		int cur_val;
-
-		cur_val = INT_MAX;
-		cur_i = 0;
-
-		for(i = 0; i < s->zindex_sz; ++i)
+		/* search through the old array for the next lowest zindex */
+		for(i = 0; i < sz; ++i)
 		{
-			unsigned j;
-			int gonext;
-
-			gonext = 0;
-
-			for(j = 0; j < indices_i; ++j)
+			/* if it’s a dud, go ahead and get it out of the way */
+			if(s->zindex[i] == NULL)
 			{
-				if(indices_done[j] == i)
-				{
-					gonext = 1;
+				cur_i = i;
 
-					break;
-				}
+				break;
 			}
 
-			if(gonext || s->zindex[i] == NULL)
+			/* if it’s a new champ, record it and continue */
+			if(*(s->zindex[i]) < low)
 			{
-				continue;
-			}
-
-			if(*(s->zindex[i]) < cur_val)
-			{
-				cur_val = *(s->zindex[i]);
-				indices_done[indices_i++] = i;
+				low = *(s->zindex[i]);
 				cur_i = i;
 			}
 		}
 
-		s->zindex_ord[i0] = cur_i;
+		/* we must check to make sure we haven’t seen this priority before */
+		already = 0;
+
+		for(i = 0; i < done_i; ++i)
+		{
+			if(indices_done[i] == cur_i)
+			{
+				already = 1;
+
+				break;
+			}
+		}
+
+		/* it has not been moved already, so record it and note it as done */
+		if(!already)
+		{
+			indices_done[done_i++] = cur_i;
+
+			new_zindex[new_i] = s->zindex[cur_i];
+			new_zindex_ntt_id[new_i] = s->zindex_ntt_id[cur_i];
+		}
 	}
 
-	free(indices_done);
+	free( s->zindex );
+	free( s->zindex_ntt_id );
+	free( indices_done );
 
-	uni_print( "#0 := %i; #1 := %i\n", s->zindex_ord[0], s->zindex_ord[1] );
+	s->zindex = new_zindex;
+	s->zindex_ntt_id = new_zindex_ntt_id;
 }
 
-UNI_API void owo_get_rast( struct owo_state* s, unsigned ntt,
+UNI_API void owo_get_rast( struct owo_state* s, owo_ntt_t ntt,
 struct owo_raster** ret )
 {
 	unsigned i;

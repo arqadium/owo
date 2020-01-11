@@ -14,10 +14,11 @@
 
 #include "mainloop.h"
 
-UNI_API unsigned owo_new_nttid( struct owo_state* s )
+UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 {
-	unsigned ntt, i;
-	unsigned* ntt_ids;
+	owo_ntt_t ntt;
+	ptri i;
+	owo_ntt_t* ntt_ids;
 	struct mt_prng* rng;
 
 	if( s == NULL )
@@ -45,7 +46,7 @@ UNI_API unsigned owo_new_nttid( struct owo_state* s )
 	}
 
 	/* no free space, so allocate space for the new ID */
-	ntt_ids = realloc( ntt_ids, sizeof( unsigned ) * ( s->ntt_ids_sz + 1 ) );
+	ntt_ids = realloc( ntt_ids, sizeof( owo_ntt_t ) * ( s->ntt_ids_sz + 1 ) );
 	ASSERT( ntt_ids != NULL );
 
 	ntt_ids[s->ntt_ids_sz] = ntt;
@@ -55,9 +56,9 @@ UNI_API unsigned owo_new_nttid( struct owo_state* s )
 	return ntt;
 }
 
-UNI_API int owo_check_nttid( struct owo_state* s, unsigned ntt )
+UNI_API int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 {
-	unsigned i;
+	ptri i;
 
 	ASSERT( s != NULL );
 
@@ -77,9 +78,9 @@ UNI_API int owo_check_nttid( struct owo_state* s, unsigned ntt )
 	return 0;
 }
 
-UNI_API void owo_del_nttid( struct owo_state* s, unsigned ntt )
+UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 {
-	unsigned i;
+	ptri i;
 
 	ASSERT( s != NULL );
 
@@ -99,7 +100,7 @@ UNI_API void owo_del_nttid( struct owo_state* s, unsigned ntt )
 	}
 }
 
-UNI_API void owo_free_nttid( struct owo_state* s, unsigned ntt )
+UNI_API void owo_free_nttid( struct owo_state* s, owo_ntt_t ntt )
 {
 	owo_tbl_del_rast( s, ntt );
 #if 0
@@ -114,9 +115,9 @@ UNI_API void owo_free_nttid( struct owo_state* s, unsigned ntt )
 
 #define IMPL_TBL_ADD( NAME, STRUCT ) \
 	UNI_API int owo_tbl_add_##NAME( \
-	   struct owo_state* s, STRUCT* v, unsigned ntt ) \
+	   struct owo_state* s, STRUCT* v, owo_ntt_t ntt ) \
 	{ \
-		unsigned i; \
+		ptri i; \
 		ASSERT( v != NULL ); \
 		ASSERT( s != NULL ); \
 		/* make sure the ntt ID isn’t already used */ \
@@ -142,13 +143,13 @@ UNI_API void owo_free_nttid( struct owo_state* s, unsigned ntt )
 			} \
 		} \
 		{ \
-			unsigned* ntt_ids; \
+			owo_ntt_t* ntt_ids; \
 			STRUCT** vals; \
 			ntt_ids = s->NAME##_sz == 0 ? NULL : s->NAME##_ntt_id; \
 			vals    = s->NAME##_sz == 0 ? NULL : s->NAME; \
 			/* no free space, so allocate space for the new ID */ \
 			ntt_ids = \
-			   realloc( ntt_ids, sizeof( unsigned ) * ( s->NAME##_sz + 1 ) ); \
+			   realloc( ntt_ids, sizeof( owo_ntt_t ) * ( s->NAME##_sz + 1 ) ); \
 			ASSERT( ntt_ids != NULL ); \
 			vals = realloc( vals, sizeof( STRUCT* ) * ( s->NAME##_sz + 1 ) ); \
 			ASSERT( vals != NULL ); \
@@ -174,11 +175,10 @@ IMPL_TBL_ADD( xypos, struct point2 );
 IMPL_TBL_ADD( zindex, int );
 IMPL_TBL_ADD( text, const char* );
 
-/* XXX: This culprit! */
 #define IMPL_TBL_DEL( NAME ) \
-	UNI_API void owo_tbl_del_##NAME( struct owo_state* s, unsigned ntt ) \
+	UNI_API void owo_tbl_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
 	{ \
-		unsigned i, index, found; \
+		owo_ntt_t i, index, found; \
 		void* new_items; \
 		ASSERT( s != NULL ); \
 		ASSERT_RET( ntt != 0 ); \

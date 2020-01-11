@@ -11,11 +11,12 @@
 #include <owo/mainloop.h>
 
 #include <SDL2/SDL.h>
+#include <unilib/shand.h>
 
 struct owo_ntt_group
 {
 	unsigned* ntt;
-	size_t ntt_sz;
+	ptri ntt_sz;
 };
 
 struct owo_state
@@ -44,48 +45,44 @@ struct owo_state
 	 */
 
 	/* used ntt IDs */
-	unsigned* ntt_ids;
-	size_t ntt_ids_sz;
+	owo_ntt_t* ntt_ids;
+	ptri ntt_ids_sz;
 
 	/* raster graphics */
-	unsigned* rast_ntt_id;
+	owo_ntt_t* rast_ntt_id;
 	struct owo_raster** rast;
-	size_t rast_sz;
+	ptri rast_sz;
 	/* vector graphics */
-	unsigned* vect_ntt_id;
+	owo_ntt_t* vect_ntt_id;
 	struct pvdata** vect;
-	size_t vect_sz;
+	ptri vect_sz;
 	/* [cache] texture data */
-	unsigned* tex_ntt_id;
+	owo_ntt_t* tex_ntt_id;
 	SDL_Texture** tex;
-	size_t tex_sz;
+	ptri tex_sz;
 	/* nominal width/height */
-	unsigned* nomlw_ntt_id;
+	owo_ntt_t* nomlw_ntt_id;
 	struct bound2** nomlw;
-	size_t nomlw_sz;
+	ptri nomlw_sz;
 	/* internal width/height */
-	unsigned* intlw_ntt_id;
+	owo_ntt_t* intlw_ntt_id;
 	struct bound2** intlw;
-	size_t intlw_sz;
+	ptri intlw_sz;
 	/* X/Y position */
-	unsigned* xypos_ntt_id;
+	owo_ntt_t* xypos_ntt_id;
 	struct point2** xypos;
-	size_t xypos_sz;
+	ptri xypos_sz;
 	/* Z index */
-	unsigned* zindex_ntt_id;
+	owo_ntt_t* zindex_ntt_id;
 	int** zindex;
-	size_t zindex_sz;
-	/* [cache] Z index ordering
-	 * this keys the zindex[] array above as an index */
-	size_t* zindex_ord;
-	size_t zindex_ord_sz;
+	ptri zindex_sz;
 	/* TODO: Implement a table for graphics entity grouping */
 	struct owo_ntt_group* nttgrp;
-	size_t nttgrp_sz;
+	ptri nttgrp_sz;
 	/* text */
-	unsigned* text_ntt_id;
+	owo_ntt_t* text_ntt_id;
 	const char*** text;
-	size_t text_sz;
+	ptri text_sz;
 };
 
 #endif /* INC__OWO_MAINLOOP_H */

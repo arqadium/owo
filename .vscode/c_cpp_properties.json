@@ -1,0 +1,37 @@
+{
+	"configurations": [ {
+			"name": "Mac",
+			"includePath": [
+				"${workspaceFolder}/include",
+				"${workspaceFolder}/3rdparty/lodepnglib/include",
+				"${workspaceFolder}/3rdparty/mt19937lib/include",
+				"${workspaceFolder}/3rdparty/teslib/include",
+				"${workspaceFolder}/3rdparty/unilib/include"
+			],
+			"cStandard": "c89",
+			"cppStandard": "c++11"
+		}, {
+			"name": "Linux",
+			"includePath": [
+				"${workspaceFolder}/include",
+				"${workspaceFolder}/3rdparty/lodepnglib/include",
+				"${workspaceFolder}/3rdparty/mt19937lib/include",
+				"${workspaceFolder}/3rdparty/teslib/include",
+				"${workspaceFolder}/3rdparty/unilib/include"
+			],
+			"cStandard": "c89",
+			"cppStandard": "c++11"
+		}, {
+			"name": "Win32",
+			"includePath": [
+				"${workspaceFolder}/include",
+				"${workspaceFolder}/3rdparty/lodepnglib/include",
+				"${workspaceFolder}/3rdparty/mt19937lib/include",
+				"${workspaceFolder}/3rdparty/teslib/include",
+				"${workspaceFolder}/3rdparty/unilib/include"
+			],
+			"cStandard": "c89",
+			"cppStandard": "c++11"
+		}
+	]
+}

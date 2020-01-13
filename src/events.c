@@ -6,7 +6,7 @@
 \****************************************************************************/
 
 #include <owo/events.h>
-
+#include <owo/mainloop.h>
 #include <SDL2/SDL.h>
 #include <unilib/err.h>
 #include <tes/program.h>

@@ -7,7 +7,7 @@
 #include <owo/tables.h>
 #include <unilib/err.h>
 
-unsigned bg_ntt;
+owo_ntt_t bg_ntt;
 
 void tes_pre( int ac, char* av[] )
 {}
@@ -22,8 +22,8 @@ void init_basic( struct owo_state* s )
 	int r, z;
 
 	/* load black bg */
-	lw.l = 3840;
-	lw.w = 2160;
+	lw.l = 8;
+	lw.w = 8;
 
 	bg_ntt = owo_new_nttid( s );
 	TES_ASSERT_NE( bg_ntt, 0 );

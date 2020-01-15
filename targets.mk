@@ -116,16 +116,16 @@ $(ATARGET): $(OFILES)
 
 # Shared library builds
 $(SOTARGET): $(OFILES)
-	$(CCLD) $(LDFLAGS) -shared -o $@ $(LIB) $^
+	$(CCLD) $(LDFLAGS) -shared -o $@ $^ $(LIB)
 	$(REALSTRIP) -s $^
 
 # Executable builds
 $(EXETARGET): $(OFILES)
-	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
+	$(CCLD) $(LDFLAGS) -o $@ $^ $(LIB)
 	$(REALSTRIP) -s $^
 
 $(TESTARGET): $(OFILES) $(TES_OFILES)
-	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
+	$(CCLD) $(LDFLAGS) -o $@ $^ $(LIB)
 
 DSYMS := $(patsubst %,%.dSYM,$(TARGETS)) $(patsubst %,%.dSYM,$(TESTARGET))
 

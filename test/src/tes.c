@@ -40,7 +40,7 @@ void init_basic( struct owo_state* s )
 	r = owo_tbl_add_zindex( s, &z, bg_ntt );
 	TES_ASSERT_EQ( r, 0 );
 
-	owo_upd8_zorder_cache( s );
+	owo_upd8_zindex_order( s );
 	owo_upd8_tex_cache( s );
 }
 

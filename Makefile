@@ -88,3 +88,13 @@ CCLD := $(CXX)
 
 # this defines all our usual targets
 include targets.mk
+
+.PHONY: m-redeps-asan m-redeps
+
+m-redeps:
+	$(patsubst %,$(MAKE) -C $(3PLIBDIR)/%lib clean;,$(3PLIBS))
+	$(patsubst %,$(MAKE) -C $(3PLIBDIR)/%lib -j`nproc`;,$(3PLIBS))
+
+m-redeps-asan:
+	$(patsubst %,$(MAKE) -C $(3PLIBDIR)/%lib clean;,$(3PLIBS))
+	$(patsubst %,NO_TES=1 $(MAKE) -C $(3PLIBDIR)/%lib -j`nproc` asan;,$(3PLIBS))

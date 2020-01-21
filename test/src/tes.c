@@ -60,5 +60,8 @@ int tes_tests( void )
 	while( !owo_mainloop( s.val ) )
 		;
 
+	owo_del_nttid( s.val, bg_ntt );
+	owo_free_nttid( s.val, bg_ntt );
+
 	return 0;
 }

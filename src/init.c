@@ -74,6 +74,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 	if( state.val->ren == NULL )
 	{
+		/* Fall back to a software renderer */
 		state.val->ren =
 		   SDL_CreateRenderer( state.val->win, -1, SDL_RENDERER_SOFTWARE );
 
@@ -96,10 +97,6 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 	state.is = 1;
 	return state;
-
-#if 0
-
-#endif
 }
 
 UNI_API void owo_fini( struct owo_state* s )

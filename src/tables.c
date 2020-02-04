@@ -14,6 +14,15 @@
 
 #include "mainloop.h"
 
+TES_STATIC owo_ntt_t gen_nttid( struct mt_prng* rng )
+{
+	owo_ntt_t ret;
+
+	ret = mt_range_u32( rng, 1, UINT_MAX - 1 );
+
+	return ret;
+}
+
 UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 {
 	owo_ntt_t ntt;
@@ -26,13 +35,15 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 		return 0;
 	}
 
-	rng     = mt_prng_init( );
-	ntt_ids = s->ntt_ids_sz == 0 ? NULL : s->ntt_ids;
+	rng = mt_prng_init( );
 
-	/* get a random entity ID that’s not in use */
-	for( ntt = mt_range_u32( rng, 1, UINT_MAX - 1 ); owo_check_nttid( s, ntt );
-	     ntt = mt_range_u32( rng, 1, UINT_MAX - 1 ) )
-		;
+	do
+	{
+		ntt = gen_nttid( rng );
+	}
+	while( owo_check_nttid( s, ntt ) );
+
+	mt_prng_fini( rng );
 
 	/* scan the array for any holes before doing a realloc() */
 	for( i = 0; i < s->ntt_ids_sz; ++i )

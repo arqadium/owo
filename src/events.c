@@ -53,6 +53,10 @@ TES_STATIC unsigned push_event2( unsigned iv, void* s )
 
 		SDL_UnlockMutex( mut );
 	}
+	else
+	{
+		return 1;
+	}
 
 	SDL_SemPost( sem2 );
 
@@ -69,6 +73,10 @@ TES_STATIC unsigned push_event1( unsigned iv, void* cb )
 
 		SDL_UnlockMutex( mut );
 	}
+	else
+	{
+		return 1;
+	}
 
 	SDL_SemPost( sem1 );
 	SDL_SemWait( sem2 );
@@ -77,6 +85,10 @@ TES_STATIC unsigned push_event1( unsigned iv, void* cb )
 	{
 		SDL_PushEvent( &e );
 		SDL_UnlockMutex( mut );
+	}
+	else
+	{
+		return 1;
 	}
 
 	return 0;

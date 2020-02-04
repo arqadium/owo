@@ -11,13 +11,8 @@
 #include <owo/mainloop.h>
 
 #include <SDL2/SDL.h>
+#include <unilib/array.h>
 #include <unilib/shand.h>
-
-struct owo_ntt_group
-{
-	unsigned* ntt;
-	ptri ntt_sz;
-};
 
 struct owo_state
 {
@@ -27,7 +22,7 @@ struct owo_state
 	struct owo_keycfg keyconf;
 	struct bound2 real_res;
 	const char* game_name;
-	float res_ratio_l, res_ratio_w;
+	f32 res_ratio_l, res_ratio_w;
 
 	/* *** entity data ***
 	 * this is a relational-style table series containing all graphics

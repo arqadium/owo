@@ -7,7 +7,8 @@
                 "${workspaceFolder}/3rdparty/lodepnglib/include",
                 "${workspaceFolder}/3rdparty/mt19937lib/include",
                 "${workspaceFolder}/3rdparty/teslib/include",
-                "${workspaceFolder}/3rdparty/unilib/include"
+                "${workspaceFolder}/3rdparty/unilib/include",
+                "/usr/local/include"
             ],
             "cStandard": "c89",
             "cppStandard": "c++11",
@@ -15,7 +16,7 @@
                 "/System/Library/Frameworks",
                 "/Library/Frameworks"
             ],
-            "compilerPath": "/usr/local/bin/gcc-8"
+            "compilerPath": "/usr/bin/clang"
         },
         {
             "name": "Linux",
@@ -24,7 +25,8 @@
                 "${workspaceFolder}/3rdparty/lodepnglib/include",
                 "${workspaceFolder}/3rdparty/mt19937lib/include",
                 "${workspaceFolder}/3rdparty/teslib/include",
-                "${workspaceFolder}/3rdparty/unilib/include"
+                "${workspaceFolder}/3rdparty/unilib/include",
+                "/usr/local/include"
             ],
             "cStandard": "c89",
             "cppStandard": "c++11",

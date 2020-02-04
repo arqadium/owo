@@ -44,9 +44,7 @@ ifeq ($(UNAME),Linux)
 	#LIBS     += m X11
 endif
 ifeq ($(UNAME),Darwin)
-	INCLUDES += /Library/Frameworks/SDL2.framework/Headers
-	INCLUDES += /Library/Frameworks/SDL2_ttf.framework/Headers
-	INCLUDES += /usr/local/include/SDL2/src
+	INCLUDES += /usr/local/include
 endif
 
 CFILES    := \

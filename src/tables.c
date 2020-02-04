@@ -10,6 +10,7 @@
 #include <limits.h>
 
 #include <mt19937/random.h>
+#include <tes/program.h>
 #include <unilib/err.h>
 
 #include "mainloop.h"
@@ -29,11 +30,9 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	ptri i;
 	owo_ntt_t* ntt_ids;
 	struct mt_prng* rng;
+	struct uni_vec tmp;
 
-	if( s == NULL )
-	{
-		return 0;
-	}
+	ASSERT_RETVAL( s != NULL, 0 );
 
 	rng = mt_prng_init( );
 
@@ -46,23 +45,14 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	mt_prng_fini( rng );
 
 	/* scan the array for any holes before doing a realloc() */
-	for( i = 0; i < s->ntt_ids_sz; ++i )
+	if( s->ntt_ids.cap ==s->ntt_ids.sz )
 	{
-		if( s->ntt_ids[i] == 0 )
-		{
-			s->ntt_ids[i] = ntt;
+		tmp = uni_vec_reserve( s->ntt_ids, s->ntt_ids.cap );
 
-			return ntt;
-		}
+		ASSERT_RETVAL( tmp.data != NULL, 0 );
 	}
 
-	/* no free space, so allocate space for the new ID */
-	ntt_ids = realloc( ntt_ids, sizeof( owo_ntt_t ) * ( s->ntt_ids_sz + 1 ) );
-	ASSERT( ntt_ids != NULL );
-
-	ntt_ids[s->ntt_ids_sz] = ntt;
-	s->ntt_ids             = ntt_ids;
-	s->ntt_ids_sz++;
+	
 
 	return ntt;
 }

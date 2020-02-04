@@ -40,8 +40,7 @@ struct owo_state
 	 */
 
 	/* used ntt IDs */
-	owo_ntt_t* ntt_ids;
-	ptri ntt_ids_sz;
+	struct uni_vec ntt_ids;
 
 	/* raster graphics */
 	owo_ntt_t* rast_ntt_id;

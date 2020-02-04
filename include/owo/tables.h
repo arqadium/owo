@@ -41,7 +41,6 @@ UNI_API struct owo_tbl_ntt owo_tbl_ntt_filter( struct owo_tbl_ntt,
 UNI_API owo_ntt_t owo_new_nttid( struct owo_state* );
 UNI_API int owo_check_nttid( struct owo_state*, owo_ntt_t );
 UNI_API void owo_del_nttid( struct owo_state*, owo_ntt_t );
-UNI_API void owo_free_nttid( struct owo_state*, owo_ntt_t );
 
 UNI_API int owo_tbl_add_rast(
    struct owo_state*, struct owo_raster*, owo_ntt_t );

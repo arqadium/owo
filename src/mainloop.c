@@ -238,7 +238,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 			tex = lookup_tex( s, ntt );
 
-			if(tex.is)
+			if( tex.is )
 			{
 				SDL_RenderCopy( s->ren, s->tex[tex.val], &src, &dst );
 			}
@@ -289,7 +289,7 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 
 		s->tex_ntt_id[i] = s->rast_ntt_id[i];
 
-		if(s->tex_ntt_id[i] == 0)
+		if( s->tex_ntt_id[i] == 0 )
 		{
 			s->tex[i] = NULL;
 
@@ -314,33 +314,33 @@ UNI_API void owo_upd8_zindex_order( struct owo_state* s )
 
 	ASSERT( s != NULL );
 
-	if(s->zindex_sz <= 0)
+	if( s->zindex_sz <= 0 )
 	{
 		return;
 	}
 
-	sz = s->zindex_sz;
-	low = INT_MAX;
+	sz     = s->zindex_sz;
+	low    = INT_MAX;
 	done_i = 0;
 
-	new_zindex_ntt_id = malloc( sizeof(owo_ntt_t) * sz );
+	new_zindex_ntt_id = malloc( sizeof( owo_ntt_t ) * sz );
 	ASSERT_RET( s != NULL );
-	new_zindex = malloc( sizeof(int*) * sz );
+	new_zindex = malloc( sizeof( int* ) * sz );
 	ASSERT_RET( s != NULL );
-	indices_done = malloc( sizeof(ptri) * sz );
+	indices_done = malloc( sizeof( ptri ) * sz );
 	ASSERT_RET( s != NULL );
 
 	/* loop through the new array-to-be */
-	for(new_i = 0; new_i < sz; ++new_i)
+	for( new_i = 0; new_i < sz; ++new_i )
 	{
 		ptri cur_i;
 		int already;
 
 		/* search through the old array for the next lowest zindex */
-		for(i = 0; i < sz; ++i)
+		for( i = 0; i < sz; ++i )
 		{
 			/* if it’s a dud, go ahead and get it out of the way */
-			if(s->zindex[i] == NULL)
+			if( s->zindex[i] == NULL )
 			{
 				cur_i = i;
 
@@ -348,9 +348,9 @@ UNI_API void owo_upd8_zindex_order( struct owo_state* s )
 			}
 
 			/* if it’s a new champ, record it and continue */
-			if(*(s->zindex[i]) < low)
+			if( *( s->zindex[i] ) < low )
 			{
-				low = *(s->zindex[i]);
+				low   = *( s->zindex[i] );
 				cur_i = i;
 			}
 		}
@@ -358,9 +358,9 @@ UNI_API void owo_upd8_zindex_order( struct owo_state* s )
 		/* we must check to make sure we haven’t seen this priority before */
 		already = 0;
 
-		for(i = 0; i < done_i; ++i)
+		for( i = 0; i < done_i; ++i )
 		{
-			if(indices_done[i] == cur_i)
+			if( indices_done[i] == cur_i )
 			{
 				already = 1;
 
@@ -369,11 +369,11 @@ UNI_API void owo_upd8_zindex_order( struct owo_state* s )
 		}
 
 		/* it has not been moved already, so record it and note it as done */
-		if(!already)
+		if( !already )
 		{
 			indices_done[done_i++] = cur_i;
 
-			new_zindex[new_i] = s->zindex[cur_i];
+			new_zindex[new_i]        = s->zindex[cur_i];
 			new_zindex_ntt_id[new_i] = s->zindex_ntt_id[cur_i];
 		}
 	}
@@ -382,12 +382,12 @@ UNI_API void owo_upd8_zindex_order( struct owo_state* s )
 	free( s->zindex_ntt_id );
 	free( indices_done );
 
-	s->zindex = new_zindex;
+	s->zindex        = new_zindex;
 	s->zindex_ntt_id = new_zindex_ntt_id;
 }
 
-UNI_API void owo_get_rast( struct owo_state* s, owo_ntt_t ntt,
-struct owo_raster** ret )
+UNI_API void owo_get_rast(
+   struct owo_state* s, owo_ntt_t ntt, struct owo_raster** ret )
 {
 	unsigned i;
 
@@ -395,9 +395,9 @@ struct owo_raster** ret )
 	ASSERT( ntt != 0 );
 	ASSERT( ret != NULL );
 
-	for(i = 0; i < s->rast_sz; ++i)
+	for( i = 0; i < s->rast_sz; ++i )
 	{
-		if(s->rast_ntt_id[i] == ntt)
+		if( s->rast_ntt_id[i] == ntt )
 		{
 			*ret = s->rast[i];
 

@@ -30,29 +30,41 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	ptri i;
 	owo_ntt_t* ntt_ids;
 	struct mt_prng* rng;
-	struct uni_vec tmp;
+	struct uni_vec tmp, tmp2;
+	struct rangep range;
 
-	ASSERT_RETVAL( s != NULL, 0 );
+	ASSERT( s != NULL );
 
 	rng = mt_prng_init( );
 
 	do
 	{
 		ntt = gen_nttid( rng );
-	}
-	while( owo_check_nttid( s, ntt ) );
+	} while( owo_check_nttid( s, ntt ) );
 
 	mt_prng_fini( rng );
 
 	/* scan the array for any holes before doing a realloc() */
-	if( s->ntt_ids.cap ==s->ntt_ids.sz )
+	if( s->ntt_ids.cap == s->ntt_ids.sz )
 	{
 		tmp = uni_vec_reserve( s->ntt_ids, s->ntt_ids.cap );
 
 		ASSERT_RETVAL( tmp.data != NULL, 0 );
 	}
 
-	
+	tmp = uni_vec_init_ex( sizeof( owo_ntt_t ), 1, &ntt );
+
+	ASSERT_RETVAL( tmp.data != NULL, 0 );
+
+	range.lo = tmp.sz;
+	range.hi = tmp.sz;
+	tmp2     = uni_vec_emplace( tmp, tmp2, range );
+
+	ASSERT_RETVAL( tmp2.data != NULL, 0 );
+
+	s->ntt_ids = tmp2;
+
+	uni_vec_fini( tmp );
 
 	return ntt;
 }
@@ -63,14 +75,9 @@ UNI_API int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 
 	ASSERT( s != NULL );
 
-	if( s->ntt_ids == NULL )
+	for( i = 0; i < s->ntt_ids.sz; ++i )
 	{
-		return 0;
-	}
-
-	for( i = 0; i < s->ntt_ids_sz; ++i )
-	{
-		if( s->ntt_ids[i] == ntt )
+		if( *((owo_ntt_t*)uni_vec_getone( s->ntt_ids, i )) == ntt )
 		{
 			return 1;
 		}
@@ -85,33 +92,21 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 
 	ASSERT( s != NULL );
 
-	if( s->ntt_ids == NULL )
+	for( i = 0; i < s->ntt_ids.sz; ++i )
 	{
-		return;
-	}
-
-	for( i = 0; i < s->ntt_ids_sz; ++i )
-	{
-		if( s->ntt_ids[i] == ntt )
+		if( *((owo_ntt_t*)uni_vec_getone( s->ntt_ids, i )) == ntt )
 		{
-			s->ntt_ids[i] = 0;
+			struct uni_vec tmp = { 0, 0, 0, NULL };
+			struct rangep range = { i, i };
+
+			tmp = uni_vec_emplace( s->ntt_ids, tmp, range );
+
+			ASSERT_RET( tmp.data != NULL );
+			s->ntt_ids = tmp;
 
 			break;
 		}
 	}
-}
-
-UNI_API void owo_free_nttid( struct owo_state* s, owo_ntt_t ntt )
-{
-	owo_tbl_del_rast( s, ntt );
-#if 0
-	tbl_del_vect( s, ntt );
-#endif
-	owo_tbl_del_nomlw( s, ntt );
-	owo_tbl_del_intlw( s, ntt );
-	owo_tbl_del_xypos( s, ntt );
-	owo_tbl_del_zindex( s, ntt );
-	owo_tbl_del_text( s, ntt );
 }
 
 #define IMPL_TBL_ADD( NAME, STRUCT ) \
@@ -202,7 +197,7 @@ IMPL_TBL_ADD( text, const char* );
 		if( s->NAME[index] != NULL ) \
 		{ \
 			free( s->NAME[index] ); \
-			s->NAME[index]   = NULL; \
+			s->NAME[index]          = NULL; \
 			s->NAME##_ntt_id[index] = 0; \
 		} \
 	}

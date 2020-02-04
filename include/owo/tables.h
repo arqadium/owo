@@ -12,31 +12,30 @@
 #include <owo/media.h>
 #include <unilib/geometry.h>
 
-typedef int (*PFN_owo_tbl_ntt_filter)( owo_ntt_t, void*, ptri );
+typedef int ( *PFN_owo_tbl_ntt_filter )( owo_ntt_t, void*, ptri );
 
 struct owo_tbl_ntt
 {
-   owo_ntt_t* ntt_id;
-   void* elems;
-   ptri elems_ct;
-   ptri elems_cap;
-   ptri elem_sz;
+	owo_ntt_t* ntt_id;
+	void* elems;
+	ptri elems_ct;
+	ptri elems_cap;
+	ptri elem_sz;
 };
 
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_init( ptri, ptri );
 UNI_API void owo_tbl_ntt_fini( struct owo_tbl_ntt );
 UNI_API ptri owo_tbl_ntt_getelemsz( struct owo_tbl_ntt );
 UNI_API void* owo_tbl_ntt_readone( struct owo_tbl_ntt, owo_ntt_t );
-UNI_API struct uni_vec owo_tbl_ntt_select( struct owo_tbl_ntt,
-   PFN_owo_tbl_ntt_filter );
+UNI_API struct uni_vec owo_tbl_ntt_select(
+   struct owo_tbl_ntt, PFN_owo_tbl_ntt_filter );
 UNI_API void* owo_tbl_ntt_first( struct owo_tbl_ntt, PFN_owo_tbl_ntt_filter );
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_reserve( struct owo_tbl_ntt, ptri );
-UNI_API struct owo_tbl_ntt owo_tbl_ntt_insert( struct owo_tbl_ntt,
-   struct uni_vec );
-UNI_API struct owo_tbl_ntt owo_tbl_ntt_delone( struct owo_tbl_ntt,
-   owo_ntt_t );
-UNI_API struct owo_tbl_ntt owo_tbl_ntt_filter( struct owo_tbl_ntt,
-   PFN_owo_tbl_ntt_filter );
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_insert(
+   struct owo_tbl_ntt, struct uni_vec );
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_delone( struct owo_tbl_ntt, owo_ntt_t );
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_filter(
+   struct owo_tbl_ntt, PFN_owo_tbl_ntt_filter );
 
 UNI_API owo_ntt_t owo_new_nttid( struct owo_state* );
 UNI_API int owo_check_nttid( struct owo_state*, owo_ntt_t );

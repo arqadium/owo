@@ -9,11 +9,9 @@
 
 owo_ntt_t bg_ntt;
 
-void tes_pre( int ac, char* av[] )
-{}
+void tes_pre( int ac, char* av[] ) {}
 
-void tes_post( void )
-{}
+void tes_post( void ) {}
 
 void init_basic( struct owo_state* s )
 {
@@ -34,7 +32,7 @@ void init_basic( struct owo_state* s )
 	TES_ASSERT_EQ( r, 0 );
 	lw.l = OWO_NOM_RES_L;
 	lw.w = OWO_NOM_RES_W;
-	r = owo_tbl_add_nomlw( s, &lw, bg_ntt );
+	r    = owo_tbl_add_nomlw( s, &lw, bg_ntt );
 	TES_ASSERT_EQ( r, 0 );
 	z = 1;
 	r = owo_tbl_add_zindex( s, &z, bg_ntt );
@@ -48,7 +46,7 @@ int tes_tests( void )
 {
 	UNI_OPTIONP( owo_state ) s;
 	int r;
-	const struct owo_init_opts opts = { "OwO Test Suite" };
+	const struct owo_init_opts opts = {"OwO Test Suite"};
 
 	s = owo_init( &opts );
 	TES_ASSERT_TRUE( s.is );

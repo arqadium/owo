@@ -33,10 +33,9 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.val->real_res.w  = owo_default_res.w;
 	state.val->res_ratio_l = 0.0f;
 	state.val->res_ratio_w = 0.0f;
-	state.val->ntt_ids     = NULL;
-	state.val->ntt_ids_sz  = 0;
-	state.val->nttgrp     = NULL;
-	state.val->nttgrp_sz  = 0;
+	state.val->ntt_ids     = uni_vec_init( sizeof(owo_ntt_t), 16 );
+	state.val->nttgrp      = NULL;
+	state.val->nttgrp_sz   = 0;
 	state.val->game_name   = opts->win_title == NULL ? "OwO" : opts->win_title;
 #define INIT_TABLE( VAR ) \
 	do \

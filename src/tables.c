@@ -19,6 +19,7 @@ TES_STATIC owo_ntt_t gen_nttid( struct mt_prng* rng )
 {
 	owo_ntt_t ret;
 
+	/* zero is the one invalid value for nttids, don’t return it */
 	ret = mt_range_u32( rng, 1, UINT_MAX - 1 );
 
 	return ret;
@@ -33,8 +34,10 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	struct uni_vec tmp, tmp2;
 	struct rangep range;
 
+	/* sanity check */
 	ASSERT( s != NULL );
 
+	/* using mersenne-twister 64-bit algorithm from libc++ */
 	rng = mt_prng_init( );
 
 	do
@@ -52,16 +55,19 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 		ASSERT_RETVAL( tmp.data != NULL, 0 );
 	}
 
+	/* create a vector of the ntt for emplacement */
 	tmp = uni_vec_init_ex( sizeof( owo_ntt_t ), 1, &ntt );
 
 	ASSERT_RETVAL( tmp.data != NULL, 0 );
 
+	/* lo inclusive, hi exclusive */
 	range.lo = tmp.sz;
 	range.hi = tmp.sz;
 	tmp2     = uni_vec_emplace( tmp, tmp2, range );
 
 	ASSERT_RETVAL( tmp2.data != NULL, 0 );
 
+	/* safe to copy over, it’s checked */
 	s->ntt_ids = tmp2;
 
 	uni_vec_fini( tmp );
@@ -73,16 +79,20 @@ UNI_API int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 {
 	ptri i;
 
+	/* sanity check */
 	ASSERT( s != NULL );
 
+	/* search! */
 	for( i = 0; i < s->ntt_ids.sz; ++i )
 	{
 		if( *((owo_ntt_t*)uni_vec_getone( s->ntt_ids, i )) == ntt )
 		{
+			/* was found */
 			return 1;
 		}
 	}
 
+	/* wasn’t found */
 	return 0;
 }
 
@@ -90,10 +100,12 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 {
 	ptri i;
 
+	/* sanity check */
 	ASSERT( s != NULL );
 
 	for( i = 0; i < s->ntt_ids.sz; ++i )
 	{
+		/* search by nttid, remove it by emplacement if matched */
 		if( *((owo_ntt_t*)uni_vec_getone( s->ntt_ids, i )) == ntt )
 		{
 			struct uni_vec tmp = { 0, 0, 0, NULL };
@@ -109,105 +121,196 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 	}
 }
 
-#define IMPL_TBL_ADD( NAME, STRUCT ) \
-	UNI_API int owo_tbl_add_##NAME( \
-	   struct owo_state* s, STRUCT* v, owo_ntt_t ntt ) \
-	{ \
-		ptri i; \
-		ASSERT( v != NULL ); \
-		ASSERT( s != NULL ); \
-		/* make sure the ntt ID isn’t already used */ \
-		for( i = 0; i < s->NAME##_sz; ++i ) \
-		{ \
-			if( s->NAME##_ntt_id[i] == ntt ) \
-			{ \
-				return 0; \
-			} \
-		} \
-		/* find a hole before reallocating */ \
-		for( i = 0; i < s->NAME##_sz; ++i ) \
-		{ \
-			if( s->NAME##_ntt_id[i] == 0 ) \
-			{ \
-				STRUCT* ptr; \
-				s->NAME##_ntt_id[i] = ntt; \
-				ptr                 = malloc( sizeof( STRUCT ) ); \
-				ASSERT( ptr != NULL ); \
-				memcpy( ptr, v, sizeof( STRUCT ) ); \
-				s->NAME[i] = ptr; \
-				return 0; \
-			} \
-		} \
-		{ \
-			owo_ntt_t* ntt_ids; \
-			STRUCT** vals; \
-			ntt_ids = s->NAME##_sz == 0 ? NULL : s->NAME##_ntt_id; \
-			vals    = s->NAME##_sz == 0 ? NULL : s->NAME; \
-			/* no free space, so allocate space for the new ID */ \
-			ntt_ids = \
-			   realloc( ntt_ids, sizeof( owo_ntt_t ) * ( s->NAME##_sz + 1 ) ); \
-			ASSERT( ntt_ids != NULL ); \
-			vals = realloc( vals, sizeof( STRUCT* ) * ( s->NAME##_sz + 1 ) ); \
-			ASSERT( vals != NULL ); \
-			ntt_ids[s->NAME##_sz] = ntt; \
-			s->NAME##_ntt_id      = ntt_ids; \
-			vals[s->NAME##_sz]    = malloc( sizeof( STRUCT ) ); \
-			ASSERT( vals[s->NAME##_sz] != NULL ); \
-			memcpy( vals[s->NAME##_sz], v, sizeof( STRUCT ) ); \
-			s->NAME = vals; \
-			s->NAME##_sz++; \
-		} \
-		return 0; \
-	} \
-	struct dummy
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_init( ptri elem_sz, ptri init_cap )
+{
+	struct owo_tbl_ntt ret = { NULL, NULL, 0, 0, 0 };
+	owo_ntt_t* ntt_ids;
+	void* elems;
 
-IMPL_TBL_ADD( rast, struct owo_raster );
-#if 0
-IMPL_TBL_ADD(vect, struct pvdata);
-#endif
-IMPL_TBL_ADD( nomlw, struct bound2 );
-IMPL_TBL_ADD( intlw, struct bound2 );
-IMPL_TBL_ADD( xypos, struct point2 );
-IMPL_TBL_ADD( zindex, int );
-IMPL_TBL_ADD( text, const char* );
+	/* sanity check */
+	ASSERT_RETVAL( elem_sz > 0, ret );
 
-#define IMPL_TBL_DEL( NAME ) \
-	UNI_API void owo_tbl_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
-	{ \
-		owo_ntt_t i, index, found; \
-		void* new_items; \
-		ASSERT( s != NULL ); \
-		ASSERT_RET( ntt != 0 ); \
-		index = found = 0; \
-		for( i = 0; i < s->NAME##_sz; ++i ) \
-		{ \
-			if( s->NAME##_ntt_id[i] == ntt ) \
-			{ \
-				index = i; \
-				found = 1; \
-				break; \
-			} \
-		} \
-		if( !found ) \
-		{ \
-			/* No entity with this ID was found, we’re done */ \
-			return; \
-		} \
-		ASSERT_RET( s->NAME != NULL ); \
-		if( s->NAME[index] != NULL ) \
-		{ \
-			free( s->NAME[index] ); \
-			s->NAME[index]          = NULL; \
-			s->NAME##_ntt_id[index] = 0; \
-		} \
+	ret.elem_sz = elem_sz;
+	ret.elems_ct = 0;
+	ret.elems_cap = init_cap;
+	ret.ntt_ids = NULL;
+
+	if(init_cap > 0)
+	{
+		elems = malloc( elem_sz * init_cap );
+
+		ASSERT_RETVAL( elems != NULL, ret );
+
+		ret.elems = elems;
 	}
 
-IMPL_TBL_DEL( rast );
-#if 0
-IMPL_TBL_DEL(vect, struct pvdata);
-#endif
-IMPL_TBL_DEL( nomlw );
-IMPL_TBL_DEL( intlw );
-IMPL_TBL_DEL( xypos );
-IMPL_TBL_DEL( zindex );
-IMPL_TBL_DEL( text );
+	return ret;
+}
+
+UNI_API void owo_tbl_ntt_fini( struct owo_tbl_ntt tbl )
+{
+	if( tbl.ntt_ids != NULL)
+	{
+		free( tbl.ntt_ids );
+		tbl.ntt_ids = NULL;
+	}
+
+	if( tbl.elems != NULL )
+	{
+		free( tbl.elems );
+		tbl.elems = NULL;
+	}
+}
+
+UNI_API ptri owo_tbl_ntt_getelemsz( struct owo_tbl_ntt tbl )
+{
+	return tbl.elem_sz;
+}
+
+UNI_API void* owo_tbl_ntt_readone( struct owo_tbl_ntt tbl, owo_ntt_t ntt )
+{
+	ptri i;
+
+	/* sanity checks */
+	ASSERT_RETVAL( ntt != 0, NULL );
+	ASSERT_RETVAL( tbl.ntt_ids != NULL, NULL );
+	ASSERT_RETVAL( tbl.elems != NULL, NULL );
+	ASSERT_RETVAL( tbl.elems_ct <= tbl.elems_cap, NULL );
+	ASSERT_RETVAL( tbl.elem_sz > 0, NULL );
+
+	/* search by ntt id */
+	for(i = 0; i < tbl.elems_ct; ++i)
+	{
+		if(tbl.ntt_ids[i] == ntt)
+		{
+			return ((u8*)tbl.elems) + (tbl.elem_sz * i);
+		}
+	}
+
+	/* nothing was found... */
+	return NULL;
+}
+
+UNI_API struct uni_vec owo_tbl_ntt_select( struct owo_tbl_ntt tbl,
+PFN_owo_tbl_ntt_filter filt )
+{
+	ptri i;
+	struct uni_vec vec = { 0, 0, 0, NULL };
+
+	/* sanity checks */
+	ASSERT_RETVAL( tbl.elems != NULL, vec );
+	ASSERT_RETVAL( tbl.elems_ct <= tbl.elems_cap, vec );
+	ASSERT_RETVAL( tbl.elem_sz > 0, vec );
+
+	/* there could be nothing allocated yet, so no ntt_ids array */
+	if( tbl.ntt_ids == NULL )
+	{
+		return vec;
+	}
+
+	vec = uni_vec_init( tbl.elem_sz, 0 );
+
+	ASSERT_RETVAL( vec.data != NULL, vec );
+
+	/* search! */
+	for(i = 0; i < tbl.elems_ct; ++i)
+	{
+		/* search by nttid, add it to the return vector if matched */
+		void* elem;
+
+		elem = ((u8*)tbl.elems) + (tbl.elem_sz * i);
+
+		if( filt( tbl.ntt_ids[i], elem, tbl.elem_sz ) )
+		{
+			struct uni_vec tmp, tmp2;
+			struct rangep range = { vec.sz, vec.sz };
+
+			tmp = uni_vec_init_ex( tbl.elem_sz, 1, elem );
+			ASSERT_RETVAL( tmp.data != NULL, vec );
+			tmp2 = uni_vec_emplace( vec, tmp, range );
+			ASSERT_RETVAL( tmp2.data != NULL, vec );
+		}
+	}
+
+	/* return whatever was found */
+	return vec;
+}
+
+UNI_API void* owo_tbl_ntt_first( struct owo_tbl_ntt tbl,
+PFN_owo_tbl_ntt_filter filt )
+{
+	ptri i;
+
+	/* sanity checks */
+	ASSERT_RETVAL( tbl.elems != NULL, NULL );
+	ASSERT_RETVAL( tbl.elems_ct <= tbl.elems_cap, NULL );
+	ASSERT_RETVAL( tbl.elem_sz > 0, NULL );
+
+	/* there could be nothing allocated yet, so no ntt_ids array */
+	if( tbl.ntt_ids == NULL )
+	{
+		return NULL;
+	}
+
+	/* search! */
+	for(i = 0; i < tbl.elems_ct; ++i)
+	{
+		void* elem;
+
+		elem = ((u8*)tbl.elems) + (tbl.elem_sz * i);
+
+		if( filt( tbl.ntt_ids[i], elem, tbl.elem_sz ) )
+		{
+			return elem;
+		}
+	}
+
+	/* nothing found... */
+	return NULL;
+}
+
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_reserve( struct owo_tbl_ntt tbl,
+ptri num )
+{
+	struct owo_tbl_ntt ret;
+	void* elems;
+
+	/* shallow copy of table */
+	memcpy( &ret, &tbl, sizeof( struct owo_tbl_ntt ) );
+
+	/* sanity checks */
+	ASSERT_RETVAL( num > 0, ret );
+	ASSERT_RETVAL( ret.elems_ct <= ret.elems_cap, ret );
+	ASSERT_RETVAL( ret.elem_sz > 0, ret );
+
+	/* do the reservation */
+	elems = realloc( ret.elems, ret.elem_sz * (ret.elems_cap + num) );
+
+	ASSERT_RETVAL( elems != NULL, ret );
+
+	ret.elems = elems;
+	ret.elems_cap += num;
+
+	return ret;
+}
+
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_insert( struct owo_tbl_ntt tbl,
+void* elem, owo_ntt_t ntt )
+{
+	struct owo_tbl_ntt ret;
+
+	/* shallow copy of table */
+	memcpy( &ret, &tbl, sizeof( struct owo_tbl_ntt ) );
+
+	/* sanity checks */
+	ASSERT_RETVAL( ret.elems_ct <= ret.elems_cap, ret );
+	ASSERT_RETVAL( ret.elem_sz > 0, ret );
+
+	/* reserve space for the data, if needed */
+	if(ret.elems_cap == ret.elems_ct)
+	{
+		struct owo_tbl_ntt tmp;
+
+		tmp = owo_tbl_ntt_reserve( ret, 1 );
+	}
+}

@@ -16,7 +16,7 @@ typedef int ( *PFN_owo_tbl_ntt_filter )( owo_ntt_t, void*, ptri );
 
 struct owo_tbl_ntt
 {
-	owo_ntt_t* ntt_id;
+	owo_ntt_t* ntt_ids;
 	void* elems;
 	ptri elems_ct;
 	ptri elems_cap;
@@ -32,10 +32,12 @@ UNI_API struct uni_vec owo_tbl_ntt_select(
 UNI_API void* owo_tbl_ntt_first( struct owo_tbl_ntt, PFN_owo_tbl_ntt_filter );
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_reserve( struct owo_tbl_ntt, ptri );
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_insert(
-   struct owo_tbl_ntt, struct uni_vec );
-UNI_API struct owo_tbl_ntt owo_tbl_ntt_delone( struct owo_tbl_ntt, owo_ntt_t );
+   struct owo_tbl_ntt, void*, owo_ntt_t );
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_delete( struct owo_tbl_ntt, owo_ntt_t );
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_filter(
    struct owo_tbl_ntt, PFN_owo_tbl_ntt_filter );
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_merge( struct owo_tbl_ntt,
+	struct owo_tbl_ntt );
 
 UNI_API owo_ntt_t owo_new_nttid( struct owo_state* );
 UNI_API int owo_check_nttid( struct owo_state*, owo_ntt_t );

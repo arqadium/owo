@@ -29,8 +29,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.val->win         = NULL;
 	state.val->ren         = NULL;
 	state.val->keyconf     = owo_default_keys;
-	state.val->real_res.l  = owo_default_res.l;
-	state.val->real_res.w  = owo_default_res.w;
+	state.val->real_res    = owo_default_res;
 	state.val->res_ratio_l = 0.0f;
 	state.val->res_ratio_w = 0.0f;
 	state.val->ntt_ids     = uni_vec_init( sizeof(owo_ntt_t), 16 );

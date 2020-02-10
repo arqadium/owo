@@ -28,8 +28,6 @@ TES_STATIC owo_ntt_t gen_nttid( struct mt_prng* rng )
 UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 {
 	owo_ntt_t ntt;
-	ptri i;
-	owo_ntt_t* ntt_ids;
 	struct mt_prng* rng;
 	struct uni_vec tmp, tmp2;
 	struct rangep range;
@@ -53,6 +51,8 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 		tmp = uni_vec_reserve( s->ntt_ids, s->ntt_ids.cap );
 
 		ASSERT_RETVAL( tmp.data != NULL, 0 );
+
+		s->ntt_ids = tmp;
 	}
 
 	/* create a vector of the ntt for emplacement */
@@ -63,7 +63,7 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	/* lo inclusive, hi exclusive */
 	range.lo = tmp.sz;
 	range.hi = tmp.sz;
-	tmp2     = uni_vec_emplace( tmp, tmp2, range );
+	tmp2     = uni_vec_emplace( s->ntt_ids, tmp, range );
 
 	ASSERT_RETVAL( tmp2.data != NULL, 0 );
 
@@ -124,8 +124,8 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_init( ptri elem_sz, ptri init_cap )
 {
 	struct owo_tbl_ntt ret = { NULL, NULL, 0, 0, 0 };
-	owo_ntt_t* ntt_ids;
 	void* elems;
+	owo_ntt_t* ntt_ids;
 
 	/* sanity check */
 	ASSERT_RETVAL( elem_sz > 0, ret );
@@ -138,10 +138,13 @@ UNI_API struct owo_tbl_ntt owo_tbl_ntt_init( ptri elem_sz, ptri init_cap )
 	if(init_cap > 0)
 	{
 		elems = malloc( elem_sz * init_cap );
+		ntt_ids = calloc( init_cap, elem_sz );
 
 		ASSERT_RETVAL( elems != NULL, ret );
+		ASSERT_RETVAL( ntt_ids != NULL, ret );
 
 		ret.elems = elems;
+		ret.ntt_ids = ntt_ids;
 	}
 
 	return ret;
@@ -274,6 +277,7 @@ ptri num )
 {
 	struct owo_tbl_ntt ret;
 	void* elems;
+	owo_ntt_t* ntt_ids;
 
 	/* shallow copy of table */
 	memcpy( &ret, &tbl, sizeof( struct owo_tbl_ntt ) );
@@ -285,10 +289,15 @@ ptri num )
 
 	/* do the reservation */
 	elems = realloc( ret.elems, ret.elem_sz * (ret.elems_cap + num) );
-
 	ASSERT_RETVAL( elems != NULL, ret );
-
 	ret.elems = elems;
+
+	ntt_ids = calloc( ret.elem_sz, ret.elems_cap + num );
+	ASSERT_RETVAL( ntt_ids != NULL, ret );
+	memcpy( ntt_ids, ret.ntt_ids, ret.elems_cap );
+	free( ret.ntt_ids );
+	ret.ntt_ids = ntt_ids;
+
 	ret.elems_cap += num;
 
 	return ret;
@@ -298,6 +307,7 @@ UNI_API struct owo_tbl_ntt owo_tbl_ntt_insert( struct owo_tbl_ntt tbl,
 void* elem, owo_ntt_t ntt )
 {
 	struct owo_tbl_ntt ret;
+	ptri oldcap, i;
 
 	/* shallow copy of table */
 	memcpy( &ret, &tbl, sizeof( struct owo_tbl_ntt ) );
@@ -306,11 +316,32 @@ void* elem, owo_ntt_t ntt )
 	ASSERT_RETVAL( ret.elems_ct <= ret.elems_cap, ret );
 	ASSERT_RETVAL( ret.elem_sz > 0, ret );
 
+	/* check ntt_ids array to prevent duplicates */
+	for(i = 0; i < ret.elems_ct; ++i)
+	{
+		if(ret.ntt_ids[i] == ntt)
+		{
+			return ret;
+		}
+	}
+
+	oldcap = ret.elems_cap;
+
 	/* reserve space for the data, if needed */
 	if(ret.elems_cap == ret.elems_ct)
 	{
 		struct owo_tbl_ntt tmp;
 
 		tmp = owo_tbl_ntt_reserve( ret, 1 );
+
+		ASSERT_RETVAL( tmp.elems != NULL, ret );
+		ASSERT_RETVAL( tmp.elems_cap == oldcap + 1, ret );
+
+		ret = tmp;
 	}
+
+	ret.ntt_ids[oldcap] = ntt;
+	memcpy( &(ret.elems[oldcap]), elem, ret.elem_sz );
+
+	return ret;
 }

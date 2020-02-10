@@ -345,3 +345,18 @@ void* elem, owo_ntt_t ntt )
 
 	return ret;
 }
+
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_delete( struct owo_tbl_ntt tbl,
+owo_ntt_t ntt )
+{
+	struct owo_tbl_ntt ret;
+	ptri i;
+
+	for(i = 0; i < ret.elems_ct; ++i)
+	{
+		if(ret.ntt_ids[i] == ntt)
+		{
+			/* remove table entry here */
+		}
+	}
+}

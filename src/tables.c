@@ -138,7 +138,7 @@ UNI_API struct owo_tbl_ntt owo_tbl_ntt_init( ptri elem_sz, ptri init_cap )
 	if(init_cap > 0)
 	{
 		elems = malloc( elem_sz * init_cap );
-		ntt_ids = calloc( init_cap, elem_sz );
+		ntt_ids = malloc( elem_sz * init_cap );
 
 		ASSERT_RETVAL( elems != NULL, ret );
 		ASSERT_RETVAL( ntt_ids != NULL, ret );
@@ -292,10 +292,8 @@ ptri num )
 	ASSERT_RETVAL( elems != NULL, ret );
 	ret.elems = elems;
 
-	ntt_ids = calloc( ret.elem_sz, ret.elems_cap + num );
+	ntt_ids = realloc( ret.elems, sizeof( owo_ntt_t ) * (ret.elems_cap + num) );
 	ASSERT_RETVAL( ntt_ids != NULL, ret );
-	memcpy( ntt_ids, ret.ntt_ids, ret.elems_cap );
-	free( ret.ntt_ids );
 	ret.ntt_ids = ntt_ids;
 
 	ret.elems_cap += num;
@@ -352,11 +350,116 @@ owo_ntt_t ntt )
 	struct owo_tbl_ntt ret;
 	ptri i;
 
-	for(i = 0; i < ret.elems_ct; ++i)
+	/* sanity checks */
+	ASSERT_RETVAL( tbl.elems_ct <= tbl.elems_cap, tbl );
+	ASSERT_RETVAL( tbl.elem_sz > 0, tbl );
+
+	ret = owo_tbl_ntt_init( tbl.elem_sz, tbl.elems_cap );
+
+	for(i = 0; i < tbl.elems_ct; ++i)
 	{
-		if(ret.ntt_ids[i] == ntt)
+		if(tbl.ntt_ids[i] != ntt)
 		{
-			/* remove table entry here */
+			/* copy nttid */
+			ret.ntt_ids[i] = tbl.ntt_ids[i];
+
+			/* copy data */
+			memcpy( ((u8*)ret.elems) + (tbl.elem_sz * i),
+				((u8*)tbl.elems) + (tbl.elem_sz * i), tbl.elem_sz );
+
+			ret.elems_ct++;
 		}
 	}
+
+	return ret;
+}
+
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_filter( struct owo_tbl_ntt tbl,
+PFN_owo_tbl_ntt_filter filt )
+{
+	struct owo_tbl_ntt ret;
+	ptri i;
+
+	/* sanity checks */
+	ASSERT_RETVAL( tbl.elems_ct <= tbl.elems_cap, tbl );
+	ASSERT_RETVAL( tbl.elem_sz > 0, tbl );
+
+	ret = owo_tbl_ntt_init( tbl.elem_sz, tbl.elems_cap );
+
+	for(i = 0; i < tbl.elems_ct; ++i)
+	{
+		if( filt( tbl.ntt_ids[i], ((u8*)tbl.elems) + (tbl.elem_sz * i), tbl.elem_sz ) )
+		{
+			/* copy nttid */
+			ret.ntt_ids[i] = tbl.ntt_ids[i];
+
+			/* copy data */
+			memcpy( ((u8*)ret.elems) + (tbl.elem_sz * i),
+				((u8*)tbl.elems) + (tbl.elem_sz * i), tbl.elem_sz );
+
+			ret.elems_ct++;
+		}
+	}
+
+	return ret;
+}
+
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_merge( struct owo_tbl_ntt tbl1,
+struct owo_tbl_ntt tbl2 )
+{
+	struct owo_tbl_ntt ret;
+	owo_ntt_t* ntts;
+	ptri total, ntts_ct, i, j;
+
+	ASSERT_RETVAL( tbl1.elems_ct <= tbl1.elems_cap, tbl1 );
+	ASSERT_RETVAL( tbl1.elem_sz > 0, tbl1 );
+	ASSERT_RETVAL( tbl2.elems_ct <= tbl2.elems_cap, tbl2 );
+	ASSERT_RETVAL( tbl2.elem_sz > 0, tbl2 );
+
+	total = tbl1.elems_ct + tbl2.elems_ct;
+	ret = owo_tbl_ntt_init( tbl1.elem_sz, total );
+
+	if( tbl1.elem_sz != tbl2.elem_sz )
+	{
+		return ret;
+	}
+
+	ntts = malloc( sizeof(owo_ntt_t) * total );
+	ASSERT_RETVAL( ntts != NULL, ret );
+	ntts_ct = 0;
+
+#define COPY_TBL(TBL) do{ \
+	for(i = 0; i < (TBL).elems_ct; ++i) \
+	{ \
+		int skip = 0; \
+		for(j = 0; j < ntts_ct; ++j) \
+		{ \
+			/* check if we’ve seen this ntt before */ \
+			if((TBL).ntt_ids[i] == ntts[j]) \
+			{ \
+				skip = 1; \
+				break; \
+			} \
+		} \
+		/* no duplicates */ \
+		if(!skip) \
+		{ \
+			/* copy nttid */ \
+			ret.ntt_ids[ntts_ct] = (TBL).ntt_ids[i]; \
+			/* copy data */ \
+			memcpy( ((u8*)ret.elems) + ((TBL).elem_sz * ntts_ct), \
+				((u8*)(TBL).elems) + ((TBL).elem_sz * i), (TBL).elem_sz ); \
+			ntts_ct++; \
+		} \
+	} } while(0)
+
+	COPY_TBL(tbl1);
+	COPY_TBL(tbl2);
+
+#undef COPY_TBL
+
+	free(ntts);
+	ntts = NULL;
+
+	return ret;
 }

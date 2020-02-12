@@ -46,6 +46,7 @@ TES_STATIC SDL_Event e;
 TES_STATIC unsigned push_event2( unsigned iv, void* s )
 {
 	SDL_SemWait( sem1 );
+	volatile unsigned iv_ = iv;
 
 	if( SDL_LockMutex( mut ) == 0 )
 	{
@@ -58,6 +59,8 @@ TES_STATIC unsigned push_event2( unsigned iv, void* s )
 		return 1;
 	}
 
+	iv_ += 2;
+
 	SDL_SemPost( sem2 );
 
 	return 0;
@@ -65,6 +68,8 @@ TES_STATIC unsigned push_event2( unsigned iv, void* s )
 
 TES_STATIC unsigned push_event1( unsigned iv, void* cb )
 {
+	volatile unsigned iv_ = iv;
+
 	if( SDL_LockMutex( mut ) == 0 )
 	{
 		e.type       = SDL_USEREVENT;
@@ -77,6 +82,8 @@ TES_STATIC unsigned push_event1( unsigned iv, void* cb )
 	{
 		return 1;
 	}
+
+	iv_ += 2;
 
 	SDL_SemPost( sem1 );
 	SDL_SemWait( sem2 );

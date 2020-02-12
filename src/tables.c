@@ -35,7 +35,8 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	/* sanity check */
 	ASSERT( s != NULL );
 
-	/* using mersenne-t exactly need them when I’m compiling with TCC, so iwister 64-bit algorithm from libc++ */
+	/* using mersenne-t exactly need them when I’m compiling with TCC, so
+	 * iwister 64-bit algorithm from libc++ */
 	rng = mt_prng_init( );
 
 	do
@@ -340,7 +341,7 @@ UNI_API struct owo_tbl_ntt owo_tbl_ntt_insert(
 	}
 
 	ret.ntt_ids[oldcap] = ntt;
-	memcpy( &( ((u8*)ret.elems)[oldcap] ), elem, ret.elem_sz );
+	memcpy( &( ( (u8*)ret.elems )[oldcap] ), elem, ret.elem_sz );
 
 	return ret;
 }

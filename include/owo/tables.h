@@ -36,8 +36,8 @@ UNI_API struct owo_tbl_ntt owo_tbl_ntt_insert(
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_delete( struct owo_tbl_ntt, owo_ntt_t );
 UNI_API struct owo_tbl_ntt owo_tbl_ntt_filter(
    struct owo_tbl_ntt, PFN_owo_tbl_ntt_filter );
-UNI_API struct owo_tbl_ntt owo_tbl_ntt_merge( struct owo_tbl_ntt,
-	struct owo_tbl_ntt );
+UNI_API struct owo_tbl_ntt owo_tbl_ntt_merge(
+   struct owo_tbl_ntt, struct owo_tbl_ntt );
 
 UNI_API owo_ntt_t owo_new_nttid( struct owo_state* );
 UNI_API int owo_check_nttid( struct owo_state*, owo_ntt_t );

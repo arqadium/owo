@@ -13,6 +13,7 @@
 #include <SDL2/SDL.h>
 #include <unilib/array.h>
 #include <unilib/shand.h>
+#include <owo/tables.h>
 
 struct owo_state
 {
@@ -42,41 +43,9 @@ struct owo_state
 	/* used ntt IDs */
 	struct uni_vec ntt_ids;
 
-	/* raster graphics */
-	owo_ntt_t* rast_ntt_id;
-	struct owo_raster** rast;
-	ptri rast_sz;
-	/* vector graphics */
-	owo_ntt_t* vect_ntt_id;
-	struct pvdata** vect;
-	ptri vect_sz;
-	/* [cache] texture data */
-	owo_ntt_t* tex_ntt_id;
-	SDL_Texture** tex;
-	ptri tex_sz;
-	/* nominal width/height */
-	owo_ntt_t* nomlw_ntt_id;
-	struct bound2** nomlw;
-	ptri nomlw_sz;
-	/* internal width/height */
-	owo_ntt_t* intlw_ntt_id;
-	struct bound2** intlw;
-	ptri intlw_sz;
-	/* X/Y position */
-	owo_ntt_t* xypos_ntt_id;
-	struct point2** xypos;
-	ptri xypos_sz;
-	/* Z index */
-	owo_ntt_t* zindex_ntt_id;
-	int** zindex;
-	ptri zindex_sz;
+	struct owo_tbl_ntt rast, tex, nomlw, intlw, xypos, zindex, text;
+
 	/* TODO: Implement a table for graphics entity grouping */
-	struct owo_ntt_group* nttgrp;
-	ptri nttgrp_sz;
-	/* text */
-	owo_ntt_t* text_ntt_id;
-	const char*** text;
-	ptri text_sz;
 };
 
 #endif /* INC__OWO_MAINLOOP_H */

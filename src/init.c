@@ -33,25 +33,14 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.val->res_ratio_l = 0.0f;
 	state.val->res_ratio_w = 0.0f;
 	state.val->ntt_ids     = uni_vec_init( sizeof( owo_ntt_t ), 16 );
-	state.val->nttgrp      = NULL;
-	state.val->nttgrp_sz   = 0;
 	state.val->game_name   = opts->win_title == NULL ? "OwO" : opts->win_title;
-#define INIT_TABLE( VAR ) \
-	do \
-	{ \
-		state.val->VAR##_ntt_id = NULL; \
-		state.val->VAR          = NULL; \
-		state.val->VAR##_sz     = 0; \
-	} while( 0 )
-	INIT_TABLE( rast );
-	INIT_TABLE( vect );
-	INIT_TABLE( tex );
-	INIT_TABLE( nomlw );
-	INIT_TABLE( intlw );
-	INIT_TABLE( xypos );
-	INIT_TABLE( zindex );
-	INIT_TABLE( text );
-#undef INIT_TABLE
+	state.val->rast        = owo_tbl_ntt_init( sizeof( struct owo_raster ), 0 );
+	state.val->tex         = owo_tbl_ntt_init( sizeof( SDL_Texture* ), 0 );
+	state.val->nomlw       = owo_tbl_ntt_init( sizeof( struct bound2 ), 0 );
+	state.val->intlw       = owo_tbl_ntt_init( sizeof( struct bound2 ), 0 );
+	state.val->xypos       = owo_tbl_ntt_init( sizeof( struct point2 ), 0 );
+	state.val->zindex      = owo_tbl_ntt_init( sizeof( s32 ), 0 );
+	state.val->text        = owo_tbl_ntt_init( sizeof( char* ), 0 );
 
 	/* set up SDL */
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );

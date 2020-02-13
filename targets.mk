@@ -97,9 +97,9 @@ release: $(TARGETS)
 ifeq ($(CC.CUSTOM),tcc)
 check: CFLAGS += -Werror -Wunsupported -DNDEBUG=1
 else
-check: CFLAGS += -Wextra -Werror -Os -DNDEBUG=1
+check: CFLAGS += -Wextra -Werror -Wno-unused-variable -Os -DNDEBUG=1
 endif
-check: CXXFLAGS += -Wextra -Werror -Os -DNDEBUG=1
+check: CXXFLAGS += -Wextra -Werror -Wno-unused-variable -Os -DNDEBUG=1
 check: REALSTRIP := ':' ; # : is a no-op
 check: $(TARGETS)
 

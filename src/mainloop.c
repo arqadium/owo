@@ -29,11 +29,32 @@ TES_STATIC void user_event( SDL_Event* e )
 	}
 }
 
+UNI_API void owo_ntt2str( owo_ntt_t ntt, char* out )
+{
+	ptri i;
+
+	ASSERT_RET( ntt != 0 );
+
+	/* leading ':' signifies entity ID */
+	out[0] = ':';
+
+	for(i = 1; i < 9; ++i)
+	{
+		/* store the nybble */
+		out[i] = (ntt & (0xF << (32 - (i * 4)))) >> (32 - (i * 4));
+
+		/* convert the nybble to hexadecimal ASCII */
+		out[i] = out[i] > 9 ? out[i] + 0x37 : out[i] + 0x30;
+	}
+}
+
 UNI_API int owo_mainloop( struct owo_state* s )
 {
 	SDL_Event ev;
 	int i;
+	ptri sz;
 
+	/* poll for changes before rendering */
 	while( SDL_PollEvent( &ev ) )
 	{
 		switch( ev.type )
@@ -54,82 +75,19 @@ UNI_API int owo_mainloop( struct owo_state* s )
 	}
 
 	SDL_RenderClear( s->ren );
-#if 0
-	/* render the unordered textures  */
-	for( i = 0; i < s->tex_sz; ++i )
-	{
-		SDL_Rect src, dst;
-		int e;
-		unsigned ntt, j;
 
-		if( s->tex_ntt_id[i] == 0 )
-		{
-			continue;
-		}
-
-		ntt   = s->tex_ntt_id[i];
-		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
-
-		/* skip over all ordered textures for now */
-		if( lookup_zindex( s, ntt ).is )
-		{
-			continue;
-		}
-
-		uni_print( "unordered! " );
-
-		if( load_intlw( s, ntt, &src ) )
-		{
-			/* returned truthy, internal w/h values absent. cannot
-			 * render */
-			continue;
-		}
-
-		{
-			UNI_OPTION( unsigned ) nomlw;
-
-			nomlw = lookup_nomlw( s, ntt );
-
-			if( nomlw.is )
-			{
-				dst.w = s->nomlw[nomlw.val]->w * s->res_ratio_w;
-				dst.h = s->nomlw[nomlw.val]->l * s->res_ratio_l;
-			}
-			else
-			{
-				/* fallback to internal width and height */
-				load_intlw( s, ntt, &dst );
-			}
-		}
-
-		{
-			UNI_OPTION( unsigned ) xypos;
-
-			xypos = lookup_xypos( s, ntt );
-
-			if( xypos.is )
-			{
-				dst.x = s->xypos[xypos.val]->x * s->res_ratio_w;
-				dst.y = s->xypos[xypos.val]->y * s->res_ratio_l;
-			}
-			else
-			{
-				dst.x = 0;
-				dst.y = 0;
-			}
-		}
-
-		SDL_RenderCopy( s->ren, s->tex[i], &src, &dst );
-	}
-#endif
 	/* render ordered textures */
-	for( i = 0; i < s->zindex.elems_ct; ++i )
+	sz = qvector_size( s->zorder );
+
+	for( i = 0; i < sz; ++i )
 	{
 		SDL_Rect src, dst;
 		int e;
 		unsigned ntt;
+		char ntt_s[9];
 
-		ntt = s->zindex.ntt_ids[i];
+		ntt = *((owo_ntt_t*)qvector_getat( s->zorder, i, 0 ));
+		owo_ntt2str( ntt, ntt_s );
 
 		if( ntt == 0 )
 		{
@@ -138,9 +96,9 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
 
-		if( !owo_tbl_ntt_readone( s->intlw, ntt ) )
+		if( !qhashtbl_get( s->intlw, ntt_s, sizeof( struct bound2 ), 0 ) )
 		{
-			/* returned NULL, internal w/h values absent. cannot
+			/* returned false, internal w/h values absent. cannot
 			 * render */
 			continue;
 		}
@@ -148,12 +106,13 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct bound2* nomlw;
 
-			nomlw = owo_tbl_ntt_readone( s->nomlw, ntt );
+			nomlw = qhashtbl_get( s->nomlw, ntt_s, sizeof( struct bound2 ), 0 );
 
 			if( nomlw == NULL )
 			{
 				/* fallback to internal width and height */
-				nomlw = owo_tbl_ntt_readone( s->intlw, ntt );
+				nomlw = qhashtbl_get( s->intlw, ntt_s, sizeof( struct bound2 ),
+					0 );
 
 				/* intlw was already ensured to have our nttid earlier */
 			}
@@ -165,7 +124,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct point2* xypos;
 
-			xypos = owo_tbl_ntt_readone( s->xypos, ntt );
+			xypos = qhashtbl_get( s->xypos, ntt_s, sizeof( struct point2 ), 0 );
 			dst.x = xypos == NULL ? 0 : xypos->x * s->res_ratio_w;
 			dst.y = xypos == NULL ? 0 : xypos->y * s->res_ratio_l;
 		}
@@ -173,7 +132,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			SDL_Texture** tex;
 
-			tex = owo_tbl_ntt_readone( s->tex, ntt );
+			tex = qhashtbl_get( s->tex, ntt_s, sizeof( SDL_Texture* ), 0 );
 
 			if( tex != NULL )
 			{
@@ -195,41 +154,75 @@ TES_STATIC int no_filter( owo_ntt_t ntt, void* data, ptri data_sz )
 
 UNI_API void owo_del_tex_cache( struct owo_state* s )
 {
-	unsigned i;
-	struct owo_tbl_ntt newtbl;
+	qhashtbl_obj_t obj;
 
 	ASSERT( s != NULL );
 
-	for( i = 0; i < s->tex.elems_ct; ++i )
+	memset( &obj, 0, sizeof( obj ) );
+	qhashtbl_lock( s->tex );
+
+	while( qhashtbl_getnext( s->tex, &obj, 0 ) != 0 )
 	{
-		SDL_DestroyTexture( ( (SDL_Texture**)s->tex.elems )[i] );
+		SDL_Texture** tex;
+
+		tex = qhashtbl_get( s->tex, obj.name, sizeof( SDL_Texture* ), 0 );
+
+		if( tex != NULL )
+		{
+			SDL_DestroyTexture( *tex );
+			*tex = NULL;
+		}
 	}
 
-	newtbl = owo_tbl_ntt_filter( s->tex, no_filter );
-	ASSERT_RET( newtbl.elems != NULL );
-
-	s->tex = newtbl;
+	qhashtbl_clear( s->tex );
+	qhashtbl_unlock( s->tex );
 }
 
 UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 {
-	unsigned i;
+	qhashtbl_obj_t obj;
 
 	ASSERT( s != NULL );
 
-	owo_del_tex_cache( s );
+	memset( &obj, 0, sizeof( obj ) );
+	qhashtbl_lock( s->rast );
 
-	for( i = 0; i < s->rast.elems_ct; ++i )
+	while( qhashtbl_getnext( s->rast, &obj, 0 ) != 0 )
 	{
-		SDL_Texture* tex;
-		struct owo_tbl_ntt tmp;
+		struct owo_raster* rast;
 
-		owo_rast2tex( s->ren, ( (SDL_Texture**)s->rast.elems )[i], &tex );
-		tmp = owo_tbl_ntt_insert( s->tex, &tex, s->rast.ntt_ids[i] );
-		ASSERT_RET( tmp.elems != NULL );
+		rast = qhashtbl_get( s->rast, obj.name, sizeof( struct owo_raster ),
+			0 );
 
-		s->tex = tmp;
+		if( rast != NULL )
+		{
+			SDL_Texture* tex;
+
+			owo_rast2tex( s->ren, rast, &tex );
+			qhashtbl_put( s->tex, obj.name, &tex, sizeof( SDL_Texture* ) );
+		}
 	}
+
+	qhashtbl_unlock( s->tex );
+}
+
+UNI_API void owo_fix_zorder( struct owo_state* s )
+{
+	ptri i, j, sz;
+
+	ASSERT( s != NULL );
+
+	sz = qhashtbl_size( s->zindex );
+
+	if( s->zorder != NULL )
+	{
+		qvector_free( s->zorder );
+	}
+
+	s->zorder = qvector( sz, sizeof( s32 ),
+		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
+
+	/* wip... */
 }
 
 UNI_API void owo_upd8_zindex_order( struct owo_state* s )

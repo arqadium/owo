@@ -9,10 +9,10 @@
 #define INC__OWO_MAINLOOP_H
 
 #include <owo/mainloop.h>
-
-#include <SDL2/SDL.h>
-#include <unilib/array.h>
 #include <unilib/shand.h>
+
+#include <qlibc/qlibc.h>
+#include <SDL2/SDL.h>
 #include <owo/tables.h>
 
 struct owo_state
@@ -41,11 +41,14 @@ struct owo_state
 	 */
 
 	/* used ntt IDs */
-	struct uni_vec ntt_ids;
+	qvector_t* ntt_ids;
+	qvector_t* zorder;
 
-	struct owo_tbl_ntt rast, tex, nomlw, intlw, xypos, zindex, text;
+	qhashtbl_t* rast, *tex, *nomlw, *intlw, *xypos, *zindex, *text;
 
 	/* TODO: Implement a table for graphics entity grouping */
 };
+
+UNI_API void owo_ntt2str( owo_ntt_t, char* );
 
 #endif /* INC__OWO_MAINLOOP_H */

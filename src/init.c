@@ -32,15 +32,19 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.val->real_res    = owo_default_res;
 	state.val->res_ratio_l = 0.0f;
 	state.val->res_ratio_w = 0.0f;
-	state.val->ntt_ids     = uni_vec_init( sizeof( owo_ntt_t ), 16 );
 	state.val->game_name   = opts->win_title == NULL ? "OwO" : opts->win_title;
-	state.val->rast        = owo_tbl_ntt_init( sizeof( struct owo_raster ), 0 );
-	state.val->tex         = owo_tbl_ntt_init( sizeof( SDL_Texture* ), 0 );
-	state.val->nomlw       = owo_tbl_ntt_init( sizeof( struct bound2 ), 0 );
-	state.val->intlw       = owo_tbl_ntt_init( sizeof( struct bound2 ), 0 );
-	state.val->xypos       = owo_tbl_ntt_init( sizeof( struct point2 ), 0 );
-	state.val->zindex      = owo_tbl_ntt_init( sizeof( s32 ), 0 );
-	state.val->text        = owo_tbl_ntt_init( sizeof( char* ), 0 );
+
+	state.val->ntt_ids     = qvector( 16, sizeof( owo_ntt_t ),
+		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
+	state.val->zorder = NULL;
+
+	state.val->rast = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->tex = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->nomlw = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->intlw = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->xypos = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->zindex = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->text = qhashtbl( 0, QHASHTBL_THREADSAFE );
 
 	/* set up SDL */
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
@@ -92,6 +96,14 @@ UNI_API void owo_fini( struct owo_state* s )
 	owo_del_tex_cache( s );
 	SDL_DestroyRenderer( s->ren );
 	SDL_DestroyWindow( s->win );
+	qhashtbl_free( s->rast );
+	qhashtbl_free( s->tex );
+	qhashtbl_free( s->nomlw );
+	qhashtbl_free( s->intlw );
+	qhashtbl_free( s->xypos );
+	qhashtbl_free( s->zindex );
+	qhashtbl_free( s->text );
+	qvector_free( s->ntt_ids );
 	TTF_Quit( );
 	SDL_Quit( );
 	free( s );

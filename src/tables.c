@@ -29,8 +29,6 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 {
 	owo_ntt_t ntt;
 	struct mt_prng* rng;
-	struct rangep range;
-	char str[9];
 
 	/* sanity check */
 	ASSERT( s != NULL );
@@ -111,11 +109,26 @@ IMPL_ADD( xypos, struct point2 );
 IMPL_ADD( zindex, s32 );
 IMPL_ADD( text, const char* );
 
+#define IMPL_GET(NAME, TYPE) \
+	UNI_API TYPE* owo_get_##NAME( struct owo_state* s, owo_ntt_t ntt, \
+	int newmem ) { \
+		char str[9]; owo_ntt2str( ntt, str ); \
+		return qhashtbl_get( s->NAME, (const char*)str, NULL, \
+		newmem != 0 ); \
+	} struct _dummy
+
+IMPL_GET( rast, struct owo_raster );
+IMPL_GET( nomlw, struct bound2 );
+IMPL_GET( intlw, struct bound2 );
+IMPL_GET( xypos, struct point2 );
+IMPL_GET( zindex, s32 );
+IMPL_GET( text, const char* );
+
 #define IMPL_DEL(NAME) \
 	UNI_API int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) { \
 		char str[9]; owo_ntt2str( ntt, str ); \
 		return !qhashtbl_remove( s->NAME, (const char*)str ); \
-	} struct dummy
+	} struct _dummy
 
 IMPL_DEL( rast );
 IMPL_DEL( nomlw );

@@ -33,8 +33,6 @@ UNI_API void owo_ntt2str( owo_ntt_t ntt, char* out )
 {
 	ptri i;
 
-	ASSERT_RET( ntt != 0 );
-
 	/* leading ':' signifies entity ID */
 	out[0] = ':';
 
@@ -51,7 +49,7 @@ UNI_API void owo_ntt2str( owo_ntt_t ntt, char* out )
 UNI_API int owo_mainloop( struct owo_state* s )
 {
 	SDL_Event ev;
-	int i;
+	ptri i;
 	ptri sz;
 
 	/* poll for changes before rendering */
@@ -60,8 +58,6 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		switch( ev.type )
 		{
 		case SDL_QUIT:
-		case SDL_KEYDOWN:
-		case SDL_MOUSEBUTTONDOWN:
 			fprintf( stdout, "\n" );
 			fprintf( stderr, "\n" );
 			fflush( stdout );
@@ -82,21 +78,24 @@ UNI_API int owo_mainloop( struct owo_state* s )
 	for( i = 0; i < sz; ++i )
 	{
 		SDL_Rect src, dst;
-		int e;
-		unsigned ntt;
-		char ntt_s[9];
+		char* ntt_s;
 
-		ntt = *((owo_ntt_t*)qvector_getat( s->zorder, i, 0 ));
-		owo_ntt2str( ntt, ntt_s );
+		if( s->zorder == NULL )
+		{
+			break;
+		}
 
-		if( ntt == 0 )
+		ntt_s = qvector_getat( s->zorder, i, 0 );
+		ntt_s[9] = '\0';
+
+		if( !strcmp( ntt_s, ":00000000" ) )
 		{
 			continue;
 		}
 
 		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
 
-		if( !qhashtbl_get( s->intlw, ntt_s, sizeof( struct bound2 ), 0 ) )
+		if( !qhashtbl_get( s->intlw, ntt_s, NULL, 0 ) )
 		{
 			/* returned false, internal w/h values absent. cannot
 			 * render */
@@ -106,12 +105,12 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct bound2* nomlw;
 
-			nomlw = qhashtbl_get( s->nomlw, ntt_s, sizeof( struct bound2 ), 0 );
+			nomlw = qhashtbl_get( s->nomlw, ntt_s, NULL, 0 );
 
 			if( nomlw == NULL )
 			{
 				/* fallback to internal width and height */
-				nomlw = qhashtbl_get( s->intlw, ntt_s, sizeof( struct bound2 ),
+				nomlw = qhashtbl_get( s->intlw, ntt_s, NULL,
 					0 );
 
 				/* intlw was already ensured to have our nttid earlier */
@@ -124,7 +123,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct point2* xypos;
 
-			xypos = qhashtbl_get( s->xypos, ntt_s, sizeof( struct point2 ), 0 );
+			xypos = qhashtbl_get( s->xypos, ntt_s, NULL, 0 );
 			dst.x = xypos == NULL ? 0 : xypos->x * s->res_ratio_w;
 			dst.y = xypos == NULL ? 0 : xypos->y * s->res_ratio_l;
 		}
@@ -132,7 +131,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			SDL_Texture** tex;
 
-			tex = qhashtbl_get( s->tex, ntt_s, sizeof( SDL_Texture* ), 0 );
+			tex = qhashtbl_get( s->tex, ntt_s, NULL, 0 );
 
 			if( tex != NULL )
 			{
@@ -144,11 +143,6 @@ UNI_API int owo_mainloop( struct owo_state* s )
 	SDL_RenderPresent( s->ren );
 	SDL_Delay( 16 ); /* TODO: Remove this for proper v-buffering later */
 
-	return 0;
-}
-
-TES_STATIC int no_filter( owo_ntt_t ntt, void* data, ptri data_sz )
-{
 	return 0;
 }
 
@@ -165,7 +159,7 @@ UNI_API void owo_del_tex_cache( struct owo_state* s )
 	{
 		SDL_Texture** tex;
 
-		tex = qhashtbl_get( s->tex, obj.name, sizeof( SDL_Texture* ), 0 );
+		tex = qhashtbl_get( s->tex, obj.name, NULL, 0 );
 
 		if( tex != NULL )
 		{
@@ -191,7 +185,7 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 	{
 		struct owo_raster* rast;
 
-		rast = qhashtbl_get( s->rast, obj.name, sizeof( struct owo_raster ),
+		rast = qhashtbl_get( s->rast, obj.name, NULL,
 			0 );
 
 		if( rast != NULL )
@@ -209,92 +203,73 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 UNI_API void owo_fix_zorder( struct owo_state* s )
 {
 	ptri i, j, sz;
+	s32 low;
+	s32 firs_elem;
+	qvector_t* done;
 
+	/* sanity check */
 	ASSERT( s != NULL );
 
 	sz = qhashtbl_size( s->zindex );
+	done = qvector( sz, sizeof(char) * 9,
+		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
+
+	low = INT_MAX;
+	/* it is possible for the only zindex to be INT_MAX. to work around this
+	 * we keep a boolean of whether we have recorded our first element */
+	firs_elem = 0;
 
 	if( s->zorder != NULL )
 	{
 		qvector_free( s->zorder );
 	}
 
-	s->zorder = qvector( sz, sizeof( s32 ),
+	s->zorder = qvector( 0, sizeof( char ) * 9,
 		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
 
-	/* wip... */
-}
-
-UNI_API void owo_upd8_zindex_order( struct owo_state* s )
-{
-	struct owo_tbl_ntt n_zindex;
-	ptri i, done_i, sz;
-	struct uni_vec indices_done;
-	int low;
-
-	ASSERT( s != NULL );
-
-	sz           = s->zindex.elems_ct;
-	low          = INT_MAX;
-	done_i       = 0;
-	indices_done = uni_vec_init( sizeof( ptri ), sz );
-	n_zindex     = owo_tbl_ntt_init( sizeof( s32 ), sz );
-
-	ASSERT_RET( indices_done.data != NULL );
-	ASSERT_RET( n_zindex.elems != NULL );
-
-	/* loop through the new array-to-be */
-	for( new_i = 0; new_i < sz; ++new_i )
+	for( i = 0; i < sz; ++i )
 	{
-		ptri cur_i;
-		int already;
+		ptri done_sz;
+		char index[9];
+		int seen;
+		qhashtbl_obj_t obj;
 
-		/* search through the old array for the next lowest zindex */
-		for( i = 0; i < sz; ++i )
+		memset( &obj, 0, sizeof( obj ) );
+
+		while( qhashtbl_getnext( s->zindex, &obj, 0 ) )
 		{
-			/* if it’s a dud, go ahead and get it out of the way */
-			if( s->zindex[i] == NULL )
+			s32 z;
+
+			z = *((s32*)obj.data);
+
+			if(!firs_elem || z < low)
 			{
-				cur_i = i;
-
-				break;
-			}
-
-			/* if it’s a new champ, record it and continue */
-			if( *( s->zindex[i] ) < low )
-			{
-				low   = *( s->zindex[i] );
-				cur_i = i;
-			}
-		}
-
-		/* we must check to make sure we haven’t seen this priority before */
-		already = 0;
-
-		for( i = 0; i < done_i; ++i )
-		{
-			if( indices_done[i] == cur_i )
-			{
-				already = 1;
-
-				break;
+				low = z;
+				firs_elem = 1;
+				memcpy( index, obj.name, sizeof(char) * 9 );
 			}
 		}
 
-		/* it has not been moved already, so record it and note it as done */
-		if( !already )
-		{
-			indices_done[done_i++] = cur_i;
+		seen = 0;
+		done_sz = qvector_size( done );
 
-			new_zindex[new_i]        = s->zindex[cur_i];
-			new_zindex_ntt_id[new_i] = s->zindex_ntt_id[cur_i];
+		for( j = 0; j < done_sz; ++i )
+		{
+			if( !strcmp( *((const char**)qvector_getat( done, j, 0 )), index ) )
+			{
+				seen = 1;
+
+				break;
+			}
+		}
+
+		if(!seen)
+		{
+			qvector_addlast( s->zorder, index );
+			qvector_addlast( done, index );
 		}
 	}
 
-	free( s->zindex );
-	free( s->zindex_ntt_id );
-	free( indices_done );
-
-	s->zindex        = new_zindex;
-	s->zindex_ntt_id = new_zindex_ntt_id;
+	qvector_free( done );
+	done = NULL;
 }

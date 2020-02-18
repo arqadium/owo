@@ -26,10 +26,9 @@ typedef u32 owo_ntt_t;
 
 typedef void ( *PFN_event_cb )( struct owo_state* );
 
-UNI_API void owo_get_rast( struct owo_state*, unsigned, struct owo_raster** );
 UNI_API void owo_del_tex_cache( struct owo_state* );
 UNI_API void owo_upd8_tex_cache( struct owo_state* );
-UNI_API void owo_upd8_zindex_order( struct owo_state* );
+UNI_API void owo_fix_zorder( struct owo_state* );
 UNI_API int owo_mainloop( struct owo_state* );
 
 #endif /* INC_API__OWO_MAINLOOP_H */

@@ -23,6 +23,13 @@ UNI_API int owo_add_xypos( struct owo_state*, owo_ntt_t, struct point2 );
 UNI_API int owo_add_zindex( struct owo_state*, owo_ntt_t, s32 );
 UNI_API int owo_add_text( struct owo_state*, owo_ntt_t, const char* );
 
+UNI_API struct owo_raster* owo_get_rast( struct owo_state*, owo_ntt_t, int );
+UNI_API struct bound2* owo_get_nomlw( struct owo_state*, owo_ntt_t, int );
+UNI_API struct bound2* owo_get_intlw( struct owo_state*, owo_ntt_t, int );
+UNI_API struct point2* owo_get_xypos( struct owo_state*, owo_ntt_t, int );
+UNI_API s32* owo_get_zindex( struct owo_state*, owo_ntt_t, int );
+UNI_API const char** owo_get_text( struct owo_state*, owo_ntt_t, int );
+
 UNI_API int owo_del_rast( struct owo_state*, owo_ntt_t );
 UNI_API int owo_del_nomlw( struct owo_state*, owo_ntt_t );
 UNI_API int owo_del_intlw( struct owo_state*, owo_ntt_t );

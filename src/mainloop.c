@@ -78,14 +78,16 @@ UNI_API int owo_mainloop( struct owo_state* s )
 	for( i = 0; i < sz; ++i )
 	{
 		SDL_Rect src, dst;
-		char* ntt_s;
+		char ntt_s[10];
+		char* tmp_s;
 
 		if( s->zorder == NULL )
 		{
 			break;
 		}
 
-		ntt_s = qvector_getat( s->zorder, i, 0 );
+		tmp_s = qvector_getat( s->zorder, i, 0 );
+		memcpy( ntt_s, tmp_s, 9 );
 		ntt_s[9] = '\0';
 
 		if( !strcmp( ntt_s, ":00000000" ) )
@@ -180,23 +182,20 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 
 	memset( &obj, 0, sizeof( obj ) );
 	qhashtbl_lock( s->rast );
+	qhashtbl_lock( s->tex );
 
 	while( qhashtbl_getnext( s->rast, &obj, 0 ) != 0 )
 	{
-		struct owo_raster* rast;
-
-		rast = qhashtbl_get( s->rast, obj.name, NULL,
-			0 );
-
-		if( rast != NULL )
+		if( obj.data != NULL )
 		{
 			SDL_Texture* tex;
 
-			owo_rast2tex( s->ren, rast, &tex );
+			owo_rast2tex( s->ren, obj.data, &tex );
 			qhashtbl_put( s->tex, obj.name, &tex, sizeof( SDL_Texture* ) );
 		}
 	}
 
+	qhashtbl_unlock( s->rast );
 	qhashtbl_unlock( s->tex );
 }
 
@@ -235,6 +234,7 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 		qhashtbl_obj_t obj;
 
 		memset( &obj, 0, sizeof( obj ) );
+		qhashtbl_lock( s->zindex );
 
 		while( qhashtbl_getnext( s->zindex, &obj, 0 ) )
 		{
@@ -250,12 +250,22 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 			}
 		}
 
+		qhashtbl_unlock( s->zindex );
+
 		seen = 0;
 		done_sz = qvector_size( done );
 
-		for( j = 0; j < done_sz; ++i )
+		for( j = 0; j < done_sz; ++j )
 		{
-			if( !strcmp( *((const char**)qvector_getat( done, j, 0 )), index ) )
+			char done_index[10];
+			char* tmp_index;
+
+			/* string cache of ntt_ids doesn’t store a NUL, so */
+			tmp_index = qvector_getat( done, j, 0 );
+			memcpy( done_index, tmp_index, 9 );
+			done_index[9] = '\0';
+
+			if( !strcmp( done_index, index ) )
 			{
 				seen = 1;
 

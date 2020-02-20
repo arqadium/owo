@@ -30,7 +30,7 @@ LIBDIRS   :=
 # 3PLIBDIR is the base directory
 # 3PLIBS is the folder names in the base directory for each library
 3PLIBDIR := 3rdparty
-3PLIBS   := lodepng mt19937 uni
+3PLIBS   := lodepng mt19937 uni qlibc
 
 # frameworks (macOS only)
 FWORKS := OpenGL OpenAL Cocoa

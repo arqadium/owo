@@ -1,7 +1,7 @@
 ##############################################################################
 ##                             Θώθ Game Engine®                             ##
 ##                                                                          ##
-##                      Copyright © 2019 ARQADIUM, LLC                      ##
+##                    Copyright © 2019-2020 ARQADIUM LLC                    ##
 ##                           All rights reserved.                           ##
 ##############################################################################
 
@@ -34,18 +34,6 @@ LIBDIRS   :=
 
 # frameworks (macOS only)
 FWORKS := OpenGL OpenAL Cocoa
-
-ifeq ($(UNAME),Windows)
-	LIBS     += mingw32 SDL2main opengl32 gdi32 winmm
-	LIBDIRS  += $(USERPROFILE)/sysroot/lib
-	INCLUDES += $(USERPROFILE)/sysroot/include
-endif
-ifeq ($(UNAME),Linux)
-	#LIBS     += m X11
-endif
-ifeq ($(UNAME),Darwin)
-	INCLUDES += /usr/local/include
-endif
 
 CFILES    := \
 	src/events.c \

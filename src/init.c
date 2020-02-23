@@ -1,7 +1,7 @@
 /****************************************************************************\
  *                             Θώθ Game Engine®                             *
  *                                                                          *
- *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                    Copyright © 2019-2020 ARQADIUM LLC                    *
  *                           All rights reserved.                           *
 \****************************************************************************/
 
@@ -34,17 +34,17 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.val->res_ratio_w = 0.0f;
 	state.val->game_name   = opts->win_title == NULL ? "OwO" : opts->win_title;
 
-	state.val->ntt_ids     = qvector( 16, sizeof( owo_ntt_t ),
-		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
+	state.val->ntt_ids = qvector(
+	   16, sizeof( owo_ntt_t ), QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
 	state.val->zorder = NULL;
 
-	state.val->rast = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->tex = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->nomlw = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->intlw = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->xypos = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->rast   = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->tex    = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->nomlw  = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->intlw  = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->xypos  = qhashtbl( 0, QHASHTBL_THREADSAFE );
 	state.val->zindex = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->text = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	state.val->text   = qhashtbl( 0, QHASHTBL_THREADSAFE );
 
 	/* set up SDL */
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );

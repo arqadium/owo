@@ -1,7 +1,7 @@
 /****************************************************************************\
  *                             Θώθ Game Engine®                             *
  *                                                                          *
- *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                    Copyright © 2019-2020 ARQADIUM LLC                    *
  *                           All rights reserved.                           *
 \****************************************************************************/
 
@@ -94,13 +94,17 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 	}
 }
 
-#define IMPL_ADD(NAME, TYPE) \
-	UNI_API int owo_add_##NAME( struct owo_state* s, owo_ntt_t ntt, \
-	TYPE data ) { \
-		char str[9]; owo_ntt2str( ntt, str ); \
-		return !qhashtbl_put( s->NAME, (const char*)str, &data, \
-		sizeof( TYPE ) ); \
-	} struct _dummy
+#define IMPL_ADD( NAME, TYPE ) \
+	UNI_API int owo_add_##NAME( \
+	   struct owo_state* s, owo_ntt_t ntt, TYPE data ) \
+	{ \
+		char str[10]; \
+		owo_ntt2str( ntt, str ); \
+		str[9] = '\0'; \
+		return !qhashtbl_put( \
+		   s->NAME, (const char*)str, &data, sizeof( TYPE ) ); \
+	} \
+	struct _dummy
 
 IMPL_ADD( rast, struct owo_raster );
 IMPL_ADD( nomlw, struct bound2 );
@@ -109,13 +113,16 @@ IMPL_ADD( xypos, struct point2 );
 IMPL_ADD( zindex, s32 );
 IMPL_ADD( text, const char* );
 
-#define IMPL_GET(NAME, TYPE) \
-	UNI_API TYPE* owo_get_##NAME( struct owo_state* s, owo_ntt_t ntt, \
-	int newmem ) { \
-		char str[9]; owo_ntt2str( ntt, str ); \
-		return qhashtbl_get( s->NAME, (const char*)str, NULL, \
-		newmem != 0 ); \
-	} struct _dummy
+#define IMPL_GET( NAME, TYPE ) \
+	UNI_API TYPE* owo_get_##NAME( \
+	   struct owo_state* s, owo_ntt_t ntt, int newmem ) \
+	{ \
+		char str[10]; \
+		owo_ntt2str( ntt, str ); \
+		str[9] = '\0'; \
+		return qhashtbl_get( s->NAME, (const char*)str, NULL, newmem != 0 ); \
+	} \
+	struct _dummy
 
 IMPL_GET( rast, struct owo_raster );
 IMPL_GET( nomlw, struct bound2 );
@@ -124,11 +131,15 @@ IMPL_GET( xypos, struct point2 );
 IMPL_GET( zindex, s32 );
 IMPL_GET( text, const char* );
 
-#define IMPL_DEL(NAME) \
-	UNI_API int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) { \
-		char str[9]; owo_ntt2str( ntt, str ); \
+#define IMPL_DEL( NAME ) \
+	UNI_API int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
+	{ \
+		char str[10]; \
+		owo_ntt2str( ntt, str ); \
+		str[9] = '\0'; \
 		return !qhashtbl_remove( s->NAME, (const char*)str ); \
-	} struct _dummy
+	} \
+	struct _dummy
 
 IMPL_DEL( rast );
 IMPL_DEL( nomlw );

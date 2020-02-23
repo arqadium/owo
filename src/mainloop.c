@@ -1,7 +1,7 @@
 /****************************************************************************\
  *                             Θώθ Game Engine®                             *
  *                                                                          *
- *                      Copyright © 2019 ARQADIUM, LLC                      *
+ *                    Copyright © 2019-2020 ARQADIUM LLC                    *
  *                           All rights reserved.                           *
 \****************************************************************************/
 
@@ -36,10 +36,10 @@ UNI_API void owo_ntt2str( owo_ntt_t ntt, char* out )
 	/* leading ':' signifies entity ID */
 	out[0] = ':';
 
-	for(i = 1; i < 9; ++i)
+	for( i = 1; i < 9; ++i )
 	{
 		/* store the nybble */
-		out[i] = (ntt & (0xF << (32 - (i * 4)))) >> (32 - (i * 4));
+		out[i] = ( ntt & ( 0xF << ( 32 - ( i * 4 ) ) ) ) >> ( 32 - ( i * 4 ) );
 
 		/* convert the nybble to hexadecimal ASCII */
 		out[i] = out[i] > 9 ? out[i] + 0x37 : out[i] + 0x30;
@@ -112,8 +112,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 			if( nomlw == NULL )
 			{
 				/* fallback to internal width and height */
-				nomlw = qhashtbl_get( s->intlw, ntt_s, NULL,
-					0 );
+				nomlw = qhashtbl_get( s->intlw, ntt_s, NULL, 0 );
 
 				/* intlw was already ensured to have our nttid earlier */
 			}
@@ -209,9 +208,9 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 	/* sanity check */
 	ASSERT( s != NULL );
 
-	sz = qhashtbl_size( s->zindex );
-	done = qvector( sz, sizeof(char) * 9,
-		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
+	sz   = qhashtbl_size( s->zindex );
+	done = qvector(
+	   sz, sizeof( char ) * 9, QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
 
 	low = INT_MAX;
 	/* it is possible for the only zindex to be INT_MAX. to work around this
@@ -221,38 +220,40 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 	if( s->zorder != NULL )
 	{
 		qvector_free( s->zorder );
+		s->zorder = NULL;
 	}
 
-	s->zorder = qvector( 0, sizeof( char ) * 9,
-		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
+	s->zorder = qvector(
+	   0, sizeof( char ) * 9, QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
 
 	for( i = 0; i < sz; ++i )
 	{
 		ptri done_sz;
-		char index[9];
+		char index[10];
 		int seen;
 		qhashtbl_obj_t obj;
 
 		memset( &obj, 0, sizeof( obj ) );
 		qhashtbl_lock( s->zindex );
+		index[9] = '\0';
 
 		while( qhashtbl_getnext( s->zindex, &obj, 0 ) )
 		{
 			s32 z;
 
-			z = *((s32*)obj.data);
+			z = *( (s32*)obj.data );
 
-			if(!firs_elem || z < low)
+			if( !firs_elem || z < low )
 			{
-				low = z;
+				low       = z;
 				firs_elem = 1;
-				memcpy( index, obj.name, sizeof(char) * 9 );
+				memcpy( index, obj.name, sizeof( char ) * 9 );
 			}
 		}
 
 		qhashtbl_unlock( s->zindex );
 
-		seen = 0;
+		seen    = 0;
 		done_sz = qvector_size( done );
 
 		for( j = 0; j < done_sz; ++j )
@@ -273,7 +274,7 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 			}
 		}
 
-		if(!seen)
+		if( !seen )
 		{
 			qvector_addlast( s->zorder, index );
 			qvector_addlast( done, index );

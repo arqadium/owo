@@ -26,19 +26,24 @@ void init_basic( struct owo_state* s )
 	bg_ntt = owo_new_nttid( s );
 	TES_ASSERT_NE( bg_ntt, 0 );
 
-	r = owo_tbl_add_rast( s, &big, bg_ntt );
-	TES_ASSERT_EQ( r, 0 );
-	r = owo_tbl_add_intlw( s, &lw, bg_ntt );
-	TES_ASSERT_EQ( r, 0 );
-	lw.l = OWO_NOM_RES_L;
-	lw.w = OWO_NOM_RES_W;
-	r    = owo_tbl_add_nomlw( s, &lw, bg_ntt );
-	TES_ASSERT_EQ( r, 0 );
-	z = 1;
-	r = owo_tbl_add_zindex( s, &z, bg_ntt );
+	owo_create_rect( 0xFF000000, &lw, &big );
+
+	r = owo_add_rast( s, bg_ntt, big );
 	TES_ASSERT_EQ( r, 0 );
 
-	owo_upd8_zindex_order( s );
+	r = owo_add_intlw( s, bg_ntt, lw );
+	TES_ASSERT_EQ( r, 0 );
+
+	lw.l = OWO_NOM_RES_L;
+	lw.w = OWO_NOM_RES_W;
+	r    = owo_add_nomlw( s, bg_ntt, lw );
+	TES_ASSERT_EQ( r, 0 );
+
+	z = 1;
+	r = owo_add_zindex( s, bg_ntt, z );
+	TES_ASSERT_EQ( r, 0 );
+
+	owo_fix_zorder( s );
 	owo_upd8_tex_cache( s );
 }
 
@@ -59,7 +64,6 @@ int tes_tests( void )
 		;
 
 	owo_del_nttid( s.val, bg_ntt );
-	owo_free_nttid( s.val, bg_ntt );
 
 	return 0;
 }

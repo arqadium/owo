@@ -1,20 +1,27 @@
-EVENTS
-=======
+§ EVENTS
 
-Engine module to expose the event loop to game code.
+desc.txt¶
+	Engine module to expose the event loop to game code.
 
-§1. OWO_EVENT_PUSH
--------------------
+§1 OWO_EVENT_PUSH
 
-Push a callback function into the event loop, to fire after a delay.
+props.csv¶
+	name,value
+	object_type,c_function
 
-parameters.csv¶
-	reqs,type,description
-	,PFN_event_cb,Function pointer to the callback. The signature for this is typedef’d in <owo/mainloop.h>.
-	,struct owo_state*,Pointer to the engine state object.
-	,u32,Delay before the callback is executed, in milliseconds. Can be zero.
+desc.txt¶
+	Push a callback function into the event loop, to fire after a delay.
+
+params.csv¶
+	type,description
+	PFN_event_cb`owo/mainloop§,Function pointer to the callback. The signature for this is typedef’d in <owo/mainloop.h>.
+	struct owo_state*,Pointer to the engine state object.
+	u32,Delay before the callback is executed in milliseconds. Can be zero.
 
 returns.csv¶
 	var,val,description
 	$,0,Success.
 	$,!0,Failure.
+
+impvalid.csv¶
+	condition,restriction

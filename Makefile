@@ -57,7 +57,8 @@ GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
 GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 
 TES_CFILES    := \
-	test/src/tes.c
+	src/events.tes.c \
+	src/tables.tes.c
 TES_HFILES    :=
 TES_CPPFILES  :=
 TES_HPPFILES  :=

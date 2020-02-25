@@ -28,7 +28,7 @@ LIBDIRS += $(patsubst %,$(3PLIBDIR)/%lib,$(3PLIBS))
 LIBS += $(3PLIBS)
 
 # Variable transformations for command invocation
-LIB := $(patsubst %,-l%,$(LIBS)) $(patsubst %,-L%,$(LIBDIRS))
+LIB := $(patsubst %,-L%,$(LIBDIRS)) $(patsubst %,-l%,$(LIBS))
 ifeq ($(CC.CUSTOM),tcc)
 INCLUDE := $(patsubst %,-I%,$(INCLUDES)) $(patsubst %,-isystem %,$(INCLUDEL))
 else
@@ -40,7 +40,7 @@ FWORK := $(patsubst %,-framework %,$(FWORKS))
 # Populated below
 TARGETS :=
 
-TESTARGET := $(TES_CFILES:.tes.c=.c.tes) $(TES_CPPFILES:.tes.cpp=.cpp.tes)
+TESTARGETS := $(TES_CFILES:.tes.c=.c.tes) $(TES_CPPFILES:.tes.cpp=.cpp.tes)
 
 # specify all target filenames
 EXETARGET := $(PROJECT)
@@ -131,7 +131,6 @@ else ifeq ($(strip $(CC.NAME)),clang++)
 cov: CXXFLAGS += -O1 -g3 -UNDEBUG -fprofile-instr-generate \
 	-fcoverage-mapping -DTES_BUILD=1
 endif
-cov: LIB += -ltes
 cov: $(TESTARGETS)
 else
 cov: -UTES_BUILD
@@ -160,7 +159,6 @@ asan: CXXFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
 	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
 	-fno-sanitize-recover=all -DTES_BUILD=1
 #asan: LDFLAGS += -fsanitize=address -L$(3PLIBDIR)/teslib
-asan: LIB += -ltes
 asan: $(TESTARGETS)
 else
 asan: CXXFLAGS += -UTES_BUILD
@@ -180,11 +178,11 @@ endif
 %.tes.c.o: %.tes.c
 	$(CC) -c -o $@ $(CFLAGS) $(INCLUDE) $<
 
-%.cpp.tes: %.tes.cpp.o
-	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
+%.cpp.tes: %.tes.cpp.o $(ATARGET)
+	$(CCLD) $(LDFLAGS) -o $@ $^ $(LIB)
 
-%.c.tes: %.tes.c.o
-	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
+%.c.tes: %.tes.c.o $(ATARGET)
+	$(CCLD) $(LDFLAGS) -o $@ $^ $(LIB)
 
 # Static library builds
 $(ATARGET): $(OFILES)
@@ -192,12 +190,12 @@ $(ATARGET): $(OFILES)
 
 # Shared library builds
 $(SOTARGET): $(OFILES)
-	$(CCLD) $(LDFLAGS) -shared -o $@ $(LIB) $^
+	$(CCLD) $(LDFLAGS) -shared -o $@ $^ $(LIB)
 	$(REALSTRIP) -s $^
 
 # Executable builds
 $(EXETARGET): $(OFILES)
-	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
+	$(CCLD) $(LDFLAGS) -o $@ $^ $(LIB)
 	$(REALSTRIP) -s $^
 
 DSYMS := $(patsubst %,%.dSYM,$(TARGETS)) $(patsubst %,%.dSYM,$(TESTARGET))

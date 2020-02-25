@@ -97,7 +97,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 
 		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
 
-		if( !qhashtbl_get( s->intlw, ntt_s, NULL, 0 ) )
+		if( !qhashtbl_get( s->tbl[OWO_TBL_INTLW], ntt_s, NULL, 0 ) )
 		{
 			/* returned false, internal w/h values absent. cannot
 			 * render */
@@ -107,12 +107,12 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct bound2* nomlw;
 
-			nomlw = qhashtbl_get( s->nomlw, ntt_s, NULL, 0 );
+			nomlw = qhashtbl_get( s->tbl[OWO_TBL_NOMLW], ntt_s, NULL, 0 );
 
 			if( nomlw == NULL )
 			{
 				/* fallback to internal width and height */
-				nomlw = qhashtbl_get( s->intlw, ntt_s, NULL, 0 );
+				nomlw = qhashtbl_get( s->tbl[OWO_TBL_INTLW], ntt_s, NULL, 0 );
 
 				/* intlw was already ensured to have our nttid earlier */
 			}
@@ -124,7 +124,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct point2* xypos;
 
-			xypos = qhashtbl_get( s->xypos, ntt_s, NULL, 0 );
+			xypos = qhashtbl_get( s->tbl[OWO_TBL_XYPOS], ntt_s, NULL, 0 );
 			dst.x = xypos == NULL ? 0 : xypos->x * s->res_ratio_w;
 			dst.y = xypos == NULL ? 0 : xypos->y * s->res_ratio_l;
 		}
@@ -132,7 +132,7 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			SDL_Texture** tex;
 
-			tex = qhashtbl_get( s->tex, ntt_s, NULL, 0 );
+			tex = qhashtbl_get( s->tbl[OWO_TBL_TEX], ntt_s, NULL, 0 );
 
 			if( tex != NULL )
 			{
@@ -154,13 +154,13 @@ UNI_API void owo_del_tex_cache( struct owo_state* s )
 	ASSERT( s != NULL );
 
 	memset( &obj, 0, sizeof( obj ) );
-	qhashtbl_lock( s->tex );
+	qhashtbl_lock( s->tbl[OWO_TBL_TEX] );
 
-	while( qhashtbl_getnext( s->tex, &obj, 0 ) != 0 )
+	while( qhashtbl_getnext( s->tbl[OWO_TBL_TEX], &obj, 0 ) != 0 )
 	{
 		SDL_Texture** tex;
 
-		tex = qhashtbl_get( s->tex, obj.name, NULL, 0 );
+		tex = qhashtbl_get( s->tbl[OWO_TBL_TEX], obj.name, NULL, 0 );
 
 		if( tex != NULL )
 		{
@@ -169,8 +169,8 @@ UNI_API void owo_del_tex_cache( struct owo_state* s )
 		}
 	}
 
-	qhashtbl_clear( s->tex );
-	qhashtbl_unlock( s->tex );
+	qhashtbl_clear( s->tbl[OWO_TBL_TEX] );
+	qhashtbl_unlock( s->tbl[OWO_TBL_TEX] );
 }
 
 UNI_API void owo_upd8_tex_cache( struct owo_state* s )
@@ -180,22 +180,22 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 	ASSERT( s != NULL );
 
 	memset( &obj, 0, sizeof( obj ) );
-	qhashtbl_lock( s->rast );
-	qhashtbl_lock( s->tex );
+	qhashtbl_lock( s->tbl[OWO_TBL_RAST] );
+	qhashtbl_lock( s->tbl[OWO_TBL_TEX] );
 
-	while( qhashtbl_getnext( s->rast, &obj, 0 ) != 0 )
+	while( qhashtbl_getnext( s->tbl[OWO_TBL_RAST], &obj, 0 ) != 0 )
 	{
 		if( obj.data != NULL )
 		{
 			SDL_Texture* tex;
 
 			owo_rast2tex( s->ren, obj.data, &tex );
-			qhashtbl_put( s->tex, obj.name, &tex, sizeof( SDL_Texture* ) );
+			qhashtbl_put( s->tbl[OWO_TBL_TEX], obj.name, &tex, sizeof( SDL_Texture* ) );
 		}
 	}
 
-	qhashtbl_unlock( s->rast );
-	qhashtbl_unlock( s->tex );
+	qhashtbl_unlock( s->tbl[OWO_TBL_RAST] );
+	qhashtbl_unlock( s->tbl[OWO_TBL_TEX] );
 }
 
 UNI_API void owo_fix_zorder( struct owo_state* s )
@@ -208,7 +208,7 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 	/* sanity check */
 	ASSERT( s != NULL );
 
-	sz   = qhashtbl_size( s->zindex );
+	sz   = qhashtbl_size( s->tbl[OWO_TBL_ZINDEX] );
 	done = qvector(
 	   sz, sizeof( char ) * 9, QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
 
@@ -234,10 +234,10 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 		qhashtbl_obj_t obj;
 
 		memset( &obj, 0, sizeof( obj ) );
-		qhashtbl_lock( s->zindex );
+		qhashtbl_lock( s->tbl[OWO_TBL_ZINDEX] );
 		index[9] = '\0';
 
-		while( qhashtbl_getnext( s->zindex, &obj, 0 ) )
+		while( qhashtbl_getnext( s->tbl[OWO_TBL_ZINDEX], &obj, 0 ) )
 		{
 			s32 z;
 
@@ -251,7 +251,7 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 			}
 		}
 
-		qhashtbl_unlock( s->zindex );
+		qhashtbl_unlock( s->tbl[OWO_TBL_ZINDEX] );
 
 		seen    = 0;
 		done_sz = qvector_size( done );

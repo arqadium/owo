@@ -2,15 +2,14 @@
 # -*- coding: utf-8 -*-
 
 /3rdparty/*
-!/3rdparty/.touched
+!/3rdparty/README
 /res
 /notes.txt
 vgcore*
-*_test
+*.tes
 *.gcno
 *.gcda
 
-/btrigger*
 *.o
 *.obj
 *.a

@@ -94,7 +94,7 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 	}
 }
 
-#define IMPL_ADD( NAME, TYPE ) \
+#define IMPL_ADD( NAME, FIELD, TYPE ) \
 	UNI_API int owo_add_##NAME( \
 	   struct owo_state* s, owo_ntt_t ntt, TYPE data ) \
 	{ \
@@ -102,51 +102,51 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
 		return !qhashtbl_put( \
-		   s->NAME, (const char*)str, &data, sizeof( TYPE ) ); \
+		   s->FIELD, (const char*)str, &data, sizeof( TYPE ) ); \
 	} \
 	struct _dummy
 
-IMPL_ADD( rast, struct owo_raster );
-IMPL_ADD( nomlw, struct bound2 );
-IMPL_ADD( intlw, struct bound2 );
-IMPL_ADD( xypos, struct point2 );
-IMPL_ADD( zindex, s32 );
-IMPL_ADD( text, const char* );
+IMPL_ADD( rast, tbl[OWO_TBL_RAST], struct owo_raster );
+IMPL_ADD( intlw, tbl[OWO_TBL_INTLW], struct bound2 );
+IMPL_ADD( nomlw, tbl[OWO_TBL_NOMLW], struct bound2 );
+IMPL_ADD( xypos, tbl[OWO_TBL_XYPOS], struct point2 );
+IMPL_ADD( zindex, tbl[OWO_TBL_ZINDEX], s32 );
+IMPL_ADD( text, tbl[OWO_TBL_TEXT], const char* );
 
-#define IMPL_GET( NAME, TYPE ) \
+#define IMPL_GET( NAME, FIELD, TYPE ) \
 	UNI_API TYPE* owo_get_##NAME( \
 	   struct owo_state* s, owo_ntt_t ntt, int newmem ) \
 	{ \
 		char str[10]; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
-		return qhashtbl_get( s->NAME, (const char*)str, NULL, newmem != 0 ); \
+		return qhashtbl_get( s->FIELD, (const char*)str, NULL, newmem != 0 ); \
 	} \
 	struct _dummy
 
-IMPL_GET( rast, struct owo_raster );
-IMPL_GET( nomlw, struct bound2 );
-IMPL_GET( intlw, struct bound2 );
-IMPL_GET( xypos, struct point2 );
-IMPL_GET( zindex, s32 );
-IMPL_GET( text, const char* );
+IMPL_GET( rast, tbl[OWO_TBL_RAST], struct owo_raster );
+IMPL_GET( intlw, tbl[OWO_TBL_INTLW], struct bound2 );
+IMPL_GET( nomlw, tbl[OWO_TBL_NOMLW], struct bound2 );
+IMPL_GET( xypos, tbl[OWO_TBL_XYPOS], struct point2 );
+IMPL_GET( zindex, tbl[OWO_TBL_ZINDEX], s32 );
+IMPL_GET( text, tbl[OWO_TBL_TEXT], const char* );
 
-#define IMPL_DEL( NAME ) \
+#define IMPL_DEL( NAME, FIELD ) \
 	UNI_API int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
 	{ \
 		char str[10]; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
-		return !qhashtbl_remove( s->NAME, (const char*)str ); \
+		return !qhashtbl_remove( s->FIELD, (const char*)str ); \
 	} \
 	struct _dummy
 
-IMPL_DEL( rast );
-IMPL_DEL( nomlw );
-IMPL_DEL( intlw );
-IMPL_DEL( xypos );
-IMPL_DEL( zindex );
-IMPL_DEL( text );
+IMPL_DEL( rast, tbl[OWO_TBL_RAST] );
+IMPL_DEL( intlw, tbl[OWO_TBL_INTLW] );
+IMPL_DEL( nomlw, tbl[OWO_TBL_NOMLW] );
+IMPL_DEL( xypos, tbl[OWO_TBL_XYPOS] );
+IMPL_DEL( zindex, tbl[OWO_TBL_ZINDEX] );
+IMPL_DEL( text, tbl[OWO_TBL_TEXT] );
 
 #undef IMPL_ADD
 #undef IMPL_DEL

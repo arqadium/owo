@@ -24,8 +24,6 @@ struct owo_state;
 
 typedef u32 owo_ntt_t;
 
-typedef void ( *PFN_event_cb )( struct owo_state* );
-
 UNI_API void owo_del_tex_cache( struct owo_state* );
 UNI_API void owo_upd8_tex_cache( struct owo_state* );
 UNI_API void owo_fix_zorder( struct owo_state* );

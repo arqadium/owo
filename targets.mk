@@ -40,7 +40,7 @@ FWORK := $(patsubst %,-framework %,$(FWORKS))
 # Populated below
 TARGETS :=
 
-TESTARGET := $(PROJECT)_test
+TESTARGET := $(TES_CFILES:.tes.c=.c.tes) $(TES_CPPFILES:.tes.cpp=.cpp.tes)
 
 # specify all target filenames
 EXETARGET := $(PROJECT)
@@ -112,18 +112,27 @@ cov: CFLAGS += -UNDEBUG
 cov: $(TARGETS)
 else
 ifeq ($(strip $(NO_TES)),)
-cov: CFLAGS += -O0 -g3 -UNDEBUG -fprofile-instr-generate -fcoverage-mapping \
+ifeq ($(strip $(CC.NAME)),gcc)
+cov: CFLAGS += -O1 -g3 -UNDEBUG -fprofile-arcs -ftest-coverage -DTES_BUILD=1
+cov: LDFLAGS += -fprofile-arcs -ftest-coverage
+else ifeq ($(strip $(CC.NAME)),clang)
+cov: CFLAGS += -O1 -g3 -UNDEBUG -fprofile-instr-generate -fcoverage-mapping \
 	-DTES_BUILD=1
+cov: LDFLAGS += -fprofile-instr-generate -fcoverage-mapping
+endif
 else
 cov: -UTES_BUILD
 endif # NO_TES
 endif # CC.CUSTOM
 ifeq ($(strip $(NO_TES)),)
-cov: CXXFLAGS += -O0 -g3 -UNDEBUG -fprofile-instr-generate \
+ifeq ($(strip $(CXX.NAME)),g++)
+cov: CXXFLAGS += -O1 -g3 -UNDEBUG -fprofile-arcs -ftest-coverage -DTES_BUILD=1
+else ifeq ($(strip $(CC.NAME)),clang++)
+cov: CXXFLAGS += -O1 -g3 -UNDEBUG -fprofile-instr-generate \
 	-fcoverage-mapping -DTES_BUILD=1
-cov: LDFLAGS += -fprofile-instr-generate -fcoverage-mapping
+endif
 cov: LIB += -ltes
-cov: $(TESTARGET)
+cov: $(TESTARGETS)
 else
 cov: -UTES_BUILD
 cov: $(TARGETS)
@@ -152,7 +161,7 @@ asan: CXXFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
 	-fno-sanitize-recover=all -DTES_BUILD=1
 #asan: LDFLAGS += -fsanitize=address -L$(3PLIBDIR)/teslib
 asan: LIB += -ltes
-asan: $(TESTARGET)
+asan: $(TESTARGETS)
 else
 asan: CXXFLAGS += -UTES_BUILD
 asan: $(TARGETS)
@@ -164,6 +173,18 @@ endif
 
 %.c.o: %.c
 	$(CC) -c -o $@ $(CFLAGS) $(INCLUDE) $<
+
+%.tes.cpp.o: %.tes.cpp
+	$(CXX) -c -o $@ $(CXXFLAGS) $(INCLUDE) $<
+
+%.tes.c.o: %.tes.c
+	$(CC) -c -o $@ $(CFLAGS) $(INCLUDE) $<
+
+%.cpp.tes: %.tes.cpp.o
+	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
+
+%.c.tes: %.tes.c.o
+	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
 
 # Static library builds
 $(ATARGET): $(OFILES)
@@ -179,14 +200,11 @@ $(EXETARGET): $(OFILES)
 	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
 	$(REALSTRIP) -s $^
 
-$(TESTARGET): $(OFILES) $(TES_OFILES)
-	$(CCLD) $(LDFLAGS) -o $@ $(LIB) $^
-
 DSYMS := $(patsubst %,%.dSYM,$(TARGETS)) $(patsubst %,%.dSYM,$(TESTARGET))
 
 clean:
 	$(RM) $(TARGETS)
-	$(RM) $(TESTARGET)
+	$(RM) $(TESTARGETS)
 	$(RM) -r $(DSYMS)
 	$(RM) $(OFILES)
 	$(RM) $(GCNOFILES)

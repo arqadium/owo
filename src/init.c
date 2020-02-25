@@ -21,6 +21,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 {
 	UNI_OPTIONP( owo_state ) state;
 	int r;
+	ptri i;
 
 	state.is = 0;
 
@@ -38,13 +39,10 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	   16, sizeof( owo_ntt_t ), QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
 	state.val->zorder = NULL;
 
-	state.val->rast   = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->tex    = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->nomlw  = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->intlw  = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->xypos  = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->zindex = qhashtbl( 0, QHASHTBL_THREADSAFE );
-	state.val->text   = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	for(i = 0; i < OWO_MAX_TBL; ++i)
+	{
+		state.val->tbl[i] = qhashtbl( 0, QHASHTBL_THREADSAFE );
+	}
 
 	/* set up SDL */
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
@@ -92,17 +90,19 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 UNI_API void owo_fini( struct owo_state* s )
 {
+	ptri i;
+
 	ASSERT_RET( s != NULL );
+
 	owo_del_tex_cache( s );
 	SDL_DestroyRenderer( s->ren );
 	SDL_DestroyWindow( s->win );
-	qhashtbl_free( s->rast );
-	qhashtbl_free( s->tex );
-	qhashtbl_free( s->nomlw );
-	qhashtbl_free( s->intlw );
-	qhashtbl_free( s->xypos );
-	qhashtbl_free( s->zindex );
-	qhashtbl_free( s->text );
+
+	for(i = 0; i < OWO_MAX_TBL; ++i)
+	{
+		qhashtbl_free( s->tbl[i] );
+	}
+
 	qvector_free( s->ntt_ids );
 	TTF_Quit( );
 	SDL_Quit( );

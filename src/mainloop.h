@@ -44,9 +44,21 @@ struct owo_state
 	qvector_t* ntt_ids;
 	qvector_t* zorder;
 
-	qhashtbl_t* rast, *tex, *nomlw, *intlw, *xypos, *zindex, *text;
+	qhashtbl_t* tbl[7];
 
 	/* TODO: Implement a table for graphics entity grouping */
+};
+
+enum /* owo_tbl */
+{
+	OWO_TBL_RAST = 0,
+	OWO_TBL_INTLW,
+	OWO_TBL_NOMLW,
+	OWO_TBL_XYPOS,
+	OWO_TBL_ZINDEX,
+	OWO_TBL_TEXT,
+	OWO_TBL_TEX,
+	OWO_MAX_TBL
 };
 
 UNI_API void owo_ntt2str( owo_ntt_t, char* );

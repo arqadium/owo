@@ -149,6 +149,7 @@ ifeq ($(strip $(NO_TES)),)
 asan: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
 	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
 	-fno-sanitize-recover=all -DTES_BUILD=1
+asan: LDFLAGS += -fsanitize=address -fsanitize=undefined
 else
 asan: CFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g \
 	-fno-common -fno-optimize-sibling-calls -UTES_BUILD
@@ -158,7 +159,6 @@ ifeq ($(strip $(NO_TES)),)
 asan: CXXFLAGS += -fsanitize=address -fno-omit-frame-pointer -O1 -g3 \
 	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
 	-fno-sanitize-recover=all -DTES_BUILD=1
-#asan: LDFLAGS += -fsanitize=address -L$(3PLIBDIR)/teslib
 asan: $(TESTARGETS)
 else
 asan: CXXFLAGS += -UTES_BUILD

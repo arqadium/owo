@@ -1,18 +1,26 @@
-MAINLOOP
-=========
+§ MAINLOOP
 
-Module for managing the main loop of the game engine.
+desc.txt¶
+	Module for managing the main loop of the game engine.
 
-§1. #OWO_NOM_RES_L
--------------------
+§1 OWO_NOM_RES_L
 
-Nominal screen resolution, length (from top to bottom). Use this for all
-graphics positioning calculations, as the engine will handle upscaling it to
-the real resolution being run.
+props.csv¶
+	name,value
+	object_type,cpp_constant
 
-§2. #OWO_NOM_RES_W
--------------------
+desc.txt¶
+	Nominal screen resolution, length (top to bottom). Use this for all
+	graphics positioning calculations, as the engine will handle upscaling it
+	to the real resolution being run.
 
-Nominal screen resolution, width (from left to right). Use this for all
-graphics positioning calculations, as the engine will handle upscaling it to
-the real resolution being run.
+§2 OWO_NOM_RES_W
+
+props.csv¶
+	name,value
+	object_type,cpp_constant
+
+desc.txt¶
+	Nominal screen resolution, width (from left to right). Use this for all
+	graphics positioning calculations, as the engine will handle upscaling it
+	to the real resolution being run.

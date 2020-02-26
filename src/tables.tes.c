@@ -1,5 +1,9 @@
 #include <tes/battery.h>
 
+#include <stddef.h>
+#include <stdlib.h>
+
+#include <owo/mainloop.h>
 #include <owo/options.h>
 #include <owo/tables.h>
 #include <qlibc/qlibc.h>
@@ -52,25 +56,48 @@ enum /* owo_tbl */
 	OWO_MAX_TBL
 };
 
+static void create_rect(
+   u32 col, struct bound2* lw, struct owo_raster* ret )
+{
+	ret->data = malloc( sizeof( u32 ) * lw->l * lw->w );
+
+	ret->l = lw->l;
+	ret->w = lw->w;
+
+	{
+		unsigned i;
+		unsigned* d;
+		const u32 sz = lw->l * lw->w;
+
+		d = (u32*)( ret->data );
+
+		for( i = 0; i < sz; d[i++] = col )
+			;
+	}
+}
+
 TES_OPEN( )
 {
 	struct owo_state state;
 	ptri i;
 
-	SDL_Init( SDL_INIT_TIMER | SDL_INIT_EVENTS );
+	SDL_Init( SDL_INIT_TIMER | SDL_INIT_VIDEO );
 
-	state.win = NULL;
-	state.ren = NULL;
+	state.win = SDL_CreateWindow( "TES:tables", SDL_WINDOWPOS_CENTERED,
+		SDL_WINDOWPOS_CENTERED, 640, 360, SDL_WINDOW_ALLOW_HIGHDPI );
+	TES_ASSERT_NE( state.win, NULL );
+	state.ren = SDL_CreateRenderer( state.win, 0, SDL_RENDERER_ACCELERATED );
+	TES_ASSERT_NE( state.ren, NULL );
 	state.keyconf = owo_default_keys;
 	state.real_res = owo_default_res;
 	state.game_name = "tables.c test suite";
 	state.res_ratio_l = state.res_ratio_w = 1.0f;
 	state.ntt_ids = qvector( 0, sizeof( owo_ntt_t ),
 		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
-	TES_EXPECT_NE( state.ntt_ids, NULL );
+	TES_ASSERT_NE( state.ntt_ids, NULL );
 	state.zorder = qvector( 0, sizeof( s32 ),
 		QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
-	TES_EXPECT_NE( state.ntt_ids, NULL );
+	TES_ASSERT_NE( state.ntt_ids, NULL );
 
 	for(i = 0; i < OWO_MAX_TBL; ++i)
 	{
@@ -78,6 +105,132 @@ TES_OPEN( )
 		TES_EXPECT_NE( state.tbl[i], NULL );
 	}
 
+	/* owo_new_nttid, owo_check_nttid, owo_del_nttid */
+	{
+		owo_ntt_t ntt;
+		/* properties of the qvector for nttids */
+		ptri v_sz, v_sz2, i;
+		int our_ntt_stored;
+
+		v_sz = qvector_size( state.ntt_ids );
+
+		/* moment of truth */
+		ntt = owo_new_nttid( &state );
+
+		v_sz2 = qvector_size( state.ntt_ids );
+		TES_ASSERT_EQ( v_sz2, v_sz + 1 );
+
+		our_ntt_stored = 0;
+
+		for( i = 0; i < v_sz2; ++i )
+		{
+			owo_ntt_t n;
+
+			n = *((owo_ntt_t*)qvector_getat( state.ntt_ids, i, 0 ));
+
+			/* NOTE: owo_new_nttid( ) does not guarantee order of placement */
+			if(n == ntt)
+			{
+				our_ntt_stored = 1;
+			}
+		}
+
+		TES_ASSERT_NE( our_ntt_stored, 0 );
+
+		/* moment of truth 2 */
+		our_ntt_stored = owo_check_nttid( &state, ntt );
+		TES_ASSERT_NE( our_ntt_stored, 0 );
+
+		/* moment of truth 3 */
+		owo_del_nttid( &state, ntt );
+
+		v_sz = qvector_size( state.ntt_ids );
+		TES_ASSERT_EQ( v_sz, v_sz2 - 1 );
+
+		for( i = 0; i < v_sz; ++i )
+		{
+			owo_ntt_t n;
+
+			n = *((owo_ntt_t*)qvector_getat( state.ntt_ids, i, 0 ));
+
+			/* the nttid should NOT be present */
+			TES_ASSERT_NE( n, ntt );
+		}
+	}
+
+	/* owo_add_rast, owo_get_rast, owo_del_rast */
+	{
+		owo_ntt_t ntt;
+		char ntt_s[10];
+		struct owo_raster rast;
+		struct bound2 lw;
+		ptri i, pix_ct;
+		int pix_match, rast_found;
+		qhashtbl_obj_t obj;
+
+		memset( &rast, 0, sizeof( struct owo_raster ) );
+
+		ntt = owo_new_nttid( &state );
+		TES_ASSERT_NE( ntt, 0 );
+		owo_ntt2str( ntt, ntt_s );
+		ntt_s[9] = '\0';
+
+		lw.l = lw.w = 200;
+
+#define PIXEL_RGBA32 0xFF007F00
+
+		create_rect( PIXEL_RGBA32, &lw, &rast );
+		TES_ASSERT_EQ( rast.l, lw.l );
+		TES_ASSERT_EQ( rast.w, lw.w );
+		TES_ASSERT_NE( rast.data, NULL );
+
+		pix_ct = rast.l * rast.w;
+		pix_match = 1;
+
+		for(i = 0; i < pix_ct; ++i)
+		{
+			if(((u32*)rast.data)[i] != PIXEL_RGBA32)
+			{
+				pix_match = 0;
+
+				break;
+			}
+		}
+
+#undef PIXEL_RGBA32
+
+		TES_ASSERT_EQ( pix_match, 1 );
+
+		memset( &obj, 0, sizeof(qhashtbl_obj_t) );
+		owo_add_rast( &state, ntt, rast );
+		rast_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_RAST], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				rast_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_EQ( rast_found, 1 );
+	}
+
+	qvector_free( state.ntt_ids );
+	state.ntt_ids = NULL;
+	qvector_free( state.zorder );
+	state.zorder = NULL;
+
+	for(i = 0; i < OWO_MAX_TBL; ++i)
+	{
+		qhashtbl_free( state.tbl[i] );
+		state.tbl[i] = NULL;
+	}
+
+	SDL_DestroyRenderer( state.ren );
+	SDL_DestroyWindow( state.win );
 	SDL_Quit( );
 }
 TES_CLOSE( );

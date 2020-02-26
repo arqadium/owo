@@ -30,9 +30,6 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	owo_ntt_t ntt;
 	struct mt_prng* rng;
 
-	/* sanity check */
-	ASSERT( s != NULL );
-
 	/* using mersenne-t exactly need them when I’m compiling with TCC, so
 	 * iwister 64-bit algorithm from libc++ */
 	rng = mt_prng_init( );
@@ -45,7 +42,9 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	mt_prng_fini( rng );
 
 	/* push the new member */
+	qvector_lock( s->ntt_ids );
 	qvector_addlast( s->ntt_ids, &ntt );
+	qvector_unlock( s->ntt_ids );
 
 	return ntt;
 }

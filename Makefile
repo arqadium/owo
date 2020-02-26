@@ -58,13 +58,16 @@ GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
 
 TES_CFILES    := \
 	src/events.tes.c \
+	src/mainloop.tes.c \
 	src/tables.tes.c
 TES_HFILES    :=
 TES_CPPFILES  :=
 TES_HPPFILES  :=
-TES_OFILES    := $(TES_CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
-TES_GCNOFILES := $(TES_CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
-TES_GCDAFILES := $(TES_CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
+TES_OFILES    := $(TES_CFILES:.tes.c=.c.tes.o) $(CPPFILES:.tes.cpp=.cpp.tes.o)
+TES_GCNOFILES := $(TES_CFILES:.tes.c=.c.tes.gcno) \
+	$(CPPFILES:.tes.cpp=.cpp.tes.gcno)
+TES_GCDAFILES := $(TES_CFILES:.tes.c=.c.tes.gcda) \
+	$(CPPFILES:.tes.cpp=.cpp.tes.gcda)
 
 .PHONY: default
 

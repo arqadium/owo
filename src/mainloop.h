@@ -61,6 +61,4 @@ enum /* owo_tbl */
 	OWO_MAX_TBL
 };
 
-UNI_API void owo_ntt2str( owo_ntt_t, char* );
-
 #endif /* INC__OWO_MAINLOOP_H */

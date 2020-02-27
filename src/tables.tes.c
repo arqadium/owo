@@ -162,9 +162,9 @@ TES_OPEN( )
 	{
 		owo_ntt_t ntt;
 		char ntt_s[10];
-		struct owo_raster rast;
+		struct owo_raster rast, *rast2;
 		struct bound2 lw;
-		ptri i, pix_ct;
+		ptri i, pix_ct, sz, sz2;
 		int pix_match, rast_found;
 		qhashtbl_obj_t obj;
 
@@ -175,10 +175,11 @@ TES_OPEN( )
 		owo_ntt2str( ntt, ntt_s );
 		ntt_s[9] = '\0';
 
-		lw.l = lw.w = 200;
+		lw.l = lw.w = 10;
 
 #define PIXEL_RGBA32 0xFF007F00
 
+		/* moment of truth */
 		create_rect( PIXEL_RGBA32, &lw, &rast );
 		TES_ASSERT_EQ( rast.l, lw.l );
 		TES_ASSERT_EQ( rast.w, lw.w );
@@ -201,8 +202,14 @@ TES_OPEN( )
 
 		TES_ASSERT_EQ( pix_match, 1 );
 
-		memset( &obj, 0, sizeof(qhashtbl_obj_t) );
+		sz = qhashtbl_size( state.tbl[OWO_TBL_RAST] );
+
 		owo_add_rast( &state, ntt, rast );
+
+		sz2 = qhashtbl_size( state.tbl[OWO_TBL_RAST] );
+		TES_ASSERT_EQ( sz2, sz + 1 );
+
+		memset( &obj, 0, sizeof(qhashtbl_obj_t) );
 		rast_found = 0;
 
 		while(qhashtbl_getnext( state.tbl[OWO_TBL_RAST], &obj, 0 ))
@@ -215,7 +222,338 @@ TES_OPEN( )
 			}
 		}
 
-		TES_ASSERT_EQ( rast_found, 1 );
+		TES_ASSERT_TRUE( rast_found );
+
+		/* moment of truth 2 */
+		rast2 = owo_get_rast( &state, ntt, 0 );
+
+		TES_ASSERT_NE( rast2, NULL );
+		TES_ASSERT_EQ( rast2->l, rast.l );
+		TES_ASSERT_EQ( rast2->w, rast.w );
+
+		for(i = 0; i < pix_ct; ++i)
+		{
+			u32 pix_a, pix_b;
+
+			pix_a = ((u32*)rast.data)[i];
+			pix_b = ((u32*)rast2->data)[i];
+
+			TES_ASSERT_EQ( pix_a, pix_b );
+		}
+
+		/* moment of truth 3 */
+		sz = qhashtbl_size( state.tbl[OWO_TBL_RAST] );
+
+		owo_del_rast( &state, ntt );
+
+		sz2 = qhashtbl_size( state.tbl[OWO_TBL_RAST] );
+		TES_ASSERT_EQ( sz2, sz - 1 );
+
+		memset( &obj, 0, sizeof(qhashtbl_obj_t) );
+		rast_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_RAST], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				rast_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_FALSE( rast_found );
+
+		owo_del_nttid( &state, ntt );
+	}
+
+	/* owo_add_intlw, owo_get_intlw, owo_del_intlw */
+	{
+		owo_ntt_t ntt;
+		char ntt_s[10];
+		struct bound2 intlw, nomlw, *lw;
+		qhashtbl_obj_t obj;
+		int lw_found;
+
+		ntt = owo_new_nttid( &state );
+		TES_ASSERT_NE( ntt, 0 );
+		owo_ntt2str( ntt, ntt_s );
+		ntt_s[9] = '\0';
+
+		intlw.l = nomlw.l = 200;
+		intlw.w = nomlw.w = 100;
+
+		/* moment of truth */
+		owo_add_intlw( &state, ntt, intlw );
+
+		memset( &obj, 0, sizeof( obj ) );
+		lw_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_INTLW], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				lw_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_TRUE( lw_found );
+
+		/* moment of truth 2 */
+		owo_add_nomlw( &state, ntt, nomlw );
+
+		memset( &obj, 0, sizeof( obj ) );
+		lw_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_NOMLW], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				lw_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_TRUE( lw_found );
+
+		/* moment of truth 3 */
+		lw = owo_get_intlw( &state, ntt, 0 );
+		TES_ASSERT_NE( lw, NULL );
+		TES_ASSERT_EQ( lw->l, intlw.l );
+		TES_ASSERT_EQ( lw->w, intlw.w );
+
+		/* moment of truth 4 */
+		lw = owo_get_nomlw( &state, ntt, 0 );
+		TES_ASSERT_NE( lw, NULL );
+		TES_ASSERT_EQ( lw->l, nomlw.l );
+		TES_ASSERT_EQ( lw->w, nomlw.w );
+
+		/* moment of truth 5 */
+		owo_del_nomlw( &state, ntt );
+
+		memset( &obj, 0, sizeof( obj ) );
+		lw_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_INTLW], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				lw_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_FALSE( lw_found );
+
+		/* moment of truth 6 */
+		owo_del_nomlw( &state, ntt );
+
+		memset( &obj, 0, sizeof( obj ) );
+		lw_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_NOMLW], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				lw_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_FALSE( lw_found );
+	}
+
+	/* owo_add_xypos, owo_get_xypos, owo_del_xypos */
+	{
+		owo_ntt_t ntt;
+		char ntt_s[10];
+		struct point2 xypos, *xy;
+		qhashtbl_obj_t obj;
+		int xy_found;
+
+		ntt = owo_new_nttid( &state );
+		TES_ASSERT_NE( ntt, 0 );
+		owo_ntt2str( ntt, ntt_s );
+		ntt_s[9] = '\0';
+
+		xypos.x = 69;
+		xypos.y = 420;
+
+		/* moment of truth */
+		owo_add_xypos( &state, ntt, xypos );
+
+		memset( &obj, 0, sizeof( obj ) );
+		xy_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_XYPOS], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				xy_found = 1;
+
+				TES_ASSERT_EQ( ((struct point2*)obj.data)->x, xypos.x );
+				TES_ASSERT_EQ( ((struct point2*)obj.data)->y, xypos.y );
+
+				break;
+			}
+		}
+
+		TES_ASSERT_TRUE( xy_found );
+
+		/* moment of truth 2 */
+		xy = owo_get_xypos( &state, ntt, 0 );
+		TES_ASSERT_NE( xy, NULL );
+		TES_ASSERT_EQ( xypos.x, xy->x );
+		TES_ASSERT_EQ( xypos.y, xy->y );
+
+		/* moment of truth 3 */
+		owo_del_xypos( &state, ntt );
+
+		memset( &obj, 0, sizeof( obj ) );
+		xy_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_XYPOS], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				xy_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_FALSE( xy_found );
+
+		owo_del_nttid( &state, ntt );
+	}
+
+	/* owo_add_zindex, owo_get_zindex, owo_del_zindex */
+	{
+		owo_ntt_t ntt;
+		char ntt_s[10];
+		s32 zindex, *z;
+		qhashtbl_obj_t obj;
+		int z_found;
+
+		ntt = owo_new_nttid( &state );
+		TES_ASSERT_NE( ntt, 0 );
+		owo_ntt2str( ntt, ntt_s );
+		ntt_s[9] = '\0';
+
+		zindex = -1337;
+
+		/* moment of truth */
+		owo_add_zindex( &state, ntt, zindex );
+
+		memset( &obj, 0, sizeof( obj ) );
+		z_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_ZINDEX], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				z_found = 1;
+
+				TES_ASSERT_EQ( *((s32*)obj.data), zindex );
+
+				break;
+			}
+		}
+
+		TES_ASSERT_TRUE( z_found );
+
+		/* moment of truth 2 */
+		z = owo_get_zindex( &state, ntt, 0 );
+		TES_ASSERT_NE( z, NULL );
+		TES_ASSERT_EQ( zindex, *z );
+		TES_ASSERT_EQ( zindex, *z );
+
+		/* moment of truth 3 */
+		owo_del_zindex( &state, ntt );
+
+		memset( &obj, 0, sizeof( obj ) );
+		z_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_XYPOS], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				z_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_FALSE( z_found );
+
+		owo_del_nttid( &state, ntt );
+	}
+
+	{
+		owo_ntt_t ntt;
+		char ntt_s[10];
+		const char* text, **t;
+		int t_found;
+		qhashtbl_obj_t obj;
+
+		ntt = owo_new_nttid( &state );
+		TES_ASSERT_NE( ntt, 0 );
+		owo_ntt2str( ntt, ntt_s );
+		ntt_s[9] = '\0';
+
+		text = "blaaaaa";
+
+		/* moment of truth */
+		owo_add_text( &state, ntt, text );
+
+		memset( &obj, 0, sizeof( obj ) );
+		t_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_TEXT], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				t_found = 1;
+
+				TES_ASSERT_EQ( *((const char**)obj.data), text );
+				TES_ASSERT_STR_EQ( *((const char**)obj.data), text );
+
+				break;
+			}
+		}
+
+		TES_ASSERT_TRUE( t_found );
+
+		/* moment of truth 2 */
+		t = owo_get_text( &state, ntt, 0 );
+		TES_ASSERT_NE( t, NULL );
+		TES_ASSERT_STR_EQ( text, *t );
+		TES_ASSERT_STR_EQ( text, *t );
+
+		/* moment of truth 3 */
+		owo_del_text( &state, ntt );
+
+		memset( &obj, 0, sizeof( obj ) );
+		t_found = 0;
+
+		while(qhashtbl_getnext( state.tbl[OWO_TBL_TEXT], &obj, 0 ))
+		{
+			if(!strcmp( obj.name, ntt_s ))
+			{
+				t_found = 1;
+
+				break;
+			}
+		}
+
+		TES_ASSERT_FALSE( t_found );
+
+		owo_del_nttid( &state, ntt );
 	}
 
 	qvector_free( state.ntt_ids );

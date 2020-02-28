@@ -9,10 +9,12 @@
 #define INC__OWO_MAINLOOP_H
 
 #include <owo/mainloop.h>
-#include <unilib/shand.h>
+
+#include <unistd.h>
 
 #include <qlibc/qlibc.h>
 #include <SDL2/SDL.h>
+#include <owo/options.h>
 #include <owo/tables.h>
 
 struct owo_state

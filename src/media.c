@@ -48,7 +48,7 @@ UNI_API void owo_create_rect(
  * decode image data from memory
  */
 
-UNI_API int owo_read_img( u8* img, size_t img_sz, struct owo_raster* ret )
+UNI_API int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
 {
 	u32 e, l, w;
 	u8* data = NULL;
@@ -93,16 +93,35 @@ UNI_API void owo_rast2tex(
    SDL_Renderer* ren, struct owo_raster* ras, SDL_Texture** tex )
 {
 	SDL_Texture* ret;
+	SDL_Surface* surf;
+	u32 rmask, gmask, bmask, amask;
 
 	ASSERT( ras != NULL );
 	ASSERT( tex != NULL );
 
-	ret = SDL_CreateTexture(
-	   ren, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, ras->w, ras->l );
-	SDL_UpdateTexture( ret, NULL, ras->data, ras->w * 4 );
+	#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+	rmask = 0xFF000000;
+	gmask = 0x00FF0000;
+	bmask = 0x0000FF00;
+	amask = 0x000000FF;
+#else /* little endian, like x86 */
+	rmask = 0x000000FF;
+	gmask = 0x0000FF00;
+	bmask = 0x00FF0000;
+	amask = 0xFF000000;
+#endif
+
+	surf = SDL_CreateRGBSurface( 0, ras->w, ras->l, 32,
+		rmask, gmask, bmask, amask );
+	SDL_SetSurfaceBlendMode( surf, SDL_BLENDMODE_NONE );
+	memcpy( surf->pixels, ras->data, ras->w * ras->l * 4 );
+	ret = SDL_CreateTextureFromSurface( ren, surf );
+
 	SDL_SetTextureBlendMode( ret, SDL_BLENDMODE_BLEND );
 
 	*tex = ret;
+
+	SDL_FreeSurface( surf );
 }
 
 #if 0

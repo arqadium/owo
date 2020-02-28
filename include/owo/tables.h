@@ -10,6 +10,7 @@
 
 #include <owo/mainloop.h>
 #include <owo/media.h>
+#include <owo/utility.h>
 #include <unilib/geometry.h>
 
 UNI_API owo_ntt_t owo_new_nttid( struct owo_state* );

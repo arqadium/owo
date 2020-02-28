@@ -10,10 +10,12 @@
 #include <limits.h>
 
 #include <mt19937/random.h>
+#include <owo/utility.h>
 #include <tes/program.h>
 #include <unilib/err.h>
 
 #include "mainloop.h"
+#include "utility.h"
 
 TES_STATIC owo_ntt_t gen_nttid( struct mt_prng* rng )
 {

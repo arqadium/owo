@@ -71,7 +71,7 @@ endif
 ## useful for: normal testing, valgrind, LLDB
 ##
 ifeq ($(CC.CUSTOM),tcc)
-debug: CFLAGS += -UNDEBUG
+debug: CFLAGS += -UNDEBUG -DSDL_DISABLE_IMMINTRIN_H=1
 else
 debug: CFLAGS += -O0 -g3 -UNDEBUG
 endif
@@ -83,7 +83,7 @@ debug: $(TARGETS)
 ## useful for: deployment
 ##
 ifeq ($(CC.CUSTOM),tcc)
-release: CFLAGS += -DNDEBUG=1
+release: CFLAGS += -DNDEBUG=1 -DSDL_DISABLE_IMMINTRIN_H=1
 else
 release: CFLAGS += -O2 -DNDEBUG=1
 endif
@@ -95,11 +95,11 @@ release: $(TARGETS)
 ## useful for: pre-tool bug squashing
 ##
 ifeq ($(CC.CUSTOM),tcc)
-check: CFLAGS += -Werror -Wunsupported -DNDEBUG=1
+check: CFLAGS += -Werror -Wunsupported -DNDEBUG=1 -DSDL_DISABLE_IMMINTRIN_H=1
 else
-check: CFLAGS += -Wextra -Werror -Wno-unused-variable -Os -DNDEBUG=1
+check: CFLAGS += -Wextra -Werror -Wno-unused-variable -O0 -g3 -DNDEBUG=1
 endif
-check: CXXFLAGS += -Wextra -Werror -Wno-unused-variable -Os -DNDEBUG=1
+check: CXXFLAGS += -Wextra -Werror -Wno-unused-variable -O0 -g3 -DNDEBUG=1
 check: REALSTRIP := ':' ; # : is a no-op
 check: $(TARGETS)
 
@@ -107,23 +107,19 @@ check: $(TARGETS)
 ## useful for: checking coverage of test suite
 ##
 cov: REALSTRIP := ':' ; # : is a no-op
-ifeq ($(CC.CUSTOM),tcc)
-cov: CFLAGS += -UNDEBUG
-cov: $(TARGETS)
-else
 ifeq ($(strip $(NO_TES)),)
-ifeq ($(strip $(CC.NAME)),gcc)
+ifeq ($(CC.CUSTOM),tcc)
+cov: CFLAGS += -UNDEBUG -DSDL_DISABLE_IMMINTRIN_H=1 -DTES_BUILD=1
+cov: $(TARGETS)
+else ifeq ($(strip $(CC.NAME)),gcc)
 cov: CFLAGS += -O1 -g3 -UNDEBUG -fprofile-arcs -ftest-coverage -DTES_BUILD=1
 cov: LDFLAGS += -fprofile-arcs -ftest-coverage
 else ifeq ($(strip $(CC.NAME)),clang)
 cov: CFLAGS += -O1 -g3 -UNDEBUG -fprofile-instr-generate -fcoverage-mapping \
 	-DTES_BUILD=1
 cov: LDFLAGS += -fprofile-instr-generate -fcoverage-mapping
-endif
-else
-cov: -UTES_BUILD
+endif # CC.NAME
 endif # NO_TES
-endif # CC.CUSTOM
 ifeq ($(strip $(NO_TES)),)
 ifeq ($(strip $(CXX.NAME)),g++)
 cov: CXXFLAGS += -O1 -g3 -UNDEBUG -fprofile-arcs -ftest-coverage -DTES_BUILD=1
@@ -142,7 +138,7 @@ endif # NO_TES
 ##
 asan: REALSTRIP := ':' ; # : is a no-op
 ifeq ($(CC.CUSTOM),tcc)
-asan: CFLAGS += -UNDEBUG
+asan: CFLAGS += -UNDEBUG -DSDL_DISABLE_IMMINTRIN_H=1
 asan: $(TARGETS)
 else
 ifeq ($(strip $(NO_TES)),)

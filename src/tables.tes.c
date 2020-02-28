@@ -10,6 +10,8 @@
 #include <SDL2/SDL.h>
 #include <unilib/shand.h>
 
+#include "utility.h"
+
 struct owo_state
 {
 	SDL_Window* win;
@@ -332,7 +334,7 @@ TES_OPEN( )
 		TES_ASSERT_EQ( lw->w, nomlw.w );
 
 		/* moment of truth 5 */
-		owo_del_nomlw( &state, ntt );
+		owo_del_intlw( &state, ntt );
 
 		memset( &obj, 0, sizeof( obj ) );
 		lw_found = 0;

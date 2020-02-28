@@ -11,6 +11,7 @@
 #include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_ttf.h>
 #include <owo/options.h>
+#include <owo/utility.h>
 #include <unilib/decl.h>
 #include <unilib/err.h>
 #include <unilib/option.h>
@@ -37,7 +38,8 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 	state.val->ntt_ids = qvector(
 	   16, sizeof( owo_ntt_t ), QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
-	state.val->zorder = NULL;
+	state.val->zorder = qvector(
+	   16, sizeof( s32 ), QVECTOR_THREADSAFE | QVECTOR_RESIZE_DOUBLE );
 
 	for(i = 0; i < OWO_MAX_TBL; ++i)
 	{

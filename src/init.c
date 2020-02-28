@@ -43,7 +43,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 	for(i = 0; i < OWO_MAX_TBL; ++i)
 	{
-		state.val->tbl[i] = qhashtbl( 0, QHASHTBL_THREADSAFE );
+		state.val->tbl[i] = qhashtbl( 16, QHASHTBL_THREADSAFE );
 	}
 
 	/* set up SDL */

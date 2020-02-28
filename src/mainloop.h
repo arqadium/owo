@@ -17,15 +17,27 @@
 #include <owo/options.h>
 #include <owo/tables.h>
 
+enum /* owo_tbl */
+{
+	OWO_TBL_RAST = 0,
+	OWO_TBL_INTLW,
+	OWO_TBL_NOMLW,
+	OWO_TBL_XYPOS,
+	OWO_TBL_ZINDEX,
+	OWO_TBL_TEXT,
+	OWO_TBL_TEX,
+	OWO_MAX_TBL
+};
+
 struct owo_state
 {
 	SDL_Window* win;
 	SDL_Renderer* ren;
 
-	struct owo_keycfg keyconf;
-	struct bound2 real_res;
-	const char* game_name;
-	f32 res_ratio_l, res_ratio_w;
+	struct owo_keycfg keyconf; //
+	struct bound2 real_res; //
+	const char* game_name; //
+	f32 res_ratio_l, res_ratio_w; //
 
 	/* *** entity data ***
 	 * this is a relational-style table series containing all graphics
@@ -43,24 +55,12 @@ struct owo_state
 	 */
 
 	/* used ntt IDs */
-	qvector_t* ntt_ids;
-	qvector_t* zorder;
+	qvector_t* ntt_ids; //
+	qvector_t* zorder; //
 
-	qhashtbl_t* tbl[7];
+	qhashtbl_t* tbl[OWO_MAX_TBL];
 
 	/* TODO: Implement a table for graphics entity grouping */
-};
-
-enum /* owo_tbl */
-{
-	OWO_TBL_RAST = 0,
-	OWO_TBL_INTLW,
-	OWO_TBL_NOMLW,
-	OWO_TBL_XYPOS,
-	OWO_TBL_ZINDEX,
-	OWO_TBL_TEXT,
-	OWO_TBL_TEX,
-	OWO_MAX_TBL
 };
 
 #endif /* INC__OWO_MAINLOOP_H */

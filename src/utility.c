@@ -61,12 +61,6 @@ UNI_API void owo_del_tex_cache( struct owo_state* s )
 {
 	qhashtbl_obj_t obj;
 
-	if( s->tbl[OWO_TBL_TEX] == NULL )
-	{
-		/* it’s empty, don’t bother */
-		return;
-	}
-
 	memset( &obj, 0, sizeof( obj ) );
 	qhashtbl_lock( s->tbl[OWO_TBL_TEX] );
 
@@ -94,8 +88,8 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 	owo_del_tex_cache( s );
 
 	memset( &obj, 0, sizeof( obj ) );
-	qhashtbl_lock( s->tbl[OWO_TBL_RAST] );
 	qhashtbl_lock( s->tbl[OWO_TBL_TEX] );
+	qhashtbl_lock( s->tbl[OWO_TBL_RAST] );
 
 	while( qhashtbl_getnext( s->tbl[OWO_TBL_RAST], &obj, 0 ) != 0 )
 	{
@@ -108,8 +102,8 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 		}
 	}
 
-	qhashtbl_unlock( s->tbl[OWO_TBL_TEX] );
 	qhashtbl_unlock( s->tbl[OWO_TBL_RAST] );
+	qhashtbl_unlock( s->tbl[OWO_TBL_TEX] );
 }
 
 int nttid_seen( qvector_t* nttids_done, char cur_nttid[10] )
@@ -198,5 +192,7 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 		qvector_free( s->zorder );
 	}
 
+	qvector_lock( s->zorder );
 	s->zorder = new_zorder;
+	qvector_unlock( s->zorder );
 }

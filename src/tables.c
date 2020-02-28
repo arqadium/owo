@@ -99,11 +99,14 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 	UNI_API int owo_add_##NAME( \
 	   struct owo_state* s, owo_ntt_t ntt, TYPE data ) \
 	{ \
-		char str[10]; \
+		char str[10]; int r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
-		return !qhashtbl_put( \
+		qhashtbl_lock( s->FIELD ); \
+		r = !qhashtbl_put( \
 		   s->FIELD, (const char*)str, &data, sizeof( TYPE ) ); \
+		qhashtbl_unlock( s->FIELD ); \
+		return r; \
 	} \
 	struct _dummy
 
@@ -118,10 +121,13 @@ IMPL_ADD( text, tbl[OWO_TBL_TEXT], const char* );
 	UNI_API TYPE* owo_get_##NAME( \
 	   struct owo_state* s, owo_ntt_t ntt, int newmem ) \
 	{ \
-		char str[10]; \
+		char str[10]; TYPE* r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
-		return qhashtbl_get( s->FIELD, (const char*)str, NULL, newmem != 0 ); \
+		qhashtbl_lock( s->FIELD ); \
+		r = qhashtbl_get( s->FIELD, (const char*)str, NULL, newmem != 0 ); \
+		qhashtbl_unlock( s->FIELD ); \
+		return r; \
 	} \
 	struct _dummy
 
@@ -135,10 +141,13 @@ IMPL_GET( text, tbl[OWO_TBL_TEXT], const char* );
 #define IMPL_DEL( NAME, FIELD ) \
 	UNI_API int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
 	{ \
-		char str[10]; \
+		char str[10]; int r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
-		return !qhashtbl_remove( s->FIELD, (const char*)str ); \
+		qhashtbl_lock( s->FIELD ); \
+		r = !qhashtbl_remove( s->FIELD, (const char*)str ); \
+		qhashtbl_unlock( s->FIELD ); \
+		return r; \
 	} \
 	struct _dummy
 
@@ -150,4 +159,5 @@ IMPL_DEL( zindex, tbl[OWO_TBL_ZINDEX] );
 IMPL_DEL( text, tbl[OWO_TBL_TEXT] );
 
 #undef IMPL_ADD
+#undef IMPL_GET
 #undef IMPL_DEL

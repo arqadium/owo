@@ -9,6 +9,7 @@ vgcore*
 *.tes
 *.gcno
 *.gcda
+/.vscode/settings.json
 
 *.o
 *.obj

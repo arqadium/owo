@@ -6,6 +6,7 @@
                 "${workspaceFolder}/include",
                 "${workspaceFolder}/3rdparty/lodepnglib/include",
                 "${workspaceFolder}/3rdparty/mt19937lib/include",
+                "${workspaceFolder}/3rdparty/qlibclib/include",
                 "${workspaceFolder}/3rdparty/teslib/include",
                 "${workspaceFolder}/3rdparty/unilib/include",
                 "/usr/local/include"
@@ -24,6 +25,7 @@
                 "${workspaceFolder}/include",
                 "${workspaceFolder}/3rdparty/lodepnglib/include",
                 "${workspaceFolder}/3rdparty/mt19937lib/include",
+                "${workspaceFolder}/3rdparty/qlibclib/include",
                 "${workspaceFolder}/3rdparty/teslib/include",
                 "${workspaceFolder}/3rdparty/unilib/include",
                 "/usr/local/include"
@@ -38,6 +40,7 @@
                 "${workspaceFolder}/include",
                 "${workspaceFolder}/3rdparty/lodepnglib/include",
                 "${workspaceFolder}/3rdparty/mt19937lib/include",
+                "${workspaceFolder}/3rdparty/qlibclib/include",
                 "${workspaceFolder}/3rdparty/teslib/include",
                 "${workspaceFolder}/3rdparty/unilib/include"
             ],

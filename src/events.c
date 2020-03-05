@@ -104,21 +104,15 @@ TES_STATIC unsigned push_event1( unsigned iv, void* cb )
 UNI_API int owo_event_push(
    PFN_event_cb cb, struct owo_state* s, unsigned delay )
 {
-	ASSERT_RETNEG1( cb != NULL );
-	ASSERT_RETNEG1( s != NULL );
-
 	if( sem1 == NULL || sem2 == NULL )
 	{
 		sem1 = SDL_CreateSemaphore( 1 );
-		ASSERT_RETNEG1( sem1 != NULL );
 		sem2 = SDL_CreateSemaphore( 1 );
-		ASSERT_RETNEG1( sem2 != NULL );
 	}
 
 	if( mut == NULL )
 	{
 		mut = SDL_CreateMutex( );
-		ASSERT_RETNEG1( mut != NULL );
 	}
 
 	SDL_AddTimer( delay, push_event1, cb );

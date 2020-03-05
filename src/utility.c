@@ -28,10 +28,10 @@ UNI_API void owo_ntt2str( owo_ntt_t ntt, char out[9] )
 		j = i + 1;
 
 		/* store the nybble */
-		out[j] = ( ntt & ( 0xF << ( i * 4 ) ) ) >> ( i * 4 );
+		out[j] = ( ntt & ( 0xFu << ( i * 4u ) ) ) >> ( i * 4u );
 
 		/* convert the nybble to hexadecimal ASCII */
-		out[j] = out[j] > 9 ? out[j] + 0x37 : out[j] + 0x30;
+		out[j] = out[j] > 9 ? out[j] + 0x37u : out[j] + 0x30u;
 	}
 }
 
@@ -49,9 +49,9 @@ UNI_API owo_ntt_t owo_str2ntt( char in[9] )
 
 		j = i + 1;
 
-		tmp = in[j] >= 0x41 ? in[j] - 0x37 : in[j] - 0x30;
+		tmp = in[j] >= 0x41u ? in[j] - 0x37u : in[j] - 0x30u;
 
-		ret |= tmp << (i * 4);
+		ret |= ((u32)tmp) << (i * 4u);
 	}
 
 	return ret;
@@ -88,7 +88,6 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 	owo_del_tex_cache( s );
 
 	memset( &obj, 0, sizeof( obj ) );
-	qhashtbl_lock( s->tbl[OWO_TBL_TEX] );
 	qhashtbl_lock( s->tbl[OWO_TBL_RAST] );
 
 	while( qhashtbl_getnext( s->tbl[OWO_TBL_RAST], &obj, 0 ) != 0 )
@@ -103,7 +102,6 @@ UNI_API void owo_upd8_tex_cache( struct owo_state* s )
 	}
 
 	qhashtbl_unlock( s->tbl[OWO_TBL_RAST] );
-	qhashtbl_unlock( s->tbl[OWO_TBL_TEX] );
 }
 
 int nttid_seen( qvector_t* nttids_done, char cur_nttid[10] )
@@ -192,7 +190,5 @@ UNI_API void owo_fix_zorder( struct owo_state* s )
 		qvector_free( s->zorder );
 	}
 
-	qvector_lock( s->zorder );
 	s->zorder = new_zorder;
-	qvector_unlock( s->zorder );
 }

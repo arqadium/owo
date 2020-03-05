@@ -9,6 +9,9 @@ vgcore*
 *.tes
 *.gcno
 *.gcda
+*.profdata
+*.profraw
+*.dSYM
 /.vscode/settings.json
 
 *.o

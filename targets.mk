@@ -100,6 +100,7 @@ else
 check: CFLAGS += -Wextra -Werror -Wno-unused-variable -O0 -g3 -DNDEBUG=1
 endif
 check: CXXFLAGS += -Wextra -Werror -Wno-unused-variable -O0 -g3 -DNDEBUG=1
+debug: DFLAGS += --O0 --gc -w
 check: REALSTRIP := ':' ; # : is a no-op
 check: $(TARGETS)
 
@@ -133,7 +134,7 @@ cov: -UTES_BUILD
 cov: $(TARGETS)
 endif # NO_TES
 
-## Address sanitised build
+## A-san build
 ## useful for: squashing memory issues
 ##
 asan: REALSTRIP := ':' ; # : is a no-op
@@ -159,6 +160,34 @@ asan: $(TESTARGETS)
 else
 asan: CXXFLAGS += -UTES_BUILD
 asan: $(TARGETS)
+endif
+
+## UB-san build
+## useful for: squashing undefined behaviour
+##
+ubsan: REALSTRIP := ':' ; # : is a no-op
+ifeq ($(CC.CUSTOM),tcc)
+ubsan: CFLAGS += -UNDEBUG -DSDL_DISABLE_IMMINTRIN_H=1
+ubsan: $(TARGETS)
+else
+ubsan: LDFLAGS += -fsanitize=undefined
+ifeq ($(strip $(NO_TES)),)
+ubsan: CFLAGS += -fno-omit-frame-pointer -O1 -g3 \
+	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
+	-fno-sanitize-recover=all -DTES_BUILD=1
+else
+ubsan: CFLAGS += -fno-omit-frame-pointer -O1 -g \
+	-fno-common -fno-optimize-sibling-calls -UTES_BUILD
+endif # NO_TES
+endif # CC.CUSTOM
+ifeq ($(strip $(NO_TES)),)
+ubsan: CXXFLAGS += -fno-omit-frame-pointer -O1 -g3 \
+	-fno-common -fno-optimize-sibling-calls -fsanitize=undefined \
+	-fno-sanitize-recover=all -DTES_BUILD=1
+ubsan: $(TESTARGETS)
+else
+ubsan: CXXFLAGS += -UTES_BUILD
+ubsan: $(TARGETS)
 endif
 
 # Object file builds

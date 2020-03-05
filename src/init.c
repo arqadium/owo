@@ -28,8 +28,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 	state.val = malloc( sizeof( struct owo_state ) );
 	ASSERT_NOP( state.val != NULL, state );
-	state.val->win         = NULL;
-	state.val->ren         = NULL;
+	memset( state.val, 0, sizeof( struct owo_state ) );
 	state.val->keyconf     = owo_default_keys;
 	state.val->real_res    = owo_default_res;
 	state.val->res_ratio_l = 0.0f;
@@ -49,7 +48,7 @@ UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	/* set up SDL */
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
 	ASSERT_SDLNOP( r >= 0, state );
-	ASSERT_NOP( TTF_Init( ) >= 0, state );
+	/* ASSERT_NOP( TTF_Init( ) >= 0, state ); */
 
 	state.val->win = SDL_CreateWindow( state.val->game_name,
 	   0,

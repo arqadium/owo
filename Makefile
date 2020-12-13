@@ -5,7 +5,7 @@
 ##                           All rights reserved.                           ##
 ##############################################################################
 
-include base.mk
+include $(AQ)/lib/slick/base.mk
 
 # name of project. used in output binary naming
 PROJECT := owo
@@ -23,14 +23,14 @@ INCLUDEL := src
 
 # space-separated library name list for linking
 # libraries
-LIBS      := SDL2 SDL2_ttf
-LIBDIRS   :=
+LIBS    := SDL2 SDL2_ttf uni_log uni_err uni_himem sodium
+LIBDIRS :=
 
 # ‘3P’ are 3rd-party dependencies
 # 3PLIBDIR is the base directory
 # 3PLIBS is the folder names in the base directory for each library
 3PLIBDIR := 3rdparty
-3PLIBS   := lodepng mt19937 uni qlibc
+3PLIBS   := lodepng qlibc
 
 # frameworks (macOS only)
 FWORKS := OpenGL OpenAL Cocoa
@@ -43,7 +43,8 @@ CFILES    := \
 	src/options.c \
 	src/tables.c \
 	src/utility.c
-HFILES    := \
+CPPFILES  :=
+PUBHFILES := \
 	include/owo/events.h \
 	include/owo/init.h \
 	include/owo/mainloop.h \
@@ -54,43 +55,16 @@ HFILES    := \
 	src/mainloop.h \
 	src/media.h \
 	src/utility.h
-CPPFILES  :=
-HPPFILES  :=
-OFILES    := $(CFILES:.c=.c.o) $(CPPFILES:.cpp=.cpp.o)
-# address-sanitisation metadata
-GCNOFILES := $(CFILES:.c=.c.gcno) $(CPPFILES:.cpp=.cpp.gcno)
-GCDAFILES := $(CFILES:.c=.c.gcda) $(CPPFILES:.cpp=.cpp.gcda)
+PRVHFILES :=
 
 TES_CFILES    := \
 	src/events.tes.c \
 	src/mainloop.tes.c \
 	src/tables.tes.c \
 	src/utility.tes.c
-TES_HFILES    :=
 TES_CPPFILES  :=
-TES_HPPFILES  :=
-TES_OFILES    := $(TES_CFILES:.tes.c=.c.tes.o) $(CPPFILES:.tes.cpp=.cpp.tes.o)
-TES_GCNOFILES := $(TES_CFILES:.tes.c=.tes.c.gcno) \
-	$(CPPFILES:.tes.cpp=.tes.cpp.gcno)
-TES_GCDAFILES := $(TES_CFILES:.tes.c=.tes.c.gcda) \
-	$(CPPFILES:.tes.cpp=.tes.cpp.gcda)
-
-.PHONY: default
-
-default: debug
-
-# force C++ linker because of mt19937
-CCLD := $(CXX)
+TES_PUBHFILES :=
+TES_PRVHFILES :=
 
 # this defines all our usual targets
-include targets.mk
-
-.PHONY: m-redeps-asan m-redeps
-
-m-redeps:
-	$(patsubst %,$(MAKE) -C $(3PLIBDIR)/%lib clean;,$(3PLIBS))
-	$(patsubst %,$(MAKE) -C $(3PLIBDIR)/%lib -j`nproc`;,$(3PLIBS))
-
-m-redeps-asan:
-	$(patsubst %,$(MAKE) -C $(3PLIBDIR)/%lib clean;,$(3PLIBS))
-	$(patsubst %,NO_TES=1 $(MAKE) -C $(3PLIBDIR)/%lib -j`nproc` asan;,$(3PLIBS))
+include $(AQ)/lib/slick/targets.mk

@@ -10,26 +10,23 @@
 #include <limits.h>
 
 #include <SDL2/SDL.h>
-#include <unilib/decl.h>
-#include <unilib/err.h>
-#include <unilib/option.h>
+#include <uni/decl.h>
+#include <uni/err.h>
 #include <tes/program.h>
 
 #include "media.h"
-
-UNI_DECL_OPT( unsigned );
 
 TES_STATIC void user_event( SDL_Event* e )
 {
 	if( e->user.code == 1 )
 	{
-		void ( *p )( void* ) = e->user.data1;
+		void ( *p )( void* ) = (void ( * )( void* ))e->user.data1;
 		ASSERT( e->user.data1 != NULL );
 		p( e->user.data2 );
 	}
 }
 
-UNI_API int owo_mainloop( struct owo_state* s )
+int owo_mainloop( struct owo_state* s )
 {
 	SDL_Event ev;
 	ptri i;
@@ -73,7 +70,8 @@ UNI_API int owo_mainloop( struct owo_state* s )
 			continue;
 		}
 
-		src.x = src.y = 0; /* nonzero for atlas textures, not implemented */
+		src.x = src.y =
+			0; /* nonzero for atlas textures, not implemented */
 
 		if( !qhashtbl_get( s->tbl[OWO_TBL_INTLW], ntt_s, NULL, 0 ) )
 		{
@@ -85,14 +83,19 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct bound2* nomlw;
 
-			nomlw = qhashtbl_get( s->tbl[OWO_TBL_NOMLW], ntt_s, NULL, 0 );
+			nomlw = qhashtbl_get(
+				s->tbl[OWO_TBL_NOMLW], ntt_s, NULL, 0 );
 
 			if( nomlw == NULL )
 			{
 				/* fallback to internal width and height */
-				nomlw = qhashtbl_get( s->tbl[OWO_TBL_INTLW], ntt_s, NULL, 0 );
+				nomlw = qhashtbl_get( s->tbl[OWO_TBL_INTLW],
+					ntt_s,
+					NULL,
+					0 );
 
-				/* intlw was already ensured to have our nttid earlier */
+				/* intlw was already ensured to have our nttid
+				 * earlier */
 			}
 
 			dst.w = nomlw->w * s->res_ratio_w;
@@ -102,7 +105,8 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			struct point2* xypos;
 
-			xypos = qhashtbl_get( s->tbl[OWO_TBL_XYPOS], ntt_s, NULL, 0 );
+			xypos = qhashtbl_get(
+				s->tbl[OWO_TBL_XYPOS], ntt_s, NULL, 0 );
 			dst.x = xypos == NULL ? 0 : xypos->x * s->res_ratio_w;
 			dst.y = xypos == NULL ? 0 : xypos->y * s->res_ratio_l;
 		}
@@ -110,7 +114,8 @@ UNI_API int owo_mainloop( struct owo_state* s )
 		{
 			SDL_Texture** tex;
 
-			tex = qhashtbl_get( s->tbl[OWO_TBL_TEX], ntt_s, NULL, 0 );
+			tex = qhashtbl_get(
+				s->tbl[OWO_TBL_TEX], ntt_s, NULL, 0 );
 
 			if( tex != NULL && *tex != NULL )
 			{

@@ -7,41 +7,38 @@
 
 #include <owo/tables.h>
 
+#include <sodium.h>
 #include <limits.h>
-
-#include <mt19937/random.h>
 #include <owo/utility.h>
 #include <tes/program.h>
-#include <unilib/err.h>
+#include <uni/err.h>
 
 #include "mainloop.h"
 #include "utility.h"
 
-TES_STATIC owo_ntt_t gen_nttid( struct mt_prng* rng )
+TES_STATIC owo_ntt_t gen_nttid( void )
 {
 	owo_ntt_t ret;
 
+	if( sodium_init( ) < 0 )
+	{
+		uni_die( );
+	}
+
 	/* zero is the one invalid value for nttids, don’t return it */
-	ret = mt_range_u32( rng, 1, UINT_MAX - 1 );
+	ret = randombytes_uniform( U32_MAX ) + 1;
 
 	return ret;
 }
 
-UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
+owo_ntt_t owo_new_nttid( struct owo_state* s )
 {
 	owo_ntt_t ntt;
-	struct mt_prng* rng;
-
-	/* using mersenne-t exactly need them when I’m compiling with TCC, so
-	 * iwister 64-bit algorithm from libc++ */
-	rng = mt_prng_init( );
 
 	do
 	{
-		ntt = gen_nttid( rng );
+		ntt = gen_nttid( );
 	} while( owo_check_nttid( s, ntt ) );
-
-	mt_prng_fini( rng );
 
 	/* push the new member */
 	qvector_lock( s->ntt_ids );
@@ -51,7 +48,7 @@ UNI_API owo_ntt_t owo_new_nttid( struct owo_state* s )
 	return ntt;
 }
 
-UNI_API int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
+int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 {
 	ptri i, sz;
 
@@ -74,7 +71,7 @@ UNI_API int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 	return 0;
 }
 
-UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
+void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 {
 	ptri i, sz;
 
@@ -96,15 +93,15 @@ UNI_API void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 }
 
 #define IMPL_ADD( NAME, FIELD, TYPE ) \
-	UNI_API int owo_add_##NAME( \
-	   struct owo_state* s, owo_ntt_t ntt, TYPE data ) \
+	int owo_add_##NAME( struct owo_state* s, owo_ntt_t ntt, TYPE data ) \
 	{ \
-		char str[10]; int r; \
+		char str[10]; \
+		int r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
 		qhashtbl_lock( s->FIELD ); \
 		r = !qhashtbl_put( \
-		   s->FIELD, (const char*)str, &data, sizeof( TYPE ) ); \
+			s->FIELD, (const char*)str, &data, sizeof( TYPE ) ); \
 		qhashtbl_unlock( s->FIELD ); \
 		return r; \
 	} \
@@ -118,14 +115,16 @@ IMPL_ADD( zindex, tbl[OWO_TBL_ZINDEX], s32 );
 IMPL_ADD( text, tbl[OWO_TBL_TEXT], const char* );
 
 #define IMPL_GET( NAME, FIELD, TYPE ) \
-	UNI_API TYPE* owo_get_##NAME( \
-	   struct owo_state* s, owo_ntt_t ntt, int newmem ) \
+	TYPE* owo_get_##NAME( \
+		struct owo_state* s, owo_ntt_t ntt, int newmem ) \
 	{ \
-		char str[10]; TYPE* r; \
+		char str[10]; \
+		TYPE* r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
 		qhashtbl_lock( s->FIELD ); \
-		r = qhashtbl_get( s->FIELD, (const char*)str, NULL, newmem != 0 ); \
+		r = qhashtbl_get( \
+			s->FIELD, (const char*)str, NULL, newmem != 0 ); \
 		qhashtbl_unlock( s->FIELD ); \
 		return r; \
 	} \
@@ -139,9 +138,10 @@ IMPL_GET( zindex, tbl[OWO_TBL_ZINDEX], s32 );
 IMPL_GET( text, tbl[OWO_TBL_TEXT], const char* );
 
 #define IMPL_DEL( NAME, FIELD ) \
-	UNI_API int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
+	int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
 	{ \
-		char str[10]; int r; \
+		char str[10]; \
+		int r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
 		qhashtbl_lock( s->FIELD ); \

@@ -8,10 +8,10 @@
 #ifndef INC_API__OWO_MAINLOOP_H
 #define INC_API__OWO_MAINLOOP_H
 
-#include <unilib/decl.h>
+#include <uni/decl.h>
 
 struct owo_state;
 
-UNI_API int owo_mainloop( struct owo_state* );
+int owo_mainloop( struct owo_state* );
 
 #endif /* INC_API__OWO_MAINLOOP_H */

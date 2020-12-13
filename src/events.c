@@ -8,7 +8,8 @@
 #include <owo/events.h>
 #include <owo/mainloop.h>
 #include <SDL2/SDL.h>
-#include <unilib/err.h>
+#include <uni/decl.h>
+#include <uni/err.h>
 #include <tes/program.h>
 
 /* This events system is a clean build on top of the event queue built into
@@ -45,8 +46,8 @@ TES_STATIC SDL_Event e;
 
 TES_STATIC unsigned push_event2( unsigned iv, void* s )
 {
-	SDL_SemWait( sem1 );
 	volatile unsigned iv_ = iv;
+	SDL_SemWait( sem1 );
 
 	if( SDL_LockMutex( mut ) == 0 )
 	{
@@ -101,8 +102,7 @@ TES_STATIC unsigned push_event1( unsigned iv, void* cb )
 	return 0;
 }
 
-UNI_API int owo_event_push(
-   PFN_event_cb cb, struct owo_state* s, unsigned delay )
+int owo_event_push( PFN_event_cb cb, struct owo_state* s, unsigned delay )
 {
 	if( sem1 == NULL || sem2 == NULL )
 	{
@@ -115,7 +115,7 @@ UNI_API int owo_event_push(
 		mut = SDL_CreateMutex( );
 	}
 
-	SDL_AddTimer( delay, push_event1, cb );
+	SDL_AddTimer( delay, push_event1, (void*)cb );
 	SDL_AddTimer( delay, push_event2, s );
 
 	return 0;

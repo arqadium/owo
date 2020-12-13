@@ -11,17 +11,16 @@
 #include <SDL2/SDL_ttf.h>
 #include <lodepng/lodepng.h>
 #include <owo/options.h>
-#include <unilib/err.h>
-#include <unilib/shand.h>
-#include <unilib/log.h>
+#include <uni/err.h>
+#include <uni/types/int.h>
+#include <uni/log.h>
 
 #include "mainloop.h"
 
 /*
  * create rectangle with colour
  */
-UNI_API void owo_create_rect(
-   u32 col, struct bound2* lw, struct owo_raster* ret )
+void owo_create_rect( u32 col, struct bound2* lw, struct owo_raster* ret )
 {
 	ASSERT( lw != NULL );
 	ASSERT( ret != NULL );
@@ -48,7 +47,7 @@ UNI_API void owo_create_rect(
  * decode image data from memory
  */
 
-UNI_API int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
+int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
 {
 	u32 e, l, w;
 	u8* data = NULL;
@@ -58,7 +57,7 @@ UNI_API int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
 
 	e = lodepng_decode32( &data, &l, &w, img, img_sz );
 
-	ASSERT_LODEPNGRET( !e );
+	ASSERT_RETVAL( !e, 1 );
 
 	ret->data = data;
 	ret->l    = l;
@@ -71,7 +70,7 @@ UNI_API int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
  *	decode image data from a file
  */
 
-UNI_API int owo_read_imgf( const char* fpath, struct owo_raster* ret )
+int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 {
 	/* create renderer, use SDL_image to load onto surf, render to texture
 	 */
@@ -80,7 +79,7 @@ UNI_API int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 
 	e = lodepng_decode32_file( &data, &w, &l, fpath );
 
-	ASSERT_LODEPNGRET( !e );
+	ASSERT_RETVAL( !e, 1 );
 
 	ret->data = data;
 	ret->l    = l;
@@ -89,8 +88,8 @@ UNI_API int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 	return 0;
 }
 
-UNI_API void owo_rast2tex(
-   SDL_Renderer* ren, struct owo_raster* ras, SDL_Texture** tex )
+void owo_rast2tex(
+	SDL_Renderer* ren, struct owo_raster* ras, SDL_Texture** tex )
 {
 	SDL_Texture* ret;
 	SDL_Surface* surf;
@@ -99,7 +98,7 @@ UNI_API void owo_rast2tex(
 	ASSERT( ras != NULL );
 	ASSERT( tex != NULL );
 
-	#if SDL_BYTEORDER == SDL_BIG_ENDIAN
+#if SDL_BYTEORDER == SDL_BIG_ENDIAN
 	rmask = 0xFF000000;
 	gmask = 0x00FF0000;
 	bmask = 0x0000FF00;
@@ -111,8 +110,8 @@ UNI_API void owo_rast2tex(
 	amask = 0xFF000000;
 #endif
 
-	surf = SDL_CreateRGBSurface( 0, ras->w, ras->l, 32,
-		rmask, gmask, bmask, amask );
+	surf = SDL_CreateRGBSurface(
+		0, ras->w, ras->l, 32, rmask, gmask, bmask, amask );
 	SDL_SetSurfaceBlendMode( surf, SDL_BLENDMODE_NONE );
 	memcpy( surf->pixels, ras->data, ras->w * ras->l * 4 );
 	ret = SDL_CreateTextureFromSurface( ren, surf );

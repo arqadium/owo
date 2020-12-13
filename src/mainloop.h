@@ -16,6 +16,7 @@
 #include <SDL2/SDL.h>
 #include <owo/options.h>
 #include <owo/tables.h>
+#include <uni/types/float.h>
 
 enum /* owo_tbl */
 {

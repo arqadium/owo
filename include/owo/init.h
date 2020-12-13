@@ -8,10 +8,10 @@
 #ifndef INC_API__OWO_INIT_H
 #define INC_API__OWO_INIT_H
 
-#include <unilib/decl.h>
-#include <unilib/option.h>
+#include <uni/decl.h>
+#include <uni/types/opt.h>
 
-#include "mainloop.h"
+#include <owo/mainloop.h>
 
 UNI_DECL_OPT_SP( owo_state );
 
@@ -20,6 +20,6 @@ struct owo_init_opts
 	const char* win_title;
 };
 
-UNI_API UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* );
+UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* );
 
 #endif /* INC_API__OWO_INIT_H */

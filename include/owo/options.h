@@ -8,12 +8,12 @@
 #ifndef INC_API__OWO_OPTIONS_H
 #define INC_API__OWO_OPTIONS_H
 
-#include <unilib/geometry.h>
+#include <uni/types/geo.h>
 
 struct owo_keycfg
 {
-	short up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr, plus,
-	   minus;
+	short up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr,
+		plus, minus;
 };
 
 extern const struct owo_keycfg owo_default_keys;

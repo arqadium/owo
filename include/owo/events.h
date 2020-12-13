@@ -9,12 +9,11 @@
 #define INC_API__OWO_EVENTS_H
 
 #include <owo/mainloop.h>
-#include <unilib/decl.h>
-#include <unilib/option.h>
-#include <unilib/shand.h>
+#include <uni/decl.h>
+#include <uni/types/int.h>
 
 typedef void ( *PFN_event_cb )( struct owo_state* );
 
-UNI_API int owo_event_push( PFN_event_cb, struct owo_state*, u32 );
+int owo_event_push( PFN_event_cb, struct owo_state*, u32 );
 
 #endif /* INC_API__OWO_EVENTS_H */

@@ -8,9 +8,9 @@
 #ifndef INC_API__OWO_MEDIA_H
 #define INC_API__OWO_MEDIA_H
 
-#include <unilib/decl.h>
-#include <unilib/geometry.h>
-#include <unilib/shand.h>
+#include <uni/decl.h>
+#include <uni/types/geo.h>
+#include <uni/types/int.h>
 
 struct owo_raster
 {
@@ -18,8 +18,8 @@ struct owo_raster
 	u32 l, w;
 };
 
-UNI_API void owo_create_rect( u32, struct bound2*, struct owo_raster* );
-UNI_API int owo_read_img( u8*, ptri, struct owo_raster* );
-UNI_API int owo_read_imgf( const char*, struct owo_raster* );
+void owo_create_rect( u32, struct bound2*, struct owo_raster* );
+int owo_read_img( u8*, ptri, struct owo_raster* );
+int owo_read_imgf( const char*, struct owo_raster* );
 
 #endif /* INC_API__OWO_MEDIA_H */

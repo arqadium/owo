@@ -3,11 +3,13 @@
 #include <owo/events.h>
 #include <SDL2/SDL.h>
 
+#include "mainloop.h"
+
 void event2( struct owo_state* s )
 {
 	tes_println( "250 milliseconds later...\n... %s!",
-		s == (void*)1 ? "and the argument is intact"
-			      : "but the argument got corrupted" );
+		s->event_s.cb == NULL ? "and the argument is intact"
+				      : "but the argument got corrupted" );
 }
 
 void event1( struct owo_state* s )
@@ -19,12 +21,15 @@ void event1( struct owo_state* s )
 
 TES_OPEN( );
 
-struct owo_state* s;
+struct owo_state s;
 SDL_Init( SDL_INIT_TIMER | SDL_INIT_EVENTS );
 
-s = (void*)1; /* fake it out */
+s.event_s.sem1 = NULL;
+s.event_s.sem2 = NULL;
+s.event_s.mut  = NULL;
+s.event_s.cb   = NULL;
 
-owo_event_push( event1, s, 50 );
+owo_event_push( event1, &s, 50 );
 
 for( ;; )
 {

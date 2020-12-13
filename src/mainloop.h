@@ -14,6 +14,7 @@
 
 #include <qlibc/qlibc.h>
 #include <SDL2/SDL.h>
+#include <owo/events.h>
 #include <owo/options.h>
 #include <owo/tables.h>
 #include <uni/types/float.h>
@@ -30,10 +31,22 @@ enum /* owo_tbl */
 	OWO_MAX_TBL
 };
 
+struct event_state
+{
+	SDL_sem* sem1;
+	SDL_sem* sem2;
+	SDL_mutex* mut;
+	PFN_event_cb cb;
+
+	SDL_Event e;
+};
+
 struct owo_state
 {
 	SDL_Window* win;
 	SDL_Renderer* ren;
+
+	struct event_state event_s;
 
 	struct owo_keycfg keyconf;
 	struct bound2 real_res;

@@ -89,6 +89,12 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 	SDL_RenderClear( state.val->ren );
 
+	/* event mgmt substruct */
+	state.val->event_s.sem1 = NULL;
+	state.val->event_s.sem2 = NULL;
+	state.val->event_s.mut  = NULL;
+	state.val->event_s.cb   = NULL;
+
 	state.is = 1;
 	return state;
 }

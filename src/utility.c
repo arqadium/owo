@@ -81,9 +81,10 @@ void owo_del_tex_cache( struct owo_state* s )
 	qhashtbl_unlock( s->tbl[OWO_TBL_TEX] );
 }
 
-void owo_upd8_tex_cache( struct owo_state* s )
+int owo_upd8_tex_cache( struct owo_state* s )
 {
 	qhashtbl_obj_t obj;
+	int r;
 
 	owo_del_tex_cache( s );
 
@@ -97,14 +98,21 @@ void owo_upd8_tex_cache( struct owo_state* s )
 			SDL_Texture* tex;
 
 			owo_rast2tex( s->ren, obj.data, &tex );
-			qhashtbl_put( s->tbl[OWO_TBL_TEX],
+			r = qhashtbl_put( s->tbl[OWO_TBL_TEX],
 				obj.name,
 				&tex,
 				sizeof( SDL_Texture* ) );
+
+			if(!r)
+			{
+				return 1;
+			}
 		}
 	}
 
 	qhashtbl_unlock( s->tbl[OWO_TBL_RAST] );
+
+	return 0;
 }
 
 int nttid_seen( qvector_t* nttids_done, char cur_nttid[10] )

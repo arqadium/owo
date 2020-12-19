@@ -58,6 +58,7 @@ int owo_mainloop( struct owo_state* s )
 	for( i = 0; i < sz; ++i )
 	{
 		SDL_Rect src, dst;
+		struct bound2* intlw;
 		char ntt_s[10];
 		char* tmp_s;
 
@@ -73,12 +74,17 @@ int owo_mainloop( struct owo_state* s )
 		src.x = src.y =
 			0; /* nonzero for atlas textures, not implemented */
 
-		if( !qhashtbl_get( s->tbl[OWO_TBL_INTLW], ntt_s, NULL, 0 ) )
+		intlw = qhashtbl_get( s->tbl[OWO_TBL_INTLW], ntt_s, NULL, 0 );
+
+		if( !intlw )
 		{
 			/* returned false, internal w/h values absent. cannot
 			 * render */
 			continue;
 		}
+
+		src.h = intlw->l;
+		src.w = intlw->w;
 
 		{
 			struct bound2* nomlw;

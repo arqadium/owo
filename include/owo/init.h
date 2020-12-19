@@ -10,6 +10,7 @@
 
 #include <uni/decl.h>
 #include <uni/types/opt.h>
+#include <uni/types/mathprim.h>
 
 #include <owo/mainloop.h>
 
@@ -18,6 +19,7 @@ UNI_DECL_OPT_SP( owo_state );
 struct owo_init_opts
 {
 	const char* win_title;
+	struct bound2 real_res;
 };
 
 UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* );

@@ -110,11 +110,26 @@ void owo_rast2tex(
 	amask = 0xFF000000;
 #endif
 
-	surf = SDL_CreateRGBSurface(
-		0, ras->w, ras->l, 32, rmask, gmask, bmask, amask );
+	surf = SDL_CreateRGBSurfaceFrom(
+		ras->data, ras->w, ras->l, 32, ras->w * 4, rmask, gmask, bmask, amask );
+
 	SDL_SetSurfaceBlendMode( surf, SDL_BLENDMODE_NONE );
-	memcpy( surf->pixels, ras->data, ras->w * ras->l * 4 );
+
+	if(!surf)
+	{
+		uni_perror( "SDL_CreateRGBSurfaceFrom: %s\n", SDL_GetError( ) );
+
+		return;
+	}
+
 	ret = SDL_CreateTextureFromSurface( ren, surf );
+
+	if(!ret)
+	{
+		uni_perror( "SDL_CreateTextureFromSurface: %s\n", SDL_GetError( ) );
+
+		return;
+	}
 
 	SDL_SetTextureBlendMode( ret, SDL_BLENDMODE_BLEND );
 

@@ -29,7 +29,7 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	ASSERT_NOP( state.val != NULL, state );
 	memset( state.val, 0, sizeof( struct owo_state ) );
 	state.val->keyconf     = owo_default_keys;
-	state.val->real_res    = owo_default_res;
+	state.val->real_res    = opts->real_res.w == 0 ? owo_default_res : opts->real_res;
 	state.val->res_ratio_l = 0.0f;
 	state.val->res_ratio_w = 0.0f;
 	state.val->game_name =
@@ -85,7 +85,7 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	SDL_RenderSetLogicalSize(
 		state.val->ren, state.val->real_res.l, state.val->real_res.w );
 
-	SDL_SetRenderDrawColor( state.val->ren, 222, 222, 222, 255 );
+	SDL_SetRenderDrawColor( state.val->ren, 160, 160, 160, 255 );
 
 	SDL_RenderClear( state.val->ren );
 

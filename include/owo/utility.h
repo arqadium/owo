@@ -19,7 +19,7 @@
 typedef u32 owo_ntt_t;
 
 void owo_del_tex_cache( struct owo_state* );
-void owo_upd8_tex_cache( struct owo_state* );
+int owo_upd8_tex_cache( struct owo_state* );
 void owo_fix_zorder( struct owo_state* );
 
 #endif /* INC_API__OWO_UTILITY_H */

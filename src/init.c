@@ -26,10 +26,11 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	state.is = 0;
 
 	state.val = malloc( sizeof( struct owo_state ) );
-	ASSERT_NOP( state.val != NULL, state );
+	UNI_ASSERT( state.val != NULL );
 	memset( state.val, 0, sizeof( struct owo_state ) );
-	state.val->keyconf     = owo_default_keys;
-	state.val->real_res    = opts->real_res.w == 0 ? owo_default_res : opts->real_res;
+	state.val->keyconf = owo_default_keys;
+	state.val->real_res =
+		opts->real_res.w == 0 ? owo_default_res : opts->real_res;
 	state.val->res_ratio_l = 0.0f;
 	state.val->res_ratio_w = 0.0f;
 	state.val->game_name =
@@ -49,8 +50,8 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 
 	/* set up SDL */
 	r = SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
-	ASSERT_NOP( r >= 0, state );
-	/* ASSERT_NOP( TTF_Init( ) >= 0, state ); */
+	UNI_ASSERT( r >= 0 );
+	/* UNI_ASSERT( TTF_Init( ) >= 0, state ); */
 
 	state.val->win = SDL_CreateWindow( state.val->game_name,
 		0,
@@ -59,7 +60,7 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 		state.val->real_res.w,
 		SDL_WINDOW_ALLOW_HIGHDPI );
 
-	ASSERT_NOP( state.val->win != NULL, state );
+	UNI_ASSERT( state.val->win != NULL );
 
 	state.val->ren = SDL_CreateRenderer(
 		state.val->win, -1, SDL_RENDERER_ACCELERATED );
@@ -70,7 +71,7 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 		state.val->ren = SDL_CreateRenderer(
 			state.val->win, -1, SDL_RENDERER_SOFTWARE );
 
-		ASSERT_NOP( state.val->ren != NULL, state );
+		UNI_ASSERT( state.val->ren != NULL );
 	}
 
 	/* this is to give game programmers nominal units to work with,
@@ -103,7 +104,7 @@ void owo_fini( struct owo_state* s )
 {
 	ptri i;
 
-	ASSERT_RET( s != NULL );
+	UNI_ASSERT( s != NULL );
 
 	owo_del_tex_cache( s );
 	SDL_DestroyRenderer( s->ren );

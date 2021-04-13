@@ -21,7 +21,7 @@ TES_STATIC void user_event( SDL_Event* e )
 	if( e->user.code == 1 )
 	{
 		void ( *p )( void* ) = (void ( * )( void* ))e->user.data1;
-		ASSERT( e->user.data1 != NULL );
+		UNI_ASSERT( e->user.data1 != NULL );
 		p( e->user.data2 );
 	}
 }

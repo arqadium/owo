@@ -103,7 +103,7 @@ int owo_upd8_tex_cache( struct owo_state* s )
 				&tex,
 				sizeof( SDL_Texture* ) );
 
-			if(!r)
+			if( !r )
 			{
 				return 1;
 			}

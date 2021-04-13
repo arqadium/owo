@@ -28,4 +28,4 @@ const struct owo_keycfg owo_default_keys = {
 	SDLK_MINUS /* minus */
 };
 
-const struct bound2 owo_default_res = {1280, 720};
+const struct bound2 owo_default_res = { 1280, 720 };

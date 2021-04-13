@@ -22,11 +22,11 @@
  */
 void owo_create_rect( u32 col, struct bound2* lw, struct owo_raster* ret )
 {
-	ASSERT( lw != NULL );
-	ASSERT( ret != NULL );
+	UNI_ASSERT( lw != NULL );
+	UNI_ASSERT( ret != NULL );
 
 	ret->data = malloc( sizeof( u32 ) * lw->l * lw->w );
-	ASSERT( ret->data != NULL );
+	UNI_ASSERT( ret->data != NULL );
 
 	ret->l = lw->l;
 	ret->w = lw->w;
@@ -52,12 +52,12 @@ int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
 	u32 e, l, w;
 	u8* data = NULL;
 
-	ASSERT_RETNEG1( img != NULL );
-	ASSERT_RETNEG1( img_sz != 0 );
+	UNI_ASSERT( img != NULL );
+	UNI_ASSERT( img_sz != 0 );
 
 	e = lodepng_decode32( &data, &l, &w, img, img_sz );
 
-	ASSERT_RETVAL( !e, 1 );
+	UNI_ASSERT( !e );
 
 	ret->data = data;
 	ret->l    = l;
@@ -79,7 +79,7 @@ int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 
 	e = lodepng_decode32_file( &data, &w, &l, fpath );
 
-	ASSERT_RETVAL( !e, 1 );
+	UNI_ASSERT( !e );
 
 	ret->data = data;
 	ret->l    = l;
@@ -95,8 +95,8 @@ void owo_rast2tex(
 	SDL_Surface* surf;
 	u32 rmask, gmask, bmask, amask;
 
-	ASSERT( ras != NULL );
-	ASSERT( tex != NULL );
+	UNI_ASSERT( ras != NULL );
+	UNI_ASSERT( tex != NULL );
 
 #if SDL_BYTEORDER == SDL_BIG_ENDIAN
 	rmask = 0xFF000000;
@@ -110,23 +110,32 @@ void owo_rast2tex(
 	amask = 0xFF000000;
 #endif
 
-	surf = SDL_CreateRGBSurfaceFrom(
-		ras->data, ras->w, ras->l, 32, ras->w * 4, rmask, gmask, bmask, amask );
+	surf = SDL_CreateRGBSurfaceFrom( ras->data,
+		ras->w,
+		ras->l,
+		32,
+		ras->w * 4,
+		rmask,
+		gmask,
+		bmask,
+		amask );
 
 	SDL_SetSurfaceBlendMode( surf, SDL_BLENDMODE_NONE );
 
-	if(!surf)
+	if( !surf )
 	{
-		uni_perror( "SDL_CreateRGBSurfaceFrom: %s\n", SDL_GetError( ) );
+		uni_perror(
+			"SDL_CreateRGBSurfaceFrom: %s\n", SDL_GetError( ) );
 
 		return;
 	}
 
 	ret = SDL_CreateTextureFromSurface( ren, surf );
 
-	if(!ret)
+	if( !ret )
 	{
-		uni_perror( "SDL_CreateTextureFromSurface: %s\n", SDL_GetError( ) );
+		uni_perror( "SDL_CreateTextureFromSurface: %s\n",
+			SDL_GetError( ) );
 
 		return;
 	}

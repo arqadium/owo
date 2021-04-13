@@ -53,7 +53,7 @@ int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 	ptri i, sz;
 
 	/* sanity check */
-	ASSERT( s != NULL );
+	UNI_ASSERT( s != NULL );
 
 	sz = qvector_size( s->ntt_ids );
 
@@ -76,7 +76,7 @@ void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 	ptri i, sz;
 
 	/* sanity check */
-	ASSERT( s != NULL );
+	UNI_ASSERT( s != NULL );
 
 	sz = qvector_size( s->ntt_ids );
 

@@ -33,9 +33,9 @@ enum /* owo_tbl */
 
 struct event_state
 {
-	SDL_sem* sem1;
-	SDL_sem* sem2;
-	SDL_mutex* mut;
+	SDL_sem * sem1;
+	SDL_sem * sem2;
+	SDL_mutex * mut;
 	PFN_event_cb cb;
 
 	SDL_Event e;
@@ -43,14 +43,14 @@ struct event_state
 
 struct owo_state
 {
-	SDL_Window* win;
-	SDL_Renderer* ren;
+	SDL_Window * win;
+	SDL_Renderer * ren;
 
 	struct event_state event_s;
 
 	struct owo_keycfg keyconf;
 	struct bound2 real_res;
-	const char* game_name;
+	const char * game_name;
 	f32 res_ratio_l, res_ratio_w;
 
 	/* *** entity data ***
@@ -69,10 +69,10 @@ struct owo_state
 	 */
 
 	/* used ntt IDs */
-	qvector_t* ntt_ids;
-	qvector_t* zorder;
+	qvector_t * ntt_ids;
+	qvector_t * zorder;
 
-	qhashtbl_t* tbl[OWO_MAX_TBL];
+	qhashtbl_t * tbl[OWO_MAX_TBL];
 
 	/* TODO: Implement a table for graphics entity grouping */
 };

@@ -16,17 +16,17 @@
 
 #include "media.h"
 
-TES_STATIC void user_event( SDL_Event* e )
+TES_STATIC void user_event( SDL_Event * e )
 {
 	if( e->user.code == 1 )
 	{
-		void ( *p )( void* ) = (void ( * )( void* ))e->user.data1;
+		void ( *p )( void * ) = (void ( * )( void * ))e->user.data1;
 		UNI_ASSERT( e->user.data1 != NULL );
 		p( e->user.data2 );
 	}
 }
 
-int owo_mainloop( struct owo_state* s )
+int owo_mainloop( struct owo_state * s )
 {
 	SDL_Event ev;
 	ptri i;
@@ -58,9 +58,9 @@ int owo_mainloop( struct owo_state* s )
 	for( i = 0; i < sz; ++i )
 	{
 		SDL_Rect src, dst;
-		struct bound2* intlw;
+		struct bound2 * intlw;
 		char ntt_s[10];
-		char* tmp_s;
+		char * tmp_s;
 
 		tmp_s = qvector_getat( s->zorder, i, 0 );
 		memcpy( ntt_s, tmp_s, 9 );
@@ -87,7 +87,7 @@ int owo_mainloop( struct owo_state* s )
 		src.w = intlw->w;
 
 		{
-			struct bound2* nomlw;
+			struct bound2 * nomlw;
 
 			nomlw = qhashtbl_get(
 				s->tbl[OWO_TBL_NOMLW], ntt_s, NULL, 0 );
@@ -109,7 +109,7 @@ int owo_mainloop( struct owo_state* s )
 		}
 
 		{
-			struct point2* xypos;
+			struct point2 * xypos;
 
 			xypos = qhashtbl_get(
 				s->tbl[OWO_TBL_XYPOS], ntt_s, NULL, 0 );
@@ -118,7 +118,7 @@ int owo_mainloop( struct owo_state* s )
 		}
 
 		{
-			SDL_Texture** tex;
+			SDL_Texture ** tex;
 
 			tex = qhashtbl_get(
 				s->tbl[OWO_TBL_TEX], ntt_s, NULL, 0 );

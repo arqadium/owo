@@ -57,7 +57,7 @@ owo_ntt_t owo_str2ntt( char in[9] )
 	return ret;
 }
 
-void owo_del_tex_cache( struct owo_state* s )
+void owo_del_tex_cache( struct owo_state * s )
 {
 	qhashtbl_obj_t obj;
 
@@ -66,7 +66,7 @@ void owo_del_tex_cache( struct owo_state* s )
 
 	while( qhashtbl_getnext( s->tbl[OWO_TBL_TEX], &obj, 0 ) != 0 )
 	{
-		SDL_Texture** tex;
+		SDL_Texture ** tex;
 
 		tex = qhashtbl_get( s->tbl[OWO_TBL_TEX], obj.name, NULL, 0 );
 
@@ -81,7 +81,7 @@ void owo_del_tex_cache( struct owo_state* s )
 	qhashtbl_unlock( s->tbl[OWO_TBL_TEX] );
 }
 
-int owo_upd8_tex_cache( struct owo_state* s )
+int owo_upd8_tex_cache( struct owo_state * s )
 {
 	qhashtbl_obj_t obj;
 	int r;
@@ -95,13 +95,13 @@ int owo_upd8_tex_cache( struct owo_state* s )
 	{
 		if( obj.data != NULL )
 		{
-			SDL_Texture* tex;
+			SDL_Texture * tex;
 
 			owo_rast2tex( s->ren, obj.data, &tex );
 			r = qhashtbl_put( s->tbl[OWO_TBL_TEX],
 				obj.name,
 				&tex,
-				sizeof( SDL_Texture* ) );
+				sizeof( SDL_Texture * ) );
 
 			if( !r )
 			{
@@ -115,7 +115,7 @@ int owo_upd8_tex_cache( struct owo_state* s )
 	return 0;
 }
 
-int nttid_seen( qvector_t* nttids_done, char cur_nttid[10] )
+int nttid_seen( qvector_t * nttids_done, char cur_nttid[10] )
 {
 	ptri j, nttids_seen;
 
@@ -139,9 +139,9 @@ int nttid_seen( qvector_t* nttids_done, char cur_nttid[10] )
 	return 0;
 }
 
-void owo_fix_zorder( struct owo_state* s )
+void owo_fix_zorder( struct owo_state * s )
 {
-	qvector_t* new_zorder;
+	qvector_t * new_zorder;
 	ptri i, count;
 
 	count      = qhashtbl_size( s->tbl[OWO_TBL_ZINDEX] );
@@ -166,7 +166,7 @@ void owo_fix_zorder( struct owo_state* s )
 			int add_it;
 			char tmp_nttid[10];
 
-			z_val        = *( (s32*)obj.data );
+			z_val        = *( (s32 *)obj.data );
 			add_it       = 0;
 			tmp_nttid[9] = '\0';
 

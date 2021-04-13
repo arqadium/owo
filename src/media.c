@@ -20,7 +20,7 @@
 /*
  * create rectangle with colour
  */
-void owo_create_rect( u32 col, struct bound2* lw, struct owo_raster* ret )
+void owo_create_rect( u32 col, struct bound2 * lw, struct owo_raster * ret )
 {
 	UNI_ASSERT( lw != NULL );
 	UNI_ASSERT( ret != NULL );
@@ -33,10 +33,10 @@ void owo_create_rect( u32 col, struct bound2* lw, struct owo_raster* ret )
 
 	{
 		unsigned i;
-		unsigned* d;
+		unsigned * d;
 		const u32 sz = lw->l * lw->w;
 
-		d = (u32*)( ret->data );
+		d = (u32 *)( ret->data );
 
 		for( i = 0; i < sz; d[i++] = col )
 			;
@@ -47,10 +47,10 @@ void owo_create_rect( u32 col, struct bound2* lw, struct owo_raster* ret )
  * decode image data from memory
  */
 
-int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
+int owo_read_img( u8 * img, ptri img_sz, struct owo_raster * ret )
 {
 	u32 e, l, w;
-	u8* data = NULL;
+	u8 * data = NULL;
 
 	UNI_ASSERT( img != NULL );
 	UNI_ASSERT( img_sz != 0 );
@@ -70,12 +70,12 @@ int owo_read_img( u8* img, ptri img_sz, struct owo_raster* ret )
  *	decode image data from a file
  */
 
-int owo_read_imgf( const char* fpath, struct owo_raster* ret )
+int owo_read_imgf( const char * fpath, struct owo_raster * ret )
 {
 	/* create renderer, use SDL_image to load onto surf, render to texture
 	 */
 	u32 e, l, w;
-	u8* data = NULL;
+	u8 * data = NULL;
 
 	e = lodepng_decode32_file( &data, &w, &l, fpath );
 
@@ -89,10 +89,10 @@ int owo_read_imgf( const char* fpath, struct owo_raster* ret )
 }
 
 void owo_rast2tex(
-	SDL_Renderer* ren, struct owo_raster* ras, SDL_Texture** tex )
+	SDL_Renderer * ren, struct owo_raster * ras, SDL_Texture ** tex )
 {
-	SDL_Texture* ret;
-	SDL_Surface* surf;
+	SDL_Texture * ret;
+	SDL_Surface * surf;
 	u32 rmask, gmask, bmask, amask;
 
 	UNI_ASSERT( ras != NULL );

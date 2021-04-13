@@ -17,7 +17,7 @@
 
 #include "mainloop.h"
 
-UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
+UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts * opts )
 {
 	UNI_OPTIONP( owo_state ) state;
 	int r;
@@ -100,7 +100,7 @@ UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts* opts )
 	return state;
 }
 
-void owo_fini( struct owo_state* s )
+void owo_fini( struct owo_state * s )
 {
 	ptri i;
 

@@ -14,12 +14,12 @@
 
 struct owo_raster
 {
-	u8* data;
+	u8 * data;
 	u32 l, w;
 };
 
-void owo_create_rect( u32, struct bound2*, struct owo_raster* );
-int owo_read_img( u8*, ptri, struct owo_raster* );
-int owo_read_imgf( const char*, struct owo_raster* );
+void owo_create_rect( u32, struct bound2 *, struct owo_raster * );
+int owo_read_img( u8 *, ptri, struct owo_raster * );
+int owo_read_imgf( const char *, struct owo_raster * );
 
 #endif /* INC_API__OWO_MEDIA_H */

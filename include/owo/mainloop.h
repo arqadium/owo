@@ -12,6 +12,6 @@
 
 struct owo_state;
 
-int owo_mainloop( struct owo_state* );
+int owo_mainloop( struct owo_state * );
 
 #endif /* INC_API__OWO_MAINLOOP_H */

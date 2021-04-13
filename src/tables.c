@@ -31,7 +31,7 @@ TES_STATIC owo_ntt_t gen_nttid( void )
 	return ret;
 }
 
-owo_ntt_t owo_new_nttid( struct owo_state* s )
+owo_ntt_t owo_new_nttid( struct owo_state * s )
 {
 	owo_ntt_t ntt;
 
@@ -48,7 +48,7 @@ owo_ntt_t owo_new_nttid( struct owo_state* s )
 	return ntt;
 }
 
-int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
+int owo_check_nttid( struct owo_state * s, owo_ntt_t ntt )
 {
 	ptri i, sz;
 
@@ -60,7 +60,8 @@ int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 	/* search! */
 	for( i = 0; i < sz; ++i )
 	{
-		if( *( (owo_ntt_t*)qvector_getat( s->ntt_ids, i, 0 ) ) == ntt )
+		if( *( (owo_ntt_t *)qvector_getat( s->ntt_ids, i, 0 ) ) ==
+			ntt )
 		{
 			/* was found */
 			return 1;
@@ -71,7 +72,7 @@ int owo_check_nttid( struct owo_state* s, owo_ntt_t ntt )
 	return 0;
 }
 
-void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
+void owo_del_nttid( struct owo_state * s, owo_ntt_t ntt )
 {
 	ptri i, sz;
 
@@ -83,7 +84,8 @@ void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 	for( i = 0; i < sz; ++i )
 	{
 		/* search by nttid, remove it by emplacement if matched */
-		if( *( (owo_ntt_t*)qvector_getat( s->ntt_ids, i, 0 ) ) == ntt )
+		if( *( (owo_ntt_t *)qvector_getat( s->ntt_ids, i, 0 ) ) ==
+			ntt )
 		{
 			qvector_removeat( s->ntt_ids, i );
 
@@ -93,7 +95,7 @@ void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 }
 
 #define IMPL_ADD( NAME, FIELD, TYPE ) \
-	int owo_add_##NAME( struct owo_state* s, owo_ntt_t ntt, TYPE data ) \
+	int owo_add_##NAME( struct owo_state * s, owo_ntt_t ntt, TYPE data ) \
 	{ \
 		char str[10]; \
 		int r; \
@@ -101,7 +103,7 @@ void owo_del_nttid( struct owo_state* s, owo_ntt_t ntt )
 		str[9] = '\0'; \
 		qhashtbl_lock( s->FIELD ); \
 		r = !qhashtbl_put( \
-			s->FIELD, (const char*)str, &data, sizeof( TYPE ) ); \
+			s->FIELD, (const char *)str, &data, sizeof( TYPE ) ); \
 		qhashtbl_unlock( s->FIELD ); \
 		return r; \
 	} \
@@ -112,19 +114,19 @@ IMPL_ADD( intlw, tbl[OWO_TBL_INTLW], struct bound2 );
 IMPL_ADD( nomlw, tbl[OWO_TBL_NOMLW], struct bound2 );
 IMPL_ADD( xypos, tbl[OWO_TBL_XYPOS], struct point2 );
 IMPL_ADD( zindex, tbl[OWO_TBL_ZINDEX], s32 );
-IMPL_ADD( text, tbl[OWO_TBL_TEXT], const char* );
+IMPL_ADD( text, tbl[OWO_TBL_TEXT], const char * );
 
 #define IMPL_GET( NAME, FIELD, TYPE ) \
-	TYPE* owo_get_##NAME( \
-		struct owo_state* s, owo_ntt_t ntt, int newmem ) \
+	TYPE * owo_get_##NAME( \
+		struct owo_state * s, owo_ntt_t ntt, int newmem ) \
 	{ \
 		char str[10]; \
-		TYPE* r; \
+		TYPE * r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
 		qhashtbl_lock( s->FIELD ); \
 		r = qhashtbl_get( \
-			s->FIELD, (const char*)str, NULL, newmem != 0 ); \
+			s->FIELD, (const char *)str, NULL, newmem != 0 ); \
 		qhashtbl_unlock( s->FIELD ); \
 		return r; \
 	} \
@@ -135,17 +137,17 @@ IMPL_GET( intlw, tbl[OWO_TBL_INTLW], struct bound2 );
 IMPL_GET( nomlw, tbl[OWO_TBL_NOMLW], struct bound2 );
 IMPL_GET( xypos, tbl[OWO_TBL_XYPOS], struct point2 );
 IMPL_GET( zindex, tbl[OWO_TBL_ZINDEX], s32 );
-IMPL_GET( text, tbl[OWO_TBL_TEXT], const char* );
+IMPL_GET( text, tbl[OWO_TBL_TEXT], const char * );
 
 #define IMPL_DEL( NAME, FIELD ) \
-	int owo_del_##NAME( struct owo_state* s, owo_ntt_t ntt ) \
+	int owo_del_##NAME( struct owo_state * s, owo_ntt_t ntt ) \
 	{ \
 		char str[10]; \
 		int r; \
 		owo_ntt2str( ntt, str ); \
 		str[9] = '\0'; \
 		qhashtbl_lock( s->FIELD ); \
-		r = !qhashtbl_remove( s->FIELD, (const char*)str ); \
+		r = !qhashtbl_remove( s->FIELD, (const char *)str ); \
 		qhashtbl_unlock( s->FIELD ); \
 		return r; \
 	} \

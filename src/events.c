@@ -39,10 +39,10 @@
  * first.
  */
 
-TES_STATIC unsigned push_event2( unsigned iv, void* s_ )
+TES_STATIC unsigned push_event2( unsigned iv, void * s_ )
 {
 	volatile unsigned iv_ = iv;
-	struct owo_state* s   = s_;
+	struct owo_state * s  = s_;
 
 	SDL_SemWait( s->event_s.sem1 );
 
@@ -64,16 +64,16 @@ TES_STATIC unsigned push_event2( unsigned iv, void* s_ )
 	return 0;
 }
 
-TES_STATIC unsigned push_event1( unsigned iv, void* s_ )
+TES_STATIC unsigned push_event1( unsigned iv, void * s_ )
 {
 	volatile unsigned iv_ = iv;
-	struct owo_state* s   = s_;
+	struct owo_state * s  = s_;
 
 	if( SDL_LockMutex( s->event_s.mut ) == 0 )
 	{
 		s->event_s.e.type       = SDL_USEREVENT;
 		s->event_s.e.user.code  = 1;
-		s->event_s.e.user.data1 = (void*)s->event_s.cb;
+		s->event_s.e.user.data1 = (void *)s->event_s.cb;
 
 		s->event_s.cb = NULL;
 
@@ -102,7 +102,7 @@ TES_STATIC unsigned push_event1( unsigned iv, void* s_ )
 	return 0;
 }
 
-int owo_event_push( PFN_event_cb cb, struct owo_state* s, u32 delay )
+int owo_event_push( PFN_event_cb cb, struct owo_state * s, u32 delay )
 {
 	if( s->event_s.sem1 == NULL || s->event_s.sem2 == NULL )
 	{

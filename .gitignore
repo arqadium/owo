@@ -1,10 +1,7 @@
 #!/usr/bin/git
 # -*- coding: utf-8 -*-
 
-/3rdparty/*
-!/3rdparty/README
-/res
-/notes.txt
+/owo
 vgcore*
 *.tes
 *.gcno

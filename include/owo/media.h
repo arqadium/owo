@@ -1,16 +1,16 @@
-/****************************************************************************\
- *                             Θώθ Game Engine®                             *
- *                                                                          *
- *                    Copyright © 2019-2021 ARQADIUM LLC                    *
- *                           All rights reserved.                           *
-\****************************************************************************/
+/*********************************************************************\
+ *                         Thoth Game Engine                         *
+ *                                                                   *
+ *               Copyright (C) 2019-2024 ARQADIUM LLC.               *
+ *                        All rights reserved                        *
+\*********************************************************************/
 
 #ifndef INC_API__OWO_MEDIA_H
 #define INC_API__OWO_MEDIA_H
 
-#include <uni/decl.h>
-#include <uni/types/geo.h>
-#include <uni/types/int.h>
+#include <hn/types/base.h>
+#include <hn/types/int.h>
+#include <hn/types/intvec.h>
 
 struct owo_raster
 {
@@ -18,7 +18,7 @@ struct owo_raster
 	u32 l, w;
 };
 
-void owo_create_rect( u32, struct bound2 *, struct owo_raster * );
+void owo_create_rect( u32, u32v2 *, struct owo_raster * );
 int owo_read_img( u8 *, ptri, struct owo_raster * );
 int owo_read_imgf( const char *, struct owo_raster * );
 

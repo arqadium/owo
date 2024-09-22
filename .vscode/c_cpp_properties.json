@@ -4,10 +4,27 @@
 			"name": "Mac",
 			"includePath": [
 				"${workspaceFolder}/include",
-				"${workspaceFolder}/3rdparty/lodepnglib/include",
-				"${workspaceFolder}/3rdparty/qlibclib/include",
-				"${workspaceFolder}/3rdparty/teslib/include",
+				"${workspaceFolder}/src",
+				"/opt/homebrew/opt/llvm/include",
+				"/opt/homebrew/include",
 				"/usr/local/include"
+			],
+			"defines": [
+				"_SYNDEF_DARWIN",
+				"_SYNDEF_ARM64",
+				"_SYNDEF_LILENDIAN",
+				"_SYNDEF_WORDSZ_64",
+				"_SYNDEF_PTRSZ_64",
+				"_SYNDEF_LONGSZ_64",
+				"_SYNDEF_HAVE_I32",
+				"_SYNDEF_HAVE_I64",
+				"_SYNDEF_HAVE_FP",
+				"_SYNDEF_FP_HARD",
+				"_SYNDEF_FP_SOFT",
+				"_SYNDEF_LLVM",
+				"_SYNDEF_FOO",
+				"_CFGOPT_FOO",
+				"__VSCODE_INTELLISENSE__"
 			],
 			"cStandard": "c89",
 			"cppStandard": "c++11",
@@ -15,19 +32,37 @@
 				"/System/Library/Frameworks",
 				"/Library/Frameworks"
 			],
-			"compilerPath": "/usr/bin/clang"
+			"compilerPath": "/opt/homebrew/opt/llvm/bin/clang",
+			"intelliSenseMode": "clang-arm64"
 		}, {
 			"name": "Linux",
 			"includePath": [
 				"${workspaceFolder}/include",
-				"${workspaceFolder}/3rdparty/lodepnglib/include",
-				"${workspaceFolder}/3rdparty/qlibclib/include",
-				"${workspaceFolder}/3rdparty/teslib/include",
-				"/usr/local/include"
+				"${workspaceFolder}/src",
+				"/usr/local/include",
+				"/usr/include"
+			],
+			"defines": [
+				"_SYNDEF_LINUX",
+				"_SYNDEF_AMD64",
+				"_SYNDEF_LILENDIAN",
+				"_SYNDEF_WORDSZ_64",
+				"_SYNDEF_PTRSZ_64",
+				"_SYNDEF_LONGSZ_64",
+				"_SYNDEF_HAVE_I32",
+				"_SYNDEF_HAVE_I64",
+				"_SYNDEF_HAVE_FP",
+				"_SYNDEF_FP_HARD",
+				"_SYNDEF_FP_SOFT",
+				"_SYNDEF_GNU",
+				"_SYNDEF_FOO",
+				"_CFGOPT_FOO",
+				"__VSCODE_INTELLISENSE__"
 			],
 			"cStandard": "c89",
 			"cppStandard": "c++11",
-			"compilerPath": "/usr/local/bin/gcc-8"
+			"compilerPath": "/usr/bin/gcc",
+			"intelliSenseMode": "gcc-x64"
 		}
 	],
 	"version": 4

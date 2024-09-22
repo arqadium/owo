@@ -1,20 +1,20 @@
-/****************************************************************************\
- *                             Θώθ Game Engine®                             *
- *                                                                          *
- *                    Copyright © 2019-2021 ARQADIUM LLC                    *
- *                           All rights reserved.                           *
-\****************************************************************************/
+/*********************************************************************\
+ *                         Thoth Game Engine                         *
+ *                                                                   *
+ *               Copyright (C) 2019-2024 ARQADIUM LLC.               *
+ *                        All rights reserved                        *
+\*********************************************************************/
 
 #ifndef INC_API__OWO_UTILITY_H
 #define INC_API__OWO_UTILITY_H
 
 /* Nominal screen resolution */
-#define OWO_NOM_RES_L 360
-#define OWO_NOM_RES_W 640
+#define OWO_NOM_RES_L 240
+#define OWO_NOM_RES_W 424
+
+#include <hn/types/int.h>
 
 #include <owo/mainloop.h>
-#include <uni/decl.h>
-#include <uni/types/int.h>
 
 typedef u32 owo_ntt_t;
 

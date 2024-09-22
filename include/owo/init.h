@@ -1,27 +1,26 @@
-/****************************************************************************\
- *                             Θώθ Game Engine®                             *
- *                                                                          *
- *                    Copyright © 2019-2021 ARQADIUM LLC                    *
- *                           All rights reserved.                           *
-\****************************************************************************/
+/*********************************************************************\
+ *                         Thoth Game Engine                         *
+ *                                                                   *
+ *               Copyright (C) 2019-2024 ARQADIUM LLC.               *
+ *                        All rights reserved                        *
+\*********************************************************************/
 
 #ifndef INC_API__OWO_INIT_H
 #define INC_API__OWO_INIT_H
 
-#include <uni/decl.h>
-#include <uni/types/opt.h>
-#include <uni/types/mathprim.h>
+#include <hn/types/char.h>
+#include <hn/types/int.h>
 
 #include <owo/mainloop.h>
 
-UNI_DECL_OPT_SP( owo_state );
-
 struct owo_init_opts
 {
-	const char * win_title;
-	struct bound2 real_res;
+	/* window title. may be NULL */
+	chr * win_title;
+	/* scale factor. 0 is coerced to 1 by owo_init( ) */
+	u8 scale_fac;
 };
 
-UNI_OPTIONP( owo_state ) owo_init( const struct owo_init_opts * );
+struct owo_state * owo_init( const struct owo_init_opts );
 
 #endif /* INC_API__OWO_INIT_H */

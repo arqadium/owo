@@ -1,16 +1,16 @@
-/****************************************************************************\
- *                             Θώθ Game Engine®                             *
- *                                                                          *
- *                    Copyright © 2019-2021 ARQADIUM LLC                    *
- *                           All rights reserved.                           *
-\****************************************************************************/
+/*********************************************************************\
+ *                         Thoth Game Engine                         *
+ *                                                                   *
+ *               Copyright (C) 2019-2024 ARQADIUM LLC.               *
+ *                        All rights reserved                        *
+\*********************************************************************/
 
 #ifndef INC_API__OWO_EVENTS_H
 #define INC_API__OWO_EVENTS_H
 
+#include <hn/types/int.h>
+
 #include <owo/mainloop.h>
-#include <uni/decl.h>
-#include <uni/types/int.h>
 
 typedef void ( *PFN_event_cb )( struct owo_state * );
 

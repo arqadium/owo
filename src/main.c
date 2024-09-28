@@ -8,7 +8,7 @@
 #include <GL/glut.h>
 #include <GL/gl.h>
 #include <stdio.h>
-#define _BSD_SOURCE
+#define _POSIX_C_SOURCE 200112L
 #include <stdlib.h>
 #include <string.h>
 

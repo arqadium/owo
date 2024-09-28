@@ -24,6 +24,9 @@
 				"_SYNDEF_LLVM",
 				"_SYNDEF_FOO",
 				"_CFGOPT_FOO",
+				"LODEPNG_NO_COMPILE_ENCODER",
+				"LODEPNG_NO_COMPILE_DISK",
+				"LODEPNG_NO_COMPILE_ERROR_TEXT",
 				"__VSCODE_INTELLISENSE__"
 			],
 			"cStandard": "c89",
@@ -57,6 +60,9 @@
 				"_SYNDEF_GNU",
 				"_SYNDEF_FOO",
 				"_CFGOPT_FOO",
+				"LODEPNG_NO_COMPILE_ENCODER",
+				"LODEPNG_NO_COMPILE_DISK",
+				"LODEPNG_NO_COMPILE_ERROR_TEXT",
 				"__VSCODE_INTELLISENSE__"
 			],
 			"cStandard": "c89",

@@ -18,8 +18,8 @@
 
 enum
 {
-	MAX_WIN_TITLE = 256,
-	NOMINAL_WIDTH = 424,
+	MAX_WIN_TITLE  = 256,
+	NOMINAL_WIDTH  = 424,
 	NOMINAL_HEIGHT = 240
 };
 
@@ -31,29 +31,32 @@ struct owo_state
 
 void _glut_init( struct owo_state * s, int ac, char * av[] )
 {
-	setenv("DISPLAY", ":0", FALSE );
+	setenv( "DISPLAY", ":0", FALSE );
 
 	glutInit( &ac, av );
 	glutInitDisplayMode( GLUT_RGBA );
-	glutInitWindowSize( (int)(NOMINAL_WIDTH * s->scale_fac),
-		(int)(NOMINAL_HEIGHT * s->scale_fac) );
-	glutCreateWindow( (const char *)&(s->win_title) );
+	glutInitWindowSize( (int)( NOMINAL_WIDTH * s->scale_fac ),
+		(int)( NOMINAL_HEIGHT * s->scale_fac ) );
+	glutCreateWindow( (const char *)&( s->win_title ) );
 }
 
 struct owo_state * owo_init( const struct owo_init_opts opts )
 {
 	struct owo_state * const r = calloc( 1, sizeof *r );
 
-	if(opts.win_title != NULL)
+	if( opts.win_title != NULL )
 	{
-		const ptri win_title_sz = strlen( (const char *)opts.win_title );
+		const ptri win_title_sz =
+			strlen( (const char *)opts.win_title );
 
-		memcpy( &(r->win_title), opts.win_title,
+		memcpy( &( r->win_title ),
+			opts.win_title,
 			win_title_sz >= 256 ? 255 : win_title_sz );
 	}
 	else
 	{
-		strcpy( (char *)&(r->win_title), "Thoth Game Engine" );
+		strcpy( (char *)&( r->win_title ),
+			"Thoth Game Engine" );
 	}
 
 	r->scale_fac = opts.scale_fac == 0 ? 1 : opts.scale_fac;
@@ -67,7 +70,7 @@ int main( int ac, char * av[] )
 	ptri i;
 	GLuint tex;
 	const struct owo_init_opts init_opts = { NULL, 2 };
-	struct owo_state * const s = owo_init( init_opts );
+	struct owo_state * const s           = owo_init( init_opts );
 
 	_glut_init( s, ac, av );
 
@@ -78,8 +81,10 @@ int main( int ac, char * av[] )
 
 	glGenTextures( 1, &tex );
 	glBindTexture( GL_TEXTURE_2D, tex );
-	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST );
-	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST );
+	glTexParameteri(
+		GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST );
+	glTexParameteri(
+		GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST );
 	glTexImage2D( GL_TEXTURE_2D,
 		0,
 		GL_LUMINANCE,

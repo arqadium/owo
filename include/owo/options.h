@@ -13,8 +13,8 @@
 
 struct owo_keycfg
 {
-	u16 up, down, left, right, a, b, x, y, sel, start, l, r, zl, zr,
-		plus, minus;
+	u16 up, down, left, right, a, b, x, y, sel, start, l, r, zl,
+		zr, plus, minus;
 };
 
 #endif /* INC_API__OWO_OPTIONS_H */

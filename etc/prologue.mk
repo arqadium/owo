@@ -972,36 +972,36 @@ CFLAGS.CHECK.WINNT64  := -E -Wextra -Werror -Wno-unused-variable
 
 CXXFLAGS.ANY.AGBHB    := -ansi -frandom-seed=69420 -march=armv4t \
 	-mcpu=arm7tdmi -mthumb-interwork -pipe \
-	-Wno-builtin-declaration-mismatch -Wpedantic -x c
+	-Wno-builtin-declaration-mismatch -Wpedantic -x c++
 CXXFLAGS.ANY.AGBSP    := -ansi -ffreestanding -fno-pie -fPIC \
 	-frandom-seed=69420 -march=armv4t -mcpu=arm7tdmi -nostdinc -pipe \
-	-Wpedantic -x c
-CXXFLAGS.ANY.DARWIN86 := -ansi -fPIC -frandom-seed=69420 \
-	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c
-CXXFLAGS.ANY.DARWINM1 := -ansi -fPIC -frandom-seed=69420 \
-	-march=armv8.4-a -mcpu=apple-m1 -pipe -Wpedantic -x c
-CXXFLAGS.ANY.FREEBSD  := -ansi -fPIC -frandom-seed=69420 \
-	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c
+	-Wpedantic -x c++
+CXXFLAGS.ANY.DARWIN86 := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.DARWINM1 := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=armv8.4-a -mcpu=apple-m1 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.FREEBSD  := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c++
 CXXFLAGS.ANY.IBMPC    := -2 -aa -ecw -ml -zA -zastd=c89 -zku8 -zl \
 	-zld -zls -zp2 -zu
-CXXFLAGS.ANY.ILLUMOS  := -ansi -fPIC -frandom-seed=69420 -mcpu=v9 \
-	-mtune=niagara -pipe -Wpedantic -x c
-CXXFLAGS.ANY.LINUX32  := -ansi -fPIC -frandom-seed=69420 -march=i686 \
-	-mtune=x86-64-v2 -pipe -Wpedantic -x c
-CXXFLAGS.ANY.LINUX64  := -ansi -fPIC -frandom-seed=69420 \
-	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c
-CXXFLAGS.ANY.OPENBSD  := -ansi -fPIC -frandom-seed=69420 \
-	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c
+CXXFLAGS.ANY.ILLUMOS  := -std=c++11 -fPIC -frandom-seed=69420 -mcpu=v9 \
+	-mtune=niagara -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.LINUX32  := -std=c++11 -fPIC -frandom-seed=69420 -march=i686 \
+	-mtune=x86-64-v2 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.LINUX64  := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.OPENBSD  := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c++
 CXXFLAGS.ANY.PCDOS    := -2 -aa -bt=dos -ecp -ml -zastd=c89 -zku8 -zl \
 	-zld -zls -zp2 -zu
 CXXFLAGS.ANY.WIN311   := -2 -aa -bt=windows -ecp -ml -zastd=c89 -zku8 \
 	-zl -zld -zls -zp2 -zu -zW -zw -zws
-CXXFLAGS.ANY.WIN95    := -ansi -fPIC -frandom-seed=69420 -march=i386 \
-	-mtune=i486 -pipe -Wpedantic -x c
-CXXFLAGS.ANY.WINNT32  := -ansi -fPIC -frandom-seed=69420 -march=i386 \
-	-mtune=i686 -pipe -Wpedantic -x c
-CXXFLAGS.ANY.WINNT64  := -ansi -fPIC -frandom-seed=69420 \
-	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c
+CXXFLAGS.ANY.WIN95    := -std=c++11 -fPIC -frandom-seed=69420 -march=i386 \
+	-mtune=i486 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.WINNT32  := -std=c++11 -fPIC -frandom-seed=69420 -march=i386 \
+	-mtune=i686 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.WINNT64  := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64-v4 -pipe -Wpedantic -x c++
 
 CXXFLAGS.DEBUG.AGBHB    := -O0 -g3 -Wall
 CXXFLAGS.DEBUG.AGBSP    := -O0 -g3 -Wall
@@ -1139,14 +1139,14 @@ LDFLAGS.DEBUG.WINNT64  :=
 
 LDFLAGS.RELEASE.AGBHB    := -Wl,--build-id=none
 LDFLAGS.RELEASE.AGBSP    := -Wl,--build-id=none
-LDFLAGS.RELEASE.DARWIN86 := -Wl,--build-id=none
-LDFLAGS.RELEASE.DARWINM1 := -Wl,--build-id=none
-LDFLAGS.RELEASE.FREEBSD  := -Wl,--build-id=none
+LDFLAGS.RELEASE.DARWIN86 :=
+LDFLAGS.RELEASE.DARWINM1 :=
+LDFLAGS.RELEASE.FREEBSD  :=
 LDFLAGS.RELEASE.IBMPC    :=
-LDFLAGS.RELEASE.ILLUMOS  := -Wl,--build-id=none
-LDFLAGS.RELEASE.LINUX32  := -Wl,--build-id=none
-LDFLAGS.RELEASE.LINUX64  := -Wl,--build-id=none
-LDFLAGS.RELEASE.OPENBSD  := -Wl,--build-id=none
+LDFLAGS.RELEASE.ILLUMOS  :=
+LDFLAGS.RELEASE.LINUX32  :=
+LDFLAGS.RELEASE.LINUX64  :=
+LDFLAGS.RELEASE.OPENBSD  :=
 LDFLAGS.RELEASE.PCDOS    :=
 LDFLAGS.RELEASE.WIN311   :=
 LDFLAGS.RELEASE.WIN95    := -Wl,--build-id=none

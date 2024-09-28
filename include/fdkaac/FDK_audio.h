@@ -391,8 +391,9 @@ typedef enum
  */
 #define AC_EL_USAC_TW \
 	0x000001 /*!< USAC time warped filter bank is active */
-#define AC_EL_USAC_NOISE 0x000002 /*!< USAC noise filling is active \
-				   */
+#define AC_EL_USAC_NOISE \
+	0x000002 /*!< USAC noise filling is active \
+		  */
 #define AC_EL_USAC_ITES \
 	0x000004 /*!< USAC SBR inter-TES tool is active */
 #define AC_EL_USAC_PVC \
@@ -407,8 +408,9 @@ typedef enum
 		  */
 #define AC_EL_ENHANCED_NOISE 0x000080 /*!< Enhanced noise filling*/
 #define AC_EL_IGF_AFTER_TNS 0x000100 /*!< IGF after TNS */
-#define AC_EL_IGF_INDEP_TILING 0x000200 /*!< IGF independent tiling \
-					 */
+#define AC_EL_IGF_INDEP_TILING \
+	0x000200 /*!< IGF independent tiling \
+		  */
 #define AC_EL_IGF_USE_ENF \
 	0x000400 /*!< IGF use enhanced noise filling */
 #define AC_EL_FULLBANDLPD 0x000800 /*!< enable fullband LPD tools */
@@ -498,7 +500,7 @@ typedef enum
 	ID_CCE  = 2, /**< Coupling Channel Element.              */
 	ID_LFE  = 3, /**< LFE Channel Element.                   */
 	ID_DSE  = 4, /**< Currently one Data Stream Element for
-		     ancillary data is supported. */
+		    ancillary data is supported. */
 	ID_PCE  = 5, /**< Program Config Element.                */
 	ID_FIL  = 6, /**< Fill Element.                          */
 	ID_END  = 7, /**< Arnie (End Element = Terminator).      */
@@ -671,8 +673,9 @@ typedef enum
 #define CAPF_ER_AAC_ELD \
 	0x00008000 /**< Support flag for AAC Enhanced Low Delay with \
 		      Error Resilience tools.  */
-#define CAPF_ER_AAC_BSAC 0x00010000 /**< Support flag for AAC BSAC. \
-				     */
+#define CAPF_ER_AAC_BSAC \
+	0x00010000 /**< Support flag for AAC BSAC. \
+		    */
 #define CAPF_AAC_ELD_DOWNSCALE \
 	0x00040000 /**< Support flag for AAC-ELD Downscaling */
 #define CAPF_AAC_USAC_LP \

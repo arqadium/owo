@@ -501,9 +501,10 @@ static FIXP_DBL noise_enhancer( /* (o) : smoothed gain g_sc SF_GAIN_C
 	else
 	{
 		L_tmp = fMult( gain_code,
-			FL2FXCONST_SGL( 1.0f / 1.19f ) ); /* -1.5dB =>
-							     *10^(-1.5/20)
-							   */
+			FL2FXCONST_SGL(
+				1.0f / 1.19f ) ); /* -1.5dB =>
+						   *10^(-1.5/20)
+						   */
 		if( L_tmp < gc_thres )
 		{
 			L_tmp = gc_thres;

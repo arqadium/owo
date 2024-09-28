@@ -2138,8 +2138,9 @@ static TRANSPORTDEC_ERROR GaSpecificConfig_Parse(
 			asc->m_rvlcFlag  = FDKreadBits( bs,
                                 1 ); /* aacScalefactorDataResilienceFlag
 				      */
-			asc->m_hcrFlag = FDKreadBits( bs, 1 ); /* aacSpectralDataResilienceFlag
-								*/
+			asc->m_hcrFlag = FDKreadBits( bs,
+				1 ); /* aacSpectralDataResilienceFlag
+				      */
 		}
 
 		self->m_extensionFlag3 = FDKreadBits( bs, 1 );

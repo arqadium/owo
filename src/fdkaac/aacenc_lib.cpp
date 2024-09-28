@@ -158,8 +158,9 @@ amm-info@iis.fraunhofer.de
 	( ( fl ) / 2 ) /*!< ELD FB delay (no framing delay included) \
 			*/
 
-#define MAX_DS_DELAY ( 100 ) /*!< Maximum downsampler delay in SBR. \
-			      */
+#define MAX_DS_DELAY \
+	( 100 ) /*!< Maximum downsampler delay in SBR. \
+		 */
 #define INPUTBUFFER_SIZE \
 	( 2 * ( 1024 ) + MAX_DS_DELAY + \
 		1537 ) /*!< Audio input samples + downsampler \

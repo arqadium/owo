@@ -413,18 +413,18 @@ UINT HcrInit( H_HCR_INFO pHcr,
 		for( band = 0; band < maxBand; band++ )
 		{ /* from low to high sfbs i.e. from low to high
 		     frequencies */
-			numUnitInBand =
-				( ( BandOffsets[band + 1] -
-					  BandOffsets[band] ) >>
-					FOUR_LOG_DIV_TWO_LOG ); /* get
-								   the
-								   number
-								   of
-								   units
-								   in
-								   current
-								   sfb
-								 */
+			numUnitInBand = ( ( BandOffsets[band + 1] -
+						  BandOffsets
+							  [band] ) >>
+				FOUR_LOG_DIV_TWO_LOG ); /* get
+							   the
+							   number
+							   of
+							   units
+							   in
+							   current
+							   sfb
+							 */
 			for( cntUnitInBand = numUnitInBand;
 				cntUnitInBand != 0;
 				cntUnitInBand-- )

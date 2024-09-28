@@ -158,8 +158,9 @@ channel expansion in the PCM time domain.
 #define RIGHT_REAR_CHANNEL ( 4 ) /* Rr (aka right back channel) */
 #define LOW_FREQUENCY_CHANNEL ( 5 ) /* Lf */
 #define LEFT_MULTIPRPS_CHANNEL ( 6 ) /* Left multipurpose channel */
-#define RIGHT_MULTIPRPS_CHANNEL ( 7 ) /* Right multipurpose channel \
-				       */
+#define RIGHT_MULTIPRPS_CHANNEL \
+	( 7 ) /* Right multipurpose channel \
+	       */
 
 /* 22.2 channel specific fixed channel lables: */
 #define LEFT_SIDE_CHANNEL ( 8 ) /* Lss  */

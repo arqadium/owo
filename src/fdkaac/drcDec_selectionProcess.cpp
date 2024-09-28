@@ -231,7 +231,7 @@ typedef struct
 	DRC_FEATURE_REQUEST_TYPE
 	drcFeatureRequestType[MAX_REQUESTS_DRC_FEATURE];
 	DRC_FEATURE_REQUEST
-		drcFeatureRequest[MAX_REQUESTS_DRC_FEATURE];
+	drcFeatureRequest[MAX_REQUESTS_DRC_FEATURE];
 
 	/* other */
 	FIXP_SGL boost; /* e = 1 */

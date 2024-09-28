@@ -1266,9 +1266,9 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 				int cc_target_is_cpe;
 
 				num_gain_element_lists++;
-				cc_target_is_cpe =
-					FDKreadBit( hBs ); /* cc_target_is_cpe[c]
-							    */
+				cc_target_is_cpe = FDKreadBit(
+					hBs ); /* cc_target_is_cpe[c]
+						*/
 				FDKreadBits( hBs,
 					4 ); /* cc_target_tag_select[c]
 					      */

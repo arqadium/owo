@@ -115,8 +115,9 @@ amm-info@iis.fraunhofer.de
 #include "FDK_audio.h"
 
 #define TDL_ATTACK_DEFAULT_MS ( 15 ) /* default attack  time in ms */
-#define TDL_RELEASE_DEFAULT_MS ( 50 ) /* default release time in ms \
-				       */
+#define TDL_RELEASE_DEFAULT_MS \
+	( 50 ) /* default release time in ms \
+		*/
 
 #ifdef __cplusplus
 extern "C" {

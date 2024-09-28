@@ -2584,10 +2584,11 @@ static DRC_ERROR _decodeMethodValue( HANDLE_FDK_BITSTREAM hBs,
 			val = (FIXP_DBL)( tmp << ( DFRACT_BITS - 1 -
 						  1 - 7 ) ) -
 				FL2FXCONST_DBL( 32.0f /
-					(float)( 1 << 7 ) ); /* 0.5 *
-								tmp
-								- 32.0f;
-							      */
+					(float)( 1
+						<< 7 ) ); /* 0.5 *
+							     tmp
+							     - 32.0f;
+							   */
 		}
 		else
 		{

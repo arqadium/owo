@@ -3004,12 +3004,9 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
                                                          .outScalefactor );
 
 					FIXP_DBL
-						mVal_F =
-							FL2FXCONST_DBL(
-								0.f ),
-						sqmag0_F, sqmag1_F,
-						sqmag2_F, temp_F,
-						f1_F; /* all equal
+					mVal_F = FL2FXCONST_DBL( 0.f ),
+					sqmag0_F, sqmag1_F, sqmag2_F,
+					temp_F, f1_F; /* all equal
 							 exponent */
 					sign = -1;
 

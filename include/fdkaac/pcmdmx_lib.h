@@ -323,7 +323,7 @@ typedef enum
 {
 	STEREO_MODE = 0x0, /*!< Leave stereo signals as they are. */
 	CH1_MODE    = 0x1, /*!< Create a dual mono output signal from
-			channel 1. */
+		     channel 1. */
 	CH2_MODE = 0x2, /*!< Create a dual mono output signal from
 			   channel 2. */
 	MIXED_MODE = 0x3 /*!< Create a dual mono output signal by

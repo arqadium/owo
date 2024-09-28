@@ -609,6 +609,12 @@ endif
 
 .L_OFILES := $(.L_OFILES.COMMON) $(.L_OFILES.$(TP))
 
+ifneq ($(strip $(CPPFILES)),)
+LD := $(CXX)
+else
+LD := $(CC)
+endif
+
 ## Define the target recipes.
 
 .PHONY: debug release check clean format

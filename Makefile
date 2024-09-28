@@ -23,7 +23,7 @@ INCLUDEL := src
 
 # space-separated library name list for linking
 # libraries
-LIBS    := gl glut
+LIBS    := GL glut
 LIBDIRS :=
 
 # frameworks (macOS only)

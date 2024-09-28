@@ -8,6 +8,7 @@
 #include <GL/glut.h>
 #include <GL/gl.h>
 #include <stdio.h>
+#define _BSD_SOURCE
 #include <stdlib.h>
 #include <string.h>
 

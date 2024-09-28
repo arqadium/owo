@@ -1185,8 +1185,9 @@ static INT WriteDynamicRangeInfoPayload(
 	{
 		FDKwriteBits(
 			&bsWriter, 0x0, 4 ); /* pce_instance_tag */
-		FDKwriteBits( &bsWriter, 0x0, 4 ); /* drc_tag_reserved_bits
-						    */
+		FDKwriteBits(
+			&bsWriter, 0x0, 4 ); /* drc_tag_reserved_bits
+					      */
 	}
 
 	/* Exclude channels */

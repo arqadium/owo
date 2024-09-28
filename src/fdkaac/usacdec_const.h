@@ -166,8 +166,9 @@ amm-info@iis.fraunhofer.de
 #define BPF_DELAY \
 	( BPF_SFD * L_SUBFR ) /* bass postfilter delay (samples) */
 
-#define L_FILT 12 /* Delay of up-sampling filter (bass post-filter) \
-		   */
+#define L_FILT \
+	12 /* Delay of up-sampling filter (bass post-filter) \
+	    */
 #define L_EXTRA 96 /* for bass post-filter */
 #define L_INTERPOL \
 	( 16 + 1 ) /* Length of filter for interpolation (acelp \

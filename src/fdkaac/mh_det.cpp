@@ -332,8 +332,9 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 
 			if( gmTransp > FL2FXCONST_DBL( 0.0f ) )
 			{
-				tmp1 = CalcLdData( gmTransp ); /* CalcLd64(x)/64
-								*/
+				tmp1 = CalcLdData(
+					gmTransp ); /* CalcLd64(x)/64
+						     */
 				tmp1 = fMult( invBands,
 					tmp1 ); /* y*CalcLd64(x)/64 */
 

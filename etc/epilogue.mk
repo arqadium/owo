@@ -636,9 +636,9 @@ debug: .L_DEFINE += -u=NDEBUG
 else
 debug: .L_DEFINE += -UNDEBUG
 endif
-debug: CFLAGS += $(CFLAGS.DEBUG.$(TP))
-debug: CXXFLAGS += $(CXXFLAGS.DEBUG.$(TP))
-debug: LDFLAGS += $(LDFLAGS.DEBUG.$(TP))
+debug: CFLAGS := $(CFLAGS.DEBUG.$(TP)) $(CFLAGS)
+debug: CXXFLAGS := $(CXXFLAGS.DEBUG.$(TP)) $(CXXFLAGS)
+debug: LDFLAGS := $(LDFLAGS.DEBUG.$(TP)) $(LDFLAGS)
 # nop out when not used, as $(REALSTRIP) is called unconditionally
 debug: REALSTRIP := ':' ; # : is a no-op
 debug: $(.L_TARGETS)
@@ -660,9 +660,9 @@ else
 release: .L_DEFINE += -DNDEBUG=1
 release: .L_ASDEFINE += --defsym NDEBUG=1
 endif
-release: CFLAGS += $(CFLAGS.RELEASE.$(TP))
-release: CXXFLAGS += $(CXXFLAGS.RELEASE.$(TP))
-release: LDFLAGS += $(LDFLAGS.RELEASE.$(TP))
+release: CFLAGS := $(CFLAGS.RELEASE.$(TP)) $(CFLAGS)
+release: CXXFLAGS := $(CXXFLAGS.RELEASE.$(TP)) $(CXXFLAGS)
+release: LDFLAGS := $(LDFLAGS.RELEASE.$(TP)) $(LDFLAGS)
 release: REALSTRIP := $(STRIP)
 release: $(.L_TARGETS)
 
@@ -679,9 +679,9 @@ check: .L_DEFINE += -u=NDEBUG
 else
 check: .L_DEFINE += -UNDEBUG
 endif
-check: CFLAGS += $(CFLAGS.DEBUG.$(TP))
-check: CXXFLAGS += $(CXXFLAGS.DEBUG.$(TP))
-check: LDFLAGS += $(LDFLAGS.DEBUG.$(TP))
+check: CFLAGS := $(CFLAGS.CHECK.$(TP)) $(CFLAGS)
+check: CXXFLAGS := $(CXXFLAGS.CHECK.$(TP)) $(CXXFLAGS)
+check: LDFLAGS := $(LDFLAGS.CHECK.$(TP)) $(LDFLAGS)
 # nop out when not used, as $(REALSTRIP) is called unconditionally
 check: REALSTRIP := ':' ; # : is a no-op
 check: $(.L_TARGETS)

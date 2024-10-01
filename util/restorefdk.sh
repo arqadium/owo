@@ -19,13 +19,17 @@ command -v git >/dev/null || {
 }
 
 make=make;
+# macOS needs brew's semi-casked GNU make
 command -v gmake >/dev/null && make=gmake;
 
+# figure out where we are and go one level up, saving cwd to return to
 cwd="$(pwd)"
 dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 
 CDPATH= cd "${dir}/..";
 
+# git restore will trip over build artefacts
+# we tried *.h, it doesn't like it...
 if test "$(find src/fdkaac -type f -name '*.o')" != ''; then
 stdbuf -o0 /bin/echo -n \
 	'Cleaning repository to prevent git from picking up ofiles... ';

@@ -888,36 +888,36 @@ ASFLAGS.WINNT64  := -march=x86-64 -mtune=x86-64
 
 CFLAGS.ANY.AGBHB    := -ansi -frandom-seed=69420 -march=armv4t \
 	-mcpu=arm7tdmi -mthumb-interwork -pipe \
-	-Wno-builtin-declaration-mismatch -Wpedantic -x c
+	-Wno-builtin-declaration-mismatch -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.AGBSP    := -ansi -ffreestanding -fno-pie -fPIC \
 	-frandom-seed=69420 -march=armv4t -mcpu=arm7tdmi -nostdinc -pipe \
-	-Wpedantic -x c
+	-Wno-long-long -Wpedantic -x c
 CFLAGS.ANY.DARWIN86 := -ansi -fPIC -frandom-seed=69420 -march=x86-64 \
-	-mtune=x86-64 -pipe -Wpedantic -x c
+	-mtune=x86-64 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.DARWINM1 := -ansi -fPIC -frandom-seed=69420 \
-	-march=armv8.4-a -mcpu=apple-m1 -pipe -Wpedantic -x c
+	-march=armv8.4-a -mcpu=apple-m1 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.FREEBSD  := -ansi -fPIC -frandom-seed=69420 -march=x86-64 \
-	-mtune=x86-64 -pipe -Wpedantic -x c
+	-mtune=x86-64 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.IBMPC    := -2 -aa -ecw -ml -zA -zastd=c89 -zku8 -zl -zld \
 	-zls -zp2 -zu
 CFLAGS.ANY.ILLUMOS  := -ansi -fPIC -frandom-seed=69420 -mcpu=v9 \
-	-mtune=niagara -pipe -Wpedantic -x c
+	-mtune=niagara -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.LINUX32  := -ansi -fPIC -frandom-seed=69420 -march=i686 \
-	-mtune=x86-64 -pipe -Wpedantic -x c
+	-mtune=x86-64 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.LINUX64  := -ansi -fPIC -frandom-seed=69420 -march=x86-64 \
-	-mtune=x86-64 -pipe -Wpedantic -x c
+	-mtune=x86-64 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.OPENBSD  := -ansi -fPIC -frandom-seed=69420 -march=x86-64 \
-	-mtune=x86-64 -pipe -Wpedantic -x c
+	-mtune=x86-64 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.PCDOS    := -2 -aa -bt=dos -ecp -ml -zastd=c89 -zku8 -zl \
 	-zld -zls -zp2 -zu
 CFLAGS.ANY.WIN311   := -2 -aa -bt=windows -ecp -ml -zastd=c89 -zku8 \
 	-zl -zld -zls -zp2 -zu -zW -zw -zws
 CFLAGS.ANY.WIN95    := -ansi -fPIC -frandom-seed=69420 -march=i386 \
-	-mtune=i486 -pipe -Wpedantic -x c
+	-mtune=i486 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.WINNT32  := -ansi -fPIC -frandom-seed=69420 -march=i386 \
-	-mtune=i686 -pipe -Wpedantic -x c
+	-mtune=i686 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.WINNT64  := -ansi -fPIC -frandom-seed=69420 -march=x86-64 \
-	-mtune=x86-64 -pipe -Wpedantic -x c
+	-mtune=x86-64 -pipe -Wpedantic -Wno-long-long -x c
 
 CFLAGS.DEBUG.AGBHB    := -O0 -g3 -Wall
 CFLAGS.DEBUG.AGBSP    := -O0 -g3 -Wall
@@ -1160,32 +1160,31 @@ SYNDEFS.AGBHB    := GBA ARMV4T LILENDIAN PTRSZ_32 HAVE_I32 HAVE_FP \
 	FP_SOFT LONGSZ_32
 SYNDEFS.AGBSP    := GBA ARMV4T SOURCEPATCH LILENDIAN PTRSZ_32 \
 	HAVE_I32 HAVE_FP FP_SOFT LONGSZ_32
-SYNDEFS.DARWIN86 := DARWIN AMD64 LILENDIAN PTRSZ_64 HAVE_I32 HAVE_FP \
+SYNDEFS.DARWIN86 := DARWIN AMD64 LILENDIAN PTRSZ_64 HAVE_I64 HAVE_I32 \
+	HAVE_FP FP_SOFT LONGSZ_64
+SYNDEFS.DARWINM1 := DARWIN ARMV8 LILENDIAN PTRSZ_64 HAVE_I64 HAVE_I32 \
+	HAVE_FP FP_SOFT LONGSZ_64
+SYNDEFS.FREEBSD  := BSD LILENDIAN PTRSZ_64 HAVE_I64 HAVE_I32 HAVE_FP \
 	FP_SOFT LONGSZ_64
-SYNDEFS.DARWINM1 := DARWIN ARMV8 LILENDIAN PTRSZ_64 HAVE_I32 HAVE_FP \
+SYNDEFS.IBMPC    := I286 LILENDIAN PTRSZ_16 HAVE_FP FP_SOFT LONGSZ_16
+SYNDEFS.ILLUMOS  := SOLARIS LILENDIAN PTRSZ_64 HAVE_I64 HAVE_I32 \
+	HAVE_FP FP_SOFT LONGSZ_64
+SYNDEFS.LINUX32  := LINUX LILENDIAN PTRSZ_32 HAVE_I64 HAVE_I32 \
+	HAVE_FP FP_SOFT LONGSZ_32
+SYNDEFS.LINUX64  := LINUX LILENDIAN PTRSZ_64 HAVE_I64 HAVE_I32 \
+	HAVE_FP FP_SOFT LONGSZ_64
+SYNDEFS.OPENBSD  := BSD LILENDIAN PTRSZ_64 HAVE_I64 HAVE_I32 HAVE_FP \
 	FP_SOFT LONGSZ_64
-SYNDEFS.FREEBSD  := BSD LILENDIAN PTRSZ_64 HAVE_I32 HAVE_FP FP_SOFT \
-	LONGSZ_64
-SYNDEFS.IBMPC    := I286 LILENDIAN PTRSZ_16 HAVE_FP FP_SOFT \
-	LONGSZ_16
-SYNDEFS.ILLUMOS  := SOLARIS LILENDIAN PTRSZ_64 HAVE_I32 HAVE_FP \
-	FP_SOFT LONGSZ_64
-SYNDEFS.LINUX32  := LINUX LILENDIAN PTRSZ_32 HAVE_I32 HAVE_FP \
-	FP_SOFT LONGSZ_32
-SYNDEFS.LINUX64  := LINUX LILENDIAN PTRSZ_64 HAVE_I32 HAVE_FP \
-	FP_SOFT LONGSZ_64
-SYNDEFS.OPENBSD  := BSD LILENDIAN PTRSZ_64 HAVE_I32 HAVE_FP FP_SOFT \
-	LONGSZ_64
 SYNDEFS.PCDOS    := DOS I286 LILENDIAN PTRSZ_16 HAVE_FP FP_SOFT \
 	LONGSZ_16
 SYNDEFS.WIN311   := WINDOWS I286 WIN16 LILENDIAN PTRSZ_16 HAVE_FP \
 	FP_SOFT LONGSZ_16
-SYNDEFS.WIN95    := WINDOWS IA32 WIN32 LILENDIAN PTRSZ_32 HAVE_I32 \
-	HAVE_FP FP_SOFT LONGSZ_32
-SYNDEFS.WINNT32  := WINDOWS IA32 WINNT LILENDIAN PTRSZ_32 HAVE_I32 \
-	HAVE_FP FP_SOFT LONGSZ_32
-SYNDEFS.WINNT64  := WINDOWS AMD64 WINNT LILENDIAN PTRSZ_64 HAVE_I32 \
-	HAVE_FP FP_SOFT LONGSZ_32
+SYNDEFS.WIN95    := WINDOWS IA32 WIN32 LILENDIAN PTRSZ_32 HAVE_I64 \
+	HAVE_I32 HAVE_FP FP_SOFT LONGSZ_32
+SYNDEFS.WINNT32  := WINDOWS IA32 WINNT LILENDIAN PTRSZ_32 HAVE_I64 \
+	HAVE_I32 HAVE_FP FP_SOFT LONGSZ_32
+SYNDEFS.WINNT64  := WINDOWS AMD64 WINNT LILENDIAN PTRSZ_64 HAVE_I64 \
+	HAVE_I32 HAVE_FP FP_SOFT LONGSZ_32
 
 # Make builds deterministic when using LLVM or GNU C/C++ compilers.
 # These are the environment variables necessary; see CFLAGS and

@@ -23,16 +23,16 @@ INCLUDEL := src
 
 # space-separated library name list for linking
 # libraries
-LIBS    := GL glut
+LIBS    := SDL2
 LIBDIRS :=
 
-# frameworks (macOS only)
-FWORKS := OpenGL OpenAL Cocoa
-
 CFILES    := \
+	src/owo/crc.c \
+	src/owo/log.c \
+	src/owo/repoman.c \
+	src/glad.c \
 	src/lodepng.c \
-	src/main.c \
-	src/repoman.c
+	src/main.c
 CPPFILES  := \
 	src/fdkaac/arm/block_arm.cpp \
 	src/fdkaac/arm/fft_rad2_arm.cpp \
@@ -287,11 +287,13 @@ PUBHFILES := \
 	include/hn/types/int.h \
 	include/hn/types/intvec.h \
 	include/hn/types/mem.h \
+	include/owo/crc.h \
 	include/owo/events.h \
 	include/owo/init.h \
 	include/owo/mainloop.h \
 	include/owo/media.h \
 	include/owo/options.h \
+	include/owo/repoman.h \
 	include/owo/tables.h \
 	include/owo/utility.h \
 	include/lodepng.h
@@ -453,7 +455,8 @@ PRVHFILES := \
 	src/fdkaac/aacdecoder.h \
 	src/fdkaac/conceal_types.h \
 	src/fdkaac/drcGainDec_preprocess.h \
-	src/fdkaac/sbr_misc.h
+	src/fdkaac/sbr_misc.h \
+	src/owo/repoman.h
 
 DEFINES := \
 	LODEPNG_NO_COMPILE_ENCODER \

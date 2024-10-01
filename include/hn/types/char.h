@@ -60,7 +60,7 @@ compatible compiler (either GCC, Clang, or FCC).
 #define HN_UCHR_TRUNCATE( _uchr ) ( ( ( (hn_uchr)_uchr ).hi &= 31 ) )
 
 /* A single ASCII character. */
-typedef __UINT8_TYPE__ hn_chr HN_TYPELESS;
+typedef char hn_chr HN_TYPELESS;
 /* A single Unicode code point. */
 struct hn_uchr
 {
@@ -83,7 +83,7 @@ typedef struct hn_uchr hn_uchr HN_TYPELESS;
 #if !defined( _CFGOPT_NOSHORTHAND )
 
 /* A single ASCII character. */
-typedef __UINT8_TYPE__ chr HN_TYPELESS;
+typedef char chr HN_TYPELESS;
 /* A single Unicode code point. */
 typedef struct hn_uchr uchr HN_TYPELESS;
 

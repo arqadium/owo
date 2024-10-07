@@ -499,8 +499,10 @@ typedef enum
 	ID_CPE  = 1, /**< Channel Pair Element.                  */
 	ID_CCE  = 2, /**< Coupling Channel Element.              */
 	ID_LFE  = 3, /**< LFE Channel Element.                   */
+/* clang-format off */
 	ID_DSE  = 4, /**< Currently one Data Stream Element for
-	     ancillary data is supported. */
+	    ancillary data is supported. */
+/* clang-format on */
 	ID_PCE  = 5, /**< Program Config Element.                */
 	ID_FIL  = 6, /**< Fill Element.                          */
 	ID_END  = 7, /**< Arnie (End Element = Terminator).      */

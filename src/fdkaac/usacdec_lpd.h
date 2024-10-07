@@ -112,6 +112,7 @@ amm-info@iis.fraunhofer.de
 #define USACDEC_LPD_H
 
 #include "fdkaac/channelinfo.h"
+#include <stdlib.h>
 
 #define OPTIMIZE_AVG_PERFORMANCE
 

@@ -1102,9 +1102,10 @@ static void backsubst_bw( const int numBands,
 	for( i = POLY_ORDER - 1, m = 0; i >= 0; i-- )
 	{
 		FIXP_DBL sum = b[i] >> SUM_SAFETY;
-		int sum_sf   = x_sf[i]; /* sum's sf but disregarding
-		     SUM_SAFETY (added at the
-		     iteration's end) */
+		/* sum's sf but disregarding
+		   SUM_SAFETY (added at the
+		   iteration's end) */
+		int sum_sf   = x_sf[i];
 
 		for( k = i + 1; k <= POLY_ORDER; ++k, ++m )
 		{

@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef CHAOSMEASURE_H
 #define CHAOSMEASURE_H
 
-#include <fdkaac/common_fix.h>
 #include "fdkaac/psy_const.h"
+#include <fdkaac/common_fix.h>
 
 void FDKaacEnc_CalculateChaosMeasure( FIXP_DBL * paMDCTDataNM0,
 	INT numberOfLines,

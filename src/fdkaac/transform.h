@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef TRANSFORM_H
 #define TRANSFORM_H
 
-#include <fdkaac/mdct.h>
 #include <fdkaac/common_fix.h>
+#include <fdkaac/mdct.h>
 
 #define WTS0 1
 #define WTS1 0

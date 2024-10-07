@@ -113,8 +113,8 @@ amm-info@iis.fraunhofer.de
   \brief  frequency scale $Revision: 95225 $
 */
 
-#include "fdkaac/sbrenc_freq_sca.h"
 #include "fdkaac/sbr_misc.h"
+#include "fdkaac/sbrenc_freq_sca.h"
 
 #include <fdkaac/genericStds.h>
 
@@ -575,8 +575,9 @@ static INT getStopFreq( INT fsCore, const INT stop_freq )
 		v_dstop[i] = v_stop_freq[i + 1] - v_stop_freq[i];
 	}
 
-	FDKsbrEnc_Shellsort_int(
-		v_dstop, 13 ); /* Sort bandwidth changes */
+	FDKsbrEnc_Shellsort_int( v_dstop, 13 ); /* Sort bandwidth
+						 * changes
+						 */
 
 	result = k1_min;
 	for( i = 0; i < stop_freq; i++ )
@@ -712,7 +713,8 @@ INT FDKsbrEnc_UpdateFreqScale( UCHAR * v_k_master,
 				0.5f ); /* 1.0/(1.0*2.0) */
 		else
 			warp = FL2FXCONST_DBL(
-				1.0f / 2.6f ); /* 1.0/(1.3*2.0); */
+				1.0f / 2.6f ); /* 1.0/(1.3*2.0);
+						*/
 
 		if( 4 * k2 >=
 			9 * k0 ) /*two or more regions (how many times

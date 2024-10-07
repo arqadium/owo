@@ -441,8 +441,8 @@ void FDK_QmfDomain_FreeMem( HANDLE_FDK_QMF_DOMAIN hqd );
  *
  * \param  hqd  Pointer to QMF domain
  */
-QMF_DOMAIN_ERROR FDK_QmfDomain_ClearPersistentMemory(
-	HANDLE_FDK_QMF_DOMAIN hqd );
+QMF_DOMAIN_ERROR
+FDK_QmfDomain_ClearPersistentMemory( HANDLE_FDK_QMF_DOMAIN hqd );
 
 /**
  * \brief Free QMF workbuffer and QMF persistent memory.

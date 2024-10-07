@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef LDFILTBANK_H
 #define LDFILTBANK_H
 
-#include <fdkaac/common_fix.h>
 #include "fdkaac/aac_rom.h"
+#include <fdkaac/common_fix.h>
 
 int InvMdctTransformLowDelay_fdk( FIXP_DBL * mdctdata_m,
 	const int mdctdata_e,

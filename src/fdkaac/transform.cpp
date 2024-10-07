@@ -112,11 +112,11 @@ and PostModulation.
 
 *******************************************************************************/
 
-#include "fdkaac/transform.h"
-#include <fdkaac/dct.h>
-#include "fdkaac/psy_const.h"
 #include "fdkaac/aacEnc_rom.h"
 #include "fdkaac/FDK_tools_rom.h"
+#include "fdkaac/psy_const.h"
+#include "fdkaac/transform.h"
+#include <fdkaac/dct.h>
 
 #if defined( __arm__ )
 #endif

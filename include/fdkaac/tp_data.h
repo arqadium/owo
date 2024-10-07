@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #ifndef TP_DATA_H
 #define TP_DATA_H
 
-#include "machine_type.h"
 #include "FDK_audio.h"
 #include "FDK_bitstream.h"
+#include "machine_type.h"
 
 /*
  * Configuration

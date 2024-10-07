@@ -116,8 +116,8 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
-#include "fdkaac/sacenc_delay.h"
 #include "fdkaac/sacenc_const.h"
+#include "fdkaac/sacenc_delay.h"
 #include <fdkaac/FDK_matrixCalloc.h>
 
 /* Defines
@@ -256,8 +256,8 @@ functionname: fdk_sacenc_delay_SubCalulateBufferDelays()
 description:  Calculates the Delays of the buffers
 returns:      Error Code
 -----------------------------------------------------------------------------*/
-FDK_SACENC_ERROR fdk_sacenc_delay_SubCalulateBufferDelays(
-	HANDLE_DELAY hDel )
+FDK_SACENC_ERROR
+fdk_sacenc_delay_SubCalulateBufferDelays( HANDLE_DELAY hDel )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -289,8 +289,8 @@ FDK_SACENC_ERROR fdk_sacenc_delay_SubCalulateBufferDelays(
 			nDecoderSynDelay = 1 * hDel->config.nQmfLen +
 				hDel->config.nQmfLen / 2;
 			nEncoderWinDelay = hDel->config.nFrameLen /
-				2; /* WindowLookahead is just half a
-				      frame */
+				2; /* WindowLookahead is
+				      just half a frame */
 		}
 
 		{
@@ -413,7 +413,8 @@ FDK_SACENC_ERROR fdk_sacenc_delay_SubCalulateBufferDelays(
 			tempDelay2 = nEncoderWinDelay +
 				hDel->config.nArbDmxDelay +
 				hDel->nArbDmxAnalysisBuffer +
-				nEncoderAnDelay; /* ArbDmx Compare Path
+				nEncoderAnDelay; /* ArbDmx Compare
+						  * Path
 						  */
 			tempDelay3 = hDel->config.nArbDmxDelay +
 				hDel->config.nLimiterDelay +

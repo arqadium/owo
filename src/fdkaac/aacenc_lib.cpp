@@ -108,9 +108,9 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
+#include "fdkaac/aacenc.h"
 #include <fdkaac/aacenc_lib.h>
 #include <fdkaac/FDK_audio.h>
-#include "fdkaac/aacenc.h"
 
 #include "fdkaac/aacEnc_ram.h"
 #include <fdkaac/FDK_core.h> /* FDK_tools versioning info */
@@ -130,12 +130,12 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/pcm_utils.h>
 
-#include <fdkaac/sbr_encoder.h>
-#include "fdkaac/sbrenc_ram.h"
 #include "fdkaac/channel_map.h"
+#include "fdkaac/sbrenc_ram.h"
+#include <fdkaac/sbr_encoder.h>
 
-#include "fdkaac/psy_const.h"
 #include "fdkaac/bitenc.h"
+#include "fdkaac/psy_const.h"
 
 #include <fdkaac/tpenc_lib.h>
 
@@ -1021,7 +1021,6 @@ static INT aacEncoder_LimitBitrate( const HANDLE_TRANSPORTENC hTpEnc,
 
 			numIterations++; /* restrict iteration to worst
 					    case of num elements */
-
 		} while( ( initialBitrate != adjustedBitrate ) &&
 			( numIterations <= cm.nElements ) );
 

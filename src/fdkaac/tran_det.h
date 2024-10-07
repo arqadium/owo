@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef TRAN_DET_H
 #define TRAN_DET_H
 
-#include <fdkaac/sbr_encoder.h>
 #include "fdkaac/sbr_def.h"
+#include <fdkaac/sbr_encoder.h>
 
 typedef struct
 {

@@ -118,8 +118,8 @@ amm-info@iis.fraunhofer.de
 #ifndef NF_EST_H
 #define NF_EST_H
 
-#include <fdkaac/sbr_encoder.h>
 #include "fdkaac/fram_gen.h"
+#include <fdkaac/sbr_encoder.h>
 
 #define NF_SMOOTHING_LENGTH \
 	4 /*!< Smoothing length of the noise floors. */

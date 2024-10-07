@@ -108,9 +108,9 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/channelinfo.h"
-#include "fdkaac/aac_rom.h"
 #include "fdkaac/aac_ram.h"
+#include "fdkaac/aac_rom.h"
+#include "fdkaac/channelinfo.h"
 #include <fdkaac/FDK_bitstream.h>
 
 AAC_DECODER_ERROR IcsReadMaxSfb( HANDLE_FDK_BITSTREAM bs,
@@ -144,7 +144,8 @@ AAC_DECODER_ERROR IcsReadMaxSfb( HANDLE_FDK_BITSTREAM bs,
 	return ErrorStatus;
 }
 
-AAC_DECODER_ERROR IcsRead( HANDLE_FDK_BITSTREAM bs,
+AAC_DECODER_ERROR
+IcsRead( HANDLE_FDK_BITSTREAM bs,
 	CIcsInfo * pIcsInfo,
 	const SamplingRateInfo * pSamplingRateInfo,
 	const UINT flags )

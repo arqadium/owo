@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include <fdkaac/limiter.h>
 #include <fdkaac/FDK_core.h>
+#include <fdkaac/limiter.h>
 
 /* library version */
 #include "fdkaac/version.h"
@@ -470,8 +470,8 @@ TDLIMITER_ERROR pcmLimiter_Apply( TDLimiterPtr limiter,
 }
 
 /* set limiter threshold */
-TDLIMITER_ERROR pcmLimiter_SetThreshold(
-	TDLimiterPtr limiter, FIXP_DBL threshold )
+TDLIMITER_ERROR
+pcmLimiter_SetThreshold( TDLimiterPtr limiter, FIXP_DBL threshold )
 {
 	if( limiter == NULL )
 		return TDLIMIT_INVALID_HANDLE;
@@ -555,8 +555,8 @@ INT pcmLimiter_GetMaxGainReduction( TDLimiterPtr limiter )
 }
 
 /* set number of channels */
-TDLIMITER_ERROR pcmLimiter_SetNChannels(
-	TDLimiterPtr limiter, unsigned int nChannels )
+TDLIMITER_ERROR
+pcmLimiter_SetNChannels( TDLimiterPtr limiter, unsigned int nChannels )
 {
 	if( limiter == NULL )
 		return TDLIMIT_INVALID_HANDLE;
@@ -571,8 +571,8 @@ TDLIMITER_ERROR pcmLimiter_SetNChannels(
 }
 
 /* set sampling rate */
-TDLIMITER_ERROR pcmLimiter_SetSampleRate(
-	TDLimiterPtr limiter, UINT sampleRate )
+TDLIMITER_ERROR
+pcmLimiter_SetSampleRate( TDLimiterPtr limiter, UINT sampleRate )
 {
 	unsigned int attack, release;
 	FIXP_DBL attackConst, releaseConst, exponent;
@@ -614,8 +614,8 @@ TDLIMITER_ERROR pcmLimiter_SetSampleRate(
 }
 
 /* set attack time */
-TDLIMITER_ERROR pcmLimiter_SetAttack(
-	TDLimiterPtr limiter, unsigned int attackMs )
+TDLIMITER_ERROR
+pcmLimiter_SetAttack( TDLimiterPtr limiter, unsigned int attackMs )
 {
 	unsigned int attack;
 	FIXP_DBL attackConst, exponent;
@@ -645,8 +645,8 @@ TDLIMITER_ERROR pcmLimiter_SetAttack(
 }
 
 /* set release time */
-TDLIMITER_ERROR pcmLimiter_SetRelease(
-	TDLimiterPtr limiter, unsigned int releaseMs )
+TDLIMITER_ERROR
+pcmLimiter_SetRelease( TDLimiterPtr limiter, unsigned int releaseMs )
 {
 	unsigned int release;
 	FIXP_DBL releaseConst, exponent;

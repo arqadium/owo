@@ -382,9 +382,9 @@ int TsdRead( HANDLE_FDK_BITSTREAM hBs,
 		c[0] = k - p + 1;
 		for( h = 2; h <= p; h++ )
 		{
-			longmult1(
-				c, ( k - p + h ), c, 5 ); /* c *= k - p
-							     + h; */
+			longmult1( c, ( k - p + h ), c, 5 ); /* c *= k
+								- p
+								+ h; */
 			longdiv( c, h, c, r, 5 ); /* c /= h; */
 			FDK_ASSERT( *r == 0 );
 		}

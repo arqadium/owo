@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include <fdkaac/tpdec_lib.h>
 #include <fdkaac/tp_data.h>
+#include <fdkaac/tpdec_lib.h>
 
 #include <fdkaac/FDK_crc.h>
 
@@ -2134,9 +2134,10 @@ static TRANSPORTDEC_ERROR GaSpecificConfig_Parse(
 			( asc->m_aot == AOT_ER_AAC_LD ) )
 		{
 			asc->m_vcb11Flag = FDKreadBits( bs,
-				1 ); /* aacSectionDataResilienceFlag */
-			asc->m_rvlcFlag  = FDKreadBits( bs,
-                                1 ); /* aacScalefactorDataResilienceFlag
+				1 ); /* aacSectionDataResilienceFlag
+				      */
+			asc->m_rvlcFlag = FDKreadBits( bs,
+				1 ); /* aacScalefactorDataResilienceFlag
 				      */
 			asc->m_hcrFlag = FDKreadBits( bs,
 				1 ); /* aacSpectralDataResilienceFlag
@@ -2156,8 +2157,8 @@ static INT skipSbrHeader( HANDLE_FDK_BITSTREAM hBs, int isUsac )
 	if( !isUsac )
 	{
 		bitsToSkip = 6;
-		FDKpushFor( hBs,
-			6 ); /* amp res 1, xover freq 3, reserved 2 */
+		FDKpushFor( hBs, 6 ); /* amp res 1, xover freq 3,
+					 reserved 2 */
 	}
 	bitsToSkip += 8;
 	FDKpushFor( hBs, 8 ); /* start / stop freq */
@@ -2265,8 +2266,9 @@ static TRANSPORTDEC_ERROR EldSpecificConfig_Parse(
 
 	if( esc->m_sbrPresentFlag == 1 )
 	{
-		esc->m_sbrSamplingRate = FDKreadBits(
-			hBs, 1 ); /* 0: single rate, 1: dual rate */
+		esc->m_sbrSamplingRate =
+			FDKreadBits( hBs, 1 ); /* 0: single rate, 1:
+						  dual rate */
 		esc->m_sbrCrcFlag = FDKreadBits( hBs, 1 );
 
 		asc->m_extensionSamplingFrequency =
@@ -3718,8 +3720,8 @@ static TRANSPORTDEC_ERROR Drm_xHEAACDecoderConfig(
 	CSAudioSpecificConfig * asc,
 	HANDLE_FDK_BITSTREAM hBs,
 	int audioMode,
-	CSTpCallBacks * cb /* use cb == NULL to signal config check
-			    * only mode
+	CSTpCallBacks * cb /* use cb == NULL to signal
+			    * config check only mode
 			    */
 )
 {
@@ -3894,8 +3896,10 @@ static TRANSPORTDEC_ERROR Drm_xHEAACDecoderConfig(
 						(TRANSPORTDEC_ERROR)cb->cbSsc(
 							cb->cbSscData,
 							hBs,
-							AOT_DRM_USAC, /* syntax differs
-									 from MPEG
+							AOT_DRM_USAC, /* syntax
+									 differs
+									 from
+									 MPEG
 									 Mps212Config()
 								       */
 							asc->m_extensionSamplingFrequency,
@@ -3937,8 +3941,8 @@ static TRANSPORTDEC_ERROR Drm_xHEAACDecoderConfig(
 TRANSPORTDEC_ERROR Drm_xHEAACStaticConfig( CSAudioSpecificConfig * asc,
 	HANDLE_FDK_BITSTREAM bs,
 	int audioMode,
-	CSTpCallBacks * cb /* use cb == NULL to signal config check
-			    * only mode
+	CSTpCallBacks * cb /* use cb == NULL to signal
+			    * config check only mode
 			    */
 )
 {

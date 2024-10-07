@@ -119,9 +119,9 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/block.h"
 
 #include "fdkaac/aac_rom.h"
+#include "fdkaac/aacdec_hcr.h"
 #include "fdkaac/rvlcbit.h"
 #include "fdkaac/rvlcconceal.h"
-#include "fdkaac/aacdec_hcr.h"
 
 /*---------------------------------------------------------------------------------------------
      function:     rvlcInit
@@ -715,7 +715,8 @@ static void rvlcDecodeForward( CErRvlcInfo * pRvlc,
 	if( pRvlc->intensity_used )
 	{
 		dpcm = decodeRVLCodeword(
-			bs, pRvlc ); /* dpcm_is_last_position */
+			bs, pRvlc ); /* dpcm_is_last_position
+				      */
 		if( dpcm < 0 )
 		{
 			pRvlc->conceal_max = bnds;
@@ -797,7 +798,8 @@ static void rvlcDecodeBackward( CErRvlcInfo * pRvlc,
 	if( pRvlc->intensity_used )
 	{
 		dpcm = decodeRVLCodeword(
-			bs, pRvlc ); /* dpcm_is_last_position */
+			bs, pRvlc ); /* dpcm_is_last_position
+				      */
 		if( dpcm < 0 )
 		{
 			pRvlc->dpcm_is_last_position = 0;

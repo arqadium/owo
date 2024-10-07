@@ -165,7 +165,8 @@ static void FDKaacEnc_quantizeLines( INT gain,
 			totalShift = ( 16 - 4 ) -
 				( 3 * ( totalShift >> 2 ) );
 			FDK_ASSERT( totalShift >=
-				0 ); /* MAX_QUANT_VIOLATION */
+				0 ); /* MAX_QUANT_VIOLATION
+				      */
 			accu >>= fixMin( totalShift, DFRACT_BITS - 1 );
 			quaSpectrum[line] =
 				(SHORT)( -( (LONG)( k + accu ) >>
@@ -192,7 +193,8 @@ static void FDKaacEnc_quantizeLines( INT gain,
 			totalShift = ( 16 - 4 ) -
 				( 3 * ( totalShift >> 2 ) );
 			FDK_ASSERT( totalShift >=
-				0 ); /* MAX_QUANT_VIOLATION */
+				0 ); /* MAX_QUANT_VIOLATION
+				      */
 			accu >>= fixMin( totalShift, DFRACT_BITS - 1 );
 			quaSpectrum[line] =
 				(SHORT)( (LONG)( k + accu ) >>
@@ -241,9 +243,10 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			accu <<= ex;
 			specExp = ( DFRACT_BITS - 1 ) - ex;
 
-			FDK_ASSERT(
-				specExp < 14 ); /* this fails if
-						   abs(value) > 8191 */
+			FDK_ASSERT( specExp < 14 ); /* this fails if
+						       abs(value) >
+						       8191
+						     */
 
 			tabIndex = (INT)( accu >>
 					   ( DFRACT_BITS - 2 -
@@ -265,7 +268,8 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			/* get approperiate exponent shifter */
 			specExp = FDKaacEnc_specExpTableComb
 					  [iquantizermod][specExp] -
-				1; /* -1 to avoid overflows in accu */
+				1; /* -1 to avoid overflows in accu
+				    */
 
 			if( ( -iquantizershift - specExp ) < 0 )
 				accu <<= -(
@@ -287,9 +291,10 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			accu <<= ex;
 			specExp = ( DFRACT_BITS - 1 ) - ex;
 
-			FDK_ASSERT(
-				specExp < 14 ); /* this fails if
-						   abs(value) > 8191 */
+			FDK_ASSERT( specExp < 14 ); /* this fails if
+						       abs(value) >
+						       8191
+						     */
 
 			tabIndex = (INT)( accu >>
 					   ( DFRACT_BITS - 2 -
@@ -311,7 +316,8 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			/* get approperiate exponent shifter */
 			specExp = FDKaacEnc_specExpTableComb
 					  [iquantizermod][specExp] -
-				1; /* -1 to avoid overflows in accu */
+				1; /* -1 to avoid overflows in accu
+				    */
 
 			if( ( -iquantizershift - specExp ) < 0 )
 				accu <<= -(

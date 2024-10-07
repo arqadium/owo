@@ -108,12 +108,12 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/dyn_bits.h"
-#include "fdkaac/bit_cnt.h"
-#include "fdkaac/psy_const.h"
 #include "fdkaac/aacenc_pns.h"
 #include "fdkaac/aacEnc_ram.h"
 #include "fdkaac/aacEnc_rom.h"
+#include "fdkaac/bit_cnt.h"
+#include "fdkaac/dyn_bits.h"
+#include "fdkaac/psy_const.h"
 
 typedef INT ( *lookUpTable )[CODE_BOOK_ESC_NDX + 1];
 
@@ -248,7 +248,8 @@ static inline INT FDKaacEnc_CalcMergeGain(
 			bitLookUp[ndx1], bitLookUp[ndx2], useVCB11 );
 	SplitBits = huffsection[ndx1].sectionBits +
 		huffsection[ndx2].sectionBits; /* Bit amount for
-						  splitted huffsections
+						  splitted
+						  huffsections
 						*/
 	MergeGain = SplitBits - MergeBits;
 
@@ -359,7 +360,6 @@ static void FDKaacEnc_gmStage1(
 							   */
 
 		mergeStart = mergeEnd;
-
 	} while( mergeStart < maxSfb );
 }
 

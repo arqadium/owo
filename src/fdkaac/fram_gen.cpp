@@ -762,7 +762,8 @@ FDKsbrEnc_frameInfoGenerator( HANDLE_SBR_ENVELOPE_FRAME hSbrEnvFrame,
 				v_bordFollow[0] =
 					hSbrEnvFrame->SbrGrid
 						.bs_abs_bord_1 -
-					numberTimeSlots; /* FH 00-06-26
+					numberTimeSlots; /* FH
+							  * 00-06-26
 							  */
 				v_freqFollow[0]      = 1;
 				*length_v_bordFollow = 1;
@@ -2482,8 +2483,9 @@ static void ctrlSignal2FrameInfo(
 	case VARVAR:
 		nEnv = hSbrGrid->bs_num_rel_0 +
 			hSbrGrid->bs_num_rel_1 + 1;
-		FDK_ASSERT( nEnv <=
-			MAX_ENVELOPES_VARVAR ); /* just to be sure */
+		FDK_ASSERT( nEnv <= MAX_ENVELOPES_VARVAR ); /* just to
+							       be sure
+							     */
 		hSbrFrameInfo->nEnvelopes = nEnv;
 
 		hSbrFrameInfo->borders[0] = border =

@@ -110,14 +110,14 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/usacdec_lpd.h"
 
-#include "fdkaac/usacdec_rom.h"
+#include "fdkaac/FDK_tools_rom.h"
+#include "fdkaac/overlapadd.h"
+#include "fdkaac/usacdec_acelp.h"
 #include "fdkaac/usacdec_fac.h"
 #include "fdkaac/usacdec_lpc.h"
-#include "fdkaac/FDK_tools_rom.h"
+#include "fdkaac/usacdec_rom.h"
 #include <fdkaac/fft.h>
 #include <fdkaac/mdct.h>
-#include "fdkaac/usacdec_acelp.h"
-#include "fdkaac/overlapadd.h"
 
 #include "fdkaac/conceal.h"
 
@@ -657,7 +657,6 @@ void CLpd_AdaptLowFreqDeemph(
 				x1          = x1 << 2;
 				*pX++       = x0;
 				*pX++       = x1;
-
 			} while( ( j = j - 2 ) != 0 );
 			/* Store gains for FAC */
 			*alfd_gains++ = fac;
@@ -2079,8 +2078,8 @@ AAC_DECODER_ERROR CLpd_RenderTimeSignal(
 	int nrSamples = 0;
 	int facFB     = 1;
 	int nbDiv     = NB_DIV;
-	int lDiv      = lFrame /
-		nbDiv; /* length of division (acelp or tcx20 frame)*/
+	int lDiv      = lFrame / nbDiv; /* length of division (acelp or
+		       tcx20 frame)*/
 	int lFac = lDiv / 2;
 	int nbSubfr =
 		lFrame / ( nbDiv * L_SUBFR ); /* number of subframes

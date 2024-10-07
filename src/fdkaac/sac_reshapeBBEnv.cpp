@@ -110,9 +110,9 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/sac_reshapeBBEnv.h"
 
-#include "fdkaac/sac_dec.h"
 #include "fdkaac/sac_bitdec.h"
 #include "fdkaac/sac_calcM1andM2.h"
+#include "fdkaac/sac_dec.h"
 #include "fdkaac/sac_reshapeBBEnv.h"
 #include "fdkaac/sac_rom.h"
 

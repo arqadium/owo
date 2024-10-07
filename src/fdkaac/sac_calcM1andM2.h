@@ -132,7 +132,8 @@ amm-info@iis.fraunhofer.de
  * for USAC */
 #define SCALE_DATA_APPLY_M2_PC ( 2 )
 
-SACDEC_ERROR initM1andM2(
+SACDEC_ERROR
+initM1andM2(
 	spatialDec * self, int initStatesFlag, int configChanged );
 
 int SpatialDecGetResidualIndex( spatialDec * self, int row );

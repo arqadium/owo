@@ -111,11 +111,11 @@ amm-info@iis.fraunhofer.de
 #ifndef SAC_ROM_H
 #define SAC_ROM_H
 
-#include <fdkaac/FDK_archdef.h>
 #include "fdkaac/sac_dec_interface.h"
+#include <fdkaac/FDK_archdef.h>
 
-#include <fdkaac/huff_nodes.h>
 #include "fdkaac/sac_bitdec.h"
+#include <fdkaac/huff_nodes.h>
 #include <fdkaac/machine_type.h>
 
 /* Global ROM table data type: */

@@ -118,8 +118,8 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
-#include "machine_type.h"
 #include "FDK_audio.h"
+#include "machine_type.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -355,8 +355,8 @@ typedef struct
  *          - SACENC_OK, on success.
  *          - SACENC_INVALID_HANDLE, SACENC_MEMORY_ERROR, on failure.
  */
-FDK_SACENC_ERROR FDK_sacenc_open(
-	HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc );
+FDK_SACENC_ERROR
+FDK_sacenc_open( HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc );
 
 /**
  * \brief  Finalizes opening process of MPEG Surround encoder.
@@ -386,8 +386,8 @@ FDK_SACENC_ERROR FDK_sacenc_init(
  *          - SACENC_OK, on success.
  *          - SACENC_INVALID_HANDLE, on failure.
  */
-FDK_SACENC_ERROR FDK_sacenc_close(
-	HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc );
+FDK_SACENC_ERROR
+FDK_sacenc_close( HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc );
 
 /**
  * \brief  MPEG surround parameter extraction, framwise.

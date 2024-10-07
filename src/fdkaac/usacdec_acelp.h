@@ -111,10 +111,10 @@ amm-info@iis.fraunhofer.de
 #ifndef USACDEC_ACELP_H
 #define USACDEC_ACELP_H
 
-#include <fdkaac/common_fix.h>
-#include <fdkaac/FDK_bitstream.h>
 #include "fdkaac/usacdec_const.h"
 #include "fdkaac/usacdec_rom.h"
+#include <fdkaac/common_fix.h>
+#include <fdkaac/FDK_bitstream.h>
 
 // #define ENHANCED_TCX_TD_CONCEAL_ENABLE
 

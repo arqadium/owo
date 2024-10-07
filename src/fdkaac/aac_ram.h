@@ -119,8 +119,8 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/ac_arith_coder.h>
 
-#include "fdkaac/aacdec_hcr_types.h"
 #include "fdkaac/aacdec_hcr.h"
+#include "fdkaac/aacdec_hcr_types.h"
 
 /* End of formal fix.h */
 

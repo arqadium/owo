@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include <fdkaac/nlc_dec.h>
 #include "fdkaac/FDK_tools_rom.h"
+#include <fdkaac/nlc_dec.h>
 
 /* MAX_PARAMETER_BANDS defines array length in huffdec */
 

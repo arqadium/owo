@@ -113,9 +113,9 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/qmf.h>
 
-#include "fdkaac/fram_gen.h"
 #include "fdkaac/bit_sbr.h"
 #include "fdkaac/cmondata.h"
+#include "fdkaac/fram_gen.h"
 #include "fdkaac/sbrenc_ram.h"
 
 #include <fdkaac/genericStds.h>
@@ -981,12 +981,12 @@ static void calculateSbrEnvelope(
 			DFRACT_BITS - fNormz( (FIXP_DBL)no_of_bands );
 		if( env == short_env )
 		{
-			j = fMax(
-				2, timeStep ); /* consider at least 2
-						  QMF slots less for
-						  short envelopes
-						  (envelopes just
-						  before transients) */
+			j = fMax( 2, timeStep ); /* consider at least 2
+						    QMF slots less for
+						    short envelopes
+						    (envelopes just
+						    before transients)
+						  */
 			if( ( stop_pos - start_pos - j ) > 0 )
 			{
 				stop_pos = stop_pos - j;
@@ -2776,8 +2776,8 @@ INT FDKsbrEnc_GetEnvEstDelay( HANDLE_SBR_EXTRACT_ENVELOPE hSbr )
 {
 	return hSbr->no_rows *
 		( ( hSbr->YBufferWriteOffset ) *
-				2 /* mult 2 because nrg's are grouped
-				     half */
+				2 /* mult 2 because nrg's
+				     are grouped half */
 			- hSbr->rBufferReadOffset ); /* in reference
 							hold half spec
 							and calc nrg's

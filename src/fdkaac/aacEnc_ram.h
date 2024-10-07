@@ -120,12 +120,12 @@ amm-info@iis.fraunhofer.de
 #include <fdkaac/common_fix.h>
 
 #include "fdkaac/aacenc.h"
-#include "fdkaac/psy_data.h"
-#include "fdkaac/interface.h"
-#include "fdkaac/psy_main.h"
-#include "fdkaac/bitenc.h"
 #include "fdkaac/bit_cnt.h"
+#include "fdkaac/bitenc.h"
+#include "fdkaac/interface.h"
 #include "fdkaac/psy_const.h"
+#include "fdkaac/psy_data.h"
+#include "fdkaac/psy_main.h"
 
 #define OUTPUTBUFFER_SIZE \
 	( 8192 ) /*!< Output buffer size has to be at least 6144 bits \

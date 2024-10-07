@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef SAC_TSD_H
 #define SAC_TSD_H
 
-#include <fdkaac/FDK_bitstream.h>
 #include <fdkaac/common_fix.h>
+#include <fdkaac/FDK_bitstream.h>
 
 #define MAX_TSD_TIME_SLOTS ( 64 )
 

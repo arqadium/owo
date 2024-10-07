@@ -117,8 +117,8 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/FDK_bitbuffer.h>
 
-#include "fdkaac/sbr_rom.h"
 #include "fdkaac/sbr_ram.h"
+#include "fdkaac/sbr_rom.h"
 
 #include "fdkaac/FDK_tools_rom.h"
 
@@ -743,9 +743,11 @@ l[n],r[n]: left/right output signals
 	hybridData[0][1] = pHybridData +
 		1 * NO_HYBRID_DATA_BANDS; /* left imag hybrid data */
 	hybridData[1][0] = pHybridData +
-		2 * NO_HYBRID_DATA_BANDS; /* right real hybrid data */
+		2 * NO_HYBRID_DATA_BANDS; /* right real
+					     hybrid data */
 	hybridData[1][1] = pHybridData +
-		3 * NO_HYBRID_DATA_BANDS; /* right imag hybrid data */
+		3 * NO_HYBRID_DATA_BANDS; /* right imag
+					     hybrid data */
 
 	/*!
 	Hybrid analysis filterbank:

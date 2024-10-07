@@ -108,11 +108,11 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include <fdkaac/sac_dec_lib.h>
-#include "fdkaac/sac_dec_interface.h"
-#include "fdkaac/sac_dec.h"
 #include "fdkaac/sac_bitdec.h"
+#include "fdkaac/sac_dec.h"
+#include "fdkaac/sac_dec_interface.h"
 #include <fdkaac/FDK_matrixCalloc.h>
+#include <fdkaac/sac_dec_lib.h>
 
 #define MPS_DATA_BUFFER_SIZE ( 2048 )
 
@@ -762,8 +762,8 @@ bail:
 /**
  * \brief Init MPEG Surround decoder.
  **/
-SACDEC_ERROR mpegSurroundDecoder_Init(
-	CMpegSurroundDecoder * pMpegSurroundDecoder )
+SACDEC_ERROR
+mpegSurroundDecoder_Init( CMpegSurroundDecoder * pMpegSurroundDecoder )
 {
 	SACDEC_ERROR err = MPS_OK;
 
@@ -1197,8 +1197,8 @@ static SACDEC_ERROR sscParseCheck(
  *
  * \return  error code
  */
-SACDEC_ERROR checkTimeSlots(
-	int frameLength, int qmfBands, int timeSlots )
+SACDEC_ERROR
+checkTimeSlots( int frameLength, int qmfBands, int timeSlots )
 {
 	int len;
 	int maxFrameLength;
@@ -2441,7 +2441,8 @@ bail:
 /**
  * \brief Free config dependent MPEG Surround memory.
  **/
-SACDEC_ERROR mpegSurroundDecoder_FreeMem(
+SACDEC_ERROR
+mpegSurroundDecoder_FreeMem(
 	CMpegSurroundDecoder * pMpegSurroundDecoder )
 {
 	SACDEC_ERROR err = MPS_OK;
@@ -2763,7 +2764,8 @@ UINT mpegSurroundDecoder_GetDelay( const CMpegSurroundDecoder * self )
 				if( self->mpegSurroundUseTimeInterface )
 				{
 					outputDelay += 320 +
-						384; /* QMF and hybrid
+						384; /* QMF and
+							hybrid
 							analysis */
 				}
 			}

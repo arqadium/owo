@@ -116,8 +116,8 @@ amm-info@iis.fraunhofer.de
 #ifndef MH_DET_H
 #define MH_DET_H
 
-#include <fdkaac/sbr_encoder.h>
 #include "fdkaac/fram_gen.h"
+#include <fdkaac/sbr_encoder.h>
 
 typedef struct
 {

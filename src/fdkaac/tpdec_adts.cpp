@@ -245,8 +245,8 @@ TRANSPORTDEC_ERROR adtsRead_DecodeHeader( HANDLE_ADTS pAdts,
 	FDKcrcReset( &pAdts->crcInfo );
 	if( !bs.protection_absent )
 	{
-		FDKpushBack( hBs,
-			56 ); /* complete fixed and variable header! */
+		FDKpushBack( hBs, 56 ); /* complete fixed and variable
+					   header! */
 		crcReg = FDKcrcStartReg( &pAdts->crcInfo, hBs, 0 );
 		FDKpushFor( hBs, 56 );
 	}

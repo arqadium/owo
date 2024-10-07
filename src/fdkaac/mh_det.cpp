@@ -110,8 +110,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/mh_det.h"
 
-#include "fdkaac/sbrenc_ram.h"
 #include "fdkaac/sbr_misc.h"
+#include "fdkaac/sbrenc_ram.h"
 
 #include <fdkaac/genericStds.h>
 
@@ -122,28 +122,45 @@ amm-info@iis.fraunhofer.de
 static const DETECTOR_PARAMETERS_MH paramsAac = {
 	9, /*!< deltaTime */
 	{
-		FL2FXCONST_DBL( 20.0f * RELAXATION_FLOAT ), /*!< thresHoldDiff
-							     */
 		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT ), /*!< thresHoldDiffGuide */
-		FL2FXCONST_DBL( 15.0f * RELAXATION_FLOAT ), /*!< thresHoldTone
-							     */
-		FL2FXCONST_DBL( ( 1.0f / 15.0f ) *
-			RELAXATION_FLOAT ), /*!< invThresHoldTone */
+			20.0f * RELAXATION_FLOAT
+		), /*!< thresHoldDiff
+                    */
 		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT ), /*!< thresHoldToneGuide */
-		FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr */
-		FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig */
+			1.26f * RELAXATION_FLOAT
+		), /*!<
+                      thresHoldDiffGuide
+                    */
+		FL2FXCONST_DBL(
+			15.0f * RELAXATION_FLOAT
+		), /*!< thresHoldTone
+                    */
+		FL2FXCONST_DBL(
+			( 1.0f / 15.0f ) * RELAXATION_FLOAT
+		), /*!< invThresHoldTone */
+		FL2FXCONST_DBL(
+			1.26f * RELAXATION_FLOAT
+		), /*!<
+                      thresHoldToneGuide
+                    */
+		FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr
+                                                      */
+		FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig
+                                                      */
 		FL2FXCONST_DBL( 0.3f ), /*!< decayGuideOrig */
 		FL2FXCONST_DBL( 0.5f ), /*!< decayGuideDiff */
 		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!< derivThresMaxLD64 */
+		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                                      derivThresMaxLD64
+                                                    */
 		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!< derivThresBelowLD64 */
-		FL2FXCONST_DBL(
-			-0.005030126483f ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
-									       derivThresAboveLD64
-									     */
+		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                                      derivThresBelowLD64
+                                                    */
+		FL2FXCONST_DBL( -0.005030126483f
+                ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
+                                                      derivThresAboveLD64
+                                                    */
 	},
 	50 /*!< maxComp */
 };
@@ -152,28 +169,45 @@ static const DETECTOR_PARAMETERS_MH paramsAac = {
 static const DETECTOR_PARAMETERS_MH paramsAacLd = {
 	16, /*!< Delta time. */
 	{
-		FL2FXCONST_DBL( 25.0f * RELAXATION_FLOAT ), /*!< thresHoldDiff
-							     */
 		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT ), /*!< tresHoldDiffGuide */
-		FL2FXCONST_DBL( 15.0f * RELAXATION_FLOAT ), /*!< thresHoldTone
-							     */
-		FL2FXCONST_DBL( ( 1.0f / 15.0f ) *
-			RELAXATION_FLOAT ), /*!< invThresHoldTone */
+			25.0f * RELAXATION_FLOAT
+		), /*!< thresHoldDiff
+                    */
 		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT ), /*!< thresHoldToneGuide */
-		FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr */
-		FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig */
+			1.26f * RELAXATION_FLOAT
+		), /*!<
+                      tresHoldDiffGuide
+                    */
+		FL2FXCONST_DBL(
+			15.0f * RELAXATION_FLOAT
+		), /*!< thresHoldTone
+                    */
+		FL2FXCONST_DBL(
+			( 1.0f / 15.0f ) * RELAXATION_FLOAT
+		), /*!< invThresHoldTone */
+		FL2FXCONST_DBL(
+			1.26f * RELAXATION_FLOAT
+		), /*!<
+                      thresHoldToneGuide
+                    */
+		FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr
+                                                      */
+		FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig
+                                                      */
 		FL2FXCONST_DBL( 0.3f ), /*!< decayGuideOrig */
 		FL2FXCONST_DBL( 0.2f ), /*!< decayGuideDiff */
 		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!< derivThresMaxLD64 */
+		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                                      derivThresMaxLD64
+                                                    */
 		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!< derivThresBelowLD64 */
-		FL2FXCONST_DBL(
-			-0.005030126483f ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
-									       derivThresAboveLD64
-									     */
+		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                                      derivThresBelowLD64
+                                                    */
+		FL2FXCONST_DBL( -0.005030126483f
+                ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
+                                                      derivThresAboveLD64
+                                                    */
 	},
 	50 /*!< maxComp */
 };
@@ -312,7 +346,8 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 				tmp1 = CalcLdData(
 					gmOrig ); /* CalcLd64(x)/64 */
 				tmp1 = fMult( invBands,
-					tmp1 ); /* y*CalcLd64(x)/64 */
+					tmp1 ); /* y*CalcLd64(x)/64
+						 */
 
 				/* y*k/64 */
 				accu = (FIXP_DBL)-shiftFacSum0
@@ -336,7 +371,8 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 					gmTransp ); /* CalcLd64(x)/64
 						     */
 				tmp1 = fMult( invBands,
-					tmp1 ); /* y*CalcLd64(x)/64 */
+					tmp1 ); /* y*CalcLd64(x)/64
+						 */
 
 				/* y*k/64 */
 				accu = (FIXP_DBL)-shiftFacSum1

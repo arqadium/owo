@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/metadata_compressor.h"
 #include "fdkaac/channel_map.h"
+#include "fdkaac/metadata_compressor.h"
 
 #define LOG2 0.69314718056f /* natural logarithm of 2 */
 #define ILOG2 1.442695041f /* 1/LOG2 */
@@ -425,7 +425,8 @@ static FIXP_DBL tc2Coeff(
 	f = fDivNorm( sampleRateFract, blockLengthFract, &e_res );
 	f = scaleValue(
 		f, e_res - METADATA_INT_BITS ); /* convert to
-						   METADATA_FRACT */
+						   METADATA_FRACT
+						 */
 
 	/* product = t*f */
 	product = fMultNorm( t, f, &e_res );
@@ -2015,7 +2016,6 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 							       partial
 							       energies
 							     */
-
 				} while( i < drcComp->blockLength );
 
 				/* save filter states */
@@ -2070,7 +2070,6 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 							       partial
 							       energies
 							     */
-
 				} while( i < drcComp->blockLength );
 			}
 		} /* weighting */

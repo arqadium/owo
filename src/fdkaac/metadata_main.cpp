@@ -108,10 +108,10 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/metadata_main.h"
 #include "fdkaac/metadata_compressor.h"
-#include <fdkaac/FDK_bitstream.h>
+#include "fdkaac/metadata_main.h"
 #include <fdkaac/FDK_audio.h>
+#include <fdkaac/FDK_bitstream.h>
 #include <fdkaac/genericStds.h>
 
 /*----------------- defines ----------------------*/
@@ -509,8 +509,8 @@ bail:
 	return err;
 }
 
-FDK_METADATA_ERROR FDK_MetadataEnc_Close(
-	HANDLE_FDK_METADATA_ENCODER * phMetaData )
+FDK_METADATA_ERROR
+FDK_MetadataEnc_Close( HANDLE_FDK_METADATA_ENCODER * phMetaData )
 {
 	FDK_METADATA_ERROR err = METADATA_OK;
 
@@ -1069,7 +1069,6 @@ static FDK_METADATA_ERROR CompensateAudioDelay(
 						c * hMetaDataEnc->nAudioDataDelay],
 					&scratch_audioDelayBuffer[0],
 					sizeof( INT_PCM ) * M );
-
 			} while( delayIdx > 0 );
 		}
 
@@ -1180,11 +1179,12 @@ static INT WriteDynamicRangeInfoPayload(
 
 	/* dynamic_range_info() */
 	FDKwriteBits(
-		&bsWriter, pce_tag_present, 1 ); /* pce_tag_present */
+		&bsWriter, pce_tag_present, 1 ); /* pce_tag_present
+						  */
 	if( pce_tag_present )
 	{
-		FDKwriteBits(
-			&bsWriter, 0x0, 4 ); /* pce_instance_tag */
+		FDKwriteBits( &bsWriter, 0x0, 4 ); /* pce_instance_tag
+						    */
 		FDKwriteBits(
 			&bsWriter, 0x0, 4 ); /* drc_tag_reserved_bits
 					      */
@@ -1270,8 +1270,8 @@ static INT WriteEtsiAncillaryDataPayload(
 	FDKwriteBits( &bsWriter, 0x0, 1 ); /* reserved */
 
 	/* ancillary_data_status */
-	FDKwriteBits(
-		&bsWriter, 0, 3 ); /* 3 bit Reserved, set to "0" */
+	FDKwriteBits( &bsWriter, 0, 3 ); /* 3 bit Reserved, set to "0"
+					  */
 	FDKwriteBits( &bsWriter,
 		( pMetadata->DmxLvl_On ) ? 1 : 0,
 		1 ); /* downmixing_levels_MPEG4_status
@@ -1303,8 +1303,9 @@ static INT WriteEtsiAncillaryDataPayload(
 	/* audio_coding_mode_and_compression_status */
 	if( pMetadata->etsiAncData.compression_on )
 	{
-		FDKwriteBits(
-			&bsWriter, 0x01, 8 ); /* audio coding mode */
+		FDKwriteBits( &bsWriter, 0x01, 8 ); /* audio coding
+						     * mode
+						     */
 		FDKwriteBits( &bsWriter,
 			pMetadata->etsiAncData.compression_value,
 			8 ); /* compression value */
@@ -1313,22 +1314,25 @@ static INT WriteEtsiAncillaryDataPayload(
 	/* grain-timecode coarse/fine */
 	if( pMetadata->etsiAncData.timecode_coarse_status )
 	{
-		FDKwriteBits(
-			&bsWriter, 0x0, 16 ); /* not yet supported */
+		FDKwriteBits( &bsWriter, 0x0, 16 ); /* not yet
+						     * supported
+						     */
 	}
 
 	if( pMetadata->etsiAncData.timecode_fine_status )
 	{
-		FDKwriteBits(
-			&bsWriter, 0x0, 16 ); /* not yet supported */
+		FDKwriteBits( &bsWriter, 0x0, 16 ); /* not yet
+						     * supported
+						     */
 	}
 
 	/* extended ancillary data structure */
 	if( pMetadata->etsiAncData.extAncDataStatus )
 	{
 		/* ext_ancillary_data_status */
-		FDKwriteBits(
-			&bsWriter, 0, 1 ); /* Reserved, set to "0" */
+		FDKwriteBits( &bsWriter, 0, 1 ); /* Reserved, set to
+						  * "0"
+						  */
 		FDKwriteBits( &bsWriter,
 			pMetadata->etsiAncData.extAncData
 				.ext_downmix_lvl_status,
@@ -1341,8 +1345,9 @@ static INT WriteEtsiAncillaryDataPayload(
 			pMetadata->etsiAncData.extAncData
 				.ext_lfe_downmix_status,
 			1 ); /* ext_downmixing_lfe_level_status" */
-		FDKwriteBits(
-			&bsWriter, 0, 4 ); /* Reserved, set to "0" */
+		FDKwriteBits( &bsWriter, 0, 4 ); /* Reserved, set to
+						  * "0"
+						  */
 
 		/* ext_downmixing_levels */
 		if( pMetadata->etsiAncData.extAncData
@@ -1356,9 +1361,9 @@ static INT WriteEtsiAncillaryDataPayload(
 				pMetadata->etsiAncData.extAncData
 					.ext_dmix_b_idx,
 				3 ); /* dmix_b_idx */
-			FDKwriteBits( &bsWriter,
-				0,
-				2 ); /* Reserved, set to "0" */
+			FDKwriteBits( &bsWriter, 0, 2 ); /* Reserved,
+							    set to "0"
+							  */
 		}
 
 		/* ext_downmixing_gains */
@@ -1373,9 +1378,9 @@ static INT WriteEtsiAncillaryDataPayload(
 				pMetadata->etsiAncData.extAncData
 					.dmx_gain_5_idx,
 				6 ); /* dmx_gain_5_idx */
-			FDKwriteBits( &bsWriter,
-				0,
-				1 ); /* Reserved, set to "0" */
+			FDKwriteBits( &bsWriter, 0, 1 ); /* Reserved,
+							    set to "0"
+							  */
 			FDKwriteBits( &bsWriter,
 				pMetadata->etsiAncData.extAncData
 					.dmx_gain_2_sgn,
@@ -1384,9 +1389,9 @@ static INT WriteEtsiAncillaryDataPayload(
 				pMetadata->etsiAncData.extAncData
 					.dmx_gain_2_idx,
 				6 ); /* dmx_gain_2_idx */
-			FDKwriteBits( &bsWriter,
-				0,
-				1 ); /* Reserved, set to "0" */
+			FDKwriteBits( &bsWriter, 0, 1 ); /* Reserved,
+							    set to "0"
+							  */
 		}
 
 		if( pMetadata->etsiAncData.extAncData
@@ -1396,9 +1401,9 @@ static INT WriteEtsiAncillaryDataPayload(
 				pMetadata->etsiAncData.extAncData
 					.ext_dmix_lfe_idx,
 				4 ); /* dmix_lfe_idx */
-			FDKwriteBits( &bsWriter,
-				0,
-				4 ); /* Reserved, set to "0" */
+			FDKwriteBits( &bsWriter, 0, 4 ); /* Reserved,
+							    set to "0"
+							  */
 		}
 	}
 

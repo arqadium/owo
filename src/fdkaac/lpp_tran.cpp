@@ -137,8 +137,8 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/sbr_ram.h"
 #include "fdkaac/sbr_rom.h"
 
-#include <fdkaac/genericStds.h>
 #include <fdkaac/autocorr2nd.h>
+#include <fdkaac/genericStds.h>
 
 #include "fdkaac/HFgen_preFlat.h"
 
@@ -480,7 +480,8 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		FIXP_DBL * plowBandReal    = lowBandReal;
 		FIXP_DBL ** pqmfBufferReal = qmfBufferReal +
 			firstSlotOffs *
-				timeStep /* + pSettings->overlap */;
+				timeStep /* + pSettings->overlap */
+			;
 		FIXP_DBL lowBandImag[( ( ( 1024 ) / ( 32 ) * ( 4 ) /
 					       2 ) +
 					     ( 3 * ( 4 ) ) ) +
@@ -488,7 +489,8 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		FIXP_DBL * plowBandImag    = lowBandImag;
 		FIXP_DBL ** pqmfBufferImag = qmfBufferImag +
 			firstSlotOffs *
-				timeStep /* + pSettings->overlap */;
+				timeStep /* + pSettings->overlap */
+			;
 		int resetLPCCoeffs = 0;
 		int dynamicScale = DFRACT_BITS - 1 - LPC_SCALE_FACTOR;
 		int acDetScale =
@@ -1335,7 +1337,8 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 					hiBand >=
 						( 64 ) /* Highband out
 							  of range
-							  (biterror) */
+							  (biterror)
+							*/
 				)
 				{
 					/* Lowband not in current patch
@@ -2040,10 +2043,11 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 
 	int desiredBorder;
 
-	usb = fixMin(
-		usb, v_k_master[numMaster] ); /* Avoid endless loops
-						 (compare with float
-						 code). */
+	usb = fixMin( usb, v_k_master[numMaster] ); /* Avoid endless
+						       loops (compare
+						       with float
+						       code).
+						     */
 
 	/*
 	 * Plausibility check
@@ -2101,8 +2105,8 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		patchParam[patch].targetStartBand = targetStopBand;
 
 		numBandsInPatch = desiredBorder -
-			targetStopBand; /* Get the desired range of the
-					 * patch
+			targetStopBand; /* Get the desired
+					 * range of the patch
 					 */
 
 		if( numBandsInPatch >= lsb - sourceStartBand )
@@ -2148,8 +2152,8 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		patchDistance = numBandsInPatch + targetStopBand -
 			lsb; /* Get minimal distance */
 		patchDistance = ( patchDistance + 1 ) &
-			~1; /* Rounding up odd numbers and make all
-			     * even
+			~1; /* Rounding up odd numbers and make
+			     * all even
 			     */
 
 		if( numBandsInPatch > 0 )

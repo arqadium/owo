@@ -110,11 +110,11 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/sac_bitdec.h"
 
-#include <fdkaac/sac_dec_errorcodes.h>
-#include <fdkaac/nlc_dec.h>
 #include "fdkaac/sac_rom.h"
-#include <fdkaac/FDK_matrixCalloc.h>
 #include "fdkaac/sac_tsd.h"
+#include <fdkaac/FDK_matrixCalloc.h>
+#include <fdkaac/nlc_dec.h>
+#include <fdkaac/sac_dec_errorcodes.h>
 
 enum
 {
@@ -692,8 +692,8 @@ SACDEC_ERROR SpatialDecParseSpecificConfig(
 
 		if( bTttDualMode )
 		{
-			FDKreadBits(
-				bitstream, 8 ); /* not supported */
+			FDKreadBits( bitstream, 8 ); /* not supported
+						      */
 		}
 	}
 
@@ -2621,8 +2621,8 @@ bail:
  Return:
 
 *******************************************************************************/
-SACDEC_ERROR SpatialDecDecodeFrame(
-	spatialDec * self, SPATIAL_BS_FRAME * frame )
+SACDEC_ERROR
+SpatialDecDecodeFrame( spatialDec * self, SPATIAL_BS_FRAME * frame )
 {
 	SACDEC_ERROR err = MPS_OK;
 

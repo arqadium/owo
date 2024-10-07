@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef AACENC_PNS_H
 #define AACENC_PNS_H
 
-#include <fdkaac/common_fix.h>
 #include "fdkaac/pnsparam.h"
+#include <fdkaac/common_fix.h>
 
 #define NO_NOISE_PNS FDK_INT_MIN
 

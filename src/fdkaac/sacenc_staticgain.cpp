@@ -287,8 +287,8 @@ functionname: fdk_sacenc_staticGain_Open()
 description:  initializes Static Gains
 returns:      noError on success, an apropriate error code else
 -----------------------------------------------------------------------------*/
-FDK_SACENC_ERROR fdk_sacenc_staticGain_Open(
-	HANDLE_STATIC_GAIN * phStaticGain )
+FDK_SACENC_ERROR
+fdk_sacenc_staticGain_Open( HANDLE_STATIC_GAIN * phStaticGain )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -395,8 +395,8 @@ functionname: fdk_sacenc_staticGain_Close()
 description:  destructs Static Gains
 returns:      noError on success, an apropriate error code else
 -----------------------------------------------------------------------------*/
-FDK_SACENC_ERROR fdk_sacenc_staticGain_Close(
-	HANDLE_STATIC_GAIN * phStaticGain )
+FDK_SACENC_ERROR
+fdk_sacenc_staticGain_Close( HANDLE_STATIC_GAIN * phStaticGain )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -510,7 +510,8 @@ FIXP_GAIN fdk_sacenc_getPostGainFDK( HANDLE_STATIC_GAIN hStaticGain )
 }
 
 /* get fixed downmix gain and map it to bitstream enum */
-FIXEDGAINDMXCONFIG fdk_sacenc_staticGain_GetDmxGain(
+FIXEDGAINDMXCONFIG
+fdk_sacenc_staticGain_GetDmxGain(
 	const HANDLE_STATIC_GAIN hStaticGain )
 {
 	FIXEDGAINDMXCONFIG dmxGain = FIXEDGAINDMX_INVALID;

@@ -108,12 +108,11 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/aacenc_tns.h"
-#include "fdkaac/psy_const.h"
-#include "fdkaac/psy_configuration.h"
-#include "fdkaac/tns_func.h"
 #include "fdkaac/aacEnc_rom.h"
 #include "fdkaac/aacenc_tns.h"
+#include "fdkaac/psy_configuration.h"
+#include "fdkaac/psy_const.h"
+#include "fdkaac/tns_func.h"
 #include <fdkaac/FDK_lpc.h>
 
 #define FILTER_DIRECTION 0 /* 0 = up, 1 = down */

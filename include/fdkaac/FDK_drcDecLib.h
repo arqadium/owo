@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #ifndef FDK_DRCDECLIB_H
 #define FDK_DRCDECLIB_H
 
-#include "FDK_bitstream.h"
-#include "FDK_audio.h"
 #include "common_fix.h"
+#include "FDK_audio.h"
+#include "FDK_bitstream.h"
 
 /* DRC decoder according to ISO/IEC 23003-4 (MPEG-D DRC) */
 /* including ISO/IEC 23003-4/AMD1 (Amendment 1) */

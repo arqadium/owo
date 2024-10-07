@@ -108,12 +108,12 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/bitenc.h"
-#include "fdkaac/bit_cnt.h"
-#include "fdkaac/dyn_bits.h"
-#include "fdkaac/qc_data.h"
-#include "fdkaac/interface.h"
 #include "fdkaac/aacEnc_ram.h"
+#include "fdkaac/bit_cnt.h"
+#include "fdkaac/bitenc.h"
+#include "fdkaac/dyn_bits.h"
+#include "fdkaac/interface.h"
+#include "fdkaac/qc_data.h"
 
 #include <fdkaac/tpenc_lib.h>
 
@@ -1770,7 +1770,6 @@ AAC_ENCODER_ERROR FDKaacEnc_ChannelElementWrite(
 		}
 
 		i++;
-
 	} while( list->id[i] != end_of_sequence );
 
 bail:
@@ -1827,11 +1826,17 @@ AAC_ENCODER_ERROR FDKaacEnc_WriteBitstream( HANDLE_TRANSPORTENC hTpEnc,
 					  psyOut->psyOutElement[i]
 						  ->psyOutChannel,
 					  syntaxFlags, /* syntaxFlags
-							  (ER tools
-							  ...) */
-					  aot, /* aot: AOT_AAC_LC,
-						  AOT_SBR, AOT_PS */
-					  epConfig, /* epConfig -1, 0,
+							  (ER
+							  tools
+							  ...)
+							*/
+					  aot, /* aot:
+						  AOT_AAC_LC,
+						  AOT_SBR,
+						  AOT_PS
+						*/
+					  epConfig, /* epConfig
+						     * -1, 0,
 						     * 1
 						     */
 					  NULL,

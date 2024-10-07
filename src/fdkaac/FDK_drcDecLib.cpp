@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/drcDec_reader.h"
 #include "fdkaac/drcDec_gainDecoder.h"
+#include "fdkaac/drcDec_reader.h"
 #include <fdkaac/FDK_drcDecLib.h>
 
 #include "fdkaac/drcDec_selectionProcess.h"

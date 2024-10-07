@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef ENV_CALC_H
 #define ENV_CALC_H
 
-#include <fdkaac/sbrdecoder.h>
 #include "fdkaac/env_extr.h" /* for HANDLE_SBR_HEADER_DATA */
+#include <fdkaac/sbrdecoder.h>
 
 typedef struct
 {
@@ -171,8 +171,8 @@ void calculateSbrEnvelope( QMF_SCALE_FACTOR * sbrScaleFactor,
 	FIXP_DBL ** analysBufferImag, /*!< Imag part of subband samples
 					 to be processed */
 	const int useLP,
-	FIXP_DBL * degreeAlias, /*!< Estimated aliasing for each QMF
-				   channel */
+	FIXP_DBL * degreeAlias, /*!< Estimated aliasing
+				   for each QMF channel */
 	const UINT flags,
 	const int frameErrorFlag );
 

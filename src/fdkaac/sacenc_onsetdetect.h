@@ -119,10 +119,10 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
+#include "fdkaac/sacenc_bitstream.h" /* for def. of MAX_NUM_PARAMS */
 #include <fdkaac/common_fix.h>
 #include <fdkaac/FDK_matrixCalloc.h>
 #include <fdkaac/sacenc_lib.h>
-#include "fdkaac/sacenc_bitstream.h" /* for def. of MAX_NUM_PARAMS */
 
 /* Defines
  * *******************************************************************/
@@ -156,8 +156,8 @@ FDK_SACENC_ERROR fdk_sacenc_onsetDetect_Init(
 	const ONSET_DETECT_CONFIG * const pOnsetDetectConfig,
 	const UINT initFlags );
 
-FDK_SACENC_ERROR fdk_sacenc_onsetDetect_Close(
-	HANDLE_ONSET_DETECT * phOnset );
+FDK_SACENC_ERROR
+fdk_sacenc_onsetDetect_Close( HANDLE_ONSET_DETECT * phOnset );
 
 FDK_SACENC_ERROR fdk_sacenc_onsetDetect_Update(
 	HANDLE_ONSET_DETECT hOnset, const INT timeSlots );

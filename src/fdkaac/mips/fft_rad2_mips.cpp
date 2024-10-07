@@ -113,8 +113,8 @@ amm-info@iis.fraunhofer.de
 
 #if defined( MIPS_DSP_LIB )
 
-#include "dsplib_util.h"
 #include "dsplib_dsp.h"
+#include "dsplib_util.h"
 
 #define FUNCTION_dit_fft
 

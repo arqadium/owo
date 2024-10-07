@@ -108,12 +108,12 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/drcDec_types.h"
 #include "fdkaac/drcDec_gainDecoder.h"
-#include "fdkaac/drcGainDec_preprocess.h"
-#include "fdkaac/drcDec_tools.h"
-#include <fdkaac/FDK_matrixCalloc.h>
 #include "fdkaac/drcDec_rom.h"
+#include "fdkaac/drcDec_tools.h"
+#include "fdkaac/drcDec_types.h"
+#include "fdkaac/drcGainDec_preprocess.h"
+#include <fdkaac/FDK_matrixCalloc.h>
 
 #define SLOPE_FACTOR_DB_TO_LINEAR \
 	FL2FXCONST_DBL( 0.1151f * (float)( 1 << 3 ) ) /* ln(10) / 20 \
@@ -861,9 +861,10 @@ static DRC_ERROR _toLinear( const NODE_MODIFICATION * nodeMod,
 		gainRatio_e += 3;
 	}
 
-	gainDb_modified = fMultDiv2( gainDb,
-		gainRatio_m ); /* resulting e: 7 + gainRatio_e + 1*/
-	gainDb_offset   = (FIXP_DBL)0;
+	gainDb_modified =
+		fMultDiv2( gainDb, gainRatio_m ); /* resulting e: 7 +
+						     gainRatio_e + 1*/
+	gainDb_offset = (FIXP_DBL)0;
 
 	if( ( pGMod != NULL ) && ( pGMod->gainOffsetPresent == 1 ) )
 	{

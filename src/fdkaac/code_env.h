@@ -116,9 +116,9 @@ amm-info@iis.fraunhofer.de
 #ifndef CODE_ENV_H
 #define CODE_ENV_H
 
-#include "fdkaac/sbr_def.h"
 #include "fdkaac/bit_sbr.h"
 #include "fdkaac/fram_gen.h"
+#include "fdkaac/sbr_def.h"
 
 typedef struct
 {

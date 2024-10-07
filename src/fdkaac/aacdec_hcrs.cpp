@@ -113,9 +113,9 @@ segmentation- and bitfield-handling, HCR-Statemachine
 
 #include "fdkaac/aacdec_hcr.h"
 
-#include "fdkaac/aacdec_hcr_bit.h"
-#include "fdkaac/aac_rom.h"
 #include "fdkaac/aac_ram.h"
+#include "fdkaac/aac_rom.h"
+#include "fdkaac/aacdec_hcr_bit.h"
 
 static UINT InitSegmentBitfield( UINT * pNumSegment,
 	SCHAR * pRemainingBitsInSegment,
@@ -253,9 +253,14 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 						tempWord = tempWord &
 							~( 1 << ( NUMBER_OF_BIT_IN_WORD -
 								   1 -
-								   remainingCodewordsInSet ) ); /* set a zero at bit number
+								   remainingCodewordsInSet ) ); /* set a
+												   zero at
+												   bit
+												   number
 												   (NUMBER_OF_BIT_IN_WORD-1-i)
-												   in tempWord */
+												   in
+												   tempWord
+												 */
 					}
 					*pCodewordBitfield++ =
 						tempWord;
@@ -373,8 +378,16 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 								    */
 							codewordOffset = ModuloValue(
 								codewordOffset,
-								*pNumSegment ); /* index of the current codeword
-										   lies within modulo range */
+								*pNumSegment ); /* index
+										   of
+										   the
+										   current
+										   codeword
+										   lies
+										   within
+										   modulo
+										   range
+										 */
 							pHcr->nonPcwSideinfo
 								.codewordOffset =
 								codewordOffset;
@@ -1409,9 +1422,10 @@ UINT Hcr_State_BODY_SIGN_ESC__BODY(
 						      address of
 						      quantized
 						      values
-						      belonging to
-						      current
-						      codebook */
+						      belonging
+						      to current
+						      codebook
+						    */
 			pQuantVal = pQuantValBase +
 				branchValue; /* set pointer to first
 						valid line [of 2 or 4
@@ -2067,7 +2081,8 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 			iQSC = iResultPointer[codewordOffset];
 			sign = ( pResultBase[iQSC] >= (FIXP_DBL)0 )
 				? 1
-				: -1; /* get sign of escape value 16 */
+				: -1; /* get sign of escape value
+					 16 */
 
 			/* step 1 */
 			/* get escapePrefixUp */

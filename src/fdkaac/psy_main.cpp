@@ -110,22 +110,22 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/psy_const.h"
 
-#include "fdkaac/block_switch.h"
-#include "fdkaac/transform.h"
-#include "fdkaac/spreading.h"
-#include "fdkaac/pre_echo_control.h"
+#include "fdkaac/aacEnc_ram.h"
 #include "fdkaac/band_nrg.h"
+#include "fdkaac/block_switch.h"
+#include "fdkaac/grp_data.h"
+#include "fdkaac/intensity.h"
+#include "fdkaac/interface.h"
+#include "fdkaac/ms_stereo.h"
+#include "fdkaac/pns_func.h"
+#include "fdkaac/pre_echo_control.h"
 #include "fdkaac/psy_configuration.h"
 #include "fdkaac/psy_data.h"
-#include "fdkaac/ms_stereo.h"
-#include "fdkaac/interface.h"
 #include "fdkaac/psy_main.h"
-#include "fdkaac/grp_data.h"
+#include "fdkaac/spreading.h"
 #include "fdkaac/tns_func.h"
-#include "fdkaac/pns_func.h"
 #include "fdkaac/tonality.h"
-#include "fdkaac/aacEnc_ram.h"
-#include "fdkaac/intensity.h"
+#include "fdkaac/transform.h"
 
 /* blending to reduce gibbs artifacts */
 #define FADE_OUT_LEN 6
@@ -964,8 +964,8 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 		if( finalShift > psyData[0]->mdctScale + 3 )
 			finalShift = psyData[0]->mdctScale + 3;
 
-		FDK_ASSERT( finalShift >=
-			0 ); /* right shift is not allowed */
+		FDK_ASSERT( finalShift >= 0 ); /* right shift is not
+						  allowed */
 
 		/* correct sfbEnergy and sfbEnergyLdData with new
 		 * finalShift */
@@ -1387,9 +1387,17 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 							tnsSpecShift = fixMax(
 								tnsSpecShift,
 								nrgScaling
-									[ch] ); /* nrgScaling is set
-										   only if nrg would
-										   have an overflow */
+									[ch] ); /* nrgScaling
+										   is
+										   set
+										   only
+										   if
+										   nrg
+										   would
+										   have
+										   an
+										   overflow
+										 */
 						}
 					} /* if tnsActive */
 				}
@@ -2109,7 +2117,8 @@ void FDKaacEnc_PsyClose(
 							&hPsyInternal
 								 ->pStaticChannels
 									 [i]
-								 ->psyInputBuffer ); /* AUDIO INPUT BUFFER */
+								 ->psyInputBuffer ); /* AUDIO INPUT
+											BUFFER */
 
 					FreeRam_aacEnc_PsyStatic(
 						&hPsyInternal->pStaticChannels

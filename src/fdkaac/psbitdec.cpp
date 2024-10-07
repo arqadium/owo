@@ -110,8 +110,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/psbitdec.h"
 
-#include "fdkaac/sbr_rom.h"
 #include "fdkaac/huff_dec.h"
+#include "fdkaac/sbr_rom.h"
 
 /* PS dec privat functions */
 SBR_ERROR ResetPsDec( HANDLE_PS_DEC h_ps_d );

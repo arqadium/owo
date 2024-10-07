@@ -110,10 +110,10 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/tp_data.h>
 
-#include <fdkaac/tpenc_lib.h>
 #include "fdkaac/tpenc_asc.h"
 #include <fdkaac/FDK_bitstream.h>
 #include <fdkaac/genericStds.h>
+#include <fdkaac/tpenc_lib.h>
 
 #include <fdkaac/FDK_crc.h>
 
@@ -496,8 +496,8 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 
 	/* Write general information */
 
-	FDKwriteBits(
-		hBs, instanceTagPCE, 4 ); /* Element instance tag */
+	FDKwriteBits( hBs, instanceTagPCE, 4 ); /* Element instance tag
+						 */
 	FDKwriteBits( hBs, profile, 2 ); /* Object type */
 	FDKwriteBits( hBs, sampleRateIndex, 4 ); /* Sample rate index*/
 
@@ -535,8 +535,9 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 	}
 	else
 	{
-		FDKwriteBits(
-			hBs, 0, 1 ); /* Matrix mixdown not present */
+		FDKwriteBits( hBs, 0, 1 ); /* Matrix mixdown not
+					    * present
+					    */
 	}
 
 	if( config->pHeight_num != NULL )
@@ -723,8 +724,8 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 				       round up to full bytes */
 			+ 1; /* CRC */
 
-		FDKwriteBits(
-			hBs, commentBytes, 8 ); /* comment size. */
+		FDKwriteBits( hBs, commentBytes, 8 ); /* comment size.
+						       */
 
 		FDK_CRCINFO crcInfo; /* CRC state info */
 		INT crcReg;
@@ -926,9 +927,9 @@ static int transportEnc_writeGASpecificConfig(
 	FDKwriteBits( asc, 0, 1 ); /* dependsOnCoreCoder: Sampling Rate
 				      Coder Specific, see in ISO/IEC
 				      14496-3 Subpart 4, 4.4.1 */
-	FDKwriteBits(
-		asc, extFlg, 1 ); /* Extension Flag: Shall be 1 for aot
-				     = 17,19,20,21,22,23 */
+	FDKwriteBits( asc, extFlg, 1 ); /* Extension Flag: Shall be 1
+					   for aot = 17,19,20,21,22,23
+					 */
 
 	/* Write PCE if channel config is not 1-7 */
 	if( getChannelConfig( config->channelMode,
@@ -1324,8 +1325,8 @@ int transportEnc_writeASC( HANDLE_FDK_BITSTREAM asc,
 			ascExtId = ASCEXT_SBR;
 			FDKwriteBits( asc, ascExtId, 11 );
 			writeAot( asc, config->extAOT );
-			FDKwriteBits(
-				asc, 1, 1 ); /* sbrPresentFlag=1 */
+			FDKwriteBits( asc, 1, 1 ); /* sbrPresentFlag=1
+						    */
 			writeSampleRate(
 				asc, config->extSamplingRate, 4 );
 			if( config->psPresent )

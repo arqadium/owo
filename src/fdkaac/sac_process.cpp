@@ -114,13 +114,13 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/sac_bitdec.h"
 #include "fdkaac/sac_calcM1andM2.h"
-#include "fdkaac/sac_smoothing.h"
 #include "fdkaac/sac_rom.h"
+#include "fdkaac/sac_smoothing.h"
 
 #include <fdkaac/sac_dec_errorcodes.h>
 
-#include <fdkaac/FDK_trigFcts.h>
 #include <fdkaac/FDK_decorrelate.h>
+#include <fdkaac/FDK_trigFcts.h>
 
 #define SAC_DEC_APPLY_M2_SCALE( spec, s ) ( ( spec ) >> ( -( s ) ) )
 

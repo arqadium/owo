@@ -654,7 +654,8 @@ INT imlt_block( H_MDCT hMdct,
 			}
 			else
 			{
-				FIXP_DBL _tmp[1024 +
+				FIXP_DBL
+				_tmp[1024 +
 					ALIGNMENT_DEFAULT /
 						sizeof( FIXP_DBL )];
 				FIXP_DBL * tmp =
@@ -672,7 +673,8 @@ INT imlt_block( H_MDCT hMdct,
 		{
 			if( hMdct->prevAliasSymmetry == 0 )
 			{
-				FIXP_DBL _tmp[1024 +
+				FIXP_DBL
+				_tmp[1024 +
 					ALIGNMENT_DEFAULT /
 						sizeof( FIXP_DBL )];
 				FIXP_DBL * tmp =

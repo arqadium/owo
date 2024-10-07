@@ -113,8 +113,8 @@ amm-info@iis.fraunhofer.de
   \brief  Remaining SBR Bit Writing Routines
 */
 
-#include "fdkaac/env_bit.h"
 #include "fdkaac/cmondata.h"
+#include "fdkaac/env_bit.h"
 
 #ifndef min
 #define min( a, b ) ( a < b ? a : b )

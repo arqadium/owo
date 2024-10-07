@@ -108,10 +108,10 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/aacdec_tns.h"
 #include "fdkaac/aac_rom.h"
-#include <fdkaac/FDK_bitstream.h>
+#include "fdkaac/aacdec_tns.h"
 #include "fdkaac/channelinfo.h"
+#include <fdkaac/FDK_bitstream.h>
 
 #include <fdkaac/FDK_lpc.h>
 

@@ -499,7 +499,8 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 							      previous
 							      USAC
 							      config
-							      length */
+							      length
+							    */
 						if( usacConfigLengthPrev >
 							TP_USAC_MAX_CONFIG_LEN )
 						{
@@ -518,7 +519,8 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 								 .m_sc
 								 .m_usacConfig
 								 .UsacConfig,
-							usacConfigLengthPrev ); /* store previous USAC config */
+							usacConfigLengthPrev ); /* store previous
+										   USAC config */
 					}
 					if( pLatmDemux->m_AudioMuxVersion ==
 						1 )
@@ -689,7 +691,8 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 										 ->m_sc
 										 .m_usacConfig
 										 .UsacConfig,
-									usacConfigLength ); /* store new USAC config */
+									usacConfigLength ); /* store
+											       new USAC config */
 								pAsc[TPDEC_TRACKINDEX(
 									     prog,
 									     lay )]

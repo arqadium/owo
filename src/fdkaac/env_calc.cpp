@@ -152,11 +152,11 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/env_calc.h"
 
-#include "fdkaac/sbrdec_freq_sca.h"
 #include "fdkaac/env_extr.h"
-#include "fdkaac/transcendent.h"
 #include "fdkaac/sbr_ram.h"
 #include "fdkaac/sbr_rom.h"
+#include "fdkaac/sbrdec_freq_sca.h"
+#include "fdkaac/transcendent.h"
 
 #include <fdkaac/genericStds.h> /* need FDKpow() for debug outputs */
 
@@ -360,8 +360,8 @@ static void mapSineFlags(
 			const int maskQmfBand  = 1
 				<< ( qmfBand &
 					   31 ); /* mask to extract
-						    harmonic flag from
-						    prevFlags */
+						    harmonic flag
+						    from prevFlags */
 
 			/* mapping of sfb with sine to a certain qmf
 			 * band -> for harmFlagsPrev */
@@ -457,10 +457,12 @@ static void mapSineFlags(
 				 */
 				sineMapped[i - lsb] =
 					*sinusoidalPosPrev -
-					PVC_NTIMESLOT; /* we are 16 sbr
-							  time slots
-							  ahead of last
-							  frame now */
+					PVC_NTIMESLOT; /* we are 16
+							  sbr time
+							  slots ahead
+							  of last
+							  frame now
+							*/
 			}
 		}
 	}
@@ -607,8 +609,9 @@ static void mapSineFlags(
 			 * aliasing */
 			FDK_add_MantExp( fMult( alpha, groupGain ),
 				groupGain_e,
-				fMult( /*FL2FXCONST_DBL(1.0f)*/ (
-					       FIXP_DBL)MAXVAL_DBL -
+				fMult(
+					/*FL2FXCONST_DBL(1.0f)*/ (
+						FIXP_DBL)MAXVAL_DBL -
 						alpha,
 					nrgGain[k] ),
 				nrgGain_e[k],
@@ -657,8 +660,8 @@ typedef struct
 		( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) + ( 3 * ( 4 ) ) )];
 	FIXP_DBL subsample_power_high[(
 		( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) + ( 3 * ( 4 ) ) )];
-	FIXP_DBL gain[(
-		( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) + ( 3 * ( 4 ) ) )];
+	FIXP_DBL
+	gain[( ( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) + ( 3 * ( 4 ) ) )];
 	SCHAR subsample_power_low_sf[(
 		( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) + ( 3 * ( 4 ) ) )];
 	SCHAR subsample_power_high_sf[(
@@ -686,8 +689,8 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 		( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) + ( 3 * ( 4 ) ) )];
 
 	/* gamma[gamma_idx] = {0.0f, 1.0f, 2.0f, 4.0f} */
-	int gamma_sf = (int)gamma_idx -
-		1; /* perhaps +1 to save one bit? (0.99999f vs 1.f) */
+	int gamma_sf = (int)gamma_idx - 1; /* perhaps +1 to save one
+					      bit? (0.99999f vs 1.f) */
 
 	int nbSubsample = stopPos - startPos;
 	int i, j;
@@ -952,8 +955,8 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 			/* calculate: gain[i] = 1.0f + gamma * (gain[i]
 			 * - 1.0f); */
 			FIXP_DBL one = (FIXP_DBL)MAXVAL_DBL >>
-				gain_sf[i]; /* to substract this from
-					     * gain[i]
+				gain_sf[i]; /* to substract this
+					     * from gain[i]
 					     */
 
 			/* gamma is actually always 1 according to the
@@ -963,8 +966,8 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 
 			one     = FL2FXCONST_DBL( 0.5f ) >> mult_sf;
 			gain[i] = one + mult;
-			gain_sf[i] += gamma_sf +
-				1; /* +1 because of fMultDiv2() */
+			gain_sf[i] += gamma_sf + 1; /* +1 because of
+						       fMultDiv2() */
 
 			/* set gain to at least 0.2f */
 			/* limit and calculate gain[i]^2 too */
@@ -1198,8 +1201,8 @@ void calculateSbrEnvelope(
 	FIXP_DBL ** analysBufferImag, /*!< Imag part of subband samples
 					 to be processed */
 	const int useLP,
-	FIXP_DBL * degreeAlias, /*!< Estimated aliasing for each QMF
-				   channel */
+	FIXP_DBL * degreeAlias, /*!< Estimated aliasing
+				   for each QMF channel */
 	const UINT flags,
 	const int frameErrorFlag )
 {
@@ -1337,7 +1340,8 @@ void calculateSbrEnvelope(
 
 		/* Energy -> magnitude (sqrt halfens exponent) */
 		maxSfbNrg_e = ( maxSfbNrg_e + 1 ) >>
-			1; /* +1 to go safe (round to next higher int)
+			1; /* +1 to go safe (round
+			    * to next higher int)
 			    */
 
 		/* Some safety margin is needed for 2 reasons:
@@ -1377,8 +1381,8 @@ void calculateSbrEnvelope(
 			/* Energy -> magnitude (sqrt halfens exponent)
 			 */
 			maxSfbNrg_e = ( maxSfbNrg_e + 1 ) >>
-				1; /* +1 to go safe (round to next
-				    * higher int)
+				1; /* +1 to go safe (round to
+				    * next higher int)
 				    */
 
 			/* Some safety margin is needed for 2 reasons:
@@ -1441,8 +1445,9 @@ void calculateSbrEnvelope(
 		if( pvc_mode > 0 )
 		{
 			start_pos = hHeaderData->timeStep *
-				i; /* Start-position in time (subband
-				      sample) for current envelope. */
+				i; /* Start-position in time
+				      (subband sample) for current
+				      envelope. */
 			stop_pos = hHeaderData->timeStep *
 				( i + 1 ); /* Stop-position in time
 					      (subband sample) for
@@ -1467,8 +1472,9 @@ void calculateSbrEnvelope(
 			stop_pos = hHeaderData->timeStep *
 				borders[i + 1]; /* Stop-position in
 						   time (subband
-						   sample) for current
-						   envelope. */
+						   sample) for
+						   current envelope.
+						 */
 			freq_res = hFrameData->frameInfo
 					   .freqRes[i]; /* Frequency
 							   resolution
@@ -3183,8 +3189,8 @@ static void calcNrgPerSubband(
 				*nrgEst_e++ = frameExp - shift;
 			else
 				*nrgEst_e++ = frameExp - shift +
-					1; /* +1 due to missing imag.
-					      part */
+					1; /* +1 due to missing
+					      imag. part */
 		} /* maxVal!=0 */
 		else
 		{

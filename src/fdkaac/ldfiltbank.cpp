@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/ldfiltbank.h"
 
 #include "fdkaac/aac_rom.h"
-#include <fdkaac/dct.h>
 #include "fdkaac/FDK_tools_rom.h"
+#include <fdkaac/dct.h>
 #include <fdkaac/mdct.h>
 
 #define LDFB_HEADROOM 2

@@ -113,10 +113,10 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
+#include "fdkaac/sacenc_bitstream.h"
+#include "fdkaac/sacenc_const.h"
 #include <fdkaac/common_fix.h>
 #include <fdkaac/sacenc_lib.h>
-#include "fdkaac/sacenc_const.h"
-#include "fdkaac/sacenc_bitstream.h"
 
 /* Defines
  * *******************************************************************/

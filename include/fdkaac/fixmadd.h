@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 #define FIXMADD_H
 
 #include "FDK_archdef.h"
-#include "machine_type.h"
 #include "fixmul.h"
+#include "machine_type.h"
 
 #if defined( __arm__ )
 #include "arm/fixmadd_arm.h"

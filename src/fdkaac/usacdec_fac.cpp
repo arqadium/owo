@@ -110,12 +110,12 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/usacdec_fac.h"
 
+#include "fdkaac/FDK_tools_rom.h"
+#include "fdkaac/usacdec_acelp.h"
 #include "fdkaac/usacdec_const.h"
 #include "fdkaac/usacdec_lpc.h"
-#include "fdkaac/usacdec_acelp.h"
 #include "fdkaac/usacdec_rom.h"
 #include <fdkaac/dct.h>
-#include "fdkaac/FDK_tools_rom.h"
 #include <fdkaac/mdct.h>
 
 #define SPEC_FAC( ptr, i, gl ) ( ( ptr ) + ( ( i ) * ( gl ) ) )
@@ -683,8 +683,8 @@ INT CLpd_FAC_Acelp2Mdct( H_MDCT hMdct,
 	}
 	else
 	{
-		FIXP_DBL _tmp[1024 +
-			ALIGNMENT_DEFAULT / sizeof( FIXP_DBL )];
+		FIXP_DBL
+		_tmp[1024 + ALIGNMENT_DEFAULT / sizeof( FIXP_DBL )];
 		FIXP_DBL * tmp = (FIXP_DBL *)ALIGN_PTR( _tmp );
 		C_ALLOC_ALIGNED_REGISTER( tmp, sizeof( _tmp ) );
 		dst_III( pSpec, tmp, tl, &scale );

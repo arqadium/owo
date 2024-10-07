@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef FDK_MATRIXCALLOC_H
 #define FDK_MATRIXCALLOC_H
 
-#include "machine_type.h"
 #include "genericStds.h"
+#include "machine_type.h"
 
 /* It is recommended to use FDK_ALLOCATE_MEMORY_1D instead of
  * fdkCallocMatrix1D

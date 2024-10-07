@@ -108,10 +108,10 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/sf_estim.h"
 #include "fdkaac/aacEnc_rom.h"
-#include "fdkaac/quantize.h"
 #include "fdkaac/bit_cnt.h"
+#include "fdkaac/quantize.h"
+#include "fdkaac/sf_estim.h"
 
 #ifdef __arm__
 #endif
@@ -122,8 +122,10 @@ amm-info@iis.fraunhofer.de
 #define AS_PE_FAC_FLOAT (float)( 1 << AS_PE_FAC_SHIFT )
 static const INT MAX_SCF_DELTA = 60;
 
-static const FIXP_DBL PE_C1 = FL2FXCONST_DBL( 3.0f /
-	AS_PE_FAC_FLOAT ); /* (log(8.0)/log(2)) >> AS_PE_FAC_SHIFT */
+static const FIXP_DBL PE_C1 =
+	FL2FXCONST_DBL( 3.0f / AS_PE_FAC_FLOAT ); /* (log(8.0)/log(2))
+						     >> AS_PE_FAC_SHIFT
+						   */
 static const FIXP_DBL PE_C2 = FL2FXCONST_DBL( 1.3219281f /
 	AS_PE_FAC_FLOAT ); /* (log(2.5)/log(2)) >> AS_PE_FAC_SHIFT */
 static const FIXP_DBL PE_C3 =
@@ -1104,9 +1106,7 @@ static void FDKaacEnc_assimilateMultipleScf(
 						}
 					}
 				}
-
 			} while( stopSfb <= sfbCnt );
-
 		} while( scfAct > scfMin );
 	}
 }

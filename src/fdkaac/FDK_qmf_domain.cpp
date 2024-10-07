@@ -620,8 +620,8 @@ bail:
 	return -1;
 }
 
-QMF_DOMAIN_ERROR FDK_QmfDomain_ClearPersistentMemory(
-	HANDLE_FDK_QMF_DOMAIN hqd )
+QMF_DOMAIN_ERROR
+FDK_QmfDomain_ClearPersistentMemory( HANDLE_FDK_QMF_DOMAIN hqd )
 {
 	QMF_DOMAIN_ERROR err = QMF_DOMAIN_OK;
 	int ch, size;

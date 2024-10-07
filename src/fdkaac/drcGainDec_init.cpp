@@ -108,9 +108,9 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/drcDec_types.h"
-#include "fdkaac/drcDec_tools.h"
 #include "fdkaac/drcDec_gainDecoder.h"
+#include "fdkaac/drcDec_tools.h"
+#include "fdkaac/drcDec_types.h"
 #include "fdkaac/drcGainDec_init.h"
 
 static DRC_ERROR _generateDrcInstructionsDerivedData(
@@ -289,8 +289,8 @@ void initDrcGainBuffers(
 				drcGainBuffers->linearNodeBuffer[i]
 					.linearNode[j][0]
 					.time =
-					0; /* initialize last node with
-					      startup node */
+					0; /* initialize last node
+					      with startup node */
 			}
 			else
 			{

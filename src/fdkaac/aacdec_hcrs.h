@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 #ifndef AACDEC_HCRS_H
 #define AACDEC_HCRS_H
 
-#include <fdkaac/FDK_bitstream.h>
 #include "fdkaac/aacdec_hcr_types.h"
+#include <fdkaac/FDK_bitstream.h>
 /* The four different kinds of types of states are: */
 /* different states are defined as constants */ /* start   middle=self
 						   next stop */

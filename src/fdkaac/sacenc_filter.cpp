@@ -133,8 +133,8 @@ typedef struct T_DC_FILTER
 
 /* Function / Class Definition
  * ***********************************************/
-FDK_SACENC_ERROR fdk_sacenc_createDCFilter(
-	HANDLE_DC_FILTER * hDCFilter )
+FDK_SACENC_ERROR
+fdk_sacenc_createDCFilter( HANDLE_DC_FILTER * hDCFilter )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -187,8 +187,8 @@ FDK_SACENC_ERROR fdk_sacenc_initDCFilter(
 	return error;
 }
 
-FDK_SACENC_ERROR fdk_sacenc_destroyDCFilter(
-	HANDLE_DC_FILTER * hDCFilter )
+FDK_SACENC_ERROR
+fdk_sacenc_destroyDCFilter( HANDLE_DC_FILTER * hDCFilter )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 

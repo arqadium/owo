@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/sac_rom.h"
 #include "fdkaac/sac_calcM1andM2.h"
+#include "fdkaac/sac_rom.h"
 
 #define SCALE_CPC( a ) \
 	( FL2FXCONST_CFG( a / (float)( 1 << SCALE_PARAM_M1 ) ) )

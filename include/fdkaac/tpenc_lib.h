@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef TPENC_LIB_H
 #define TPENC_LIB_H
 
-#include "tp_data.h"
 #include "FDK_bitstream.h"
+#include "tp_data.h"
 
 #define TRANSPORTENC_INBUF_SIZE 8192
 
@@ -303,8 +303,8 @@ TRANSPORTENC_ERROR transportEnc_WriteAccessUnit(
  *
  * \return       Error code.
  */
-TRANSPORTENC_ERROR transportEnc_EndAccessUnit(
-	HANDLE_TRANSPORTENC hTp, int * pBits );
+TRANSPORTENC_ERROR
+transportEnc_EndAccessUnit( HANDLE_TRANSPORTENC hTp, int * pBits );
 
 /*
  * \brief         Get a payload frame.
@@ -313,8 +313,8 @@ TRANSPORTENC_ERROR transportEnc_EndAccessUnit(
  * Returns zero if currently there is no complete frame for output
  * (number of sub frames > 1). \return        Error code.
  */
-TRANSPORTENC_ERROR transportEnc_GetFrame(
-	HANDLE_TRANSPORTENC hTpEnc, int * nbytes );
+TRANSPORTENC_ERROR
+transportEnc_GetFrame( HANDLE_TRANSPORTENC hTpEnc, int * nbytes );
 
 /* ADTS CRC support */
 

@@ -189,8 +189,8 @@ static void calcTaperWin( FIXP_WIN * pTaperWin, INT timeSlots )
 	pTaperWin[timeSlots] = FX_DBL2FX_WIN( (FIXP_DBL)MAXVAL_DBL );
 }
 
-FDK_SACENC_ERROR fdk_sacenc_frameWindow_Create(
-	HANDLE_FRAMEWINDOW * phFrameWindow )
+FDK_SACENC_ERROR
+fdk_sacenc_frameWindow_Create( HANDLE_FRAMEWINDOW * phFrameWindow )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -264,8 +264,8 @@ FDK_SACENC_ERROR fdk_sacenc_frameWindow_Init(
 	return error;
 }
 
-FDK_SACENC_ERROR fdk_sacenc_frameWindow_Destroy(
-	HANDLE_FRAMEWINDOW * phFrameWindow )
+FDK_SACENC_ERROR
+fdk_sacenc_frameWindow_Destroy( HANDLE_FRAMEWINDOW * phFrameWindow )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 

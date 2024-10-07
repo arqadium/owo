@@ -111,12 +111,12 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
-#include "fdkaac/sacenc_tree.h"
-#include <fdkaac/genericStds.h>
 #include "fdkaac/sacenc_const.h"
-#include "fdkaac/sacenc_paramextract.h"
 #include "fdkaac/sacenc_framewindowing.h"
+#include "fdkaac/sacenc_paramextract.h"
+#include "fdkaac/sacenc_tree.h"
 #include <fdkaac/FDK_matrixCalloc.h>
+#include <fdkaac/genericStds.h>
 
 /* Defines
  * *******************************************************************/
@@ -276,8 +276,8 @@ static const TREE_SETUP * getTreeSetup( const SPACETREE_MODE mode )
 	return setup;
 }
 
-FDK_SACENC_ERROR fdk_sacenc_spaceTree_Open(
-	HANDLE_SPACE_TREE * phSpaceTree )
+FDK_SACENC_ERROR
+fdk_sacenc_spaceTree_Open( HANDLE_SPACE_TREE * phSpaceTree )
 {
 	FDK_SACENC_ERROR error       = SACENC_OK;
 	HANDLE_SPACE_TREE hSpaceTree = NULL;
@@ -599,8 +599,8 @@ bail:
 	return error;
 }
 
-FDK_SACENC_ERROR fdk_sacenc_spaceTree_Close(
-	HANDLE_SPACE_TREE * phSpaceTree )
+FDK_SACENC_ERROR
+fdk_sacenc_spaceTree_Close( HANDLE_SPACE_TREE * phSpaceTree )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 

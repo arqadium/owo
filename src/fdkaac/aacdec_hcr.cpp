@@ -111,13 +111,13 @@ sideinfo, decode priority codewords (PCWs)
 
 #include "fdkaac/aacdec_hcr.h"
 
-#include "fdkaac/aacdec_hcr_types.h"
-#include "fdkaac/aacdec_hcr_bit.h"
-#include "fdkaac/aacdec_hcrs.h"
 #include "fdkaac/aac_ram.h"
 #include "fdkaac/aac_rom.h"
-#include "fdkaac/channel.h"
+#include "fdkaac/aacdec_hcr_bit.h"
+#include "fdkaac/aacdec_hcr_types.h"
+#include "fdkaac/aacdec_hcrs.h"
 #include "fdkaac/block.h"
+#include "fdkaac/channel.h"
 
 #include "fdkaac/aacdecoder.h" /* for ID_CPE, ID_SCE ... */
 #include <fdkaac/FDK_bitstream.h>

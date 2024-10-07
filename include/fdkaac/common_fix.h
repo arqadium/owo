@@ -576,9 +576,9 @@ typedef shouldBeUnion
 }
 FIXP_DPK;
 
-#include "fixmul.h"
-#include "fixmadd.h"
 #include "cplx_mul.h"
+#include "fixmadd.h"
+#include "fixmul.h"
 #include "fixpoint_math.h"
 
 #endif

@@ -131,8 +131,8 @@ typedef enum
 	EL_MODE_STEREO
 } ELEMENT_MODE;
 
-AAC_ENCODER_ERROR FDKaacEnc_DetermineEncoderMode(
-	CHANNEL_MODE * mode, INT nChannels );
+AAC_ENCODER_ERROR
+FDKaacEnc_DetermineEncoderMode( CHANNEL_MODE * mode, INT nChannels );
 
 AAC_ENCODER_ERROR FDKaacEnc_InitChannelMapping(
 	CHANNEL_MODE mode, CHANNEL_ORDER co, CHANNEL_MAPPING * chMap );

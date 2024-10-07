@@ -110,9 +110,9 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/FDK_bitbuffer.h>
 
-#include <fdkaac/genericStds.h>
 #include <fdkaac/common_fix.h>
 #include <fdkaac/fixminmax.h>
+#include <fdkaac/genericStds.h>
 
 const UINT BitMask[32 + 1] = { 0x0,
 	0x1,
@@ -492,8 +492,8 @@ void FDK_Feed( HANDLE_FDK_BITBUF hBitBuf,
 						->ValidBits ) ) ) >>
 		3;
 	UINT noOfBytes = fMin( bToRead,
-		*bytesValid ); //(bToRead < *bytesValid) ? bToRead :
-			       //*bytesValid ;
+		*bytesValid ); //(bToRead < *bytesValid) ? bToRead
+			       //: *bytesValid ;
 
 	while( noOfBytes > 0 )
 	{
@@ -612,8 +612,8 @@ void FDK_Fetch(
 
 	UINT bToWrite  = ( hBitBuf->ValidBits ) >> 3;
 	UINT noOfBytes = fMin( bToWrite,
-		*writeBytes ); //(bToWrite < *writeBytes) ? bToWrite :
-			       //*writeBytes ;
+		*writeBytes ); //(bToWrite < *writeBytes) ?
+			       // bToWrite : *writeBytes ;
 
 	while( noOfBytes > 0 )
 	{

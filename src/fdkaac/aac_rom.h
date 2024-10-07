@@ -111,10 +111,10 @@ amm-info@iis.fraunhofer.de
 #ifndef AAC_ROM_H
 #define AAC_ROM_H
 
-#include <fdkaac/common_fix.h>
-#include <fdkaac/FDK_audio.h>
 #include "fdkaac/aacdec_hcr_types.h"
 #include "fdkaac/aacdec_hcrs.h"
+#include <fdkaac/common_fix.h>
+#include <fdkaac/FDK_audio.h>
 
 #define PCM_AAC LONG
 #define PCM_DEC FIXP_DBL

@@ -7,8 +7,8 @@
 
 #include <owo/log.h>
 
-#include <stdio.h>
 #include <stdarg.h>
+#include <stdio.h>
 
 const char * const k_levels[OWO_LOG_MAX_LEVEL] = {
 	"?????", "error", "warn ", "note ", "debug" };

@@ -114,14 +114,14 @@ amm-info@iis.fraunhofer.de
 #include <fdkaac/common_fix.h>
 
 #include "fdkaac/aac_rom.h"
+#include "fdkaac/overlapadd.h"
 #include <fdkaac/aacdecoder_lib.h>
 #include <fdkaac/FDK_bitstream.h>
-#include "fdkaac/overlapadd.h"
 
-#include <fdkaac/mdct.h>
-#include "fdkaac/stereo.h"
-#include "fdkaac/pulsedata.h"
 #include "fdkaac/aacdec_tns.h"
+#include "fdkaac/pulsedata.h"
+#include "fdkaac/stereo.h"
+#include <fdkaac/mdct.h>
 
 #include "fdkaac/aacdec_pns.h"
 
@@ -446,12 +446,13 @@ typedef struct
 					   see
 					   CAacDecoderStaticChannelInfo::last_core_mode
 					   !!)*/
-			UCHAR lpd_mode_last; /* previous LPD mode,
-						signalled in the
-						bitstream (not done by
-						the decoder, see
-						CAacDecoderStaticChannelInfo::last_core_mode
-						!!)*/
+			UCHAR
+			lpd_mode_last; /* previous LPD mode,
+					  signalled in the
+					  bitstream (not done by
+					  the decoder, see
+					  CAacDecoderStaticChannelInfo::last_core_mode
+					  !!)*/
 			UCHAR mod[4];
 			UCHAR bpf_control_info; /* (1: enable, 0:
 						   disable) bpf for
@@ -543,7 +544,8 @@ AAC_DECODER_ERROR IcsReadMaxSfb( HANDLE_FDK_BITSTREAM hBs,
 	CIcsInfo * pIcsInfo,
 	const SamplingRateInfo * pSamplingRateInfo );
 
-AAC_DECODER_ERROR IcsRead( HANDLE_FDK_BITSTREAM bs,
+AAC_DECODER_ERROR
+IcsRead( HANDLE_FDK_BITSTREAM bs,
 	CIcsInfo * pIcsInfo,
 	const SamplingRateInfo * SamplingRateInfoTable,
 	const UINT flags );

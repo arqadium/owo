@@ -605,8 +605,8 @@ TRANSPORTENC_ERROR transportEnc_WriteAccessUnit(
 	return err;
 }
 
-TRANSPORTENC_ERROR transportEnc_EndAccessUnit(
-	HANDLE_TRANSPORTENC hTp, int * bits )
+TRANSPORTENC_ERROR
+transportEnc_EndAccessUnit( HANDLE_TRANSPORTENC hTp, int * bits )
 {
 	switch( hTp->transportFmt )
 	{
@@ -636,8 +636,8 @@ TRANSPORTENC_ERROR transportEnc_EndAccessUnit(
 	return TRANSPORTENC_OK;
 }
 
-TRANSPORTENC_ERROR transportEnc_GetFrame(
-	HANDLE_TRANSPORTENC hTpEnc, int * nbytes )
+TRANSPORTENC_ERROR
+transportEnc_GetFrame( HANDLE_TRANSPORTENC hTpEnc, int * nbytes )
 {
 	TRANSPORTENC_ERROR tpErr = TRANSPORTENC_OK;
 	HANDLE_FDK_BITSTREAM hBs = &hTpEnc->bitStream;

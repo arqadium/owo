@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/sac_calcM1andM2.h"
 #include "fdkaac/sac_bitdec.h"
+#include "fdkaac/sac_calcM1andM2.h"
 #include "fdkaac/sac_process.h"
 #include "fdkaac/sac_rom.h"
 #include "fdkaac/sac_smoothing.h"
@@ -770,8 +770,9 @@ FDK_INLINE void param2UMX_Prediction_Core__FDK( FIXP_DBL * H11re,
 	int resBands )
 {
 #define MAX_WEIGHT ( 1.2f )
-	FDK_ASSERT( ( H12im == NULL ) &&
-		( H22im == NULL ) ); /* always == 0 */
+	FDK_ASSERT( ( H12im == NULL ) && ( H22im == NULL ) ); /* always
+							       * == 0
+							       */
 
 	if( ( band < numOttBandsIPD ) && ( cldIdx == 15 ) &&
 		( iccIdx == 0 ) && ( ipdIdx == 8 ) )
@@ -793,9 +794,9 @@ FDK_INLINE void param2UMX_Prediction_Core__FDK( FIXP_DBL * H11re,
 			*H12re = (FIXP_DBL)0;
 			*H22re = (FIXP_DBL)0;
 		}
-		if( ( H11im != NULL ) &&
-			( H21im !=
-				NULL ) /*&& (H12im!=NULL) && (H22im!=NULL)*/ )
+		if( ( H11im != NULL )
+		    && ( H21im != NULL
+		    ) /*&& (H12im!=NULL) && (H22im!=NULL)*/ )
 		{
 			*H11im = (FIXP_DBL)0;
 			*H21im = (FIXP_DBL)0;
@@ -988,8 +989,9 @@ static void param2UMX_Prediction__FDK( spatialDec * self,
 	int resBands )
 {
 	int band;
-	FDK_ASSERT( ( H12im == NULL ) &&
-		( H22im == NULL ) ); /* always == 0 */
+	FDK_ASSERT( ( H12im == NULL ) && ( H22im == NULL ) ); /* always
+							       * == 0
+							       */
 
 	for( band = 0; band < self->numParameterBands; band++ )
 	{
@@ -1029,8 +1031,8 @@ static void param2UMX_Prediction__FDK( spatialDec * self,
 
 *******************************************************************************/
 
-SACDEC_ERROR initM1andM2(
-	spatialDec * self, int initStatesFlag, int configChanged )
+SACDEC_ERROR
+initM1andM2( spatialDec * self, int initStatesFlag, int configChanged )
 {
 	SACDEC_ERROR err = MPS_OK;
 

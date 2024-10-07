@@ -113,8 +113,8 @@ amm-info@iis.fraunhofer.de
 
 #include "common_fix.h"
 
-#include "FDK_bitstream.h"
 #include "FDK_audio.h"
+#include "FDK_bitstream.h"
 
 #include "FDK_qmf_domain.h"
 

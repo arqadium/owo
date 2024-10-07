@@ -114,9 +114,9 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/aacenc.h"
 #include <fdkaac/common_fix.h>
 
-#include "fdkaac/psy_const.h"
-#include "fdkaac/aacenc_tns.h"
 #include "fdkaac/aacenc_pns.h"
+#include "fdkaac/aacenc_tns.h"
+#include "fdkaac/psy_const.h"
 
 #define THR_SHIFTBITS 4
 #define PCM_QUANT_THR_SCALE 16

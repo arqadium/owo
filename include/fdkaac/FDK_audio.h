@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef FDK_AUDIO_H
 #define FDK_AUDIO_H
 
-#include "machine_type.h"
 #include "genericStds.h"
+#include "machine_type.h"
 #include "syslib_channelMapDescr.h"
 
 #ifdef __cplusplus
@@ -500,7 +500,7 @@ typedef enum
 	ID_CCE  = 2, /**< Coupling Channel Element.              */
 	ID_LFE  = 3, /**< LFE Channel Element.                   */
 	ID_DSE  = 4, /**< Currently one Data Stream Element for
-		   ancillary data is supported. */
+	     ancillary data is supported. */
 	ID_PCE  = 5, /**< Program Config Element.                */
 	ID_FIL  = 6, /**< Fill Element.                          */
 	ID_END  = 7, /**< Arnie (End Element = Terminator).      */
@@ -511,8 +511,8 @@ typedef enum
 	ID_USAC_CPE = 1 + USAC_ID_BIT, /**< Channel Pair Element. */
 	ID_USAC_LFE = 2 + USAC_ID_BIT, /**< LFE Channel Element. */
 	ID_USAC_EXT = 3 + USAC_ID_BIT, /**< Extension Element. */
-	ID_USAC_END = 4 +
-		USAC_ID_BIT, /**< Arnie (End Element = Terminator). */
+	ID_USAC_END = 4 + USAC_ID_BIT, /**< Arnie (End Element =
+					  Terminator). */
 	ID_LAST
 } MP4_ELEMENT_ID;
 

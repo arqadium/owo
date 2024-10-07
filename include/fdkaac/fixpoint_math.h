@@ -387,8 +387,8 @@ static FDK_FORCEINLINE FIXP_DBL invSqrtNorm2(
 	/* normalize input, calculate shift value */
 	FDK_ASSERT( val > FL2FXCONST_DBL( 0.0 ) );
 	*shift = fNormz( val ) -
-		1; /* CountLeadingBits() is not necessary here
-		      since test value is always > 0 */
+		1; /* CountLeadingBits() is not necessary
+		      here since test value is always > 0 */
 	val <<= *shift; /* normalized input V */
 	*shift += 2; /* bias for exponent */
 
@@ -721,8 +721,8 @@ FIXP_DBL fDivNorm( FIXP_DBL num, FIXP_DBL denom );
  * result_e pointer to an INT where the exponent of the result is
  * stored into \return num/denum with exponent = *result_e
  */
-FIXP_DBL fDivNormSigned(
-	FIXP_DBL L_num, FIXP_DBL L_denum, INT * result_e );
+FIXP_DBL
+fDivNormSigned( FIXP_DBL L_num, FIXP_DBL L_denum, INT * result_e );
 
 /**
  * \brief Divide 2 signed FIXP_DBL values with normalization of input
@@ -820,8 +820,8 @@ inline FIXP_DBL fAddNorm(
  * \param denum denomintator
  * \return num/denum with exponent = 0
  */
-FIXP_DBL fDivNormHighPrec(
-	FIXP_DBL L_num, FIXP_DBL L_denum, INT * result_e );
+FIXP_DBL
+fDivNormHighPrec( FIXP_DBL L_num, FIXP_DBL L_denum, INT * result_e );
 
 #ifndef FUNCTION_fPow
 /**
@@ -831,8 +831,8 @@ FIXP_DBL fDivNormHighPrec(
  * \param result_e pointer to a INT where the exponent of the result
  * will be stored into \return mantissa of the result
  */
-FIXP_DBL f2Pow(
-	const FIXP_DBL exp_m, const INT exp_e, INT * result_e );
+FIXP_DBL
+f2Pow( const FIXP_DBL exp_m, const INT exp_e, INT * result_e );
 
 /**
  * \brief return 2 ^ (exp_m * 2^exp_e). This version returns only the
@@ -851,7 +851,8 @@ FIXP_DBL f2Pow( const FIXP_DBL exp_m, const INT exp_e );
  * \param result_e pointer to a INT where the exponent of the result
  * will be stored into \return mantissa of the result
  */
-FIXP_DBL fLdPow( FIXP_DBL baseLd_m,
+FIXP_DBL
+fLdPow( FIXP_DBL baseLd_m,
 	INT baseLd_e,
 	FIXP_DBL exp_m,
 	INT exp_e,
@@ -866,8 +867,8 @@ FIXP_DBL fLdPow( FIXP_DBL baseLd_m,
  * of the exponent to 2.0f \param exp_e exponent of the exponent
  * to 2.0f \return mantissa of the result
  */
-FIXP_DBL fLdPow(
-	FIXP_DBL baseLd_m, INT baseLd_e, FIXP_DBL exp_m, INT exp_e );
+FIXP_DBL
+fLdPow( FIXP_DBL baseLd_m, INT baseLd_e, FIXP_DBL exp_m, INT exp_e );
 
 /**
  * \brief return (base_m * 2^base_e) ^ (exp * 2^exp_e). Use fLdPow()

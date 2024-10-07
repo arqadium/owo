@@ -108,9 +108,9 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/psy_configuration.h"
-#include "fdkaac/adj_thr.h"
 #include "fdkaac/aacEnc_rom.h"
+#include "fdkaac/adj_thr.h"
+#include "fdkaac/psy_configuration.h"
 
 #include <fdkaac/genericStds.h>
 

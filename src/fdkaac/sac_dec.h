@@ -115,13 +115,13 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/sac_dec_interface.h" /* library interface in ../include */
 
-#include <fdkaac/FDK_qmf_domain.h>
-#include "fdkaac/sac_qmf.h"
-#include <fdkaac/FDK_bitstream.h> /* mp4 bitbuffer */
 #include "fdkaac/sac_calcM1andM2.h"
-#include <fdkaac/FDK_hybrid.h>
-#include <fdkaac/FDK_decorrelate.h>
+#include "fdkaac/sac_qmf.h"
 #include "fdkaac/sac_reshapeBBEnv.h"
+#include <fdkaac/FDK_bitstream.h> /* mp4 bitbuffer */
+#include <fdkaac/FDK_decorrelate.h>
+#include <fdkaac/FDK_hybrid.h>
+#include <fdkaac/FDK_qmf_domain.h>
 
 #include "fdkaac/sac_dec_conceal.h"
 
@@ -447,12 +447,12 @@ struct spatialDec_struct
 							   data present
 							   for this box
 							 */
-	UCHAR residualQMFBands[MAX_NUM_OTT +
-		MAX_NUM_TTT]; /* needed for
-				 optimized
-				 mdct2qmf
-				 calculation
-			       */
+	UCHAR
+	residualQMFBands[MAX_NUM_OTT + MAX_NUM_TTT]; /* needed for
+							optimized
+							mdct2qmf
+							calculation
+						      */
 	SPATIAL_SPECIFIC_CONFIG * pConfigCurrent;
 
 	int arbdmxFramesPerSpatialFrame;

@@ -111,11 +111,11 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/intensity.h"
 
+#include "fdkaac/bit_cnt.h"
 #include "fdkaac/interface.h"
 #include "fdkaac/psy_configuration.h"
 #include "fdkaac/psy_const.h"
 #include "fdkaac/qc_main.h"
-#include "fdkaac/bit_cnt.h"
 
 /* only set an IS seed it left/right channel correlation is above
  * IS_CORR_THRESH

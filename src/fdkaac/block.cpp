@@ -111,13 +111,13 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/block.h"
 
 #include "fdkaac/aac_rom.h"
+#include "fdkaac/FDK_tools_rom.h"
 #include <fdkaac/FDK_bitstream.h>
 #include <fdkaac/scale.h>
-#include "fdkaac/FDK_tools_rom.h"
 
 #include "fdkaac/usacdec_fac.h"
-#include "fdkaac/usacdec_lpd.h"
 #include "fdkaac/usacdec_lpc.h"
+#include "fdkaac/usacdec_lpd.h"
 #include <fdkaac/FDK_trigFcts.h>
 
 #include <fdkaac/ac_arith_coder.h>
@@ -215,7 +215,8 @@ AAC_DECODER_ERROR CBlock_ReadScaleFactorData(
 					temp = CBlock_DecodeHuffmanWordCB(
 						bs, CodeBook );
 					factor += temp -
-						60; /* MIDFAC 1.5 dB */
+						60; /* MIDFAC 1.5
+						       dB */
 				}
 				pScaleFactor[band] = factor - 100;
 				break;
@@ -1318,7 +1319,8 @@ void CBlock_ApplyNoise(
 							{
 								seed = (ULONG)( (UINT64)seed *
 										69069 +
-									5 ); /* Inlined: UsacRandomSign - origin in usacdec_lpd.h */
+									5 ); /* Inlined:
+										UsacRandomSign - origin in usacdec_lpd.h */
 								pSpec[bin] =
 									( seed &
 										0x10000 )

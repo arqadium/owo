@@ -108,10 +108,10 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/channel.h"
+#include "fdkaac/aacdec_tns.h"
 #include "fdkaac/aacdecoder.h"
 #include "fdkaac/block.h"
-#include "fdkaac/aacdec_tns.h"
+#include "fdkaac/channel.h"
 #include <fdkaac/FDK_bitstream.h>
 
 #include "fdkaac/conceal.h"
@@ -120,8 +120,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/aacdec_hcr.h"
 
-#include "fdkaac/usacdec_lpd.h"
 #include "fdkaac/usacdec_fac.h"
+#include "fdkaac/usacdec_lpd.h"
 
 static void MapMidSideMaskToPnsCorrelation(
 	CAacDecoderChannelInfo * pAacDecoderChannelInfo[2] )
@@ -1347,7 +1347,8 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 								 */
 								CBlock_DecodeHuffmanWord(
 									hBs,
-									hcb ); /* hcod_sf[dpcm_gain_element[c][g][sfb]] 1..19 */
+									hcb ); /* hcod_sf[dpcm_gain_element[c][g][sfb]]
+										  1..19 */
 							}
 						}
 					}
@@ -1420,7 +1421,6 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 		}
 
 		i++;
-
 	} while( list->id[i] != end_of_sequence );
 
 	for( ch = 0; ch < numberOfChannels; ch++ )

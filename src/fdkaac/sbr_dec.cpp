@@ -127,12 +127,12 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/sbr_dec.h"
 
-#include "fdkaac/sbr_ram.h"
-#include "fdkaac/env_extr.h"
 #include "fdkaac/env_calc.h"
-#include <fdkaac/scale.h>
-#include <fdkaac/FDK_matrixCalloc.h>
+#include "fdkaac/env_extr.h"
 #include "fdkaac/hbe.h"
+#include "fdkaac/sbr_ram.h"
+#include <fdkaac/FDK_matrixCalloc.h>
+#include <fdkaac/scale.h>
 
 #include <fdkaac/genericStds.h>
 
@@ -1467,8 +1467,8 @@ createSbrDec( SBR_CHANNEL * hSbrChannel,
 
 		noChannels = QMF_SYNTH_CHANNELS /
 			( ( bSbr41 + 1 ) *
-				2 ); /* 32 for (32:64 and 24:64) and
-					16 for 16:64 */
+				2 ); /* 32 for (32:64 and 24:64)
+					and 16 for 16:64 */
 
 		/* shared memory between hbeLightTimeDelayBuffer and
 		 * hQmfHBESlotsReal if SBRDEC_HBE_ENABLE */

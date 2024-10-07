@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/stereo.h"
 
 #include "fdkaac/aac_rom.h"
-#include <fdkaac/FDK_bitstream.h>
 #include "fdkaac/channelinfo.h"
 #include <fdkaac/FDK_audio.h>
+#include <fdkaac/FDK_bitstream.h>
 
 enum
 {

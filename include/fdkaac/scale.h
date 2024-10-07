@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 #define SCALE_H
 
 #include "common_fix.h"
-#include "genericStds.h"
 #include "fixminmax.h"
+#include "genericStds.h"
 
 #define SCALE_INLINE
 

@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #ifndef PNS_FUNC_H
 #define PNS_FUNC_H
 
-#include <fdkaac/common_fix.h>
 #include "fdkaac/aacenc_pns.h"
 #include "fdkaac/psy_data.h"
+#include <fdkaac/common_fix.h>
 
 AAC_ENCODER_ERROR FDKaacEnc_InitPnsConfiguration( PNS_CONFIG * pnsConf,
 	INT bitRate,

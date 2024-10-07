@@ -892,8 +892,8 @@ FIXP_DBL fDivNormSigned( FIXP_DBL num, FIXP_DBL denom )
 
 	return res;
 }
-FIXP_DBL fDivNormSigned(
-	FIXP_DBL L_num, FIXP_DBL L_denum, INT * result_e )
+FIXP_DBL
+fDivNormSigned( FIXP_DBL L_num, FIXP_DBL L_denum, INT * result_e )
 {
 	FIXP_DBL div;
 	INT norm_num, norm_den;
@@ -937,8 +937,8 @@ FIXP_DBL fDivNormSigned(
 #endif /* FUNCTION_fDivNormSigned */
 
 #ifndef FUNCTION_fDivNormHighPrec
-FIXP_DBL fDivNormHighPrec(
-	FIXP_DBL num, FIXP_DBL denom, INT * result_e )
+FIXP_DBL
+fDivNormHighPrec( FIXP_DBL num, FIXP_DBL denom, INT * result_e )
 {
 	FIXP_DBL div;
 	INT norm_num, norm_den;
@@ -1074,7 +1074,8 @@ fPow( FIXP_DBL base_m,
 	return result;
 }
 
-FIXP_DBL fLdPow( FIXP_DBL baseLd_m,
+FIXP_DBL
+fLdPow( FIXP_DBL baseLd_m,
 	INT baseLd_e,
 	FIXP_DBL exp_m,
 	INT exp_e,
@@ -1102,8 +1103,8 @@ FIXP_DBL fLdPow( FIXP_DBL baseLd_m,
 	return result;
 }
 
-FIXP_DBL fLdPow(
-	FIXP_DBL baseLd_m, INT baseLd_e, FIXP_DBL exp_m, INT exp_e )
+FIXP_DBL
+fLdPow( FIXP_DBL baseLd_m, INT baseLd_e, FIXP_DBL exp_m, INT exp_e )
 {
 	FIXP_DBL result_m;
 	int result_e;
@@ -1114,8 +1115,8 @@ FIXP_DBL fLdPow(
 	return SATURATE_SHIFT( result_m, -result_e, DFRACT_BITS );
 }
 
-FIXP_DBL fPowInt(
-	FIXP_DBL base_m, INT base_e, INT exp, INT * pResult_e )
+FIXP_DBL
+fPowInt( FIXP_DBL base_m, INT base_e, INT exp, INT * pResult_e )
 {
 	FIXP_DBL result;
 
@@ -1202,8 +1203,8 @@ FIXP_DBL fixp_floor( FIXP_DBL f_inp, INT sf )
 	return f_floor;
 }
 
-INT fixp_ceilToInt(
-	FIXP_DBL f_inp, INT sf ) // sf  mantissaBits left of dot
+INT fixp_ceilToInt( FIXP_DBL f_inp, INT sf ) // sf  mantissaBits left
+					     // of dot
 {
 	FDK_ASSERT( sf >= 0 );
 	INT sx = ( DFRACT_BITS - 1 ) -
@@ -1248,17 +1249,19 @@ point Same as which is done when a float is casted to (INT) :
 
    returns INT
 *****************************************************************************/
-INT fixp_truncateToInt(
-	FIXP_DBL f_inp, INT sf ) // sf  mantissaBits left  of dot
-				 // (without sign)  e.g. at width
-				 // 32 this would be [sign]7.
-				 // supposed sf equals 8.
+INT fixp_truncateToInt( FIXP_DBL f_inp, INT sf ) // sf  mantissaBits
+						 // left of dot
+						 // (without sign) e.g.
+						 // at width 32 this
+						 // would be [sign]7.
+						 // supposed sf
+						 // equals 8.
 {
 	FDK_ASSERT( sf >= 0 );
 	INT sx = ( DFRACT_BITS - 1 ) -
-		sf; // sx  mantissaBits right of dot
-		    // at width 32 this would be .24
-		    // supposed sf equals 8.
+		sf; // sx  mantissaBits right of
+		    // dot at width 32 this would
+		    // be .24 supposed sf equals 8.
 	INT fbaccu = (INT)f_inp;
 	INT mask   = ( 0x1 << sx );
 

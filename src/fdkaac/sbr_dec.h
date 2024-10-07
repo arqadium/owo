@@ -117,10 +117,10 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/sbrdecoder.h>
 
-#include "fdkaac/lpp_tran.h"
-#include <fdkaac/qmf.h>
 #include "fdkaac/env_calc.h"
+#include "fdkaac/lpp_tran.h"
 #include <fdkaac/FDK_audio.h>
+#include <fdkaac/qmf.h>
 
 #include "fdkaac/sbrdec_drc.h"
 

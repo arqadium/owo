@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/bit_sbr.h"
 
-#include "fdkaac/code_env.h"
 #include "fdkaac/cmondata.h"
+#include "fdkaac/code_env.h"
 #include "fdkaac/sbr.h"
 
 #include "fdkaac/ps_main.h"

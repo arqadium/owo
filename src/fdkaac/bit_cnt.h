@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #ifndef BIT_CNT_H
 #define BIT_CNT_H
 
+#include "fdkaac/aacEnc_rom.h"
 #include <fdkaac/common_fix.h>
 #include <fdkaac/FDK_bitstream.h>
-#include "fdkaac/aacEnc_rom.h"
 
 #define INVALID_BITCOUNT ( FDK_INT_MAX / 4 )
 

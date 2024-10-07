@@ -108,11 +108,11 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/sac_stp.h"
-#include "fdkaac/sac_calcM1andM2.h"
 #include "fdkaac/sac_bitdec.h"
-#include <fdkaac/FDK_matrixCalloc.h>
+#include "fdkaac/sac_calcM1andM2.h"
 #include "fdkaac/sac_rom.h"
+#include "fdkaac/sac_stp.h"
+#include <fdkaac/FDK_matrixCalloc.h>
 
 #define SF_FREQ_DOMAIN_HEADROOM ( 2 * ( 1 ) )
 
@@ -152,8 +152,9 @@ amm-info@iis.fraunhofer.de
 #define ONE_MINUS_STP_LPF_COEFF2__FDK \
 	FL2FXCONST_DBL( 1.0f - 0.450f ) /* 1.0 - 0.45 */
 #define STP_SCALE_LIMIT__FDK \
-	FL2FXCONST_DBL( 2.82f / \
-		(float)( 1 << SF_SCALE ) ) /* scaled by SF_SCALE */
+	FL2FXCONST_DBL( \
+		2.82f / (float)( 1 << SF_SCALE ) ) /* scaled by \
+						      SF_SCALE */
 #define ONE_DIV_STP_SCALE_LIMIT__FDK \
 	FL2FXCONST_DBL( 1.0f / 2.82f / \
 		(float)( 1 << SF_SCALE ) ) /* scaled by SF_SCALE \
@@ -169,13 +170,13 @@ amm-info@iis.fraunhofer.de
 							* 10 bits \
 							*/
 #define STP_SCALE_LIMIT_HI \
-	FL2FXCONST_DBL( \
-		3.02222222222 / ( 1 << SF_SCALE ) ) /* see 4. below \
-						     */
+	FL2FXCONST_DBL( 3.02222222222 / ( 1 << SF_SCALE ) ) /* see 4. \
+							     * below \
+							     */
 #define STP_SCALE_LIMIT_LO \
-	FL2FXCONST_DBL( \
-		0.28289992119 / ( 1 << SF_SCALE ) ) /* see 4. below \
-						     */
+	FL2FXCONST_DBL( 0.28289992119 / ( 1 << SF_SCALE ) ) /* see 4. \
+							     * below \
+							     */
 #define STP_SCALE_LIMIT_HI_LD64 \
 	FL2FXCONST_DBL( 0.04986280452 ) /* see 4. below \
 					 */
@@ -374,8 +375,8 @@ void subbandTPDestroy( HANDLE_STP_DEC * hStpDec )
 /*******************************************************************************
  Functionname: subbandTPApply
  ******************************************************************************/
-SACDEC_ERROR subbandTPApply(
-	spatialDec * self, const SPATIAL_BS_FRAME * frame )
+SACDEC_ERROR
+subbandTPApply( spatialDec * self, const SPATIAL_BS_FRAME * frame )
 {
 	FIXP_DBL * qmfOutputRealDry[MAX_OUTPUT_CHANNELS];
 	FIXP_DBL * qmfOutputImagDry[MAX_OUTPUT_CHANNELS];

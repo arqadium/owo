@@ -112,9 +112,9 @@ amm-info@iis.fraunhofer.de
 #define USACDEC_LPC_H
 
 #include "fdkaac/channelinfo.h"
+#include "fdkaac/usacdec_rom.h"
 #include <fdkaac/common_fix.h>
 #include <fdkaac/FDK_bitstream.h>
-#include "fdkaac/usacdec_rom.h"
 
 #define LSPARG_SCALE 10
 

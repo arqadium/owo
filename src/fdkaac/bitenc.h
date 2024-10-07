@@ -111,12 +111,12 @@ amm-info@iis.fraunhofer.de
 #ifndef BITENC_H
 #define BITENC_H
 
-#include "fdkaac/qc_data.h"
+#include "fdkaac/aacenc.h"
 #include "fdkaac/aacenc_tns.h"
 #include "fdkaac/channel_map.h"
 #include "fdkaac/interface.h" /* obsolete, when PSY_OUT is thrown out of the WritBS-call! */
+#include "fdkaac/qc_data.h"
 #include <fdkaac/FDK_audio.h>
-#include "fdkaac/aacenc.h"
 
 #include <fdkaac/tpenc_lib.h>
 

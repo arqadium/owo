@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef HUFF_DEC_H
 #define HUFF_DEC_H
 
-#include <fdkaac/sbrdecoder.h>
 #include <fdkaac/FDK_bitstream.h>
+#include <fdkaac/sbrdecoder.h>
 
 typedef const SCHAR ( *Huffman )[2];
 

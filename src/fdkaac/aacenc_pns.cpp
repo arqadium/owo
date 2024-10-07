@@ -110,11 +110,11 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/aacenc_pns.h"
 
-#include "fdkaac/psy_data.h"
-#include "fdkaac/pnsparam.h"
-#include "fdkaac/noisedet.h"
 #include "fdkaac/bit_cnt.h"
 #include "fdkaac/interface.h"
+#include "fdkaac/noisedet.h"
+#include "fdkaac/pnsparam.h"
+#include "fdkaac/psy_data.h"
 
 /* minCorrelationEnergy = (1.0e-10f)^2 ~ 2^-67 = 2^-47 * 2^-20 */
 static const FIXP_DBL minCorrelationEnergy = FL2FXCONST_DBL(

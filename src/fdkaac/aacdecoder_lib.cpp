@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/aac_ram.h"
 #include "fdkaac/aacdecoder.h"
-#include <fdkaac/tpdec_lib.h>
 #include <fdkaac/FDK_core.h> /* FDK_tools version info */
+#include <fdkaac/tpdec_lib.h>
 
 #include <fdkaac/sbrdecoder.h>
 
@@ -1099,8 +1099,9 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_SetParam(
 	case AAC_DRC_REFERENCE_LEVEL:
 		if( ( value >= 0 ) &&
 			( ( value < 40 ) ||
-				( value > 127 ) ) ) /* allowed range:
-						       -10 to -31.75 dB
+				( value > 127 ) ) ) /* allowed
+						       range: -10 to
+						       -31.75 dB
 						     */
 			return AAC_DEC_SET_PARAM_FAIL;
 		/* DRC target reference level quantized in 0.25dB steps
@@ -2627,8 +2628,10 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_DecodeFrame(
 							22; /* negate
 							       and
 							       scale
-							       from e =
-							       7 to e =
+							       from
+							       e =
+							       7 to
+							       e =
 							       (31-2)
 							     */
 					}

@@ -119,8 +119,8 @@ amm-info@iis.fraunhofer.de
 #define QMF_H
 
 #include "common_fix.h"
-#include "FDK_tools_rom.h"
 #include "dct.h"
+#include "FDK_tools_rom.h"
 
 #define FIXP_QAS FIXP_PCM
 #define QAS_BITS SAMPLE_BITS

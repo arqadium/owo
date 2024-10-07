@@ -115,9 +115,9 @@ amm-info@iis.fraunhofer.de
 #ifndef BIT_SBR_H
 #define BIT_SBR_H
 
-#include "fdkaac/sbr_def.h"
 #include "fdkaac/cmondata.h"
 #include "fdkaac/fram_gen.h"
+#include "fdkaac/sbr_def.h"
 
 struct SBR_ENV_DATA;
 

@@ -117,9 +117,9 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
-#include <fdkaac/sacenc_lib.h>
-#include <fdkaac/machine_type.h>
 #include <fdkaac/FDK_matrixCalloc.h>
+#include <fdkaac/machine_type.h>
+#include <fdkaac/sacenc_lib.h>
 
 /* Defines
  * *******************************************************************/
@@ -149,8 +149,8 @@ FDK_SACENC_ERROR fdk_sacenc_delay_Init( HANDLE_DELAY hDelay,
 	const INT nCoreCoderDelay,
 	const INT nSacStreamMuxDelay );
 
-FDK_SACENC_ERROR fdk_sacenc_delay_SubCalulateBufferDelays(
-	HANDLE_DELAY hDel );
+FDK_SACENC_ERROR
+fdk_sacenc_delay_SubCalulateBufferDelays( HANDLE_DELAY hDel );
 
 /* Set Expert Config Parameters */
 FDK_SACENC_ERROR fdk_sacenc_delay_SetDmxAlign(

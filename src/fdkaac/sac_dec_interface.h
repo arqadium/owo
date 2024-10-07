@@ -118,8 +118,8 @@ amm-info@iis.fraunhofer.de
 extern "C" {
 #endif
 
-#include <fdkaac/sac_dec_errorcodes.h>
 #include "fdkaac/sac_dec_ssc_struct.h"
+#include <fdkaac/sac_dec_errorcodes.h>
 
 /**
  * \brief  Baseline MPEG-Surround profile Level 1-5.

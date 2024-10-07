@@ -110,13 +110,13 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/sbr_encoder.h>
 
+#include "fdkaac/cmondata.h"
+#include "fdkaac/env_bit.h"
+#include "fdkaac/sbr.h"
+#include "fdkaac/sbr_misc.h"
+#include "fdkaac/sbrenc_freq_sca.h"
 #include "fdkaac/sbrenc_ram.h"
 #include "fdkaac/sbrenc_rom.h"
-#include "fdkaac/sbrenc_freq_sca.h"
-#include "fdkaac/env_bit.h"
-#include "fdkaac/cmondata.h"
-#include "fdkaac/sbr_misc.h"
-#include "fdkaac/sbr.h"
 #include <fdkaac/qmf.h>
 
 #include "fdkaac/ps_main.h"

@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef DRCDEC_TOOLS_H
 #define DRCDEC_TOOLS_H
 
-#include "fdkaac/drcDec_types.h"
 #include "fdkaac/drcDec_selectionProcess.h"
+#include "fdkaac/drcDec_types.h"
 
 int getDeltaTmin( const int sampleRate );
 

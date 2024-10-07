@@ -115,9 +115,9 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/sbrdec_freq_sca.h"
 
-#include "fdkaac/transcendent.h"
-#include "fdkaac/sbr_rom.h"
 #include "fdkaac/env_extr.h"
+#include "fdkaac/sbr_rom.h"
+#include "fdkaac/transcendent.h"
 
 #include <fdkaac/genericStds.h> /* need log() for debug-code only */
 
@@ -731,8 +731,8 @@ static void CalcBands(
 
 	previous = stop; /* Start with highest QMF channel */
 	exact    = (FIXP_SGL)( stop
-                << ( FRACT_BITS - 8 ) ); /* Shift left to gain some
-					    accuracy */
+                << ( FRACT_BITS - 8 ) ); /* Shift left to gain
+					    some accuracy */
 
 	for( i = num_bands - 1; i >= 0; i-- )
 	{

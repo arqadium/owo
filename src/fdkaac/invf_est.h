@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef INVF_EST_H
 #define INVF_EST_H
 
-#include <fdkaac/sbr_encoder.h>
 #include "fdkaac/sbr_def.h"
+#include <fdkaac/sbr_encoder.h>
 
 #define INVF_SMOOTHING_LENGTH 2
 

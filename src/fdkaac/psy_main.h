@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #ifndef PSY_MAIN_H
 #define PSY_MAIN_H
 
+#include "fdkaac/aacenc_pns.h"
 #include "fdkaac/psy_configuration.h"
 #include "fdkaac/qc_data.h"
-#include "fdkaac/aacenc_pns.h"
 
 /*
   psych internal

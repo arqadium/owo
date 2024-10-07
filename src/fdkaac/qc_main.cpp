@@ -108,15 +108,15 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
+#include "fdkaac/aacEnc_ram.h"
+#include "fdkaac/adj_thr.h"
+#include "fdkaac/bit_cnt.h"
+#include "fdkaac/channel_map.h"
+#include "fdkaac/dyn_bits.h"
+#include "fdkaac/interface.h"
 #include "fdkaac/qc_main.h"
 #include "fdkaac/quantize.h"
-#include "fdkaac/interface.h"
-#include "fdkaac/adj_thr.h"
 #include "fdkaac/sf_estim.h"
-#include "fdkaac/bit_cnt.h"
-#include "fdkaac/dyn_bits.h"
-#include "fdkaac/channel_map.h"
-#include "fdkaac/aacEnc_ram.h"
 
 #include <fdkaac/genericStds.h>
 
@@ -137,14 +137,17 @@ static const TAB_VBR_QUAL_FACTOR tableVbrQualFactor[] = {
 		FL2FXCONST_DBL( 0.162f ) }, /* Approx.  64 kbps stereo
 					       AAC-LC + SBR      */
 	{ QCDATA_BR_MODE_VBR_3,
-		FL2FXCONST_DBL( 0.176f ) }, /* Approx.  96 kbps
-					       stereo AAC-LC */
+		FL2FXCONST_DBL( 0.176f ) }, /* Approx.  96
+					       kbps stereo
+					       AAC-LC */
 	{ QCDATA_BR_MODE_VBR_4,
-		FL2FXCONST_DBL( 0.120f ) }, /* Approx. 128 kbps
-					       stereo AAC-LC */
-	{ QCDATA_BR_MODE_VBR_5,
-		FL2FXCONST_DBL( 0.070f ) } /* Approx. 192 kbps stereo
-					      AAC-LC */
+		FL2FXCONST_DBL( 0.120f ) }, /* Approx. 128
+					       kbps stereo
+					       AAC-LC */
+	{ QCDATA_BR_MODE_VBR_5, FL2FXCONST_DBL( 0.070f ) } /* Approx.
+							      192 kbps
+							      stereo
+							      AAC-LC */
 };
 
 static INT isConstantBitrateMode( const QCDATA_BR_MODE bitrateMode )
@@ -374,8 +377,8 @@ AAC_ENCODER_ERROR FDKaacEnc_QCOutInit( QC_OUT * phQC[( 1 )],
 	 return:
 
 **********************************************************************************/
-AAC_ENCODER_ERROR FDKaacEnc_QCNew(
-	QC_STATE ** phQC, INT nElements, UCHAR * dynamic_RAM )
+AAC_ENCODER_ERROR
+FDKaacEnc_QCNew( QC_STATE ** phQC, INT nElements, UCHAR * dynamic_RAM )
 {
 	AAC_ENCODER_ERROR ErrorStatus;
 	int i;
@@ -485,11 +488,12 @@ AAC_ENCODER_ERROR FDKaacEnc_QCInit(
 			AACENC_DZQ_BR_THR &&
 		init->isLowDelay !=
 			0 ) /* watch out here: init->bitrate is the
-			       bitrate "minus" the standard SBR bitrate
+			       bitrate "minus" the standard SBR
+			       bitrate
 			       (=2500kbps) --> for the FDK the OFFSTE
 			       tuning should start somewhere below
-			       32000kbps-2500kbps ... so everything is
-			       fine here */
+			       32000kbps-2500kbps ... so everything
+			       is fine here */
 	{
 		hQC->dZoneQuantEnable = 1;
 	}
@@ -921,8 +925,9 @@ static INT FDKaacEnc_getTotalConsumedBits( QC_OUT ** qcOut,
 		dataBits += qcOut[c]->globalExtBits;
 
 		totalUsedBits += ( 8 - ( dataBits ) % 8 ) % 8;
-		totalUsedBits += dataBits +
-			globHdrBits; /* header bits for every frame */
+		totalUsedBits +=
+			dataBits + globHdrBits; /* header bits for
+						   every frame */
 	}
 	return totalUsedBits;
 }
@@ -1329,7 +1334,6 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMain( QC_STATE * RESTRICT hQC,
 
 						/*--------------------------------------------
 						 */
-
 					} while(
 						!constraintsFulfilled
 							[c]
@@ -1423,7 +1427,6 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMain( QC_STATE * RESTRICT hQC,
 						constraintsFulfilled
 							[c][i] = 0;
 					}
-
 				} while( !constraintsFulfilled[c][i] );
 
 			} /*  -end- if(ID_SCE || ID_CPE || ID_LFE) */
@@ -1563,7 +1566,6 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMain( QC_STATE * RESTRICT hQC,
 				sizeof( chConstraintsFulfilled ) );
 
 		} /* quantizationDone */
-
 	} while( !quantizationDone );
 
 	/*-------------------------------------------- */
@@ -1852,8 +1854,8 @@ AAC_ENCODER_ERROR FDKaacEnc_FinalizeBitConsumption(
 			 */
 			const INT bitsToBitres =
 				qcKernel->globHdrBits - exactTpBits;
-			FDK_ASSERT( bitsToBitres >=
-				0 ); /* is always positive */
+			FDK_ASSERT( bitsToBitres >= 0 ); /* is always
+							    positive */
 
 			/* If bitreservoir can not take all bits, move
 			 * ramaining bits to fillbits

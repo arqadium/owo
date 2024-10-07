@@ -110,8 +110,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/tpenc_adts.h"
 
-#include <fdkaac/tpenc_lib.h>
 #include "fdkaac/tpenc_asc.h"
+#include <fdkaac/tpenc_lib.h>
 
 int adtsWrite_CrcStartReg(
 	HANDLE_ADTS pAdts, /*!< pointer to adts stucture */

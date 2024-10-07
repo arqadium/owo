@@ -113,8 +113,8 @@ amm-info@iis.fraunhofer.de
  * ******************************************************************/
 #include "fdkaac/sacenc_nlc_enc.h"
 
-#include <fdkaac/genericStds.h>
 #include <fdkaac/fixpoint_math.h>
+#include <fdkaac/genericStds.h>
 
 #include "fdkaac/sacenc_const.h"
 #include "fdkaac/sacenc_huff_tab.h"

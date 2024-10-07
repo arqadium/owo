@@ -906,17 +906,20 @@ static void requantizeEnvelopeData(
 	*/
 #if ENV_EXP_FRACT
 	static const FIXP_SGL pow2[ENV_EXP_FRACT] = {
-		FL2FXCONST_SGL( 0.5f *
-			pow( 2.0f, pow( 0.5f, 1 ) ) ), /* 0.7071 */
-		FL2FXCONST_SGL( 0.5f *
-			pow( 2.0f, pow( 0.5f, 2 ) ) ), /* 0.5946 */
+		FL2FXCONST_SGL(
+			0.5f * pow( 2.0f, pow( 0.5f, 1 ) ) ), /* 0.7071
+							       */
+		FL2FXCONST_SGL(
+			0.5f * pow( 2.0f, pow( 0.5f, 2 ) ) ), /* 0.5946
+							       */
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 3 ) ) ),
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 4 ) ) ),
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 5 ) ) ),
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 6 ) ) ),
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 7 ) ) ),
-		FL2FXCONST_SGL( 0.5f *
-			pow( 2.0f, pow( 0.5f, 8 ) ) ) /* 0.5013 */
+		FL2FXCONST_SGL(
+			0.5f * pow( 2.0f, pow( 0.5f, 8 ) ) ) /* 0.5013
+							      */
 	};
 
 	int bit, mask;

@@ -41,8 +41,8 @@ use it for C.
 #endif /* LODEPNG_COMPILE_ALLOCATORS */
 
 #if defined( _MSC_VER ) && \
-	( _MSC_VER >= 1310 ) /*Visual Studio: A few warning types are \
-				not desired here.*/
+	( _MSC_VER >= 1310 ) /*Visual Studio: A few warning types \
+				are not desired here.*/
 #pragma warning( disable : 4244 ) /*implicit conversions: not warned \
 				     by gcc -Wall -Wextra and \
 				     requires too much casts*/
@@ -1764,9 +1764,9 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 		}
 		for( i = 0; i != HCLEN; ++i )
 		{
-			ensureBits9(
-				reader, 3 ); /*out of bounds already
-						checked above */
+			ensureBits9( reader, 3 ); /*out of bounds
+						     already checked
+						     above */
 			bitlen_cl[CLCL_ORDER[i]] =
 				readBits( reader, 3 );
 		}
@@ -1806,10 +1806,11 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 		while( i < HLIT + HDIST )
 		{
 			unsigned code;
-			ensureBits25(
-				reader, 22 ); /* up to 15 bits for
-						 huffman code, up to 7
-						 extra bits below*/
+			ensureBits25( reader, 22 ); /* up to 15 bits
+						       for huffman
+						       code, up to 7
+						       extra bits
+						       below*/
 			code = huffmanDecodeSymbol( reader, &tree_cl );
 			if( code <= 15 ) /*a length code*/
 			{
@@ -1831,8 +1832,8 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 				if( i == 0 )
 					ERROR_BREAK(
 						54 ); /*can't repeat
-							 previous if i
-							 is 0*/
+							 previous if
+							 i is 0*/
 
 				replength += readBits( reader, 2 );
 
@@ -1948,8 +1949,8 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 
 		if( bitlen_ll[256] == 0 )
 			ERROR_BREAK(
-				64 ); /*the length of the end code 256
-					 must be larger than 0*/
+				64 ); /*the length of the end code
+					 256 must be larger than 0*/
 
 		/*now we've finally got HLIT and HDIST, so generate the
 		 * code trees, and the function is done*/
@@ -2054,10 +2055,10 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 			}
 
 			/*part 3: get distance code*/
-			ensureBits32( reader,
-				28 ); /* up to 15 for the huffman
-					 symbol, up to 13 for the extra
-					 bits */
+			ensureBits32( reader, 28 ); /* up to 15 for the
+						       huffman symbol,
+						       up to 13 for the
+						       extra bits */
 			code_d =
 				huffmanDecodeSymbol( reader, &tree_d );
 			if( code_d > 29 )
@@ -2073,8 +2074,8 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 				else /* if(code_d == INVALIDSYMBOL) */
 				{
 					ERROR_BREAK(
-						16 ); /*error: tried to
-							 read
+						16 ); /*error: tried
+							 to read
 							 disallowed
 							 huffman
 							 symbol*/
@@ -2129,8 +2130,8 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 		else /*if(code_ll == INVALIDSYMBOL)*/
 		{
 			ERROR_BREAK(
-				16 ); /*error: tried to read disallowed
-					 huffman symbol*/
+				16 ); /*error: tried to read
+					 disallowed huffman symbol*/
 		}
 		if( out->allocsize - out->size < reserved_size )
 		{
@@ -2571,8 +2572,8 @@ static unsigned encodeLZ77( uivector * out,
 	{
 		size_t wpos =
 			pos & ( windowsize - 1 ); /*position for in
-						     'circular' hash
-						     buffers*/
+						     'circular'
+						     hash buffers*/
 		unsigned chainlength = 0;
 
 		hashval = getHash( in, insize, pos );
@@ -2724,7 +2725,9 @@ static unsigned encodeLZ77( uivector * out,
 					if( !uivector_push_back( out,
 						    in[pos - 1] ) )
 						ERROR_BREAK(
-							83 /*alloc fail*/ );
+							83 /*alloc
+							      fail*/
+						);
 				}
 				else
 				{
@@ -2744,7 +2747,9 @@ static unsigned encodeLZ77( uivector * out,
 			}
 		}
 		if( length >= 3 && offset > windowsize )
-			ERROR_BREAK(86 /*too big (or overflown negative) offset*/);
+			ERROR_BREAK( 86 /*too big (or overflown
+					   negative) offset*/
+			);
 
 		/*encode it as length/distance pair or literal value*/
 		if( length < 3 ) /*only lengths of 3 or higher are
@@ -8359,7 +8364,8 @@ static unsigned auto_choose_color( LodePNGColorMode * mode_out,
 	palettebits =
 		n <= 2 ? 1 : ( n <= 4 ? 2 : ( n <= 16 ? 4 : 8 ) );
 	palette_ok = n <= 256 && bits <= 8 &&
-		n != 0; /*n==0 means likely numcolors wasn't computed*/
+		n != 0; /*n==0 means likely numcolors wasn't
+			   computed*/
 	if( numpixels < n * 2 )
 		palette_ok = 0; /*don't add palette overhead if image
 				   has only a few pixels*/
@@ -8411,8 +8417,8 @@ static unsigned auto_choose_color( LodePNGColorMode * mode_out,
 		if( key )
 		{
 			unsigned mask = ( 1u << mode_out->bitdepth ) -
-				1u; /*stats always uses 16-bit, mask
-				       converts it*/
+				1u; /*stats always uses 16-bit,
+				       mask converts it*/
 			mode_out->key_r       = stats->key_r & mask;
 			mode_out->key_g       = stats->key_g & mask;
 			mode_out->key_b       = stats->key_b & mask;
@@ -8451,13 +8457,17 @@ static unsigned char paethPredictor(
 /*shared values used by multiple Adam7 related functions*/
 
 static const unsigned ADAM7_IX[7] = {
-	0, 4, 0, 2, 0, 1, 0 }; /*x start values*/
+	0, 4, 0, 2, 0, 1, 0 }; /*x start
+				  values*/
 static const unsigned ADAM7_IY[7] = {
-	0, 0, 4, 0, 2, 0, 1 }; /*y start values*/
+	0, 0, 4, 0, 2, 0, 1 }; /*y start
+				  values*/
 static const unsigned ADAM7_DX[7] = {
-	8, 8, 4, 4, 2, 2, 1 }; /*x delta values*/
+	8, 8, 4, 4, 2, 2, 1 }; /*x delta
+				  values*/
 static const unsigned ADAM7_DY[7] = {
-	8, 8, 8, 4, 4, 2, 2 }; /*y delta values*/
+	8, 8, 8, 4, 4, 2, 2 }; /*y delta
+				  values*/
 
 /*
 Outputs various dimensions and positions in the image related to the
@@ -8624,7 +8634,8 @@ unsigned lodepng_inspect( unsigned * w,
 		if( CRC != checksum )
 		{
 			CERROR_RETURN_ERROR(
-				state->error, 57 ); /*invalid CRC*/
+				state->error, 57 ); /*invalid
+						       CRC*/
 		}
 	}
 
@@ -9486,8 +9497,8 @@ static unsigned readChunk_tEXt( LodePNGInfo * info,
 		error is thrown if there's no null termination char, if
 		the text is empty*/
 		if( length < 1 || length > 79 )
-			CERROR_BREAK( error,
-				89 ); /*keyword too short or long*/
+			CERROR_BREAK( error, 89 ); /*keyword too short
+						      or long*/
 
 		key = (char *)lodepng_malloc( length + 1 );
 		if( !key )
@@ -9544,11 +9555,12 @@ static unsigned readChunk_zTXt( LodePNGInfo * info,
 			++length )
 			;
 		if( length + 2 >= chunkLength )
-			CERROR_BREAK( error,
-				75 ); /*no null termination, corrupt?*/
+			CERROR_BREAK( error, 75 ); /*no null
+						      termination,
+						      corrupt?*/
 		if( length < 1 || length > 79 )
-			CERROR_BREAK( error,
-				89 ); /*keyword too short or long*/
+			CERROR_BREAK( error, 89 ); /*keyword too short
+						      or long*/
 
 		key = (char *)lodepng_malloc( length + 1 );
 		if( !key )
@@ -9564,8 +9576,9 @@ static unsigned readChunk_zTXt( LodePNGInfo * info,
 
 		string2_begin = length + 2;
 		if( string2_begin > chunkLength )
-			CERROR_BREAK( error,
-				75 ); /*no null termination, corrupt?*/
+			CERROR_BREAK( error, 75 ); /*no null
+						      termination,
+						      corrupt?*/
 
 		length = (unsigned)chunkLength - string2_begin;
 		zlibsettings.max_output_size = decoder->max_text_size;
@@ -9617,8 +9630,8 @@ static unsigned readChunk_iTXt( LodePNGInfo * info,
 		below if it's too short. This just gives a different
 		error code.*/
 		if( chunkLength < 5 )
-			CERROR_BREAK(
-				error, 30 ); /*iTXt chunk too short*/
+			CERROR_BREAK( error, 30 ); /*iTXt chunk too
+						      short*/
 
 		/*read the key*/
 		for( length = 0;
@@ -9626,12 +9639,12 @@ static unsigned readChunk_iTXt( LodePNGInfo * info,
 			++length )
 			;
 		if( length + 3 >= chunkLength )
-			CERROR_BREAK(
-				error, 75 ); /*no null termination
-						char, corrupt?*/
+			CERROR_BREAK( error, 75 ); /*no null
+						      termination char,
+						      corrupt?*/
 		if( length < 1 || length > 79 )
-			CERROR_BREAK( error,
-				89 ); /*keyword too short or long*/
+			CERROR_BREAK( error, 89 ); /*keyword too short
+						      or long*/
 
 		key = (char *)lodepng_malloc( length + 1 );
 		if( !key )
@@ -10108,9 +10121,9 @@ static void decodeGeneric( unsigned char ** out,
 		    &state->info_png.color,
 		    &state->info_raw ) )
 	{
-		CERROR_RETURN(
-			state->error, 92 ); /*overflow possible due to
-					       amount of pixels*/
+		CERROR_RETURN( state->error, 92 ); /*overflow possible
+						      due to amount of
+						      pixels*/
 	}
 
 	/*the input filesize is a safe upper bound for the sum of idat
@@ -11360,8 +11373,8 @@ static unsigned filter( unsigned char * out,
 		for( y = 0; y != h; ++y )
 		{
 			size_t outindex = ( 1 + linebytes ) *
-				y; /*the extra filterbyte added to each
-				      row*/
+				y; /*the extra filterbyte
+				      added to each row*/
 			size_t inindex = linebytes * y;
 			out[outindex]  = type; /*filter type byte*/
 			filterScanline( &out[outindex + 1],
@@ -11566,8 +11579,8 @@ static unsigned filter( unsigned char * out,
 		for( y = 0; y != h; ++y )
 		{
 			size_t outindex = ( 1 + linebytes ) *
-				y; /*the extra filterbyte added to each
-				      row*/
+				y; /*the extra filterbyte
+				      added to each row*/
 			size_t inindex = linebytes * y;
 			unsigned char type =
 				settings->predefined_filters[y];
@@ -11829,11 +11842,11 @@ static unsigned preProcessScanlines( unsigned char ** out,
 		*outsize = h +
 			( h *
 				( ( w * bpp + 7u ) /
-					8u ) ); /*image size plus an
-						   extra byte per
-						   scanline +
-						   possible padding
-						   bits*/
+					8u ) ); /*image size plus
+						   an extra byte
+						   per scanline +
+						   possible
+						   padding bits*/
 		*out = (unsigned char *)lodepng_malloc( *outsize );
 		if( !( *out ) && ( *outsize ) )
 			error = 83; /*alloc fail*/

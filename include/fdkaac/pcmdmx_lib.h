@@ -149,10 +149,10 @@ amm-info@iis.fraunhofer.de
 #ifndef PCMDMX_LIB_H
 #define PCMDMX_LIB_H
 
-#include "machine_type.h"
 #include "common_fix.h"
 #include "FDK_audio.h"
 #include "FDK_bitstream.h"
+#include "machine_type.h"
 
 /**
  *  \enum  PCMDMX_ERROR
@@ -323,7 +323,7 @@ typedef enum
 {
 	STEREO_MODE = 0x0, /*!< Leave stereo signals as they are. */
 	CH1_MODE    = 0x1, /*!< Create a dual mono output signal from
-		  channel 1. */
+channel 1. */
 	CH2_MODE = 0x2, /*!< Create a dual mono output signal from
 			   channel 2. */
 	MIXED_MODE = 0x3 /*!< Create a dual mono output signal by

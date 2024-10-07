@@ -116,13 +116,13 @@ $Revision: 92790 $
 #ifndef SBRENC_RAM_H
 #define SBRENC_RAM_H
 
-#include "fdkaac/sbr_def.h"
 #include "fdkaac/env_est.h"
-#include <fdkaac/sbr_encoder.h>
 #include "fdkaac/sbr.h"
+#include "fdkaac/sbr_def.h"
+#include <fdkaac/sbr_encoder.h>
 
-#include "fdkaac/ps_main.h"
 #include "fdkaac/ps_encode.h"
+#include "fdkaac/ps_main.h"
 
 #define ENV_TRANSIENTS_BYTE \
 	( ( sizeof( FIXP_DBL ) * ( MAX_NUM_CHANNELS * 3 * 32 ) ) )

@@ -114,9 +114,9 @@ amm-info@iis.fraunhofer.de
   \author Fabian Haussel
 */
 
+#include "fdkaac/env_extr.h"
 #include "fdkaac/hbe.h"
 #include <fdkaac/qmf.h>
-#include "fdkaac/env_extr.h"
 
 #define HBE_MAX_QMF_BANDS ( 40 )
 
@@ -1637,14 +1637,16 @@ QmfTransposerCreate( HANDLE_HBE_TRANSPOSER * hQmfTransposer,
 		if( frameSize == 768 )
 		{
 			hQmfTran->noCols = ( 8 * frameSize / 3 ) /
-				QMF_SYNTH_CHANNELS; /* 32 for 24:64 */
+				QMF_SYNTH_CHANNELS; /* 32 for 24:64
+						     */
 		}
 		else
 		{
 			hQmfTran->noCols = ( bSbr41 + 1 ) * 2 *
 				frameSize /
-				QMF_SYNTH_CHANNELS; /* 32 for 32:64 and
-						       64 for 16:64 ->
+				QMF_SYNTH_CHANNELS; /* 32 for 32:64
+						       and 64 for
+						       16:64 ->
 						       identical to
 						       sbrdec->no_cols
 						     */
@@ -2024,10 +2026,11 @@ inline void scaleUp( FIXP_DBL * real_m, FIXP_DBL * imag_m, INT * _e )
 			  ( INT( *imag_m ) ^
 				  INT( ( *imag_m >> 31 ) ) ) ) -
 		1;
-	reserve = fMax( reserve - 1,
-		0 ); /* Leave one bit headroom such that (real_m^2 +
-			imag_m^2) does not overflow later if both are
-			0x80000000. */
+	reserve =
+		fMax( reserve - 1, 0 ); /* Leave one bit headroom such
+					   that (real_m^2 + imag_m^2)
+					   does not overflow later if
+					   both are 0x80000000. */
 	reserve = fMin( reserve, *_e );
 	FDK_ASSERT( reserve >= 0 );
 	*real_m <<= reserve;
@@ -3013,12 +3016,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 					sourceband =
 						2 * band / stretch -
 						qmfOffset; /* consistent
-							      with the
+							      with
+							      the
 							      already
 							      computed
 							      for
-							      stretch =
-							      3,4. */
+							      stretch
+							      = 3,4.
+							    */
 					FDK_ASSERT( sourceband >= 0 );
 
 					FIXP_DBL sqmag0R_F =
@@ -3192,8 +3197,8 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 						ts2 < 2 * hQmfTransposer->synthSize )
 					{
 						INT gammaOut_e[2];
-						FIXP_DBL gammaOutReal_m
-							[2],
+						FIXP_DBL
+						gammaOutReal_m[2],
 							gammaOutImag_m
 								[2];
 						FIXP_DBL
@@ -3760,14 +3765,26 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 							fMult( tmpReal_m,
 								cos_twid ) -
 							fMult( tmpImag_m,
-								sin_twid ); /* sum should be <= 1 because of
-									       sin/cos multiplication */
+								sin_twid ); /* sum
+									       should be
+									       <= 1
+									       because
+									       of
+									       sin/cos
+									       multiplication
+									     */
 						gammaOutImag_m[0] =
 							fMult( tmpImag_m,
 								cos_twid ) +
 							fMult( tmpReal_m,
-								sin_twid ); /* sum should be <= 1 because of
-									       sin/cos multiplication */
+								sin_twid ); /* sum
+									       should be
+									       <= 1
+									       because
+									       of
+									       sin/cos
+									       multiplication
+									     */
 
 						/* wingain */
 						for( k = 0; k < 2;

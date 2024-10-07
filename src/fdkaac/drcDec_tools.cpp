@@ -108,10 +108,10 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/drcDec_types.h"
 #include "fdkaac/drcDec_tools.h"
-#include <fdkaac/fixpoint_math.h>
+#include "fdkaac/drcDec_types.h"
 #include "fdkaac/drcDecoder.h"
+#include <fdkaac/fixpoint_math.h>
 
 int getDeltaTmin( const int sampleRate )
 {
@@ -456,8 +456,8 @@ int bitstreamContainsMultibandDrc(
 	return isMultiband;
 }
 
-FIXP_DBL getDownmixOffset(
-	DOWNMIX_INSTRUCTIONS * pDown, int baseChannelCount )
+FIXP_DBL
+getDownmixOffset( DOWNMIX_INSTRUCTIONS * pDown, int baseChannelCount )
 {
 	FIXP_DBL downmixOffset =
 		FL2FXCONST_DBL( 1.0f / ( 1 << 1 ) ); /* e = 1 */

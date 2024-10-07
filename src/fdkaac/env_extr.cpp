@@ -168,9 +168,9 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/env_extr.h"
 
+#include "fdkaac/huff_dec.h"
 #include "fdkaac/sbr_ram.h"
 #include "fdkaac/sbr_rom.h"
-#include "fdkaac/huff_dec.h"
 
 #include "fdkaac/psbitdec.h"
 
@@ -254,8 +254,9 @@ static const SR_MAPPING stdSampleRatesMappingUsac[] = { { 0, 16000 },
 	{ 75132, 88200 },
 	{ 92017, 96000 } };
 
-UINT sbrdec_mapToStdSampleRate(
-	UINT fs, UINT isUsac ) /*!< Output sampling frequency */
+UINT sbrdec_mapToStdSampleRate( UINT fs, UINT isUsac ) /*!< Output
+							  sampling
+							  frequency */
 {
 	UINT fsMapped = fs, tableSize = 0;
 	const SR_MAPPING * mappingTable;
@@ -623,7 +624,8 @@ int sbrGetSyntheticCodedData( HANDLE_SBR_HEADER_DATA hHeaderData,
 			if( hHeaderData->bs_info.pvc_mode )
 			{
 				int bs_sinusoidal_position = 31;
-				if (FDKreadBit(hBs) /* bs_sinusoidal_position_flag */)
+				if(FDKreadBit(hBs
+				   ) /* bs_sinusoidal_position_flag */)
 				{
 					bs_sinusoidal_position =
 						FDKreadBits( hBs, 5 );
@@ -1731,8 +1733,9 @@ int extractPvcFrameInfo(
 	FRAME_INFO * pPrevFrameInfo =
 		&h_prev_frame_data->prevFrameInfo;
 	int bs_var_len_hf, bs_noise_position;
-	bs_noise_position = FDKreadBits(
-		hBs, 4 ); /* SBR_PVC_NOISEPOSITION_BITS 4 */
+	bs_noise_position =
+		FDKreadBits( hBs, 4 ); /* SBR_PVC_NOISEPOSITION_BITS
+					  4 */
 	bs_var_len_hf             = FDKreadBit( hBs );
 	pFrameInfo->noisePosition = bs_noise_position;
 	pFrameInfo->tranEnv       = -1;
@@ -1860,8 +1863,8 @@ int extractFrameInfo(
 		/* CODEC_AACLD (LD+SBR) only uses the normal 0 Grid for
 		 * non-transient Frames and the LowDelayGrid for
 		 * transient Frames */
-		frameClass = FDKreadBits(
-			hBs, 1 ); /* frameClass = [1 bit] */
+		frameClass = FDKreadBits( hBs, 1 ); /* frameClass = [1
+						       bit] */
 		if( frameClass == 1 )
 		{
 			/* if frameClass == 1, extract LowDelaySbrGrid,
@@ -1880,8 +1883,8 @@ int extractFrameInfo(
 	}
 	else
 	{
-		frameClass = FDKreadBits(
-			hBs, 2 ); /* frameClass = C [2 bits] */
+		frameClass = FDKreadBits( hBs, 2 ); /* frameClass = C
+						       [2 bits] */
 	}
 
 	switch( frameClass )
@@ -1892,9 +1895,9 @@ int extractFrameInfo(
 
 		if( ( flags & SBRDEC_ELD_GRID ) && ( nEnv == 1 ) )
 			h_frame_data->ampResolutionCurrentFrame =
-				FDKreadBits(
-					hBs, 1 ); /* new ELD Syntax
-						     07-11-09 */
+				FDKreadBits( hBs, 1 ); /* new ELD
+							  Syntax
+							  07-11-09 */
 
 		staticFreqRes = FDKreadBits( hBs, 1 );
 
@@ -2032,8 +2035,10 @@ int extractFrameInfo(
 		/* Decode freq res: */
 		for( k = n; k >= 0; k-- )
 		{
-			pFrameInfo->freqRes[k] = FDKreadBits(
-				hBs, 1 ); /* f = F [1 bits] */
+			pFrameInfo->freqRes[k] =
+				FDKreadBits( hBs, 1 ); /* f = F [1
+							* bits]
+							*/
 		}
 
 		/* Calculate noise floor middle border: */
@@ -2077,8 +2082,10 @@ int extractFrameInfo(
 		/* Decode freq res: */
 		for( k = 0; k <= n; k++ )
 		{
-			pFrameInfo->freqRes[k] = FDKreadBits(
-				hBs, 1 ); /* f = F [1 bits] */
+			pFrameInfo->freqRes[k] =
+				FDKreadBits( hBs, 1 ); /* f = F [1
+							* bits]
+							*/
 		}
 
 		/* Calculate noise floor middle border: */
@@ -2167,8 +2174,10 @@ int extractFrameInfo(
 		/* decode freq res: */
 		for( k = 0; k < nEnv; k++ )
 		{
-			pFrameInfo->freqRes[k] = FDKreadBits(
-				hBs, 1 ); /* f = F [1 bits] */
+			pFrameInfo->freqRes[k] =
+				FDKreadBits( hBs, 1 ); /* f = F [1
+							* bits]
+							*/
 		}
 
 		/*-------------------------------------------------------------------------

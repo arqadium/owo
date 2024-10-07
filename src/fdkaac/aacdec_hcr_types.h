@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 #ifndef AACDEC_HCR_TYPES_H
 #define AACDEC_HCR_TYPES_H
 
-#include <fdkaac/FDK_bitstream.h>
 #include "fdkaac/overlapadd.h"
+#include <fdkaac/FDK_bitstream.h>
 
 /* ------------------------------------------------ */
 /* ------------------------------------------------ */

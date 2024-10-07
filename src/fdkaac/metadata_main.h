@@ -113,8 +113,8 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
-#include <fdkaac/aacenc_lib.h>
 #include "fdkaac/aacenc.h"
+#include <fdkaac/aacenc_lib.h>
 
 /* Defines
  * *******************************************************************/
@@ -236,8 +236,8 @@ FDK_METADATA_ERROR FDK_MetadataEnc_Process(
  *          - METADATA_OK, on succes.
  *          - METADATA_INVALID_HANDLE, on failure.
  */
-FDK_METADATA_ERROR FDK_MetadataEnc_Close(
-	HANDLE_FDK_METADATA_ENCODER * phMetaData );
+FDK_METADATA_ERROR
+FDK_MetadataEnc_Close( HANDLE_FDK_METADATA_ENCODER * phMetaData );
 
 /**
  * \brief  Get Meta Data Encoder delay.

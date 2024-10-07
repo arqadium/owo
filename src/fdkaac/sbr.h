@@ -116,15 +116,15 @@ amm-info@iis.fraunhofer.de
 #ifndef SBR_H
 #define SBR_H
 
-#include "fdkaac/fram_gen.h"
 #include "fdkaac/bit_sbr.h"
-#include "fdkaac/tran_det.h"
+#include "fdkaac/cmondata.h"
 #include "fdkaac/code_env.h"
 #include "fdkaac/env_est.h"
-#include "fdkaac/cmondata.h"
+#include "fdkaac/fram_gen.h"
+#include "fdkaac/tran_det.h"
 
-#include <fdkaac/qmf.h>
 #include "fdkaac/resampler.h"
+#include <fdkaac/qmf.h>
 
 #include "fdkaac/ton_corr.h"
 

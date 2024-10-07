@@ -114,11 +114,11 @@ amm-info@iis.fraunhofer.de
   $
 */
 
-#include "fdkaac/ps_main.h"
 #include "fdkaac/ps_encode.h"
-#include <fdkaac/qmf.h>
+#include "fdkaac/ps_main.h"
 #include "fdkaac/sbr_misc.h"
 #include "fdkaac/sbrenc_ram.h"
+#include <fdkaac/qmf.h>
 
 #include <fdkaac/genericStds.h>
 
@@ -137,7 +137,9 @@ static const INT iidGroupBordersLoRes[QMF_GROUPS_LO_RES +
 	2,
 	3,
 	4,
-	5, /* 6 subqmf subbands - 0th qmf subband */
+	5, /* 6 subqmf subbands - 0th qmf
+	    * subband
+	    */
 	6,
 	7, /* 2 subqmf subbands - 1st qmf subband */
 	8,
@@ -186,7 +188,8 @@ static const INT subband2parameter20[QMF_GROUPS_LO_RES +
 	0,
 	1,
 	2,
-	3, /* 6 subqmf subbands - 0th qmf subband */
+	3, /* 6 subqmf subbands - 0th qmf
+	      subband */
 	4,
 	5, /* 2 subqmf subbands - 1st qmf subband */
 	6,
@@ -341,8 +344,8 @@ static FIXP_DBL quantizeCoef( const FIXP_DBL * RESTRICT input,
 		quantErr += ( fixp_abs( input[band] -
 				      quantTable[idx] ) >>
 			PS_QUANT_SCALE ); /* don't scale before
-					     subtraction; diff smaller
-					     (64-25)/64 */
+					     subtraction; diff
+					     smaller (64-25)/64 */
 		quantOut[band] = idx - idxOffset;
 	}
 
@@ -1159,8 +1162,8 @@ bail:
 	return error;
 }
 
-FDK_PSENC_ERROR FDKsbrEnc_DestroyPSEncode(
-	HANDLE_PS_ENCODE * phPsEncode )
+FDK_PSENC_ERROR
+FDKsbrEnc_DestroyPSEncode( HANDLE_PS_ENCODE * phPsEncode )
 {
 	FDK_PSENC_ERROR error = PSENC_OK;
 

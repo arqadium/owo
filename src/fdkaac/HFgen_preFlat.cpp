@@ -1103,8 +1103,8 @@ static void backsubst_bw( const int numBands,
 	{
 		FIXP_DBL sum = b[i] >> SUM_SAFETY;
 		int sum_sf   = x_sf[i]; /* sum's sf but disregarding
-				 SUM_SAFETY (added at the
-				 iteration's end) */
+		     SUM_SAFETY (added at the
+		     iteration's end) */
 
 		for( k = i + 1; k <= POLY_ORDER; ++k, ++m )
 		{
@@ -1312,8 +1312,8 @@ static FIXP_DBL polyval( const FIXP_DBL * const p,
 	const int x_int,
 	int * out_sf )
 {
-	FDK_ASSERT( x_int <=
-		31 ); /* otherwise getLog2[] needs more elements */
+	FDK_ASSERT( x_int <= 31 ); /* otherwise getLog2[] needs more
+				      elements */
 
 	int k, x_sf;
 	int result_sf; /* working space to compute return value *out_sf

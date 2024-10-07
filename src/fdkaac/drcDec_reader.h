@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef DRCDEC_READER_H
 #define DRCDEC_READER_H
 
-#include "fdkaac/drcDecoder.h"
 #include "fdkaac/drcDec_types.h"
+#include "fdkaac/drcDecoder.h"
 #include <fdkaac/FDK_bitstream.h>
 
 DRC_ERROR

@@ -1058,8 +1058,8 @@ deactivates PNS calculation internally.
 #ifndef AACENC_LIB_H
 #define AACENC_LIB_H
 
-#include "machine_type.h"
 #include "FDK_audio.h"
+#include "machine_type.h"
 
 #define AACENCODER_LIB_VL0 4
 #define AACENCODER_LIB_VL1 0

@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef TPENC_ADIF_H
 #define TPENC_ADIF_H
 
-#include <fdkaac/machine_type.h>
 #include <fdkaac/FDK_bitstream.h>
+#include <fdkaac/machine_type.h>
 
 #include <fdkaac/tp_data.h>
 

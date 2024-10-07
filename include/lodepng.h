@@ -123,8 +123,8 @@ below*/
 #endif
 
 #ifdef LODEPNG_COMPILE_CPP
-#include <vector>
 #include <string>
+#include <vector>
 #endif /*LODEPNG_COMPILE_CPP*/
 
 #ifdef LODEPNG_COMPILE_PNG
@@ -1456,7 +1456,7 @@ namespace lodepng
 #ifdef LODEPNG_COMPILE_PNG
 class State : public LodePNGState
 {
-      public:
+       public:
 	State( );
 	State( const State & other );
 	~State( );

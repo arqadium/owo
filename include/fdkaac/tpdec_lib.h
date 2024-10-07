@@ -637,8 +637,8 @@ INT transportDec_GetAuBitsTotal(
  * \param hTp  Transport Handle.
  * \return     Error code.
  */
-TRANSPORTDEC_ERROR transportDec_EndAccessUnit(
-	const HANDLE_TRANSPORTDEC hTp );
+TRANSPORTDEC_ERROR
+transportDec_EndAccessUnit( const HANDLE_TRANSPORTDEC hTp );
 
 /**
  * \brief      Obtain the amount of missing access units if applicable

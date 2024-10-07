@@ -50,9 +50,9 @@
 
 /* All the headers include this file. */
 #include <crtdefs.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdarg.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -375,8 +375,9 @@ static int getopt_match_long(
 	}
 	return *optname
 		/*
-		 * if we DIDN'T match the ENTIRE text of the option
-		 * name, then it's a possible abbreviated match ...
+		 * if we DIDN'T match the ENTIRE text of the
+		 * option name, then it's a possible abbreviated
+		 * match ...
 		 */
 		? getopt_abbreviated_match
 		/*

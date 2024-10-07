@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef CONCEAL_TYPES_H
 #define CONCEAL_TYPES_H
 
-#include <fdkaac/machine_type.h>
 #include <fdkaac/common_fix.h>
+#include <fdkaac/machine_type.h>
 
 #include "fdkaac/rvlc_info.h"
 

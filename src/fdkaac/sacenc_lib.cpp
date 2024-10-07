@@ -116,21 +116,21 @@ Description of file contents
 
 /* Includes
  * ******************************************************************/
-#include <fdkaac/sacenc_lib.h>
-#include "fdkaac/sacenc_const.h"
-#include <fdkaac/genericStds.h>
-#include <fdkaac/FDK_core.h>
-#include "fdkaac/sacenc_tree.h"
 #include "fdkaac/sacenc_bitstream.h"
-#include "fdkaac/sacenc_onsetdetect.h"
-#include "fdkaac/sacenc_framewindowing.h"
-#include "fdkaac/sacenc_filter.h"
-#include "fdkaac/sacenc_paramextract.h"
-#include "fdkaac/sacenc_staticgain.h"
+#include "fdkaac/sacenc_const.h"
 #include "fdkaac/sacenc_delay.h"
 #include "fdkaac/sacenc_dmx_tdom_enh.h"
+#include "fdkaac/sacenc_filter.h"
+#include "fdkaac/sacenc_framewindowing.h"
+#include "fdkaac/sacenc_onsetdetect.h"
+#include "fdkaac/sacenc_paramextract.h"
+#include "fdkaac/sacenc_staticgain.h"
+#include "fdkaac/sacenc_tree.h"
 #include "fdkaac/sacenc_vectorfunctions.h"
+#include <fdkaac/FDK_core.h>
+#include <fdkaac/genericStds.h>
 #include <fdkaac/qmf.h>
+#include <fdkaac/sacenc_lib.h>
 
 /* Defines
  * *******************************************************************/
@@ -533,8 +533,8 @@ static INT getBufDescIdx(
 	return idx;
 }
 
-FDK_SACENC_ERROR FDK_sacenc_open(
-	HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc )
+FDK_SACENC_ERROR
+FDK_sacenc_open( HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc )
 {
 	return mp4SpaceEnc_create( phMp4SpaceEnc );
 }
@@ -893,8 +893,8 @@ static FDK_SACENC_ERROR FDK_sacenc_configure(
 	return error;
 }
 
-FDK_SACENC_ERROR FDK_sacenc_init(
-	HANDLE_MP4SPACE_ENCODER hEnc, const INT dmxDelay )
+FDK_SACENC_ERROR
+FDK_sacenc_init( HANDLE_MP4SPACE_ENCODER hEnc, const INT dmxDelay )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -2133,8 +2133,8 @@ FDK_SACENC_ERROR FDK_sacenc_encode(
 		nOutputSamples =
 			( hMp4SpaceEnc->nDiscardOutFrames == 0 )
 			? ( nOutputSamplesMax )
-			: 0; /* don't output samples in case frames to
-				be discarded */
+			: 0; /* don't output samples in case
+				frames to be discarded */
 		if( nOutputSamples > nOutputSamplesBufferSize )
 		{
 			error = SACENC_INVALID_CONFIG;
@@ -2223,8 +2223,8 @@ bail:
 	return error;
 }
 
-FDK_SACENC_ERROR FDK_sacenc_close(
-	HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc )
+FDK_SACENC_ERROR
+FDK_sacenc_close( HANDLE_MP4SPACE_ENCODER * phMp4SpaceEnc )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -2608,7 +2608,8 @@ static FDK_SACENC_ERROR FillSpatialSpecificConfig(
 
 		/* Fill SSC */
 		FDKmemclear( hSsc,
-			sizeof( SPATIALSPECIFICCONFIG ) ); /* reset */
+			sizeof( SPATIALSPECIFICCONFIG ) ); /* reset
+							    */
 
 		hSsc->numBands =
 			hEnc->spaceTreeSetup.nParamBands; /* for

@@ -151,15 +151,15 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/FDK_bitstream.h>
 
-#include "fdkaac/sbrdec_freq_sca.h"
-#include "fdkaac/env_extr.h"
-#include "fdkaac/sbr_dec.h"
 #include "fdkaac/env_dec.h"
-#include <fdkaac/FDK_crc.h>
+#include "fdkaac/env_extr.h"
+#include "fdkaac/lpp_tran.h"
+#include "fdkaac/sbr_dec.h"
 #include "fdkaac/sbr_ram.h"
 #include "fdkaac/sbr_rom.h"
-#include "fdkaac/lpp_tran.h"
+#include "fdkaac/sbrdec_freq_sca.h"
 #include "fdkaac/transcendent.h"
+#include <fdkaac/FDK_crc.h>
 
 #include "fdkaac/sbrdec_drc.h"
 
@@ -367,8 +367,8 @@ static SBR_ERROR sbrDecoder_ResetElement( HANDLE_SBRDECODER self,
 	{
 		/* no single rate mode */
 		sampleRateOut = sampleRateIn
-			<< 1; /* In case of implicit signalling, assume
-				 dual rate SBR */
+			<< 1; /* In case of implicit signalling,
+				 assume dual rate SBR */
 	}
 
 	if( sampleRateIn == sampleRateOut )
@@ -2029,8 +2029,9 @@ SBR_ERROR sbrDecoder_Parse( HANDLE_SBRDECODER self,
 		fDoDecodeSbrData )
 	{
 		FDKpushFor( hBs, alignBits );
-		FDKcrcEndReg(
-			&crcInfo, hBs, crcReg ); /* End CRC region */
+		FDKcrcEndReg( &crcInfo, hBs, crcReg ); /* End CRC
+							* region
+							*/
 		FDKpushBack( hBs, alignBits );
 		/* Check CRC */
 		if( ( FDKcrcGetCRC( &crcInfo ) ^ crcStartValue ) !=
@@ -2770,7 +2771,8 @@ UINT sbrDecoder_GetDelay( const HANDLE_SBRDECODER self )
 						( flags &
 							SBRDEC_DOWNSAMPLE )
 						? 32
-						: 64; /* QMF synthesis
+						: 64; /* QMF
+						       * synthesis
 						       */
 					if( flags & SBRDEC_LD_MPS_QMF )
 					{

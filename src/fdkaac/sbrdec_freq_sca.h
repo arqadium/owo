@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef SBRDEC_FREQ_SCA_H
 #define SBRDEC_FREQ_SCA_H
 
-#include <fdkaac/sbrdecoder.h>
 #include "fdkaac/env_extr.h"
+#include <fdkaac/sbrdecoder.h>
 
 typedef enum
 {

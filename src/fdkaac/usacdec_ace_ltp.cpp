@@ -110,8 +110,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/usacdec_ace_ltp.h"
 
-#include <fdkaac/genericStds.h>
 #include <fdkaac/common_fix.h>
+#include <fdkaac/genericStds.h>
 
 #define UP_SAMP 4
 #define L_INTERPOL2 16
@@ -285,8 +285,8 @@ void Pred_lt4( FIXP_DBL exc[], /* in/out: excitation buffer */
 	return;
 }
 
-void Pred_lt4_postfilter(
-	FIXP_DBL exc[] /* in/out: excitation buffer */
+void Pred_lt4_postfilter( FIXP_DBL exc[] /* in/out: excitation buffer
+					  */
 )
 {
 	/*

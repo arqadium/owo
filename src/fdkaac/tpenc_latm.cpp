@@ -206,8 +206,9 @@ static UINT transportEnc_LatmWriteValue(
 		valueBytes = 4;
 	}
 
-	FDKwriteBits(
-		hBs, valueBytes - 1, 2 ); /* size of value in Bytes */
+	FDKwriteBits( hBs, valueBytes - 1, 2 ); /* size of value in
+						 * Bytes
+						 */
 	for( i = 0; i < valueBytes; i++ )
 	{
 		/* write most significant Byte first */
@@ -386,7 +387,6 @@ static UINT transportEnc_LatmCountVarBitDemandHeader(
 						case 1:
 						case 4:
 						case 6:
-
 							break;
 
 						default:
@@ -432,7 +432,8 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 	hAss->streamMuxConfigBits = 0;
 
 	FDKwriteBits(
-		hBs, hAss->audioMuxVersion, 1 ); /* audioMuxVersion */
+		hBs, hAss->audioMuxVersion, 1 ); /* audioMuxVersion
+						  */
 	hAss->streamMuxConfigBits += 1;
 
 	if( hAss->audioMuxVersion == 1 )
@@ -554,13 +555,17 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 
 							FDKbyteAlign(
 								hBs,
-								alignAnchor ); /* asc length fillbits */
+								alignAnchor ); /* asc
+										  length
+										  fillbits
+										*/
 						}
 
 						hAss->streamMuxConfigBits +=
 							FDKgetValidBits(
 								hBs ) -
-							alignAnchor; /* add asc
+							alignAnchor; /* add
+									asc
 									length
 									to smc
 									summary
@@ -620,7 +625,8 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 								FDKwriteBits(
 									hBs,
 									coreFrameOffset,
-									6 ); /* coreFrameOffset */
+									6 ); /* coreFrameOffset
+									      */
 								hAss->streamMuxConfigBits +=
 									6;
 							}
@@ -813,7 +819,8 @@ static TRANSPORTENC_ERROR transportEnc_LatmSetNrOfSubframes(
 
 static int allStreamsSameTimeFraming( HANDLE_LATM_STREAM hAss,
 	UCHAR noProgram,
-	UCHAR noLayer[] /* return */ )
+	UCHAR noLayer[] /* return */
+)
 {
 	int prog, layer;
 
@@ -945,7 +952,8 @@ UINT transportEnc_LatmCountTotalBitDemandHeader(
 					hAss );
 		}
 		bitDemand += transportEnc_LatmCountVarBitDemandHeader(
-			hAss, streamDataLength /*- bitDemand*/ );
+			hAss, streamDataLength /*- bitDemand*/
+		);
 		break;
 	default:
 		break;

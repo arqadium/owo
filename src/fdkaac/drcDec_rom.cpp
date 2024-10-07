@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/drcDec_types.h"
 #include "fdkaac/drcDec_rom.h"
+#include "fdkaac/drcDec_types.h"
 
 const SCHAR deltaGain_codingProfile_0_1_huffman[24][2] = { { 1, 2 },
 	{ 3, 4 },

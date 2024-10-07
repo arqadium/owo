@@ -115,14 +115,14 @@ amm-info@iis.fraunhofer.de
 #ifndef ENV_EST_H
 #define ENV_EST_H
 
-#include "fdkaac/sbr_def.h"
-#include <fdkaac/sbr_encoder.h> /* SBR econfig structs */
-#include "fdkaac/ps_main.h"
 #include "fdkaac/bit_sbr.h"
-#include "fdkaac/fram_gen.h"
-#include "fdkaac/tran_det.h"
 #include "fdkaac/code_env.h"
+#include "fdkaac/fram_gen.h"
+#include "fdkaac/ps_main.h"
+#include "fdkaac/sbr_def.h"
 #include "fdkaac/ton_corr.h"
+#include "fdkaac/tran_det.h"
+#include <fdkaac/sbr_encoder.h> /* SBR econfig structs */
 
 typedef struct
 {
@@ -202,19 +202,19 @@ typedef struct
 {
 	const SBR_FRAME_INFO * frame_info;
 	FIXP_DBL noiseFloor[MAX_NUM_NOISE_VALUES];
-	SCHAR sfb_nrg_coupling
-		[MAX_NUM_ENVELOPE_VALUES]; /* only used if
-					      stereomode =
-					      SWITCH_L_R_C
-					    */
+	SCHAR
+	sfb_nrg_coupling[MAX_NUM_ENVELOPE_VALUES]; /* only used if
+						      stereomode =
+						      SWITCH_L_R_C
+						    */
 	SCHAR sfb_nrg[MAX_NUM_ENVELOPE_VALUES];
-	SCHAR noise_level_coupling
-		[MAX_NUM_NOISE_VALUES]; /* only used
-					   if
-					   stereomode
-					   =
-					   SWITCH_L_R_C
-					 */
+	SCHAR
+	noise_level_coupling[MAX_NUM_NOISE_VALUES]; /* only used
+						       if
+						       stereomode
+						       =
+						       SWITCH_L_R_C
+						     */
 	SCHAR noise_level[MAX_NUM_NOISE_VALUES];
 	UCHAR transient_info[3];
 	UCHAR nEnvelopes;

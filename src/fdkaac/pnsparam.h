@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 #define PNSPARAM_H
 
 #include "fdkaac/aacenc.h"
-#include <fdkaac/common_fix.h>
 #include "fdkaac/psy_const.h"
+#include <fdkaac/common_fix.h>
 
 #define NUM_PNSINFOTAB 4
 #define PNS_TABLE_ERROR -1

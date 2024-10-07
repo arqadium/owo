@@ -108,12 +108,12 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/channel_map.h"
+#include "fdkaac/aacEnc_ram.h"
 #include "fdkaac/bitenc.h"
+#include "fdkaac/channel_map.h"
+#include "fdkaac/FDK_tools_rom.h"
 #include "fdkaac/psy_const.h"
 #include "fdkaac/qc_data.h"
-#include "fdkaac/aacEnc_ram.h"
-#include "fdkaac/FDK_tools_rom.h"
 
 /* channel_assignment treats the relationship of Input file channels
    to the encoder channels.
@@ -164,8 +164,8 @@ static const CHANNEL_MODE_CONFIG_TAB channelModeConfig[] = {
 
 };
 
-AAC_ENCODER_ERROR FDKaacEnc_DetermineEncoderMode(
-	CHANNEL_MODE * mode, INT nChannels )
+AAC_ENCODER_ERROR
+FDKaacEnc_DetermineEncoderMode( CHANNEL_MODE * mode, INT nChannels )
 {
 	INT i;
 	CHANNEL_MODE encMode = MODE_INVALID;

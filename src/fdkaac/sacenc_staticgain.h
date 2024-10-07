@@ -118,10 +118,10 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
+#include "fdkaac/sacenc_bitstream.h"
+#include "fdkaac/sacenc_const.h"
 #include <fdkaac/common_fix.h>
 #include <fdkaac/sacenc_lib.h>
-#include "fdkaac/sacenc_const.h"
-#include "fdkaac/sacenc_bitstream.h"
 
 /* Defines
  * *******************************************************************/
@@ -158,8 +158,8 @@ FDK_SACENC_ERROR fdk_sacenc_staticGain_CloseConfig(
 	HANDLE_STATIC_GAIN_CONFIG * phStaticGainConfig );
 
 /* Initializes Static Gain Computation ~Constructor */
-FDK_SACENC_ERROR fdk_sacenc_staticGain_Open(
-	HANDLE_STATIC_GAIN * phStaticGain );
+FDK_SACENC_ERROR
+fdk_sacenc_staticGain_Open( HANDLE_STATIC_GAIN * phStaticGain );
 
 FDK_SACENC_ERROR fdk_sacenc_staticGain_Init(
 	HANDLE_STATIC_GAIN hStaticGain,
@@ -167,8 +167,8 @@ FDK_SACENC_ERROR fdk_sacenc_staticGain_Init(
 	INT * const scale );
 
 /* Deletes Static Gain Computation Infrastucture ~Destructor */
-FDK_SACENC_ERROR fdk_sacenc_staticGain_Close(
-	HANDLE_STATIC_GAIN * phStaticGain );
+FDK_SACENC_ERROR
+fdk_sacenc_staticGain_Close( HANDLE_STATIC_GAIN * phStaticGain );
 
 /* Apply PostGain to the output PCM Downmix-Signal */
 FDK_SACENC_ERROR fdk_sacenc_staticPostGain_ApplyFDK(
@@ -184,7 +184,8 @@ FIXP_GAIN * fdk_sacenc_getPreGainPtrFDK(
 /* Get Pointer to PostGain-coef */
 FIXP_GAIN fdk_sacenc_getPostGainFDK( HANDLE_STATIC_GAIN hStaticGain );
 
-FIXEDGAINDMXCONFIG fdk_sacenc_staticGain_GetDmxGain(
+FIXEDGAINDMXCONFIG
+fdk_sacenc_staticGain_GetDmxGain(
 	const HANDLE_STATIC_GAIN hStaticGain );
 
 FDK_SACENC_ERROR fdk_sacenc_staticGain_SetDmxGain(

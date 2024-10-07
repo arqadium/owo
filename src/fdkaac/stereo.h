@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #ifndef STEREO_H
 #define STEREO_H
 
-#include <fdkaac/machine_type.h>
-#include <fdkaac/FDK_bitstream.h>
 #include <fdkaac/common_fix.h>
+#include <fdkaac/FDK_bitstream.h>
+#include <fdkaac/machine_type.h>
 
 #define SFB_PER_PRED_BAND 2
 

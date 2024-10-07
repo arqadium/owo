@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 /* Includes
  * ******************************************************************/
 #include <fdkaac/common_fix.h>
-#include <fdkaac/sacenc_lib.h>
 #include <fdkaac/FDK_matrixCalloc.h>
+#include <fdkaac/sacenc_lib.h>
 
 /* Defines
  * *******************************************************************/
@@ -131,14 +131,14 @@ typedef struct T_DC_FILTER * HANDLE_DC_FILTER;
 
 /* Function / Class Declarations
  * *********************************************/
-FDK_SACENC_ERROR fdk_sacenc_createDCFilter(
-	HANDLE_DC_FILTER * hDCFilter );
+FDK_SACENC_ERROR
+fdk_sacenc_createDCFilter( HANDLE_DC_FILTER * hDCFilter );
 
 FDK_SACENC_ERROR fdk_sacenc_initDCFilter(
 	HANDLE_DC_FILTER hDCFilter, const UINT sampleRate );
 
-FDK_SACENC_ERROR fdk_sacenc_destroyDCFilter(
-	HANDLE_DC_FILTER * hDCFilter );
+FDK_SACENC_ERROR
+fdk_sacenc_destroyDCFilter( HANDLE_DC_FILTER * hDCFilter );
 
 FDK_SACENC_ERROR fdk_sacenc_applyDCFilter( HANDLE_DC_FILTER hDCFilter,
 	const INT_PCM * const signalIn,

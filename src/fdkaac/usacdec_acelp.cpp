@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/usacdec_ace_d4t64.h"
 #include "fdkaac/usacdec_ace_ltp.h"
-#include "fdkaac/usacdec_rom.h"
 #include "fdkaac/usacdec_lpc.h"
+#include "fdkaac/usacdec_rom.h"
 #include <fdkaac/genericStds.h>
 
 #define PIT_FR2_12k8 \
@@ -121,8 +121,8 @@ amm-info@iis.fraunhofer.de
 #define PIT_FR1_12k8 \
 	160 /* Minimum pitch lag with resolution 1        */
 #define TILT_CODE2 \
-	FL2FXCONST_SGL( 0.3f * \
-		2.0f ) /* ACELP code pre-emphasis factor ( *2 ) */
+	FL2FXCONST_SGL( 0.3f * 2.0f ) /* ACELP code pre-emphasis \
+					 factor ( *2 ) */
 #define PIT_SHARP \
 	FL2FXCONST_SGL( 0.85f ) /* pitch sharpening factor \
 				 */
@@ -473,12 +473,14 @@ static FIXP_DBL calc_period_factor( FIXP_DBL exc[],
  */
 static FIXP_DBL noise_enhancer( /* (o) : smoothed gain g_sc SF_GAIN_C
 				 */
-	FIXP_DBL gain_code, /* (i) : Quantized codebook gain SF_GAIN_C
+	FIXP_DBL gain_code, /* (i) : Quantized codebook gain
+			     * SF_GAIN_C
 			     */
-	FIXP_DBL period_fac, /* (i) : periodicity factor (-1=unvoiced
-				to 1=voiced), SF_PFAC */
-	FIXP_SGL stab_fac, /* (i) : stability factor (0 <= ... < 1.0)
-			      SF_STAB   */
+	FIXP_DBL period_fac, /* (i) : periodicity factor
+				(-1=unvoiced to 1=voiced),
+				SF_PFAC */
+	FIXP_SGL stab_fac, /* (i) : stability factor (0 <= ...
+			      < 1.0) SF_STAB   */
 	FIXP_DBL * p_gc_threshold ) /* (io): gain of code threshold
 				     * SF_GAIN_C
 				     */
@@ -1053,12 +1055,21 @@ void CLpd_AcelpDecode( CAcelpStaticMem * acelp_mem,
 		period_fac = calc_period_factor( /* (o) : factor
 						    (-1=unvoiced to
 						    1=voiced)    */
-			&exc[i_subfr], /* (i) : pitch excitation,
-					  exponent = SF_EXC */
-			gain_pit, /* (i) : gain of pitch, exponent =
+			&exc[i_subfr], /* (i) :
+					  pitch
+					  excitation,
+					  exponent
+					  = SF_EXC
+					*/
+			gain_pit, /* (i) : gain of
+				     pitch,
+				     exponent =
 				     SF_GAIN_P */
-			gain_code, /* (i) : gain of code     */
-			Ener_code, /* (i) : Energy of code[]     */
+			gain_code, /* (i) : gain of
+				    * code
+				    */
+			Ener_code, /* (i) : Energy
+				      of code[] */
 			Ener_code_e ); /* (i) : Exponent of energy of
 					* code[]
 					*/
@@ -1077,11 +1088,17 @@ void CLpd_AcelpDecode( CAcelpStaticMem * acelp_mem,
 						      gain g_sc
 						      exponent =
 						      SF_GAIN_C */
-			gain_code, /* (i) : Quantized codebook gain  */
-			period_fac, /* (i) : periodicity factor
-				       (-1=unvoiced to 1=voiced)  */
-			stab_fac, /* (i) : stability factor (0 <= ... <
-				     1), exponent = 1 */
+			gain_code, /* (i) : Quantized
+				      codebook gain  */
+			period_fac, /* (i) :
+				       periodicity
+				       factor
+				       (-1=unvoiced to
+				       1=voiced)  */
+			stab_fac, /* (i) : stability
+				     factor (0 <= ... <
+				     1), exponent = 1
+				   */
 			&acelp_mem->gc_threshold );
 
 		/* Compute adaptive codebook update u'(n), pitch

@@ -118,8 +118,8 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/sbrdecoder.h>
 
-#include <fdkaac/FDK_bitstream.h>
 #include "fdkaac/lpp_tran.h"
+#include <fdkaac/FDK_bitstream.h>
 
 #include "fdkaac/psdec.h"
 #include "fdkaac/pvc_dec.h"
@@ -149,8 +149,8 @@ amm-info@iis.fraunhofer.de
 				 of a pseudo float envelope value */
 #define MASK_E \
 	( ( 1 << EXP_BITS ) - \
-		1 ) /*!< Mask for extracting the exponent of a \
-		       pseudo float envelope value */
+		1 ) /*!< Mask for extracting the exponent \
+		       of a pseudo float envelope value */
 
 #define SIGN_EXT \
 	( ( ( SCHAR ) - 1 ) ^ \
@@ -468,8 +468,9 @@ and table 4.82
 
 \return  mapped sampling frequency
 */
-UINT sbrdec_mapToStdSampleRate(
-	UINT fs, UINT isUsac ); /*!< Output sampling frequency */
+UINT sbrdec_mapToStdSampleRate( UINT fs, UINT isUsac ); /*!< Output
+							   sampling
+							   frequency */
 
 void initSbrPrevFrameData(
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data, int timeSlots );

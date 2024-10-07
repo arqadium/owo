@@ -3023,7 +3023,8 @@ static DRCDEC_SELECTION_PROCESS_RETURN _generateOutputInfo(
 					hSelProcOutput
 						->numSelectedDrcSets =
 						hasDependend +
-						1; /* ducking overrides
+						1; /* ducking
+						    * overrides
 						    * fading
 						    */
 

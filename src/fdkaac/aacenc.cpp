@@ -110,15 +110,15 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/aacenc.h"
 
+#include "fdkaac/aacEnc_ram.h"
+#include "fdkaac/bandwidth.h"
 #include "fdkaac/bitenc.h"
+#include "fdkaac/channel_map.h"
 #include "fdkaac/interface.h"
 #include "fdkaac/psy_configuration.h"
 #include "fdkaac/psy_main.h"
 #include "fdkaac/qc_main.h"
-#include "fdkaac/bandwidth.h"
-#include "fdkaac/channel_map.h"
 #include "fdkaac/tns_func.h"
-#include "fdkaac/aacEnc_ram.h"
 
 #include <fdkaac/genericStds.h>
 
@@ -233,7 +233,6 @@ INT FDKaacEnc_LimitBitrate( HANDLE_TRANSPORTENC hTpEnc,
 				frameLength,
 				coreSamplingRate ) );
 		FDK_ASSERT( bitRate >= 0 );
-
 	} while( prevBitRate != bitRate && iter++ < 3 );
 
 	return bitRate;

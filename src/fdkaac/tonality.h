@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef TONALITY_H
 #define TONALITY_H
 
-#include <fdkaac/common_fix.h>
 #include "fdkaac/chaosmeasure.h"
+#include <fdkaac/common_fix.h>
 
 void FDKaacEnc_CalculateFullTonality( FIXP_DBL * RESTRICT spectrum,
 	INT * RESTRICT sfbMaxScaleSpec,

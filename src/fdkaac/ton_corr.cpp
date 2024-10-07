@@ -110,10 +110,10 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/ton_corr.h"
 
-#include "fdkaac/sbrenc_ram.h"
 #include "fdkaac/sbr_misc.h"
-#include <fdkaac/genericStds.h>
+#include "fdkaac/sbrenc_ram.h"
 #include <fdkaac/autocorr2nd.h>
+#include <fdkaac/genericStds.h>
 
 #define BAND_V_SIZE 32
 #define NUM_V_COMBINE \
@@ -766,8 +766,8 @@ static INT resetPatch(
 		patchParam[patch].targetStartBand = targetStopBand;
 
 		numBandsInPatch = goalSb -
-			targetStopBand; /* get the desired range of
-					   the patch */
+			targetStopBand; /* get the desired range
+					   of the patch */
 
 		if( numBandsInPatch >= lsb - sourceStartBand )
 		{
@@ -798,8 +798,8 @@ static INT resetPatch(
 		patchDistance = numBandsInPatch + targetStopBand -
 			lsb; /* get minimal distance */
 		patchDistance = ( patchDistance + 1 ) &
-			~1; /* rounding up odd numbers and make all
-			     * even
+			~1; /* rounding up odd numbers and make
+			     * all even
 			     */
 
 		if( numBandsInPatch <= 0 )
@@ -1041,10 +1041,12 @@ INT FDKsbrEnc_InitTonCorrParamExtr(
 		return -1;
 	}
 	hTonCorr->startIndexMatrix = hTonCorr->numberOfEstimates -
-		hTonCorr->numberOfEstimatesPerFrame; /* Where to store
-							the latest
-							estimations in
-							the tonality
+		hTonCorr->numberOfEstimatesPerFrame; /* Where to
+							store the
+							latest
+							estimations
+							in the
+							tonality
 							Matrix.*/
 	hTonCorr->frameStartIndex =
 		0; /* Where in the tonality matrix the current

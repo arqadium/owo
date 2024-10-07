@@ -110,9 +110,9 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/sac_qmf.h"
 
-#include <fdkaac/FDK_matrixCalloc.h>
 #include "fdkaac/sac_dec_interface.h"
 #include "fdkaac/sac_rom.h"
+#include <fdkaac/FDK_matrixCalloc.h>
 
 #include <fdkaac/qmf.h>
 

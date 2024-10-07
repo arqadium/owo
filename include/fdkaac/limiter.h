@@ -191,7 +191,8 @@ INT pcmLimiter_GetMaxGainReduction( TDLimiterPtr limiter );
  *number of channels ( <= maxChannels specified on create)         *
  *returns:   error code *
  ******************************************************************************/
-TDLIMITER_ERROR pcmLimiter_SetNChannels(
+TDLIMITER_ERROR
+pcmLimiter_SetNChannels(
 	TDLimiterPtr limiter, unsigned int nChannels );
 
 /******************************************************************************
@@ -199,8 +200,8 @@ TDLIMITER_ERROR pcmLimiter_SetNChannels(
  *sampling rate in Hz ( <= maxSampleRate specified on create)     *
  *returns:    error code *
  ******************************************************************************/
-TDLIMITER_ERROR pcmLimiter_SetSampleRate(
-	TDLimiterPtr limiter, UINT sampleRate );
+TDLIMITER_ERROR
+pcmLimiter_SetSampleRate( TDLimiterPtr limiter, UINT sampleRate );
 
 /******************************************************************************
  * pcmLimiter_SetAttack * limiter:    limiter handle * attackMs: attack
@@ -208,16 +209,16 @@ TDLIMITER_ERROR pcmLimiter_SetSampleRate(
  *error code
  **
  ******************************************************************************/
-TDLIMITER_ERROR pcmLimiter_SetAttack(
-	TDLimiterPtr limiter, unsigned int attackMs );
+TDLIMITER_ERROR
+pcmLimiter_SetAttack( TDLimiterPtr limiter, unsigned int attackMs );
 
 /******************************************************************************
  * pcmLimiter_SetRelease * limiter:    limiter handle * releaseMs:
  *release time in ms                                              *
  *returns:    error code *
  ******************************************************************************/
-TDLIMITER_ERROR pcmLimiter_SetRelease(
-	TDLimiterPtr limiter, unsigned int releaseMs );
+TDLIMITER_ERROR
+pcmLimiter_SetRelease( TDLimiterPtr limiter, unsigned int releaseMs );
 
 /******************************************************************************
  * pcmLimiter_GetLibInfo * info:       pointer to an allocated and
@@ -249,8 +250,8 @@ TDLimiterPtr pcmLimiter_Create( unsigned int maxAttackMs,
  *limiter threshold                                               *
  *returns:    error code *
  ******************************************************************************/
-TDLIMITER_ERROR pcmLimiter_SetThreshold(
-	TDLimiterPtr limiter, FIXP_DBL threshold );
+TDLIMITER_ERROR
+pcmLimiter_SetThreshold( TDLimiterPtr limiter, FIXP_DBL threshold );
 
 /******************************************************************************
  * pcmLimiter_Apply * limiter:        limiter handle * samplesIn:

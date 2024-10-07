@@ -266,8 +266,9 @@ void dct_III( FIXP_DBL * pDat, /*!< pointer to input/output */
 		}
 	}
 
-	xr     = fMultDiv2( pDat[M],
-                sin_twiddle[M * inc].v.re ); /* cos((PI/(2*L))*M); */
+	xr = fMultDiv2( pDat[M],
+		sin_twiddle[M * inc].v.re ); /* cos((PI/(2*L))*M);
+					      */
 	tmp[0] = ( ( pDat[0] >> 1 ) + xr ) >> 1;
 	tmp[1] = ( ( pDat[0] >> 1 ) - xr ) >> 1;
 

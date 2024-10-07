@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef METADATA_COMPRESSOR_H
 #define METADATA_COMPRESSOR_H
 
-#include <fdkaac/FDK_audio.h>
 #include <fdkaac/common_fix.h>
+#include <fdkaac/FDK_audio.h>
 
 #include "fdkaac/aacenc.h"
 

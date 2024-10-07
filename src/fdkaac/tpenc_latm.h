@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef TPENC_LATM_H
 #define TPENC_LATM_H
 
-#include <fdkaac/tpenc_lib.h>
 #include <fdkaac/FDK_bitstream.h>
+#include <fdkaac/tpenc_lib.h>
 
 #define DEFAULT_LATM_NR_OF_SUBFRAMES 1
 #define DEFAULT_LATM_SMC_REPEAT 8

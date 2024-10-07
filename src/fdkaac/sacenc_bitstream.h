@@ -114,10 +114,10 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
+#include "fdkaac/sacenc_const.h"
 #include <fdkaac/FDK_bitstream.h>
 #include <fdkaac/FDK_matrixCalloc.h>
 #include <fdkaac/sacenc_lib.h>
-#include "fdkaac/sacenc_const.h"
 
 /* Defines
  * *******************************************************************/
@@ -288,15 +288,17 @@ typedef struct BSF_INSTANCE * HANDLE_BSF_INSTANCE;
 /* Function / Class Declarations
  * *********************************************/
 /* destroy encoder instance */
-FDK_SACENC_ERROR fdk_sacenc_destroySpatialBitstreamEncoder(
+FDK_SACENC_ERROR
+fdk_sacenc_destroySpatialBitstreamEncoder(
 	HANDLE_BSF_INSTANCE * selfPtr );
 
 /* create encoder instance */
-FDK_SACENC_ERROR fdk_sacenc_createSpatialBitstreamEncoder(
+FDK_SACENC_ERROR
+fdk_sacenc_createSpatialBitstreamEncoder(
 	HANDLE_BSF_INSTANCE * selfPtr );
 
-FDK_SACENC_ERROR fdk_sacenc_initSpatialBitstreamEncoder(
-	HANDLE_BSF_INSTANCE selfPtr );
+FDK_SACENC_ERROR
+fdk_sacenc_initSpatialBitstreamEncoder( HANDLE_BSF_INSTANCE selfPtr );
 
 /* get SpatialSpecificConfig struct */
 SPATIALSPECIFICCONFIG * fdk_sacenc_getSpatialSpecificConfig(

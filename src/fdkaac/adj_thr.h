@@ -111,11 +111,11 @@ amm-info@iis.fraunhofer.de
 #ifndef ADJ_THR_H
 #define ADJ_THR_H
 
-#include <fdkaac/common_fix.h>
 #include "fdkaac/adj_thr_data.h"
-#include "fdkaac/qc_data.h"
-#include "fdkaac/line_pe.h"
 #include "fdkaac/interface.h"
+#include "fdkaac/line_pe.h"
+#include "fdkaac/qc_data.h"
+#include <fdkaac/common_fix.h>
 
 /*****************************************************************************
     functionname: FDKaacEnc_peCalculation

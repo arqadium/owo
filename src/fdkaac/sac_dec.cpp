@@ -108,21 +108,21 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include <fdkaac/sac_dec_errorcodes.h>
 #include "fdkaac/sac_dec.h"
+#include <fdkaac/sac_dec_errorcodes.h>
 
-#include "fdkaac/sac_process.h"
 #include "fdkaac/sac_bitdec.h"
-#include "fdkaac/sac_smoothing.h"
 #include "fdkaac/sac_calcM1andM2.h"
+#include "fdkaac/sac_process.h"
 #include "fdkaac/sac_reshapeBBEnv.h"
-#include "fdkaac/sac_stp.h"
 #include "fdkaac/sac_rom.h"
+#include "fdkaac/sac_smoothing.h"
+#include "fdkaac/sac_stp.h"
 
 #include <fdkaac/FDK_decorrelate.h>
 
-#include <fdkaac/FDK_trigFcts.h>
 #include <fdkaac/FDK_matrixCalloc.h>
+#include <fdkaac/FDK_trigFcts.h>
 
 /* static int pbStrideTable[] = {1, 2, 5, 28}; see sac_rom.cpp */
 
@@ -1013,7 +1013,8 @@ SACDEC_ERROR FDK_SpatialDecInit( spatialDec * self,
 									 scaling
 									 at
 									 synthesis
-									 qmf */
+									 qmf
+								       */
 			}
 
 			scale += outputScale;
@@ -1157,9 +1158,10 @@ SACDEC_ERROR FDK_SpatialDecInit( spatialDec * self,
 	}
 
 	self->prevTimeSlot = -1;
-	self->curTimeSlot  = MAX_TIME_SLOTS +
-		1; /* Initialize with a invalid value to trigger
-		      concealment if first frame has no valid data. */
+	self->curTimeSlot =
+		MAX_TIME_SLOTS + 1; /* Initialize with a invalid value
+				       to trigger concealment if first
+				       frame has no valid data. */
 	self->curPs = 0;
 
 	subbandTPInit( self->hStpDec );

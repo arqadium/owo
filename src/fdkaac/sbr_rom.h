@@ -115,9 +115,9 @@ amm-info@iis.fraunhofer.de
 #ifndef SBR_ROM_H
 #define SBR_ROM_H
 
-#include <fdkaac/sbrdecoder.h>
 #include "fdkaac/env_extr.h"
 #include <fdkaac/qmf.h>
+#include <fdkaac/sbrdecoder.h>
 
 #define INV_INT_TABLE_SIZE 49
 #define SBR_NF_NO_RANDOM_VAL \

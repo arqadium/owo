@@ -117,8 +117,8 @@ amm-info@iis.fraunhofer.de
 #ifndef PS_ENCODE_H
 #define PS_ENCODE_H
 
-#include "fdkaac/ps_const.h"
 #include "fdkaac/ps_bitenc.h"
+#include "fdkaac/ps_const.h"
 
 #define IID_SCALE_FT ( 64.f ) /* maxVal in Quant tab is +/- 50 */
 #define IID_SCALE 6 /* maxVal in Quant tab is +/- 50 */
@@ -175,8 +175,8 @@ typedef struct T_PS_ENCODE
 		1];
 	INT subband2parameterIndex[QMF_GROUPS_HI_RES +
 		SUBQMF_GROUPS_HI_RES];
-	UCHAR iidGroupWidthLd[QMF_GROUPS_HI_RES +
-		SUBQMF_GROUPS_HI_RES];
+	UCHAR
+	iidGroupWidthLd[QMF_GROUPS_HI_RES + SUBQMF_GROUPS_HI_RES];
 	FIXP_DBL iidQuantErrorThreshold;
 
 	UCHAR psBandNrgScale[PS_MAX_BANDS];
@@ -192,8 +192,8 @@ FDK_PSENC_ERROR FDKsbrEnc_InitPSEncode( HANDLE_PS_ENCODE hPsEncode,
 	const PS_BANDS psEncMode,
 	const FIXP_DBL iidQuantErrorThreshold );
 
-FDK_PSENC_ERROR FDKsbrEnc_DestroyPSEncode(
-	HANDLE_PS_ENCODE * phPsEncode );
+FDK_PSENC_ERROR
+FDKsbrEnc_DestroyPSEncode( HANDLE_PS_ENCODE * phPsEncode );
 
 FDK_PSENC_ERROR FDKsbrEnc_PSEncode( HANDLE_PS_ENCODE hPsEncode,
 	HANDLE_PS_OUT hPsOut,

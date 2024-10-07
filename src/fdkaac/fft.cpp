@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include <fdkaac/fft_rad2.h>
 #include "fdkaac/FDK_tools_rom.h"
+#include <fdkaac/fft_rad2.h>
 
 #define W_PiFOURTH STC( 0x5a82799a )
 // #define W_PiFOURTH ((FIXP_DBL)(0x5a82799a))

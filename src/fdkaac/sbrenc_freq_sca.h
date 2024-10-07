@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef SBRENC_FREQ_SCA_H
 #define SBRENC_FREQ_SCA_H
 
-#include <fdkaac/sbr_encoder.h>
 #include "fdkaac/sbr_def.h"
+#include <fdkaac/sbr_encoder.h>
 
 #define MAX_OCTAVE 29
 #define MAX_SECOND_REGION 50

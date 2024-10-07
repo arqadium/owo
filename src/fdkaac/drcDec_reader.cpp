@@ -108,11 +108,11 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include <fdkaac/fixpoint_math.h>
 #include "fdkaac/drcDec_reader.h"
-#include "fdkaac/drcDec_tools.h"
 #include "fdkaac/drcDec_rom.h"
+#include "fdkaac/drcDec_tools.h"
 #include "fdkaac/drcDecoder.h"
+#include <fdkaac/fixpoint_math.h>
 
 /* MPEG-D DRC AMD 1 */
 
@@ -719,15 +719,15 @@ static void _decodeDuckingModification( HANDLE_FDK_BITSTREAM hBs,
 		{
 			pDMod->duckingScaling = (FIXP_SGL)( ( 7 - mu )
 				<< ( FRACT_BITS - 1 - 3 -
-					   2 ) ); /* 1.0 - 0.125 * (1 +
-						     mu); */
+					   2 ) ); /* 1.0 - 0.125 * (1
+						     + mu); */
 		}
 		else
 		{
 			pDMod->duckingScaling = (FIXP_SGL)( ( 9 + mu )
 				<< ( FRACT_BITS - 1 - 3 -
-					   2 ) ); /* 1.0 + 0.125 * (1 +
-						     mu); */
+					   2 ) ); /* 1.0 + 0.125 * (1
+						     + mu); */
 		}
 	}
 	else
@@ -777,8 +777,9 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 			if( pGMod[b].targetCharacteristicLeftPresent )
 			{
 				if( isBox )
-					FDKpushFor( hBs,
-						4 ); /* reserved */
+					FDKpushFor(
+						hBs, 4 ); /* reserved
+							   */
 				pGMod[b].targetCharacteristicLeftIndex =
 					FDKreadBits( hBs, 4 );
 			}
@@ -788,8 +789,9 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 			if( pGMod[b].targetCharacteristicRightPresent )
 			{
 				if( isBox )
-					FDKpushFor( hBs,
-						4 ); /* reserved */
+					FDKpushFor(
+						hBs, 4 ); /* reserved
+							   */
 				pGMod[b].targetCharacteristicRightIndex =
 					FDKreadBits( hBs, 4 );
 			}
@@ -823,8 +825,9 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 			if( pGMod[b].gainOffsetPresent )
 			{
 				if( isBox )
-					FDKpushFor( hBs,
-						2 ); /* reserved */
+					FDKpushFor(
+						hBs, 2 ); /* reserved
+							   */
 				sign         = FDKreadBits( hBs, 1 );
 				bsGainOffset = FDKreadBits( hBs, 5 );
 				pGMod[b].gainOffset =
@@ -847,8 +850,9 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 			if( shapeFilterPresent )
 			{
 				if( isBox )
-					FDKpushFor( hBs,
-						3 ); /* reserved */
+					FDKpushFor(
+						hBs, 3 ); /* reserved
+							   */
 				FDKpushFor( hBs,
 					4 ); /* pGMod->shapeFilterIndex
 					      */
@@ -856,8 +860,9 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 			else
 			{
 				if( isBox )
-					FDKpushFor( hBs,
-						7 ); /* reserved */
+					FDKpushFor(
+						hBs, 7 ); /* reserved
+							   */
 			}
 		}
 	}
@@ -952,8 +957,9 @@ static void _readDrcCharacteristic( HANDLE_FDK_BITSTREAM hBs,
 			if( pDChar->isCICP )
 			{
 				if( isBox )
-					FDKpushFor( hBs,
-						1 ); /* reserved */
+					FDKpushFor(
+						hBs, 1 ); /* reserved
+							   */
 				pDChar->cicpIndex =
 					FDKreadBits( hBs, 7 );
 			}
@@ -1200,7 +1206,8 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 			for( i = 0; i < additionalDownmixIdCount; i++ )
 			{
 				FDKpushFor( hBs,
-					7 ); /* additionalDownmixId */
+					7 ); /* additionalDownmixId
+					      */
 			}
 		}
 	}
@@ -1217,7 +1224,8 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 			for( i = 0; i < additionalDrcSetIdCount; i++ )
 			{
 				FDKpushFor( hBs,
-					6 ); /* additionalDrcSetId; */
+					6 ); /* additionalDrcSetId;
+					      */
 			}
 		}
 	}
@@ -1232,8 +1240,9 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 			additionalEqSetIdCount = FDKreadBits( hBs, 6 );
 			for( i = 0; i < additionalEqSetIdCount; i++ )
 			{
-				FDKpushFor( hBs,
-					6 ); /* additionalEqSetId; */
+				FDKpushFor(
+					hBs, 6 ); /* additionalEqSetId;
+						   */
 			}
 		}
 	}
@@ -1251,10 +1260,12 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 		}
 		else
 		{
+			FDKpushFor(
+				hBs, 4 ); /* drcCharacteristicLeftIndex
+					   */
 			FDKpushFor( hBs,
-				4 ); /* drcCharacteristicLeftIndex */
-			FDKpushFor( hBs,
-				4 ); /* drcCharacteristicRightIndex */
+				4 ); /* drcCharacteristicRightIndex
+				      */
 		}
 		FDKpushFor( hBs, 6 ); /* frequencyRangeIndex */
 		FDKpushFor( hBs, 3 ); /* bsLoudEqScaling */
@@ -1325,7 +1336,8 @@ static void _skipEqCoefficients( HANDLE_FDK_BITSTREAM hBs )
 			if( filterElementGainPresent )
 			{
 				FDKpushFor( hBs,
-					10 ); /* bsFilterElementGain */
+					10 ); /* bsFilterElementGain
+					       */
 			}
 		}
 	}
@@ -1416,7 +1428,8 @@ static void _skipTdFilterCascade(
 		}
 		filterBlockCount = FDKreadBits( hBs, 4 );
 		FDKpushFor( hBs,
-			filterBlockCount * 7 ); /* filterBlockIndex */
+			filterBlockCount * 7 ); /* filterBlockIndex
+						 */
 	}
 	eqPhaseAlignmentPresent = FDKreadBits( hBs, 1 );
 	{
@@ -1751,8 +1764,9 @@ static void _skipDrcInstructionsBasic( HANDLE_FDK_BITSTREAM hBs )
 	drcSetTargetLoudnessPresent = FDKreadBits( hBs, 1 );
 	if( drcSetTargetLoudnessPresent )
 	{
-		FDKpushFor( hBs,
-			6 ); /* bsDrcSetTargetLoudnessValueUpper */
+		FDKpushFor(
+			hBs, 6 ); /* bsDrcSetTargetLoudnessValueUpper
+				   */
 		drcSetTargetLoudnessValueLowerPresent =
 			FDKreadBits( hBs, 1 );
 		if( drcSetTargetLoudnessValueLowerPresent )

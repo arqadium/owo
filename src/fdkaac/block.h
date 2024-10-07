@@ -396,7 +396,8 @@ inline int CBlock_DecodeHuffmanWordCB(
 	{
 		index = CodeBook[index]
 				[FDKread2Bits( bs )]; /* Expensive
-							 memory access
+							 memory
+							 access
 						       */
 		if( index & 1 )
 			break;

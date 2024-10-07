@@ -114,8 +114,8 @@ amm-info@iis.fraunhofer.de
 #include <fdkaac/common_fix.h>
 #include <fdkaac/FDK_audio.h>
 
-#include "fdkaac/psy_data.h"
 #include "fdkaac/aacenc_tns.h"
+#include "fdkaac/psy_data.h"
 
 enum
 {

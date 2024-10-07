@@ -164,8 +164,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/aacdecoder.h"
 
-#include "fdkaac/aac_rom.h"
 #include "fdkaac/aac_ram.h"
+#include "fdkaac/aac_rom.h"
 #include "fdkaac/channel.h"
 #include <fdkaac/FDK_audio.h>
 
@@ -573,10 +573,9 @@ static AAC_DECODER_ERROR CDataStreamElement_Read(
 			bs, dataStart - (INT)FDKgetValidBits( bs ) );
 
 		/* Read DMX meta-data */
-		dmxErr = pcmDmx_Parse( self->hPcmUtils,
-			bs,
-			dseBits,
-			0 /* not mpeg2 */ );
+		dmxErr = pcmDmx_Parse(
+			self->hPcmUtils, bs, dseBits, 0 /* not mpeg2 */
+		);
 		if( error == AAC_DEC_OK && dmxErr != PCMDMX_OK )
 		{
 			error = AAC_DEC_UNKNOWN;
@@ -1410,8 +1409,9 @@ static AAC_DECODER_ERROR CAacDecoder_ExtPayloadParse(
 				     */
 			&& ( self->flags[0] &
 				   AC_ER ) ) /* ... element because
-						this extension payload
-						type was ... */
+						this extension
+						payload type was ...
+					      */
 		{ /* ... created to circumvent the missing length in
 		   * ER-Syntax.
 		   */
@@ -2291,8 +2291,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 						       between 12 SBR
 						       overlap slots
 						       from SBR and 6
-						       slots delayed in
-						       MPS212 */
+						       slots delayed
+						       in MPS212 */
 				}
 			}
 		}
@@ -2690,8 +2690,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 		flags |= ( asc->m_sbrPresentFlag )
 			? AC_SBR_PRESENT
 			: 0; /* Need to set the SBR flag for
-				backward-compatibility reasons. Even if
-				SBR is not supported. */
+				backward-compatibility reasons.
+				Even if SBR is not supported. */
 		flags |= ( asc->m_sc.m_eldSpecificConfig.m_sbrCrcFlag )
 			? AC_SBRCRC
 			: 0;
@@ -3211,7 +3211,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 					}
 					if( flags &
 						( AC_USAC | AC_RSVD50 |
-							AC_RSV603DA /*|AC_BSAC*/ ) )
+							AC_RSV603DA /*|AC_BSAC*/
+							) )
 					{
 						self->pAacDecoderStaticChannelInfo
 							[ch]
@@ -3632,8 +3633,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 	const int streamIndex = 0; /* index of the current substream */
 
 	INT auStartAnchor = (INT)FDKgetValidBits(
-		bs ); /* AU start bit buffer position for AU byte
-			 alignment */
+		bs ); /* AU start bit buffer position
+			 for AU byte alignment */
 
 	INT checkSampleRate = self->streamInfo.aacSampleRate;
 
@@ -4269,7 +4270,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 			if( bitCnt == 15 )
 			{
 				int esc_count = FDKreadBits(
-					bs, 8 ); /* bs_esc_count */
+					bs, 8 ); /* bs_esc_count
+						  */
 				bitCnt = esc_count + 14;
 			}
 
@@ -4393,7 +4395,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 						(INT)FDKgetValidBits(
 							bs );
 
-					USAC_EXT_ELEMENT_TYPE usacExtElementType =
+					USAC_EXT_ELEMENT_TYPE
+					usacExtElementType =
 						self
 							->pUsacConfig
 								[streamIndex]

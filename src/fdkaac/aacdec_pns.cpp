@@ -112,8 +112,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/aac_ram.h"
 #include "fdkaac/aac_rom.h"
-#include "fdkaac/channelinfo.h"
 #include "fdkaac/block.h"
+#include "fdkaac/channelinfo.h"
 #include <fdkaac/FDK_bitstream.h>
 
 #include <fdkaac/genericStds.h>
@@ -239,7 +239,8 @@ void CPns_Read( CPnsData * pPnsData,
 	SHORT * pScaleFactor,
 	UCHAR global_gain,
 	int band,
-	int group /* = 0 */ )
+	int group /* = 0 */
+)
 {
 	int delta;
 	UINT pns_band = group * 16 + band;

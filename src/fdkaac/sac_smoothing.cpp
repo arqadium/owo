@@ -108,10 +108,10 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/sac_dec.h"
 #include "fdkaac/sac_bitdec.h"
-#include "fdkaac/sac_smoothing.h"
+#include "fdkaac/sac_dec.h"
 #include "fdkaac/sac_rom.h"
+#include "fdkaac/sac_smoothing.h"
 
 /*******************************************************************************
  Functionname: calcFilterCoeff

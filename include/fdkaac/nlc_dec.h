@@ -111,9 +111,9 @@ amm-info@iis.fraunhofer.de
 #ifndef NLC_DEC_H
 #define NLC_DEC_H
 
+#include "common_fix.h"
 #include "FDK_bitstream.h"
 #include "huff_nodes.h"
-#include "common_fix.h"
 
 typedef enum
 {

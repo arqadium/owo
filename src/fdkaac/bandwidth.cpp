@@ -108,9 +108,9 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/channel_map.h"
-#include "fdkaac/bandwidth.h"
 #include "fdkaac/aacEnc_ram.h"
+#include "fdkaac/bandwidth.h"
+#include "fdkaac/channel_map.h"
 
 typedef struct
 {

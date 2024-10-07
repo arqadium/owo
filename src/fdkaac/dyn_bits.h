@@ -113,8 +113,8 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/common_fix.h>
 
-#include "fdkaac/psy_const.h"
 #include "fdkaac/aacenc_tns.h"
+#include "fdkaac/psy_const.h"
 
 #define MAX_SECTIONS MAX_GROUPED_SFB
 #define SECT_ESC_VAL_LONG 31

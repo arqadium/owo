@@ -110,8 +110,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/tpenc_adif.h"
 
-#include <fdkaac/tpenc_lib.h>
 #include "fdkaac/tpenc_asc.h"
+#include <fdkaac/tpenc_lib.h>
 
 int adifWrite_EncodeHeader( ADIF_INFO * adif,
 	HANDLE_FDK_BITSTREAM hBs,

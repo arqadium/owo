@@ -111,9 +111,9 @@ channel expansion in the PCM time domain.
 
 #include <fdkaac/pcmdmx_lib.h>
 
-#include <fdkaac/genericStds.h>
-#include <fdkaac/fixpoint_math.h>
 #include <fdkaac/FDK_core.h>
+#include <fdkaac/fixpoint_math.h>
+#include <fdkaac/genericStds.h>
 
 /* library version */
 #include "fdkaac/version.h"
@@ -794,7 +794,8 @@ static PCMDMX_ERROR getChannelMode( const UINT numChannels, /* in */
 					PCMDMX_THRESHOLD_MAP_HEAT_2 ) &&
 				( ( ( spkrPos[ch].x != 0 ) &&
 					  ( spkrSlotPos[mapPos].x !=
-						  0 ) ) /* XOR */
+						  0 ) ) /* XOR
+							 */
 					||
 					( ( spkrPos[ch].x == 0 ) &&
 						( spkrSlotPos[mapPos]
@@ -2130,8 +2131,9 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 				}
 				/* common factor */
 				clev = FX_DBL2FX_DMX( fMult( flev,
-					mpegMixDownIdx2Coef
-						[0] /* 0.707 */ ) );
+					mpegMixDownIdx2Coef[0] /* 0.707
+								*/
+					) );
 
 				dmxSetChannel( mixFactors,
 					mixScales,
@@ -2603,7 +2605,8 @@ PCMDMX_ERROR pcmDmx_SetParam( HANDLE_PCM_DOWNMIX self,
 		self->applyProcessing =
 			( (DUAL_CHANNEL_MODE)value != STEREO_MODE )
 			? 1
-			: 0; /* Force processing if necessary. */
+			: 0; /* Force processing if necessary.
+			      */
 		break;
 
 	case DMX_PSEUDO_SURROUND_MODE:
@@ -3370,13 +3373,15 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 			 * is always at index 0. */
 			pInPcm[CENTER_FRONT_CHANNEL] =
 				&pPcmBuf[( frameSize - 1 ) *
-					inStride]; /* Considering input
-						      mapping could
-						      lead to a invalid
-						      pointer here if
-						      the channel is
-						      not declared to
-						      be a front
+					inStride]; /* Considering
+						      input mapping
+						      could lead to
+						      a invalid
+						      pointer here
+						      if the channel
+						      is not
+						      declared to be
+						      a front
 						      channel. */
 
 			/* Set output channel pointer (for this stage).
@@ -3887,16 +3892,16 @@ PCMDMX_ERROR pcmDmx_GetLibInfo( LIB_INFO * info )
 	/* Set flags */
 	info[i].flags = 0 | CAPF_DMX_BLIND /* At least blind downmixing
 					      is possible */
-		|
-		CAPF_DMX_PCE /* Guided downmix with data from MPEG-2/4
-				Program Config Elements (PCE). */
+		| CAPF_DMX_PCE /* Guided downmix with data from
+				  MPEG-2/4 Program Config Elements
+				  (PCE). */
 		| CAPF_DMX_ARIB /* PCE guided downmix with slightly
 				   different equations and levels. */
 		| CAPF_DMX_DVB /* Guided downmix with data from DVB
 				  ancillary data fields. */
-		|
-		CAPF_DMX_CH_EXP /* Simple upmixing by dublicating
-				   channels or adding zero channels. */
+		| CAPF_DMX_CH_EXP /* Simple upmixing by dublicating
+				     channels or adding zero channels.
+				   */
 		| CAPF_DMX_6_CH | CAPF_DMX_8_CH;
 
 	/* Add lib info for FDK tools (if not yet done). */

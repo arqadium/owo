@@ -188,8 +188,8 @@ TRANSPORTDEC_ERROR drmRead_CrcCheck( HANDLE_DRM pDrm );
  *
  * \return  error status
  */
-TRANSPORTDEC_ERROR drmRead_DecodeHeader(
-	HANDLE_DRM pDrm, HANDLE_FDK_BITSTREAM bs );
+TRANSPORTDEC_ERROR
+drmRead_DecodeHeader( HANDLE_DRM pDrm, HANDLE_FDK_BITSTREAM bs );
 
 /**
  * \brief   Parse a Drm specific SDC audio config from a given

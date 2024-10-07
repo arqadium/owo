@@ -108,8 +108,8 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/psy_const.h"
 #include "fdkaac/interface.h"
+#include "fdkaac/psy_const.h"
 
 /*
  * this routine does not work in-place

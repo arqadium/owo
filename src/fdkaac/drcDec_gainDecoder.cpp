@@ -108,12 +108,12 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
-#include "fdkaac/drcDec_types.h"
 #include "fdkaac/drcDec_gainDecoder.h"
-#include "fdkaac/drcGainDec_preprocess.h"
-#include "fdkaac/drcGainDec_init.h"
-#include "fdkaac/drcGainDec_process.h"
 #include "fdkaac/drcDec_tools.h"
+#include "fdkaac/drcDec_types.h"
+#include "fdkaac/drcGainDec_init.h"
+#include "fdkaac/drcGainDec_preprocess.h"
+#include "fdkaac/drcGainDec_process.h"
 
 /*******************************************/
 /* static functions                        */

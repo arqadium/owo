@@ -1241,7 +1241,8 @@ static int CConcealment_ApplyInter(
 						CConcealment_CalcBandEnergy(
 							&pSpectralCoefficient[wnd *
 								( samplesPerFrame /
-									8 )], /* spec_(n-2) */
+									8 )], /* spec_(n-2)
+									       */
 							pSamplingRateInfo,
 							BLOCK_SHORT,
 							CConcealment_NoExpand,
@@ -1251,7 +1252,8 @@ static int CConcealment_ApplyInter(
 							&pConcealmentInfo
 								 ->spectralCoefficient[wnd *
 									 ( samplesPerFrame /
-										 8 )], /* spec_n */
+										 8 )], /* spec_n
+											*/
 							pSamplingRateInfo,
 							BLOCK_SHORT,
 							CConcealment_NoExpand,
@@ -1260,7 +1262,8 @@ static int CConcealment_ApplyInter(
 						CConcealment_InterpolateBuffer(
 							&pSpectralCoefficient[wnd *
 								( samplesPerFrame /
-									8 )], /* spec_(n-1) */
+									8 )], /* spec_(n-1)
+									       */
 							&pSpecScale
 								[wnd],
 							&pConcealmentInfo
@@ -1407,7 +1410,8 @@ static int CConcealment_ApplyInter(
 							->spectralCoefficient, /* spec_n */
 						pSamplingRateInfo,
 						BLOCK_SHORT,
-						CConcealment_Expand, /* !!! */
+						CConcealment_Expand, /* !!!
+								      */
 						sfbEnergyAct );
 				}
 				else
@@ -1959,11 +1963,15 @@ static void CConcealment_UpdateState(
 						->concealState =
 						ConcealState_FadeIn;
 					pConcealmentInfo
-						->cntFadeFrames = findEquiFadeFrame(
-						pConcealCommonData,
-						pConcealmentInfo
-							->cntFadeFrames,
-						0 /* FadeOut -> FadeIn */ );
+						->cntFadeFrames =
+						findEquiFadeFrame(
+							pConcealCommonData,
+							pConcealmentInfo
+								->cntFadeFrames,
+							0 /* FadeOut ->
+							   * FadeIn
+							   */
+						);
 				}
 				else
 				{
@@ -2087,7 +2095,10 @@ static void CConcealment_UpdateState(
 						pConcealCommonData,
 						pConcealmentInfo->cntFadeFrames +
 							1,
-						1 /* FadeIn -> FadeOut */ );
+						1 /* FadeIn ->
+						   * FadeOut
+						   */
+					);
 					pConcealmentInfo
 						->winGrpOffset[0] = 0;
 					pConcealmentInfo
@@ -2213,7 +2224,10 @@ static void CConcealment_UpdateState(
 						pConcealCommonData,
 						pConcealmentInfo->cntFadeFrames -
 							1,
-						0 /* FadeOut -> FadeIn */ );
+						0 /* FadeOut ->
+						   * FadeIn
+						   */
+					);
 				}
 				else
 				{
@@ -2297,7 +2311,10 @@ static void CConcealment_UpdateState(
 						pConcealCommonData,
 						pConcealmentInfo->cntFadeFrames +
 							1,
-						1 /* FadeIn -> FadeOut */ );
+						1 /* FadeIn ->
+						   * FadeOut
+						   */
+					);
 				}
 				else
 				{

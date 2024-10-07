@@ -113,9 +113,9 @@ amm-info@iis.fraunhofer.de
 
 #include "common_fix.h"
 #include "FDK_audio.h"
-#include "sac_dec_errorcodes.h"
 #include "FDK_bitstream.h"
 #include "FDK_qmf_domain.h"
+#include "sac_dec_errorcodes.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -341,7 +341,8 @@ SACDEC_ERROR mpegSurroundDecoder_Open(
  *
  * \return SACDEC_ERROR error code
  */
-SACDEC_ERROR mpegSurroundDecoder_Init(
+SACDEC_ERROR
+mpegSurroundDecoder_Init(
 	CMpegSurroundDecoder * pMpegSurroundDecoder );
 
 /**
@@ -491,7 +492,8 @@ void mpegSurroundDecoder_Close(
  * memory. \param pMpegSurroundDecoder  A decoder handle. \return
  * error.
  */
-SACDEC_ERROR mpegSurroundDecoder_FreeMem(
+SACDEC_ERROR
+mpegSurroundDecoder_FreeMem(
 	CMpegSurroundDecoder * pMpegSurroundDecoder );
 
 /**

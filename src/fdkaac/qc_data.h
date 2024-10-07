@@ -112,12 +112,12 @@ amm-info@iis.fraunhofer.de
 #define QC_DATA_H
 
 #include "fdkaac/aacenc.h"
-#include "fdkaac/psy_const.h"
-#include "fdkaac/dyn_bits.h"
 #include "fdkaac/adj_thr_data.h"
-#include "fdkaac/line_pe.h"
-#include <fdkaac/FDK_audio.h>
+#include "fdkaac/dyn_bits.h"
 #include "fdkaac/interface.h"
+#include "fdkaac/line_pe.h"
+#include "fdkaac/psy_const.h"
+#include <fdkaac/FDK_audio.h>
 
 typedef enum
 {

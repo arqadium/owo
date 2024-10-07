@@ -111,8 +111,8 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/tran_det.h"
 
 #include "fdkaac/fram_gen.h"
-#include "fdkaac/sbrenc_ram.h"
 #include "fdkaac/sbr_misc.h"
+#include "fdkaac/sbrenc_ram.h"
 
 #include <fdkaac/genericStds.h>
 
@@ -217,10 +217,10 @@ static FIXP_DBL spectralChange(
 	}
 
 	/* Sum up energies of all QMF-timeslots for both halfs */
-	FDK_ASSERT(
-		len1 <= 8 ); /* otherwise an overflow is possible */
-	FDK_ASSERT(
-		len2 <= 8 ); /* otherwise an overflow is possible */
+	FDK_ASSERT( len1 <= 8 ); /* otherwise an overflow is possible
+				  */
+	FDK_ASSERT( len2 <= 8 ); /* otherwise an overflow is possible
+				  */
 
 	for( j = 0; j < nSfb; j++ )
 	{
@@ -532,8 +532,8 @@ void FDKsbrEnc_frameSplitter( FIXP_DBL ** Energies,
 			EnergyTotal = ( newLowbandEnergy >> 1 ) +
 				( h_sbrTransientDetector
 						->prevLowBandEnergy >>
-					1 ); /* mean of new and prev LB
-						NRG */
+					1 ); /* mean of new and prev
+						LB NRG */
 			EnergyTotal = fAddSaturate( EnergyTotal,
 				newHighbandEnergy ); /* Add HB NRG */
 			/* The below border should specify the same
@@ -543,9 +543,10 @@ void FDKsbrEnc_frameSplitter( FIXP_DBL ** Energies,
 
 			if( (INT)EnergyTotal & 0xffffffe0 &&
 				( scaleEnergies[0] < 32 ||
-					scaleEnergies[1] <
-						32 ) ) /* i.e. > 31
-							*/
+					scaleEnergies[1] < 32 ) ) /* i.e.
+								   * >
+								   * 31
+								   */
 			{
 				delta = spectralChange( EnergiesM,
 					scaleEnergies,

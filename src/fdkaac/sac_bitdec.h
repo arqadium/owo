@@ -181,8 +181,8 @@ SACDEC_ERROR SpatialDecParseFrameData( spatialDec * self,
 	UPMIXTYPE upmixType,
 	int fGlobalIndependencyFlag );
 
-SACDEC_ERROR SpatialDecDecodeFrame(
-	spatialDec * self, SPATIAL_BS_FRAME * frame );
+SACDEC_ERROR
+SpatialDecDecodeFrame( spatialDec * self, SPATIAL_BS_FRAME * frame );
 
 SACDEC_ERROR SpatialDecDecodeHeader( spatialDec * self,
 	SPATIAL_SPECIFIC_CONFIG * pSpatialSpecificConfig );

@@ -456,8 +456,8 @@ Where N equals to CStreamInfo::frameSize .
 
 */
 
-#include "machine_type.h"
 #include "FDK_audio.h"
+#include "machine_type.h"
 
 #define AACDECODER_LIB_VL0 3
 #define AACDECODER_LIB_VL1 2

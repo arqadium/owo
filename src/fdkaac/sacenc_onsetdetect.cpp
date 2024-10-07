@@ -117,8 +117,8 @@ amm-info@iis.fraunhofer.de
 /* Includes
  * ******************************************************************/
 #include "fdkaac/sacenc_onsetdetect.h"
-#include <fdkaac/genericStds.h>
 #include "fdkaac/sacenc_vectorfunctions.h"
+#include <fdkaac/genericStds.h>
 
 /* Defines
  * *******************************************************************/
@@ -254,8 +254,8 @@ bail:
 
 /**************************************************************************/
 
-FDK_SACENC_ERROR fdk_sacenc_onsetDetect_Close(
-	HANDLE_ONSET_DETECT * phOnset )
+FDK_SACENC_ERROR
+fdk_sacenc_onsetDetect_Close( HANDLE_ONSET_DETECT * phOnset )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 

@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
 #ifndef PSDEC_H
 #define PSDEC_H
 
-#include <fdkaac/sbrdecoder.h>
 #include <fdkaac/FDK_hybrid.h>
+#include <fdkaac/sbrdecoder.h>
 
 #include <fdkaac/FDK_decorrelate.h>
 
@@ -370,37 +370,40 @@ struct PS_DEC
 				NO_QMF_BANDS_HYBRID20]; /*!< Memory
 							   used in
 							   hybrid
-							   analysis for
+							   analysis
+							   for
 							   filter
-							   states. */
+							   states.
+							 */
 			FDK_ANA_HYB_FILTER hybridAnalysis;
 			FDK_SYN_HYB_FILTER hybridSynthesis[2];
 
 			DECORR_DEC apDecor; /*!< Decorrelator instance.
 					     */
-			FIXP_DBL decorrBufferCplx[(
+			FIXP_DBL
+			decorrBufferCplx[(
 				2 * ( ( 825 ) + ( 373 ) ) )];
 
-			FIXP_DBL h11rPrev
-				[NO_IID_GROUPS]; /*!< previous
+			FIXP_DBL
+			h11rPrev[NO_IID_GROUPS]; /*!< previous
 						    calculated
 						    h(xy)
 						    coefficients
 						  */
-			FIXP_DBL h12rPrev
-				[NO_IID_GROUPS]; /*!< previous
+			FIXP_DBL
+			h12rPrev[NO_IID_GROUPS]; /*!< previous
 						    calculated
 						    h(xy)
 						    coefficients
 						  */
-			FIXP_DBL h21rPrev
-				[NO_IID_GROUPS]; /*!< previous
+			FIXP_DBL
+			h21rPrev[NO_IID_GROUPS]; /*!< previous
 						    calculated
 						    h(xy)
 						    coefficients
 						  */
-			FIXP_DBL h22rPrev
-				[NO_IID_GROUPS]; /*!< previous
+			FIXP_DBL
+			h22rPrev[NO_IID_GROUPS]; /*!< previous
 						    calculated
 						    h(xy)
 						    coefficients

@@ -114,9 +114,9 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
+#include "fdkaac/sacenc_bitstream.h"
 #include "fdkaac/sacenc_framewindowing.h"
 #include <fdkaac/sacenc_lib.h>
-#include "fdkaac/sacenc_bitstream.h"
 
 /* Defines
  * *******************************************************************/
@@ -158,8 +158,8 @@ typedef struct
 
 /* Function / Class Declarations
  * *********************************************/
-FDK_SACENC_ERROR fdk_sacenc_spaceTree_Open(
-	HANDLE_SPACE_TREE * phSpaceTree );
+FDK_SACENC_ERROR
+fdk_sacenc_spaceTree_Open( HANDLE_SPACE_TREE * phSpaceTree );
 
 FDK_SACENC_ERROR fdk_sacenc_spaceTree_Init( HANDLE_SPACE_TREE hST,
 	const SPACE_TREE_SETUP * const hSetup,
@@ -179,8 +179,8 @@ FDK_SACENC_ERROR fdk_sacenc_spaceTree_Apply( HANDLE_SPACE_TREE hST,
 	const INT avoid_keep,
 	INT * pEncoderInputChScale );
 
-FDK_SACENC_ERROR fdk_sacenc_spaceTree_Close(
-	HANDLE_SPACE_TREE * phSpaceTree );
+FDK_SACENC_ERROR
+fdk_sacenc_spaceTree_Close( HANDLE_SPACE_TREE * phSpaceTree );
 
 FDK_SACENC_ERROR fdk_sacenc_spaceTree_GetDescription(
 	const HANDLE_SPACE_TREE hSpaceTree,

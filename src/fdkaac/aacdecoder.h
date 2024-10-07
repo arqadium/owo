@@ -117,8 +117,8 @@ amm-info@iis.fraunhofer.de
 
 #include "fdkaac/channel.h"
 
-#include <fdkaac/tpdec_lib.h>
 #include <fdkaac/FDK_audio.h>
+#include <fdkaac/tpdec_lib.h>
 
 #include "fdkaac/block.h"
 
@@ -249,7 +249,8 @@ struct AAC_DECODER_INSTANCE
 		( ( ( 8 ) * 2 ) ) / 2 + 4 * ( 1 ) +
 		1 )]; /*!< Table where the element Id's are listed
 		       */
-	UCHAR elTags[( 3 * ( ( 8 ) * 2 ) + ( ( ( 8 ) * 2 ) ) / 2 +
+	UCHAR
+	elTags[( 3 * ( ( 8 ) * 2 ) + ( ( ( 8 ) * 2 ) ) / 2 +
 		4 * ( 1 ) + 1 )]; /*!< Table where the elements id Tags
 				     are listed      */
 	UCHAR chMapping[( ( 8 ) * 2 )]; /*!< Table of MPEG canonical

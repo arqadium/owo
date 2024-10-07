@@ -112,9 +112,9 @@ amm-info@iis.fraunhofer.de
 #define QC_MAIN_H
 
 #include "fdkaac/aacenc.h"
-#include "fdkaac/qc_data.h"
 #include "fdkaac/interface.h"
 #include "fdkaac/psy_main.h"
+#include "fdkaac/qc_data.h"
 #include <fdkaac/tpenc_lib.h>
 
 /* Quantizing & coding stage */
@@ -129,7 +129,8 @@ AAC_ENCODER_ERROR FDKaacEnc_QCOutInit( QC_OUT * phQC[( 1 )],
 	const INT nSubFrames,
 	const CHANNEL_MAPPING * cm );
 
-AAC_ENCODER_ERROR FDKaacEnc_QCNew(
+AAC_ENCODER_ERROR
+FDKaacEnc_QCNew(
 	QC_STATE ** phQC, INT nElements, UCHAR * dynamic_RAM );
 
 AAC_ENCODER_ERROR FDKaacEnc_QCInit(

@@ -114,11 +114,11 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/sacenc_bitstream.h"
 #include "fdkaac/sacenc_const.h"
 
-#include <fdkaac/genericStds.h>
 #include <fdkaac/common_fix.h>
+#include <fdkaac/genericStds.h>
 
-#include <fdkaac/FDK_matrixCalloc.h>
 #include "fdkaac/sacenc_nlc_enc.h"
+#include <fdkaac/FDK_matrixCalloc.h>
 
 /* Defines
  * *******************************************************************/
@@ -695,7 +695,8 @@ static FDK_SACENC_ERROR getSamplingFrequencyIndex(
 }
 
 /* destroy encoder instance */
-FDK_SACENC_ERROR fdk_sacenc_destroySpatialBitstreamEncoder(
+FDK_SACENC_ERROR
+fdk_sacenc_destroySpatialBitstreamEncoder(
 	HANDLE_BSF_INSTANCE * selfPtr )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
@@ -715,7 +716,8 @@ FDK_SACENC_ERROR fdk_sacenc_destroySpatialBitstreamEncoder(
 }
 
 /* create encoder instance */
-FDK_SACENC_ERROR fdk_sacenc_createSpatialBitstreamEncoder(
+FDK_SACENC_ERROR
+fdk_sacenc_createSpatialBitstreamEncoder(
 	HANDLE_BSF_INSTANCE * selfPtr )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
@@ -738,8 +740,8 @@ bail:
 }
 
 /* init encoder instance */
-FDK_SACENC_ERROR fdk_sacenc_initSpatialBitstreamEncoder(
-	HANDLE_BSF_INSTANCE selfPtr )
+FDK_SACENC_ERROR
+fdk_sacenc_initSpatialBitstreamEncoder( HANDLE_BSF_INSTANCE selfPtr )
 {
 	FDK_SACENC_ERROR error = SACENC_OK;
 
@@ -833,8 +835,8 @@ FDK_SACENC_ERROR fdk_sacenc_writeSpatialSpecificConfig(
 			spatialSpecificConfig->bsQuantMode,
 			2 );
 
-		FDKwriteBits(
-			&bitstream, 0, 1 ); /* bsArbitraryDownmix */
+		FDKwriteBits( &bitstream, 0, 1 ); /* bsArbitraryDownmix
+						   */
 
 		FDKwriteBits( &bitstream,
 			spatialSpecificConfig->bsFixedGainDMX,

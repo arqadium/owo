@@ -167,13 +167,13 @@ FIXP_DBL fixp_atan2( FIXP_DBL y, FIXP_DBL x )
 	{
 		if( x > FL2FXCONST_DBL( 0.0f ) )
 		{
-			q = fDivNormHighPrec(
-				y, x, &sf ); /* both pos. */
+			q = fDivNormHighPrec( y, x, &sf ); /* both pos.
+							    */
 		}
 		else if( x < FL2FXCONST_DBL( 0.0f ) )
 		{
-			q = -fDivNormHighPrec(
-				y, -x, &sf ); /* x neg. */
+			q = -fDivNormHighPrec( y, -x, &sf ); /* x neg.
+							      */
 		}
 		else
 		{ /* (x == FL2FXCONST_DBL(0.0f)) */
@@ -186,13 +186,14 @@ FIXP_DBL fixp_atan2( FIXP_DBL y, FIXP_DBL x )
 	{
 		if( x > FL2FXCONST_DBL( 0.0f ) )
 		{
-			q = -fDivNormHighPrec(
-				-y, x, &sf ); /* y neg. */
+			q = -fDivNormHighPrec( -y, x, &sf ); /* y neg.
+							      */
 		}
 		else if( x < FL2FXCONST_DBL( 0.0f ) )
 		{
-			q = fDivNormHighPrec(
-				-y, -x, &sf ); /* both neg. */
+			q = fDivNormHighPrec( -y, -x, &sf ); /* both
+							      * neg.
+							      */
 		}
 		else
 		{ /* (x == FL2FXCONST_DBL(0.0f)) */

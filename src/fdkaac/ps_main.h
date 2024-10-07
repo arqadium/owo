@@ -114,11 +114,11 @@ amm-info@iis.fraunhofer.de
 /* Includes
  * ******************************************************************/
 
-#include "fdkaac/sbr_def.h"
-#include <fdkaac/qmf.h>
 #include "fdkaac/ps_encode.h"
+#include "fdkaac/sbr_def.h"
 #include <fdkaac/FDK_bitstream.h>
 #include <fdkaac/FDK_hybrid.h>
+#include <fdkaac/qmf.h>
 
 /* Data Types
  * ****************************************************************/
@@ -211,8 +211,8 @@ typedef struct T_PARAMETRIC_STEREO * HANDLE_PARAMETRIC_STEREO;
  *          - PSENC_OK, on succes.
  *          - PSENC_INVALID_HANDLE, PSENC_MEMORY_ERROR, on failure.
  */
-FDK_PSENC_ERROR PSEnc_Create(
-	HANDLE_PARAMETRIC_STEREO * phParametricStereo );
+FDK_PSENC_ERROR
+PSEnc_Create( HANDLE_PARAMETRIC_STEREO * phParametricStereo );
 
 /**
  * \brief  Initialize a parametric stereo encoder instance.
@@ -246,8 +246,8 @@ FDK_PSENC_ERROR PSEnc_Init( HANDLE_PARAMETRIC_STEREO hParametricStereo,
  *          - PSENC_OK, on succes.
  *          - PSENC_INVALID_HANDLE, on failure.
  */
-FDK_PSENC_ERROR PSEnc_Destroy(
-	HANDLE_PARAMETRIC_STEREO * phParametricStereo );
+FDK_PSENC_ERROR
+PSEnc_Destroy( HANDLE_PARAMETRIC_STEREO * phParametricStereo );
 
 /**
  * \brief  Apply parametric stereo processing.

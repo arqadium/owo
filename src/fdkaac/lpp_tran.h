@@ -116,9 +116,9 @@ amm-info@iis.fraunhofer.de
 #ifndef LPP_TRAN_H
 #define LPP_TRAN_H
 
-#include <fdkaac/sbrdecoder.h>
 #include "fdkaac/hbe.h"
 #include <fdkaac/qmf.h>
+#include <fdkaac/sbrdecoder.h>
 
 /*
   Common
@@ -244,11 +244,15 @@ typedef struct
 	FIXP_DBL
 	bwVectorOld[MAX_NUM_PATCHES]; /*!< pole moving factors of past
 					 frame */
-	FIXP_DBL lpcFilterStatesRealLegSBR[LPC_ORDER + ( 3 * ( 4 ) )][(
-		32 )]; /*!< pointer array to save filter states */
+	FIXP_DBL lpcFilterStatesRealLegSBR[LPC_ORDER + ( 3 * ( 4 ) )]
+					  [( 32 )]; /*!< pointer array
+						       to save filter
+						       states */
 
-	FIXP_DBL lpcFilterStatesImagLegSBR[LPC_ORDER + ( 3 * ( 4 ) )][(
-		32 )]; /*!< pointer array to save filter states */
+	FIXP_DBL lpcFilterStatesImagLegSBR[LPC_ORDER + ( 3 * ( 4 ) )]
+					  [( 32 )]; /*!< pointer array
+						       to save filter
+						       states */
 
 	FIXP_DBL lpcFilterStatesRealHBE[LPC_ORDER + ( 3 * ( 4 ) )][(
 		64 )]; /*!< pointer array to save filter states */

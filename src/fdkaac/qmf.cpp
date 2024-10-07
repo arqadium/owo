@@ -146,9 +146,9 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/qmf.h>
 
+#include <fdkaac/dct.h>
 #include <fdkaac/FDK_trigFcts.h>
 #include <fdkaac/fixpoint_math.h>
-#include <fdkaac/dct.h>
 
 #define QSSCALE ( 0 )
 #define FX_DBL2FX_QSS( x ) ( x )

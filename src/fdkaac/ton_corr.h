@@ -115,10 +115,10 @@ amm-info@iis.fraunhofer.de
 #ifndef TON_CORR_H
 #define TON_CORR_H
 
-#include <fdkaac/sbr_encoder.h>
+#include "fdkaac/invf_est.h"
 #include "fdkaac/mh_det.h"
 #include "fdkaac/nf_est.h"
-#include "fdkaac/invf_est.h"
+#include <fdkaac/sbr_encoder.h>
 
 #define MAX_NUM_PATCHES 6
 #define SCALE_NRGVEC 4

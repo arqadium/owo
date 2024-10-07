@@ -119,10 +119,10 @@ amm-info@iis.fraunhofer.de
 
 /* Includes
  * ******************************************************************/
-#include <fdkaac/genericStds.h>
-#include <fdkaac/common_fix.h>
-#include <fdkaac/sacenc_lib.h>
 #include "fdkaac/sacenc_bitstream.h"
+#include <fdkaac/common_fix.h>
+#include <fdkaac/genericStds.h>
+#include <fdkaac/sacenc_lib.h>
 
 /* Defines
  * *******************************************************************/
@@ -174,15 +174,15 @@ typedef struct
 
 /* Function / Class Declarations
  * *********************************************/
-FDK_SACENC_ERROR fdk_sacenc_frameWindow_Create(
-	HANDLE_FRAMEWINDOW * phFrameWindow );
+FDK_SACENC_ERROR
+fdk_sacenc_frameWindow_Create( HANDLE_FRAMEWINDOW * phFrameWindow );
 
 FDK_SACENC_ERROR fdk_sacenc_frameWindow_Init(
 	HANDLE_FRAMEWINDOW hFrameWindow,
 	const FRAMEWINDOW_CONFIG * const pFrameWindowConfig );
 
-FDK_SACENC_ERROR fdk_sacenc_frameWindow_Destroy(
-	HANDLE_FRAMEWINDOW * phFrameWindow );
+FDK_SACENC_ERROR
+fdk_sacenc_frameWindow_Destroy( HANDLE_FRAMEWINDOW * phFrameWindow );
 
 FDK_SACENC_ERROR fdk_sacenc_frameWindow_GetWindow(
 	HANDLE_FRAMEWINDOW hFrameWindow,

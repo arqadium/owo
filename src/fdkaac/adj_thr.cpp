@@ -108,9 +108,9 @@ amm-info@iis.fraunhofer.de
 
 *******************************************************************************/
 
+#include "fdkaac/aacEnc_ram.h"
 #include "fdkaac/adj_thr.h"
 #include "fdkaac/sf_estim.h"
-#include "fdkaac/aacEnc_ram.h"
 
 #define NUM_NRG_LEVS ( 8 )
 #define INV_INT_TAB_SIZE ( 8 )
@@ -704,8 +704,8 @@ static void FDKaacEnc_adaptMinSnr(
 			avgEnLD64 = CalcLdData( accu );
 			avgEnLD64 = avgEnLD64 +
 				FL2FXCONST_DBL( 0.09375f ) -
-				nSfbLD64; /* 0.09375f: compensate shift
-					   * with 6
+				nSfbLD64; /* 0.09375f: compensate
+					   * shift with 6
 					   */
 		}
 
@@ -1276,11 +1276,14 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 				nrgTotal ); /* get ld64 of total nrg */
 
 			nrgFacLd_14 = CalcLdData( nrgSum14 ) -
-				nrgTotal; /* ld64(nrgSum14/nrgTotal) */
+				nrgTotal; /* ld64(nrgSum14/nrgTotal)
+					   */
 			nrgFacLd_12 = CalcLdData( nrgSum12 ) -
-				nrgTotal; /* ld64(nrgSum12/nrgTotal) */
+				nrgTotal; /* ld64(nrgSum12/nrgTotal)
+					   */
 			nrgFacLd_34 = CalcLdData( nrgSum34 ) -
-				nrgTotal; /* ld64(nrgSum34/nrgTotal) */
+				nrgTotal; /* ld64(nrgSum34/nrgTotal)
+					   */
 
 			/* Note: nLinesSum cannot be larger than the
 			 * number of total lines, thats taken care of
@@ -1349,7 +1352,8 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 										  ( psyOutChan->sfbEnergyLdData[sfbGrp +
 											    sfb] >>
 											  1 ) ) ) >>
-									1 ); /* sfbEnergy^(3/4) */
+									1 ); /* sfbEnergy^(3/4)
+									      */
 						}
 						else if(
 							adjThrStateElement
@@ -1365,7 +1369,8 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 									  psyOutChan
 										  ->sfbEnergyLdData[sfbGrp +
 											  sfb] ) >>
-									1 ); /* sfbEnergy^(2/4) */
+									1 ); /* sfbEnergy^(2/4)
+									      */
 						}
 						else
 						{
@@ -1376,7 +1381,8 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 									  ( psyOutChan->sfbEnergyLdData[sfbGrp +
 										    sfb] >>
 										  1 ) ) >>
-									1 ); /* sfbEnergy^(1/4) */
+									1 ); /* sfbEnergy^(1/4)
+									      */
 						}
 						qcOutChannel[ch]->sfbEnFacLd
 							[sfbGrp + sfb] = fixMin(
@@ -3152,7 +3158,6 @@ static void FDKaacEnc_allowMoreHoles( const CHANNEL_MAPPING * const cm,
 							psyOutChannel
 								->sfbPerGroup;
 						sfb = startSfb[chIdx];
-
 					} while( sfbGrp <
 						psyOutChannel
 							->sfbCnt );

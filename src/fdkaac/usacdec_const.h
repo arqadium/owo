@@ -210,14 +210,16 @@ amm-info@iis.fraunhofer.de
 			  */
 #define NB_SUBFR_768 \
 	( L_DIV_768 / \
-		L_SUBFR ) /* number of 5ms subframe per division */
+		L_SUBFR ) /* number of 5ms subframe per division \
+			   */
 #define NB_SUBFR_SUPERFR_768 \
 	( L_FRAME_PLUS_768 / \
 		L_SUBFR ) /* number of 5ms subframe per 80ms frame */
 #define AAC_SFD_768 \
 	( NB_SUBFR_SUPERFR_768 / 2 ) /* AAC delay (subframe) */
 #define AAC_DELAY_768 \
-	( AAC_SFD_768 * L_SUBFR ) /* AAC delay (samples) */
+	( AAC_SFD_768 * L_SUBFR ) /* AAC delay (samples) \
+				   */
 #define SYN_SFD_768 \
 	( AAC_SFD_768 - BPF_SFD ) /* synthesis delay (subframe) \
 				   */

@@ -113,9 +113,9 @@ amm-info@iis.fraunhofer.de
 
 #include <fdkaac/common_fix.h>
 
+#include "fdkaac/interface.h"
 #include "fdkaac/psy_const.h"
 #include "fdkaac/qc_data.h"
-#include "fdkaac/interface.h"
 
 #define FORM_FAC_SHIFT 6
 

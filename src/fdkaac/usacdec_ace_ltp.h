@@ -131,8 +131,8 @@ void Pred_lt4( FIXP_DBL exc[], /* in/out: excitation buffer */
  * \param exc points to adaptive codebook of current subframe
  * (input/output)
  */
-void Pred_lt4_postfilter(
-	FIXP_DBL exc[] /* in/out: excitation buffer */
+void Pred_lt4_postfilter( FIXP_DBL exc[] /* in/out: excitation buffer
+					  */
 );
 
 #endif /* USACDEC_ACE_LTP_H */

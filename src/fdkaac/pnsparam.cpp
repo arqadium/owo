@@ -317,7 +317,8 @@ static const AUTO_PNS_TAB levelTable_stereo[] = {
 
 static const PNS_INFO_TAB pnsInfoTab[] = {
 	/*0   pns off */
-	/*1*/ { 4000,
+	/*1*/
+	{ 4000,
 		FL2FXCONST_SGL( 0.04 ),
 		FL2FXCONST_SGL( 0.06 ),
 		1150,

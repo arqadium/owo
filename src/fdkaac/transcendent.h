@@ -116,8 +116,8 @@ amm-info@iis.fraunhofer.de
 #ifndef TRANSCENDENT_H
 #define TRANSCENDENT_H
 
-#include <fdkaac/sbrdecoder.h>
 #include "fdkaac/sbr_rom.h"
+#include <fdkaac/sbrdecoder.h>
 
 /************************************************************************/
 /*!

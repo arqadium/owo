@@ -124,8 +124,8 @@ static void psFindBestScaling(
 	SCHAR * dmxScale );
 
 /*------------- function definitions ----------------*/
-FDK_PSENC_ERROR PSEnc_Create(
-	HANDLE_PARAMETRIC_STEREO * phParametricStereo )
+FDK_PSENC_ERROR
+PSEnc_Create( HANDLE_PARAMETRIC_STEREO * phParametricStereo )
 {
 	FDK_PSENC_ERROR error                      = PSENC_OK;
 	HANDLE_PARAMETRIC_STEREO hParametricStereo = NULL;
@@ -321,8 +321,8 @@ bail:
 	return error;
 }
 
-FDK_PSENC_ERROR PSEnc_Destroy(
-	HANDLE_PARAMETRIC_STEREO * phParametricStereo )
+FDK_PSENC_ERROR
+PSEnc_Destroy( HANDLE_PARAMETRIC_STEREO * phParametricStereo )
 {
 	FDK_PSENC_ERROR error = PSENC_OK;
 

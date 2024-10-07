@@ -609,6 +609,24 @@ endif
 
 .L_OFILES := $(.L_OFILES.COMMON) $(.L_OFILES.$(TP))
 
+# Auto-formatter temporary artefacts.
+FMTFILES := $(patsubst %,%.fmt,$(CFILES) $(CPPFILES) $(MFILES) \
+	$(PUBHFILES) $(PRVHFILES) $(CFILES.AGBHB) $(CPPFILES.AGBHB) \
+	$(CFILES.AGBSP) $(CPPFILES.AGBSP) \
+	$(CFILES.DARWIN86) $(CPPFILES.DARWIN86) $(MFILES.DARWIN86) \
+	$(CFILES.DARWINM1) $(CPPFILES.DARWINM1) $(MFILES.DARWINM1) \
+	$(CFILES.FREEBSD) $(CPPFILES.FREEBSD) \
+	$(CFILES.IBMPC) $(CPPFILES.IBMPC) \
+	$(CFILES.ILLUMOS) $(CPPFILES.ILLUMOS) \
+	$(CFILES.LINUX32) $(CPPFILES.LINUX32) \
+	$(CFILES.LINUX64) $(CPPFILES.LINUX64) \
+	$(CFILES.OPENBSD) $(CPPFILES.OPENBSD) \
+	$(CFILES.PCDOS) $(CPPFILES.PCDOS) \
+	$(CFILES.WIN311) $(CPPFILES.WIN311) \
+	$(CFILES.WIN95) $(CPPFILES.WIN95) \
+	$(CFILES.WINNT32) $(CPPFILES.WINNT32) \
+	$(CFILES.WINNT64) $(CPPFILES.WINNT64))
+
 ifneq ($(strip $(CPPFILES)),)
 LD := $(CXX)
 else
@@ -688,22 +706,52 @@ check: $(.L_TARGETS)
 
 ## Define recipes.
 
-# Ofile recipes.
+# Fmtfile recipes.
+
+# C
+%.c.fmt: %.c
+#	$(call .FN_FILE,FMT,$<)
+	cat $< | $(FMT) $(FMTFLAGS) > $@
+	mv $@ $<
 
 # C++
-%.cpp.o: %.cpp
-	$(call .FN_FILE,CXX,$@)
-	@$(CXX) -c -o $@ $(CXXFLAGS) $(.K_DEFINE) $(.K_INCLUDE) $<
+%.cpp.fmt: %.cpp
+#	$(call .FN_FILE,FMT,$<)
+	cat $< | $(FMT) $(FMTFLAGS) > $@
+	mv $@ $<
+
+# Objective-C
+%.m.fmt: %.m
+#	$(call .FN_FILE,FMT,$<)
+	cat $< | $(FMT) $(FMTFLAGS) > $@
+	mv $@ $<
+
+%.h.fmt: %.h
+#	$(call .FN_FILE,FMT,$<)
+	cat $< | $(FMT) $(FMTFLAGS) > $@
+	mv $@ $<
+
+# Ofile recipes.
+
+# Assembly
+%.s.o: %.s
+	$(call .FN_FILE,S,$@)
+	@$(AS) -o $@ $(ASFLAGS) $(.K_ASDEFINE) $(.K_ASINCLUDE) $<
 
 # C
 %.c.o: %.c
 	$(call .FN_FILE,C,$@)
 	@$(CC) -c -o $@ $(CFLAGS) $(.K_DEFINE) $(.K_INCLUDE) $<
 
-# Assembly
-%.s.o: %.s
-	$(call .FN_FILE,S,$@)
-	@$(AS) -o $@ $(ASFLAGS) $(.K_ASDEFINE) $(.K_ASINCLUDE) $<
+# C++
+%.cpp.o: %.cpp
+	$(call .FN_FILE,CXX,$@)
+	@$(CXX) -c -o $@ $(CXXFLAGS) $(.K_DEFINE) $(.K_INCLUDE) $<
+
+# Objective-C
+%.m.o: %.m
+	$(call .FN_FILE,OBJC,$@)
+	@$(CC) -c -o $@ $(OBJCFLAGS) $(.K_DEFINE) $(.K_INCLUDE) $<
 
 # Static library recipe.
 
@@ -755,29 +803,10 @@ clean:
 	@$(RM) $(.L_OFILES.WIN95)
 	@$(RM) $(.L_OFILES.WINNT32)
 	@$(RM) $(.L_OFILES.WINNT64)
+	@$(RM) $(FMTFILES)
 
 # Auto-format the sources.
 
-format: $(CFILES) $(CPPFILES) $(MFILES) $(PUBHFILES) $(PRVHFILES) \
-$(CFILES.AGBHB) $(CPPFILES.AGBHB) \
-$(CFILES.AGBSP) $(CPPFILES.AGBSP) \
-$(CFILES.DARWIN86) $(CPPFILES.DARWIN86) $(MFILES.DARWIN86) \
-$(CFILES.DARWINM1) $(CPPFILES.DARWINM1) $(MFILES.DARWINM1) \
-$(CFILES.FREEBSD) $(CPPFILES.FREEBSD) \
-$(CFILES.IBMPC) $(CPPFILES.IBMPC) \
-$(CFILES.ILLUMOS) $(CPPFILES.ILLUMOS) \
-$(CFILES.LINUX32) $(CPPFILES.LINUX32) \
-$(CFILES.LINUX64) $(CPPFILES.LINUX64) \
-$(CFILES.OPENBSD) $(CPPFILES.OPENBSD) \
-$(CFILES.PCDOS) $(CPPFILES.PCDOS) \
-$(CFILES.WIN311) $(CPPFILES.WIN311) \
-$(CFILES.WIN95) $(CPPFILES.WIN95) \
-$(CFILES.WINNT32) $(CPPFILES.WINNT32) \
-$(CFILES.WINNT64) $(CPPFILES.WINNT64)
-	@for _file in $^; do \
-		$(call .FN_FILENOAT,FMT,$$_file) ; \
-		$(FMT) -i -style=file $$_file ; \
-	done
-	@unset _file
+format: $(FMTFILES)
 
 # EOF

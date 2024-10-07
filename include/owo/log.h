@@ -11,9 +11,15 @@
 #include <hn/types/char.h>
 
 #define OWO_ERROR( s... ) owo_logln( OWO_LOG_LEVEL_ERROR, s )
+#ifndef NDEBUG
 #define OWO_WARN( s... ) owo_logln( OWO_LOG_LEVEL_WARN, s )
 #define OWO_NOTE( s... ) owo_logln( OWO_LOG_LEVEL_NOTE, s )
 #define OWO_DEBUG( s... ) owo_logln( OWO_LOG_LEVEL_DEBUG, s )
+#else
+#define OWO_WARN( s... )
+#define OWO_NOTE( s... )
+#define OWO_DEBUG( s... )
+#endif /* NDEBUG */
 
 enum owo_log_level
 {

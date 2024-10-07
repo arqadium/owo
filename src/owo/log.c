@@ -12,19 +12,25 @@
 
 const char * const k_levels[OWO_LOG_MAX_LEVEL] = {
 	"?????", "error", "warn ", "note ", "debug" };
+const char * const k_prefix = "[owo/%s] ";
+
+static void log(
+	enum owo_log_level level, const chr * fmt, va_list args )
+{
+	/* ensure it is in range */
+	level = level >= OWO_LOG_MAX_LEVEL ? OWO_LOG_LEVEL_INVAL
+					   : level;
+
+	printf( k_prefix, k_levels[level] );
+	vprintf( fmt, args );
+}
 
 void owo_log( enum owo_log_level level, const chr * fmt, ... )
 {
 	va_list args;
 
-	/* ensure it is in range */
-	level = level >= OWO_LOG_MAX_LEVEL ? OWO_LOG_LEVEL_INVAL
-					   : level;
-
-	printf( "[owo/%s] ", k_levels[level] );
-
 	va_start( args, fmt );
-	vprintf( fmt, args );
+	log( level, fmt, args );
 	va_end( args );
 }
 
@@ -32,14 +38,8 @@ void owo_logln( enum owo_log_level level, const chr * fmt, ... )
 {
 	va_list args;
 
-	/* ensure it is in range */
-	level = level >= OWO_LOG_MAX_LEVEL ? OWO_LOG_LEVEL_INVAL
-					   : level;
-
-	printf( "[owo/%s] ", k_levels[level] );
-
 	va_start( args, fmt );
-	vprintf( fmt, args );
+	log( level, fmt, args );
 	va_end( args );
 
 	printf( "\n" );

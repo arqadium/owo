@@ -59,6 +59,26 @@ endif
 HP := LINUX64
 endif
 
+## Homebrew prefix.
+
+BREW := $(shell command -v brew >/dev/null && { brew --prefix; } || { \
+	/bin/echo ///nohomebrew; })
+ifeq ($(BREW),///nohomebrew)
+ifneq ($(HP),LINUX64)
+$(error Homebrew is needed on macOS. Please install it.)
+endif
+endif
+
+## devkitPro prefix.
+
+DKP := $(shell test -d /opt/devkitpro && { /bin/echo /opt/devkitpro; \
+	} || { /bin/echo ///nodevkitpro; })
+
+## OpenWatcom 2 prefix.
+
+WAT := $(shell test -d /opt/watcom && { /bin/echo /opt/watcom; } || { \
+	/bin/echo ///nowatcom; })
+
 ## Target platform.
 
 # Inspect the origin of the new variable.
@@ -98,50 +118,50 @@ endif # $(origin SYSROOT)
 
 # Set the host-target dependent values of the new variable.
 # Follows the form $(SYSROOT.$(HP).$(TP)).
-SYSROOT.DARWIN86.AGBHB    := /opt/devkitpro/devkitARM/arm-none-eabi
-SYSROOT.DARWIN86.AGBSP    := /opt/devkitpro/devkitARM/arm-none-eabi
-SYSROOT.DARWIN86.DARWIN86 := /opt/homebrew/opt/llvm
-SYSROOT.DARWIN86.DARWINM1 := /opt/homebrew/opt/llvm
-SYSROOT.DARWIN86.FREEBSD  := /opt/homebrew/opt/llvm
-SYSROOT.DARWIN86.IBMPC    := /opt/watcom
-SYSROOT.DARWIN86.ILLUMOS  := /opt/homebrew/opt/llvm
-SYSROOT.DARWIN86.LINUX32  := /opt/homebrew/opt/llvm
-SYSROOT.DARWIN86.LINUX64  := /opt/homebrew/opt/llvm
-SYSROOT.DARWIN86.OPENBSD  := /opt/homebrew/opt/llvm
-SYSROOT.DARWIN86.PCDOS    := /opt/watcom
-SYSROOT.DARWIN86.WIN311   := /opt/watcom
-SYSROOT.DARWIN86.WIN95    := /opt/homebrew/opt/mingw-w64/toolchain-i686/mingw
-SYSROOT.DARWIN86.WINNT32  := /opt/homebrew/opt/mingw-w64/toolchain-i686/mingw
-SYSROOT.DARWIN86.WINNT64  := /opt/homebrew/opt/mingw-w64/toolchain-x86_64/mingw
+SYSROOT.DARWIN86.AGBHB    := $(DKP)/devkitARM/arm-none-eabi
+SYSROOT.DARWIN86.AGBSP    := $(DKP)/devkitARM/arm-none-eabi
+SYSROOT.DARWIN86.DARWIN86 := $(BREW)/opt/llvm
+SYSROOT.DARWIN86.DARWINM1 := $(BREW)/opt/llvm
+SYSROOT.DARWIN86.FREEBSD  := $(BREW)/opt/llvm
+SYSROOT.DARWIN86.IBMPC    := $(WAT)
+SYSROOT.DARWIN86.ILLUMOS  := $(BREW)/opt/llvm
+SYSROOT.DARWIN86.LINUX32  := $(BREW)/opt/llvm
+SYSROOT.DARWIN86.LINUX64  := $(BREW)/opt/llvm
+SYSROOT.DARWIN86.OPENBSD  := $(BREW)/opt/llvm
+SYSROOT.DARWIN86.PCDOS    := $(WAT)
+SYSROOT.DARWIN86.WIN311   := $(WAT)
+SYSROOT.DARWIN86.WIN95    := $(BREW)/opt/mingw-w64/toolchain-i686/mingw
+SYSROOT.DARWIN86.WINNT32  := $(BREW)/opt/mingw-w64/toolchain-i686/mingw
+SYSROOT.DARWIN86.WINNT64  := $(BREW)/opt/mingw-w64/toolchain-x86_64/mingw
 
-SYSROOT.DARWINM1.AGBHB    := /opt/devkitpro/devkitARM/arm-none-eabi
-SYSROOT.DARWINM1.AGBSP    := /opt/devkitpro/devkitARM/arm-none-eabi
-SYSROOT.DARWINM1.DARWIN86 := /opt/homebrew/opt/llvm
-SYSROOT.DARWINM1.DARWINM1 := /opt/homebrew/opt/llvm
-SYSROOT.DARWINM1.FREEBSD  := /opt/homebrew/opt/llvm
-SYSROOT.DARWINM1.IBMPC    := /opt/watcom
-SYSROOT.DARWINM1.ILLUMOS  := /opt/homebrew/opt/llvm
-SYSROOT.DARWINM1.LINUX32  := /opt/homebrew/opt/llvm
-SYSROOT.DARWINM1.LINUX64  := /opt/homebrew/opt/llvm
-SYSROOT.DARWINM1.OPENBSD  := /opt/homebrew/opt/llvm
-SYSROOT.DARWINM1.PCDOS    := /opt/watcom
-SYSROOT.DARWINM1.WIN311   := /opt/watcom
-SYSROOT.DARWINM1.WIN95    := /opt/homebrew/opt/mingw-w64/toolchain-i686/mingw
-SYSROOT.DARWINM1.WINNT32  := /opt/homebrew/opt/mingw-w64/toolchain-i686/mingw
-SYSROOT.DARWINM1.WINNT64  := /opt/homebrew/opt/mingw-w64/toolchain-x86_64/mingw
+SYSROOT.DARWINM1.AGBHB    := $(DKP)/devkitARM/arm-none-eabi
+SYSROOT.DARWINM1.AGBSP    := $(DKP)/devkitARM/arm-none-eabi
+SYSROOT.DARWINM1.DARWIN86 := $(BREW)/opt/llvm
+SYSROOT.DARWINM1.DARWINM1 := $(BREW)/opt/llvm
+SYSROOT.DARWINM1.FREEBSD  := $(BREW)/opt/llvm
+SYSROOT.DARWINM1.IBMPC    := $(WAT)
+SYSROOT.DARWINM1.ILLUMOS  := $(BREW)/opt/llvm
+SYSROOT.DARWINM1.LINUX32  := $(BREW)/opt/llvm
+SYSROOT.DARWINM1.LINUX64  := $(BREW)/opt/llvm
+SYSROOT.DARWINM1.OPENBSD  := $(BREW)/opt/llvm
+SYSROOT.DARWINM1.PCDOS    := $(WAT)
+SYSROOT.DARWINM1.WIN311   := $(WAT)
+SYSROOT.DARWINM1.WIN95    := $(BREW)/opt/mingw-w64/toolchain-i686/mingw
+SYSROOT.DARWINM1.WINNT32  := $(BREW)/opt/mingw-w64/toolchain-i686/mingw
+SYSROOT.DARWINM1.WINNT64  := $(BREW)/opt/mingw-w64/toolchain-x86_64/mingw
 
-SYSROOT.LINUX64.AGBHB    := /opt/devkitpro/devkitARM/arm-none-eabi
-SYSROOT.LINUX64.AGBSP    := /opt/devkitpro/devkitARM/arm-none-eabi
+SYSROOT.LINUX64.AGBHB    := $(DKP)/devkitARM/arm-none-eabi
+SYSROOT.LINUX64.AGBSP    := $(DKP)/devkitARM/arm-none-eabi
 SYSROOT.LINUX64.DARWIN86 := "Darwin cannot be targeted from GNU/Linux."
 SYSROOT.LINUX64.DARWINM1 := "Darwin cannot be targeted from GNU/Linux."
 SYSROOT.LINUX64.FREEBSD  := /usr
-SYSROOT.LINUX64.IBMPC    := /opt/watcom
+SYSROOT.LINUX64.IBMPC    := $(WAT)
 SYSROOT.LINUX64.ILLUMOS  := /usr
 SYSROOT.LINUX64.LINUX32  := /usr
 SYSROOT.LINUX64.LINUX64  := /usr
 SYSROOT.LINUX64.OPENBSD  := /usr
-SYSROOT.LINUX64.PCDOS    := /opt/watcom
-SYSROOT.LINUX64.WIN311   := /opt/watcom
+SYSROOT.LINUX64.PCDOS    := $(WAT)
+SYSROOT.LINUX64.WIN311   := $(WAT)
 SYSROOT.LINUX64.WIN95    := /usr/x86_64-w64-mingw32
 SYSROOT.LINUX64.WINNT32  := /usr/x86_64-w64-mingw32
 SYSROOT.LINUX64.WINNT64  := /usr/x86_64-w64-mingw32
@@ -275,308 +295,308 @@ endif # $(origin CP)
 # Darwin Intel host
 
 # GBA homebrew
-AS.DARWIN86.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-as
-CC.DARWIN86.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-CXX.DARWIN86.AGBHB   := /opt/devkitpro/devkitARM/bin/arm-none-eabi-g++
-AR.DARWIN86.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-ar
-LD.DARWIN86.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-OCPY.DARWIN86.AGBHB  := /opt/devkitpro/devkitARM/bin/arm-none-eabi-objcopy
-STRIP.DARWIN86.AGBHB := /opt/devkitpro/devkitARM/bin/arm-none-eabi-strip
+AS.DARWIN86.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-as
+CC.DARWIN86.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+CXX.DARWIN86.AGBHB   := $(DKP)/devkitARM/bin/arm-none-eabi-g++
+AR.DARWIN86.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-ar
+LD.DARWIN86.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+OCPY.DARWIN86.AGBHB  := $(DKP)/devkitARM/bin/arm-none-eabi-objcopy
+STRIP.DARWIN86.AGBHB := $(DKP)/devkitARM/bin/arm-none-eabi-strip
 
 # GBA sourcepatching
-AS.DARWIN86.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-as
-CC.DARWIN86.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-CXX.DARWIN86.AGBSP   := /opt/devkitpro/devkitARM/bin/arm-none-eabi-g++
-AR.DARWIN86.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-ar
-LD.DARWIN86.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-OCPY.DARWIN86.AGBSP  := /opt/devkitpro/devkitARM/bin/arm-none-eabi-objcopy
-STRIP.DARWIN86.AGBSP := /opt/devkitpro/devkitARM/bin/arm-none-eabi-strip
+AS.DARWIN86.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-as
+CC.DARWIN86.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+CXX.DARWIN86.AGBSP   := $(DKP)/devkitARM/bin/arm-none-eabi-g++
+AR.DARWIN86.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-ar
+LD.DARWIN86.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+OCPY.DARWIN86.AGBSP  := $(DKP)/devkitARM/bin/arm-none-eabi-objcopy
+STRIP.DARWIN86.AGBSP := $(DKP)/devkitARM/bin/arm-none-eabi-strip
 
 # Native
-AS.DARWIN86.DARWIN86    := /usr/local/opt/llvm/bin/llvm-as
-CC.DARWIN86.DARWIN86    := /usr/local/opt/llvm/bin/clang
-CXX.DARWIN86.DARWIN86   := /usr/local/opt/llvm/bin/clang++
-AR.DARWIN86.DARWIN86    := /usr/local/opt/llvm/bin/llvm-ar
-LD.DARWIN86.DARWIN86    := /usr/local/opt/llvm/bin/clang
-OCPY.DARWIN86.DARWIN86  := /usr/local/opt/llvm/bin/llvm-objcopy
-STRIP.DARWIN86.DARWIN86 := /usr/local/opt/llvm/bin/llvm-strip
+AS.DARWIN86.DARWIN86    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWIN86.DARWIN86    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWIN86.DARWIN86   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWIN86.DARWIN86    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWIN86.DARWIN86    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWIN86.DARWIN86  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWIN86.DARWIN86 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # macOS on AArch64
-AS.DARWIN86.DARWINM1    := /usr/local/opt/llvm/bin/llvm-as
-CC.DARWIN86.DARWINM1    := /usr/local/opt/llvm/bin/clang
-CXX.DARWIN86.DARWINM1   := /usr/local/opt/llvm/bin/clang++
-AR.DARWIN86.DARWINM1    := /usr/local/opt/llvm/bin/llvm-ar
-LD.DARWIN86.DARWINM1    := /usr/local/opt/llvm/bin/clang
-OCPY.DARWIN86.DARWINM1  := /usr/local/opt/llvm/bin/llvm-objcopy
-STRIP.DARWIN86.DARWINM1 := /usr/local/opt/llvm/bin/llvm-strip
+AS.DARWIN86.DARWINM1    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWIN86.DARWINM1    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWIN86.DARWINM1   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWIN86.DARWINM1    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWIN86.DARWINM1    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWIN86.DARWINM1  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWIN86.DARWINM1 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # FreeBSD
-AS.DARWIN86.FREEBSD    := /usr/local/opt/llvm/bin/llvm-as
-CC.DARWIN86.FREEBSD    := /usr/local/opt/llvm/bin/clang
-CXX.DARWIN86.FREEBSD   := /usr/local/opt/llvm/bin/clang++
-AR.DARWIN86.FREEBSD    := /usr/local/opt/llvm/bin/llvm-ar
-LD.DARWIN86.FREEBSD    := /usr/local/opt/llvm/bin/clang
-OCPY.DARWIN86.FREEBSD  := /usr/local/opt/llvm/bin/llvm-objcopy
-STRIP.DARWIN86.FREEBSD := /usr/local/opt/llvm/bin/llvm-strip
+AS.DARWIN86.FREEBSD    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWIN86.FREEBSD    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWIN86.FREEBSD   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWIN86.FREEBSD    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWIN86.FREEBSD    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWIN86.FREEBSD  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWIN86.FREEBSD := $(BREW)/opt/llvm/bin/llvm-strip
 
 # IBM-PC direct (not DOS-specific)
-AS.DARWIN86.IBMPC    := /opt/watcom/bino64/wasm
-CC.DARWIN86.IBMPC    := /opt/watcom/bino64/wcc
-CXX.DARWIN86.IBMPC   := /opt/watcom/bino64/wpp
-AR.DARWIN86.IBMPC    := /opt/watcom/bino64/wlib
-LD.DARWIN86.IBMPC    := /opt/watcom/bino64/wlink
-STRIP.DARWIN86.IBMPC := /opt/watcom/bino64/wstrip
+AS.DARWIN86.IBMPC    := $(WAT)/bino64/wasm
+CC.DARWIN86.IBMPC    := $(WAT)/bino64/wcc
+CXX.DARWIN86.IBMPC   := $(WAT)/bino64/wpp
+AR.DARWIN86.IBMPC    := $(WAT)/bino64/wlib
+LD.DARWIN86.IBMPC    := $(WAT)/bino64/wlink
+STRIP.DARWIN86.IBMPC := $(WAT)/bino64/wstrip
 
 # illumos/OpenIndiana
-AS.DARWIN86.ILLUMOS    := /usr/local/opt/llvm/bin/llvm-as
-CC.DARWIN86.ILLUMOS    := /usr/local/opt/llvm/bin/clang
-CXX.DARWIN86.ILLUMOS   := /usr/local/opt/llvm/bin/clang++
-AR.DARWIN86.ILLUMOS    := /usr/local/opt/llvm/bin/llvm-ar
-LD.DARWIN86.ILLUMOS    := /usr/local/opt/llvm/bin/clang
-OCPY.DARWIN86.ILLUMOS  := /usr/local/opt/llvm/bin/llvm-objcopy
-STRIP.DARWIN86.ILLUMOS := /usr/local/opt/llvm/bin/llvm-strip
+AS.DARWIN86.ILLUMOS    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWIN86.ILLUMOS    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWIN86.ILLUMOS   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWIN86.ILLUMOS    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWIN86.ILLUMOS    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWIN86.ILLUMOS  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWIN86.ILLUMOS := $(BREW)/opt/llvm/bin/llvm-strip
 
 # Linux on i686
-AS.DARWIN86.LINUX32    := /usr/local/opt/llvm/bin/llvm-as
-CC.DARWIN86.LINUX32    := /usr/local/opt/llvm/bin/clang
-CXX.DARWIN86.LINUX32   := /usr/local/opt/llvm/bin/clang++
-AR.DARWIN86.LINUX32    := /usr/local/opt/llvm/bin/llvm-ar
-LD.DARWIN86.LINUX32    := /usr/local/opt/llvm/bin/clang
-OCPY.DARWIN86.LINUX32  := /usr/local/opt/llvm/bin/llvm-objcopy
-STRIP.DARWIN86.LINUX32 := /usr/local/opt/llvm/bin/llvm-strip
+AS.DARWIN86.LINUX32    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWIN86.LINUX32    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWIN86.LINUX32   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWIN86.LINUX32    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWIN86.LINUX32    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWIN86.LINUX32  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWIN86.LINUX32 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # Linux on x86_64
-AS.DARWIN86.LINUX64    := /usr/local/opt/llvm/bin/llvm-as
-CC.DARWIN86.LINUX64    := /usr/local/opt/llvm/bin/clang
-CXX.DARWIN86.LINUX64   := /usr/local/opt/llvm/bin/clang++
-AR.DARWIN86.LINUX64    := /usr/local/opt/llvm/bin/llvm-ar
-LD.DARWIN86.LINUX64    := /usr/local/opt/llvm/bin/clang
-OCPY.DARWIN86.LINUX64  := /usr/local/opt/llvm/bin/llvm-objcopy
-STRIP.DARWIN86.LINUX64 := /usr/local/opt/llvm/bin/llvm-strip
+AS.DARWIN86.LINUX64    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWIN86.LINUX64    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWIN86.LINUX64   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWIN86.LINUX64    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWIN86.LINUX64    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWIN86.LINUX64  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWIN86.LINUX64 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # OpenBSD
-AS.DARWIN86.OPENBSD    := /usr/local/opt/llvm/bin/llvm-as
-CC.DARWIN86.OPENBSD    := /usr/local/opt/llvm/bin/clang
-CXX.DARWIN86.OPENBSD   := /usr/local/opt/llvm/bin/clang++
-AR.DARWIN86.OPENBSD    := /usr/local/opt/llvm/bin/llvm-ar
-LD.DARWIN86.OPENBSD    := /usr/local/opt/llvm/bin/clang
-OCPY.DARWIN86.OPENBSD  := /usr/local/opt/llvm/bin/llvm-objcopy
-STRIP.DARWIN86.OPENBSD := /usr/local/opt/llvm/bin/llvm-strip
+AS.DARWIN86.OPENBSD    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWIN86.OPENBSD    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWIN86.OPENBSD   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWIN86.OPENBSD    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWIN86.OPENBSD    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWIN86.OPENBSD  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWIN86.OPENBSD := $(BREW)/opt/llvm/bin/llvm-strip
 
 # PC-DOS and compatibles on IBM-PC
-AS.DARWIN86.PCDOS    := /opt/watcom/bino64/wasm
-CC.DARWIN86.PCDOS    := /opt/watcom/bino64/wcc
-CXX.DARWIN86.PCDOS   := /opt/watcom/bino64/wpp
-AR.DARWIN86.PCDOS    := /opt/watcom/bino64/wlib
-LD.DARWIN86.PCDOS    := /opt/watcom/bino64/wlink
-STRIP.DARWIN86.PCDOS := /opt/watcom/bino64/wstrip
+AS.DARWIN86.PCDOS    := $(WAT)/bino64/wasm
+CC.DARWIN86.PCDOS    := $(WAT)/bino64/wcc
+CXX.DARWIN86.PCDOS   := $(WAT)/bino64/wpp
+AR.DARWIN86.PCDOS    := $(WAT)/bino64/wlib
+LD.DARWIN86.PCDOS    := $(WAT)/bino64/wlink
+STRIP.DARWIN86.PCDOS := $(WAT)/bino64/wstrip
 
 # 16-bit Microsoft Windows (3.11)
-AS.DARWIN86.WIN311    := /opt/watcom/bino64/wasm
-CC.DARWIN86.WIN311    := /opt/watcom/bino64/wcc
-CXX.DARWIN86.WIN311   := /opt/watcom/bino64/wpp
-AR.DARWIN86.WIN311    := /opt/watcom/bino64/wlib
-LD.DARWIN86.WIN311    := /opt/watcom/bino64/wlink
-STRIP.DARWIN86.WIN311 := /opt/watcom/bino64/wstrip
+AS.DARWIN86.WIN311    := $(WAT)/bino64/wasm
+CC.DARWIN86.WIN311    := $(WAT)/bino64/wcc
+CXX.DARWIN86.WIN311   := $(WAT)/bino64/wpp
+AR.DARWIN86.WIN311    := $(WAT)/bino64/wlib
+LD.DARWIN86.WIN311    := $(WAT)/bino64/wlink
+STRIP.DARWIN86.WIN311 := $(WAT)/bino64/wstrip
 
 # 32-bit Microsoft Windows (95/98/Me)
-AS.DARWIN86.WIN95    := /usr/local/bin/i686-w64-mingw32-as
-CC.DARWIN86.WIN95    := /usr/local/bin/i686-w64-mingw32-gcc
-CXX.DARWIN86.WIN95   := /usr/local/bin/i686-w64-mingw32-g++
-AR.DARWIN86.WIN95    := /usr/local/bin/i686-w64-mingw32-ar
-LD.DARWIN86.WIN95    := /usr/local/bin/i686-w64-mingw32-gcc
-OCPY.DARWIN86.WIN95  := /usr/local/bin/i686-w64-mingw32-objcopy
-STRIP.DARWIN86.WIN95 := /usr/local/bin/i686-w64-mingw32-strip
+AS.DARWIN86.WIN95    := $(BREW)/bin/i686-w64-mingw32-as
+CC.DARWIN86.WIN95    := $(BREW)/bin/i686-w64-mingw32-gcc
+CXX.DARWIN86.WIN95   := $(BREW)/bin/i686-w64-mingw32-g++
+AR.DARWIN86.WIN95    := $(BREW)/bin/i686-w64-mingw32-ar
+LD.DARWIN86.WIN95    := $(BREW)/bin/i686-w64-mingw32-gcc
+OCPY.DARWIN86.WIN95  := $(BREW)/bin/i686-w64-mingw32-objcopy
+STRIP.DARWIN86.WIN95 := $(BREW)/bin/i686-w64-mingw32-strip
 
 # 32-bit Windows NT (4.0+)
-AS.DARWIN86.WINNT32    := /usr/local/bin/i686-w64-mingw32-as
-CC.DARWIN86.WINNT32    := /usr/local/bin/i686-w64-mingw32-gcc
-CXX.DARWIN86.WINNT32   := /usr/local/bin/i686-w64-mingw32-g++
-AR.DARWIN86.WINNT32    := /usr/local/bin/i686-w64-mingw32-ar
-LD.DARWIN86.WINNT32    := /usr/local/bin/i686-w64-mingw32-gcc
-OCPY.DARWIN86.WINNT32  := /usr/local/bin/i686-w64-mingw32-objcopy
-STRIP.DARWIN86.WINNT32 := /usr/local/bin/i686-w64-mingw32-strip
+AS.DARWIN86.WINNT32    := $(BREW)/bin/i686-w64-mingw32-as
+CC.DARWIN86.WINNT32    := $(BREW)/bin/i686-w64-mingw32-gcc
+CXX.DARWIN86.WINNT32   := $(BREW)/bin/i686-w64-mingw32-g++
+AR.DARWIN86.WINNT32    := $(BREW)/bin/i686-w64-mingw32-ar
+LD.DARWIN86.WINNT32    := $(BREW)/bin/i686-w64-mingw32-gcc
+OCPY.DARWIN86.WINNT32  := $(BREW)/bin/i686-w64-mingw32-objcopy
+STRIP.DARWIN86.WINNT32 := $(BREW)/bin/i686-w64-mingw32-strip
 
 # 32-bit Windows NT (5.2+)
-AS.DARWIN86.WINNT64    := /usr/local/bin/x86_64-w64-mingw32-as
-CC.DARWIN86.WINNT64    := /usr/local/bin/x86_64-w64-mingw32-gcc
-CXX.DARWIN86.WINNT64   := /usr/local/bin/x86_64-w64-mingw32-g++
-AR.DARWIN86.WINNT64    := /usr/local/bin/x86_64-w64-mingw32-ar
-LD.DARWIN86.WINNT64    := /usr/local/bin/x86_64-w64-mingw32-gcc
-OCPY.DARWIN86.WINNT64  := /usr/local/bin/x86_64-w64-mingw32-objcopy
-STRIP.DARWIN86.WINNT64 := /usr/local/bin/x86_64-w64-mingw32-strip
+AS.DARWIN86.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-as
+CC.DARWIN86.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-gcc
+CXX.DARWIN86.WINNT64   := $(BREW)/bin/x86_64-w64-mingw32-g++
+AR.DARWIN86.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-ar
+LD.DARWIN86.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-gcc
+OCPY.DARWIN86.WINNT64  := $(BREW)/bin/x86_64-w64-mingw32-objcopy
+STRIP.DARWIN86.WINNT64 := $(BREW)/bin/x86_64-w64-mingw32-strip
 
 # Utilities
-PL.DARWIN86      := /usr/local/bin/perl # brew perl
-PY.DARWIN86      := /usr/local/bin/python3
-FMT.DARWIN86     := /usr/local/bin/clang-format
-LINT.DARWIN86    := /usr/local/bin/cppcheck
-INSTALL.DARWIN86 := /usr/local/opt/coreutils/bin/ginstall # GNU coreutils
-ECHO.DARWIN86    := /usr/local/opt/coreutils/bin/gecho
-CP.DARWIN86      := /usr/local/opt/coreutils/bin/gcp
+PL.DARWIN86      := $(BREW)/bin/perl # brew perl
+PY.DARWIN86      := $(BREW)/bin/python3
+FMT.DARWIN86     := $(BREW)/bin/clang-format
+LINT.DARWIN86    := $(BREW)/bin/cppcheck
+INSTALL.DARWIN86 := $(BREW)/opt/coreutils/bin/ginstall # GNU coreutils
+ECHO.DARWIN86    := $(BREW)/opt/coreutils/bin/gecho
+CP.DARWIN86      := $(BREW)/opt/coreutils/bin/gcp
 
 # Darwin AArch64 host
 
 # GBA homebrew
-AS.DARWINM1.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-as
-CC.DARWINM1.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-CXX.DARWINM1.AGBHB   := /opt/devkitpro/devkitARM/bin/arm-none-eabi-g++
-AR.DARWINM1.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-ar
-LD.DARWINM1.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-OCPY.DARWINM1.AGBHB  := /opt/devkitpro/devkitARM/bin/arm-none-eabi-objcopy
-STRIP.DARWINM1.AGBHB := /opt/devkitpro/devkitARM/bin/arm-none-eabi-strip
+AS.DARWINM1.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-as
+CC.DARWINM1.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+CXX.DARWINM1.AGBHB   := $(DKP)/devkitARM/bin/arm-none-eabi-g++
+AR.DARWINM1.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-ar
+LD.DARWINM1.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+OCPY.DARWINM1.AGBHB  := $(DKP)/devkitARM/bin/arm-none-eabi-objcopy
+STRIP.DARWINM1.AGBHB := $(DKP)/devkitARM/bin/arm-none-eabi-strip
 
 # GBA sourcepatching
-AS.DARWINM1.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-as
-CC.DARWINM1.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-CXX.DARWINM1.AGBSP   := /opt/devkitpro/devkitARM/bin/arm-none-eabi-g++
-AR.DARWINM1.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-ar
-LD.DARWINM1.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-OCPY.DARWINM1.AGBSP  := /opt/devkitpro/devkitARM/bin/arm-none-eabi-objcopy
-STRIP.DARWINM1.AGBSP := /opt/devkitpro/devkitARM/bin/arm-none-eabi-strip
+AS.DARWINM1.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-as
+CC.DARWINM1.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+CXX.DARWINM1.AGBSP   := $(DKP)/devkitARM/bin/arm-none-eabi-g++
+AR.DARWINM1.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-ar
+LD.DARWINM1.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+OCPY.DARWINM1.AGBSP  := $(DKP)/devkitARM/bin/arm-none-eabi-objcopy
+STRIP.DARWINM1.AGBSP := $(DKP)/devkitARM/bin/arm-none-eabi-strip
 
 # macOS on Intel 64
-AS.DARWINM1.DARWIN86    := /opt/homebrew/opt/llvm/bin/llvm-as
-CC.DARWINM1.DARWIN86    := /opt/homebrew/opt/llvm/bin/clang
-CXX.DARWINM1.DARWIN86   := /opt/homebrew/opt/llvm/bin/clang++
-AR.DARWINM1.DARWIN86    := /opt/homebrew/opt/llvm/bin/llvm-ar
-LD.DARWINM1.DARWIN86    := /opt/homebrew/opt/llvm/bin/clang
-OCPY.DARWINM1.DARWIN86  := /opt/homebrew/opt/llvm/bin/llvm-objcopy
-STRIP.DARWINM1.DARWIN86 := /opt/homebrew/opt/llvm/bin/llvm-strip
+AS.DARWINM1.DARWIN86    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWINM1.DARWIN86    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWINM1.DARWIN86   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWINM1.DARWIN86    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWINM1.DARWIN86    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWINM1.DARWIN86  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWINM1.DARWIN86 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # Native
-AS.DARWINM1.DARWINM1    := /opt/homebrew/opt/llvm/bin/llvm-as
-CC.DARWINM1.DARWINM1    := /opt/homebrew/opt/llvm/bin/clang
-CXX.DARWINM1.DARWINM1   := /opt/homebrew/opt/llvm/bin/clang++
-AR.DARWINM1.DARWINM1    := /opt/homebrew/opt/llvm/bin/llvm-ar
-LD.DARWINM1.DARWINM1    := /opt/homebrew/opt/llvm/bin/clang
-OCPY.DARWINM1.DARWINM1  := /opt/homebrew/opt/llvm/bin/llvm-objcopy
-STRIP.DARWINM1.DARWINM1 := /opt/homebrew/opt/llvm/bin/llvm-strip
+AS.DARWINM1.DARWINM1    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWINM1.DARWINM1    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWINM1.DARWINM1   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWINM1.DARWINM1    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWINM1.DARWINM1    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWINM1.DARWINM1  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWINM1.DARWINM1 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # FreeBSD
-AS.DARWINM1.FREEBSD    := /opt/homebrew/opt/llvm/bin/llvm-as
-CC.DARWINM1.FREEBSD    := /opt/homebrew/opt/llvm/bin/clang
-CXX.DARWINM1.FREEBSD   := /opt/homebrew/opt/llvm/bin/clang++
-AR.DARWINM1.FREEBSD    := /opt/homebrew/opt/llvm/bin/llvm-ar
-LD.DARWINM1.FREEBSD    := /opt/homebrew/opt/llvm/bin/clang
-OCPY.DARWINM1.FREEBSD  := /opt/homebrew/opt/llvm/bin/llvm-objcopy
-STRIP.DARWINM1.FREEBSD := /opt/homebrew/opt/llvm/bin/llvm-strip
+AS.DARWINM1.FREEBSD    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWINM1.FREEBSD    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWINM1.FREEBSD   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWINM1.FREEBSD    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWINM1.FREEBSD    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWINM1.FREEBSD  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWINM1.FREEBSD := $(BREW)/opt/llvm/bin/llvm-strip
 
 # IBM-PC direct (not DOS-specific)
-AS.DARWINM1.IBMPC    := /opt/watcom/armo64/wasm
-CC.DARWINM1.IBMPC    := /opt/watcom/armo64/wcc
-CXX.DARWINM1.IBMPC   := /opt/watcom/armo64/wpp
-AR.DARWINM1.IBMPC    := /opt/watcom/armo64/wlib
-LD.DARWINM1.IBMPC    := /opt/watcom/armo64/wlink
-STRIP.DARWINM1.IBMPC := /opt/watcom/armo64/wstrip
+AS.DARWINM1.IBMPC    := $(WAT)/armo64/wasm
+CC.DARWINM1.IBMPC    := $(WAT)/armo64/wcc
+CXX.DARWINM1.IBMPC   := $(WAT)/armo64/wpp
+AR.DARWINM1.IBMPC    := $(WAT)/armo64/wlib
+LD.DARWINM1.IBMPC    := $(WAT)/armo64/wlink
+STRIP.DARWINM1.IBMPC := $(WAT)/armo64/wstrip
 
 # illumos/OpenIndiana
-AS.DARWINM1.ILLUMOS    := /opt/homebrew/opt/llvm/bin/llvm-as
-CC.DARWINM1.ILLUMOS    := /opt/homebrew/opt/llvm/bin/clang
-CXX.DARWINM1.ILLUMOS   := /opt/homebrew/opt/llvm/bin/clang++
-AR.DARWINM1.ILLUMOS    := /opt/homebrew/opt/llvm/bin/llvm-ar
-LD.DARWINM1.ILLUMOS    := /opt/homebrew/opt/llvm/bin/clang
-OCPY.DARWINM1.ILLUMOS  := /opt/homebrew/opt/llvm/bin/llvm-objcopy
-STRIP.DARWINM1.ILLUMOS := /opt/homebrew/opt/llvm/bin/llvm-strip
+AS.DARWINM1.ILLUMOS    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWINM1.ILLUMOS    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWINM1.ILLUMOS   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWINM1.ILLUMOS    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWINM1.ILLUMOS    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWINM1.ILLUMOS  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWINM1.ILLUMOS := $(BREW)/opt/llvm/bin/llvm-strip
 
 # Linux on i686
-AS.DARWINM1.LINUX32    := /opt/homebrew/opt/llvm/bin/llvm-as
-CC.DARWINM1.LINUX32    := /opt/homebrew/opt/llvm/bin/clang
-CXX.DARWINM1.LINUX32   := /opt/homebrew/opt/llvm/bin/clang++
-AR.DARWINM1.LINUX32    := /opt/homebrew/opt/llvm/bin/llvm-ar
-LD.DARWINM1.LINUX32    := /opt/homebrew/opt/llvm/bin/clang
-OCPY.DARWINM1.LINUX32  := /opt/homebrew/opt/llvm/bin/llvm-objcopy
-STRIP.DARWINM1.LINUX32 := /opt/homebrew/opt/llvm/bin/llvm-strip
+AS.DARWINM1.LINUX32    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWINM1.LINUX32    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWINM1.LINUX32   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWINM1.LINUX32    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWINM1.LINUX32    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWINM1.LINUX32  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWINM1.LINUX32 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # Linux on x86_64
-AS.DARWINM1.LINUX64    := /opt/homebrew/opt/llvm/bin/llvm-as
-CC.DARWINM1.LINUX64    := /opt/homebrew/opt/llvm/bin/clang
-CXX.DARWINM1.LINUX64   := /opt/homebrew/opt/llvm/bin/clang++
-AR.DARWINM1.LINUX64    := /opt/homebrew/opt/llvm/bin/llvm-ar
-LD.DARWINM1.LINUX64    := /opt/homebrew/opt/llvm/bin/clang
-OCPY.DARWINM1.LINUX64  := /opt/homebrew/opt/llvm/bin/llvm-objcopy
-STRIP.DARWINM1.LINUX64 := /opt/homebrew/opt/llvm/bin/llvm-strip
+AS.DARWINM1.LINUX64    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWINM1.LINUX64    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWINM1.LINUX64   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWINM1.LINUX64    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWINM1.LINUX64    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWINM1.LINUX64  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWINM1.LINUX64 := $(BREW)/opt/llvm/bin/llvm-strip
 
 # OpenBSD
-AS.DARWINM1.OPENBSD    := /opt/homebrew/opt/llvm/bin/llvm-as
-CC.DARWINM1.OPENBSD    := /opt/homebrew/opt/llvm/bin/clang
-CXX.DARWINM1.OPENBSD   := /opt/homebrew/opt/llvm/bin/clang++
-AR.DARWINM1.OPENBSD    := /opt/homebrew/opt/llvm/bin/llvm-ar
-LD.DARWINM1.OPENBSD    := /opt/homebrew/opt/llvm/bin/clang
-OCPY.DARWINM1.OPENBSD  := /opt/homebrew/opt/llvm/bin/llvm-objcopy
-STRIP.DARWINM1.OPENBSD := /opt/homebrew/opt/llvm/bin/llvm-strip
+AS.DARWINM1.OPENBSD    := $(BREW)/opt/llvm/bin/llvm-as
+CC.DARWINM1.OPENBSD    := $(BREW)/opt/llvm/bin/clang
+CXX.DARWINM1.OPENBSD   := $(BREW)/opt/llvm/bin/clang++
+AR.DARWINM1.OPENBSD    := $(BREW)/opt/llvm/bin/llvm-ar
+LD.DARWINM1.OPENBSD    := $(BREW)/opt/llvm/bin/clang
+OCPY.DARWINM1.OPENBSD  := $(BREW)/opt/llvm/bin/llvm-objcopy
+STRIP.DARWINM1.OPENBSD := $(BREW)/opt/llvm/bin/llvm-strip
 
 # PC-DOS and compatibles on IBM-PC
-AS.DARWINM1.PCDOS    := /opt/watcom/armo64/wasm
-CC.DARWINM1.PCDOS    := /opt/watcom/armo64/wcc
-CXX.DARWINM1.PCDOS   := /opt/watcom/armo64/wpp
-AR.DARWINM1.PCDOS    := /opt/watcom/armo64/wlib
-LD.DARWINM1.PCDOS    := /opt/watcom/armo64/wlink
-STRIP.DARWINM1.PCDOS := /opt/watcom/armo64/wstrip
+AS.DARWINM1.PCDOS    := $(WAT)/armo64/wasm
+CC.DARWINM1.PCDOS    := $(WAT)/armo64/wcc
+CXX.DARWINM1.PCDOS   := $(WAT)/armo64/wpp
+AR.DARWINM1.PCDOS    := $(WAT)/armo64/wlib
+LD.DARWINM1.PCDOS    := $(WAT)/armo64/wlink
+STRIP.DARWINM1.PCDOS := $(WAT)/armo64/wstrip
 
 # 16-bit Microsoft Windows (3.11)
-AS.DARWINM1.WIN311    := /opt/watcom/armo64/wasm
-CC.DARWINM1.WIN311    := /opt/watcom/armo64/wcc
-CXX.DARWINM1.WIN311   := /opt/watcom/armo64/wpp
-AR.DARWINM1.WIN311    := /opt/watcom/armo64/wlib
-LD.DARWINM1.WIN311    := /opt/watcom/armo64/wlink
-STRIP.DARWINM1.WIN311 := /opt/watcom/armo64/wstrip
+AS.DARWINM1.WIN311    := $(WAT)/armo64/wasm
+CC.DARWINM1.WIN311    := $(WAT)/armo64/wcc
+CXX.DARWINM1.WIN311   := $(WAT)/armo64/wpp
+AR.DARWINM1.WIN311    := $(WAT)/armo64/wlib
+LD.DARWINM1.WIN311    := $(WAT)/armo64/wlink
+STRIP.DARWINM1.WIN311 := $(WAT)/armo64/wstrip
 
 # 32-bit Microsoft Windows (95/98/Me)
-AS.DARWINM1.WIN95    := /opt/homebrew/bin/i686-w64-mingw32-as
-CC.DARWINM1.WIN95    := /opt/homebrew/bin/i686-w64-mingw32-gcc
-CXX.DARWINM1.WIN95   := /opt/homebrew/bin/i686-w64-mingw32-g++
-AR.DARWINM1.WIN95    := /opt/homebrew/bin/i686-w64-mingw32-ar
-LD.DARWINM1.WIN95    := /opt/homebrew/bin/i686-w64-mingw32-gcc
-OCPY.DARWINM1.WIN95  := /opt/homebrew/bin/i686-w64-mingw32-objcopy
-STRIP.DARWINM1.WIN95 := /opt/homebrew/bin/i686-w64-mingw32-strip
+AS.DARWINM1.WIN95    := $(BREW)/bin/i686-w64-mingw32-as
+CC.DARWINM1.WIN95    := $(BREW)/bin/i686-w64-mingw32-gcc
+CXX.DARWINM1.WIN95   := $(BREW)/bin/i686-w64-mingw32-g++
+AR.DARWINM1.WIN95    := $(BREW)/bin/i686-w64-mingw32-ar
+LD.DARWINM1.WIN95    := $(BREW)/bin/i686-w64-mingw32-gcc
+OCPY.DARWINM1.WIN95  := $(BREW)/bin/i686-w64-mingw32-objcopy
+STRIP.DARWINM1.WIN95 := $(BREW)/bin/i686-w64-mingw32-strip
 
 # 32-bit Windows NT (4.0+)
-AS.DARWINM1.WINNT32    := /opt/homebrew/bin/i686-w64-mingw32-as
-CC.DARWINM1.WINNT32    := /opt/homebrew/bin/i686-w64-mingw32-gcc
-CXX.DARWINM1.WINNT32   := /opt/homebrew/bin/i686-w64-mingw32-g++
-AR.DARWINM1.WINNT32    := /opt/homebrew/bin/i686-w64-mingw32-ar
-LD.DARWINM1.WINNT32    := /opt/homebrew/bin/i686-w64-mingw32-gcc
-OCPY.DARWINM1.WINNT32  := /opt/homebrew/bin/i686-w64-mingw32-objcopy
-STRIP.DARWINM1.WINNT32 := /opt/homebrew/bin/i686-w64-mingw32-strip
+AS.DARWINM1.WINNT32    := $(BREW)/bin/i686-w64-mingw32-as
+CC.DARWINM1.WINNT32    := $(BREW)/bin/i686-w64-mingw32-gcc
+CXX.DARWINM1.WINNT32   := $(BREW)/bin/i686-w64-mingw32-g++
+AR.DARWINM1.WINNT32    := $(BREW)/bin/i686-w64-mingw32-ar
+LD.DARWINM1.WINNT32    := $(BREW)/bin/i686-w64-mingw32-gcc
+OCPY.DARWINM1.WINNT32  := $(BREW)/bin/i686-w64-mingw32-objcopy
+STRIP.DARWINM1.WINNT32 := $(BREW)/bin/i686-w64-mingw32-strip
 
 # 32-bit Windows NT (5.2+)
-AS.DARWINM1.WINNT64    := /opt/homebrew/bin/x86_64-w64-mingw32-as
-CC.DARWINM1.WINNT64    := /opt/homebrew/bin/x86_64-w64-mingw32-gcc
-CXX.DARWINM1.WINNT64   := /opt/homebrew/bin/x86_64-w64-mingw32-g++
-AR.DARWINM1.WINNT64    := /opt/homebrew/bin/x86_64-w64-mingw32-ar
-LD.DARWINM1.WINNT64    := /opt/homebrew/bin/x86_64-w64-mingw32-gcc
-OCPY.DARWINM1.WINNT64  := /opt/homebrew/bin/x86_64-w64-mingw32-objcopy
-STRIP.DARWINM1.WINNT64 := /opt/homebrew/bin/x86_64-w64-mingw32-strip
+AS.DARWINM1.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-as
+CC.DARWINM1.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-gcc
+CXX.DARWINM1.WINNT64   := $(BREW)/bin/x86_64-w64-mingw32-g++
+AR.DARWINM1.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-ar
+LD.DARWINM1.WINNT64    := $(BREW)/bin/x86_64-w64-mingw32-gcc
+OCPY.DARWINM1.WINNT64  := $(BREW)/bin/x86_64-w64-mingw32-objcopy
+STRIP.DARWINM1.WINNT64 := $(BREW)/bin/x86_64-w64-mingw32-strip
 
 # Utilities
-PL.DARWINM1      := /opt/homebrew/bin/perl # brew perl
-PY.DARWINM1      := /opt/homebrew/bin/python3
-FMT.DARWINM1     := /opt/homebrew/bin/clang-format
-LINT.DARWINM1    := /opt/homebrew/bin/cppcheck
-INSTALL.DARWINM1 := /opt/homebrew/opt/coreutils/bin/ginstall # GNU coreutils
-ECHO.DARWINM1    := /opt/homebrew/opt/coreutils/bin/gecho
-CP.DARWINM1      := /opt/homebrew/opt/coreutils/bin/gcp
+PL.DARWINM1      := $(BREW)/bin/perl # brew perl
+PY.DARWINM1      := $(BREW)/bin/python3
+FMT.DARWINM1     := $(BREW)/bin/clang-format
+LINT.DARWINM1    := $(BREW)/bin/cppcheck
+INSTALL.DARWINM1 := $(BREW)/opt/coreutils/bin/ginstall # GNU coreutils
+ECHO.DARWINM1    := $(BREW)/opt/coreutils/bin/gecho
+CP.DARWINM1      := $(BREW)/opt/coreutils/bin/gcp
 
 # Linux x86-64 host
 
 # GBA homebrew
-AS.LINUX64.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-as
-CC.LINUX64.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-CXX.LINUX64.AGBHB   := /opt/devkitpro/devkitARM/bin/arm-none-eabi-g++
-AR.LINUX64.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-ar
-LD.LINUX64.AGBHB    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-OCPY.LINUX64.AGBHB  := /opt/devkitpro/devkitARM/bin/arm-none-eabi-objcopy
-STRIP.LINUX64.AGBHB := /opt/devkitpro/devkitARM/bin/arm-none-eabi-strip
+AS.LINUX64.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-as
+CC.LINUX64.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+CXX.LINUX64.AGBHB   := $(DKP)/devkitARM/bin/arm-none-eabi-g++
+AR.LINUX64.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-ar
+LD.LINUX64.AGBHB    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+OCPY.LINUX64.AGBHB  := $(DKP)/devkitARM/bin/arm-none-eabi-objcopy
+STRIP.LINUX64.AGBHB := $(DKP)/devkitARM/bin/arm-none-eabi-strip
 
 # GBA sourcepatching
-AS.LINUX64.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-as
-CC.LINUX64.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-CXX.LINUX64.AGBSP   := /opt/devkitpro/devkitARM/bin/arm-none-eabi-g++
-AR.LINUX64.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-ar
-LD.LINUX64.AGBSP    := /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc
-OCPY.LINUX64.AGBSP  := /opt/devkitpro/devkitARM/bin/arm-none-eabi-objcopy
-STRIP.LINUX64.AGBSP := /opt/devkitpro/devkitARM/bin/arm-none-eabi-strip
+AS.LINUX64.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-as
+CC.LINUX64.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+CXX.LINUX64.AGBSP   := $(DKP)/devkitARM/bin/arm-none-eabi-g++
+AR.LINUX64.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-ar
+LD.LINUX64.AGBSP    := $(DKP)/devkitARM/bin/arm-none-eabi-gcc
+OCPY.LINUX64.AGBSP  := $(DKP)/devkitARM/bin/arm-none-eabi-objcopy
+STRIP.LINUX64.AGBSP := $(DKP)/devkitARM/bin/arm-none-eabi-strip
 
 # macOS on Intel 64
 AS.LINUX64.DARWIN86    := "Darwin cannot be targeted from GNU/Linux."
@@ -606,12 +626,12 @@ OCPY.LINUX64.FREEBSD  := /usr/bin/llvm-objcopy
 STRIP.LINUX64.FREEBSD := /usr/bin/llvm-strip
 
 # IBM-PC direct (not DOS-specific)
-AS.LINUX64.IBMPC    := /opt/watcom/binl64/wasm
-CC.LINUX64.IBMPC    := /opt/watcom/binl64/wcc
-CXX.LINUX64.IBMPC   := /opt/watcom/binl64/wpp
-AR.LINUX64.IBMPC    := /opt/watcom/binl64/wlib
-LD.LINUX64.IBMPC    := /opt/watcom/binl64/wlink
-STRIP.LINUX64.IBMPC := /opt/watcom/binl64/wstrip
+AS.LINUX64.IBMPC    := $(WAT)/binl64/wasm
+CC.LINUX64.IBMPC    := $(WAT)/binl64/wcc
+CXX.LINUX64.IBMPC   := $(WAT)/binl64/wpp
+AR.LINUX64.IBMPC    := $(WAT)/binl64/wlib
+LD.LINUX64.IBMPC    := $(WAT)/binl64/wlink
+STRIP.LINUX64.IBMPC := $(WAT)/binl64/wstrip
 
 # illumos/OpenIndiana
 AS.LINUX64.ILLUMOS    := /usr/bin/llvm-as
@@ -650,20 +670,20 @@ OCPY.LINUX64.OPENBSD  := /usr/bin/llvm-objcopy
 STRIP.LINUX64.OPENBSD := /usr/bin/llvm-strip
 
 # PC-DOS and compatibles on IBM-PC
-AS.LINUX64.PCDOS    := /opt/watcom/binl64/wasm
-CC.LINUX64.PCDOS    := /opt/watcom/binl64/wcc
-CXX.LINUX64.PCDOS   := /opt/watcom/binl64/wpp
-AR.LINUX64.PCDOS    := /opt/watcom/binl64/wlib
-LD.LINUX64.PCDOS    := /opt/watcom/binl64/wlink
-STRIP.LINUX64.PCDOS := /opt/watcom/binl64/wstrip
+AS.LINUX64.PCDOS    := $(WAT)/binl64/wasm
+CC.LINUX64.PCDOS    := $(WAT)/binl64/wcc
+CXX.LINUX64.PCDOS   := $(WAT)/binl64/wpp
+AR.LINUX64.PCDOS    := $(WAT)/binl64/wlib
+LD.LINUX64.PCDOS    := $(WAT)/binl64/wlink
+STRIP.LINUX64.PCDOS := $(WAT)/binl64/wstrip
 
 # 16-bit Microsoft Windows (3.11)
-AS.LINUX64.WIN311    := /opt/watcom/binl64/wasm
-CC.LINUX64.WIN311    := /opt/watcom/binl64/wcc
-CXX.LINUX64.WIN311   := /opt/watcom/binl64/wpp
-AR.LINUX64.WIN311    := /opt/watcom/binl64/wlib
-LD.LINUX64.WIN311    := /opt/watcom/binl64/wlink
-STRIP.LINUX64.WIN311 := /opt/watcom/binl64/wstrip
+AS.LINUX64.WIN311    := $(WAT)/binl64/wasm
+CC.LINUX64.WIN311    := $(WAT)/binl64/wcc
+CXX.LINUX64.WIN311   := $(WAT)/binl64/wpp
+AR.LINUX64.WIN311    := $(WAT)/binl64/wlib
+LD.LINUX64.WIN311    := $(WAT)/binl64/wlink
+STRIP.LINUX64.WIN311 := $(WAT)/binl64/wstrip
 
 # 32-bit Microsoft Windows (95/98/Me)
 AS.LINUX64.WIN95    := /usr/bin/i686-w64-mingw32-as

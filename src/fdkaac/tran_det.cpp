@@ -541,11 +541,11 @@ void FDKsbrEnc_frameSplitter( FIXP_DBL ** Energies,
 			   FIXFIX-frame with 2 envelopes. */
 			border = ( sbrSlots + 1 ) >> 1;
 
-/* clang-format off */
+			/* clang-format off */
 			if( (INT)EnergyTotal & 0xffffffe0 &&
 			( scaleEnergies[0] < 32 || scaleEnergies[1]
 			< 32 ) ) /* i.e. > 31 */
-/* clang-format on */
+			/* clang-format on */
 			{
 				delta = spectralChange( EnergiesM,
 					scaleEnergies,

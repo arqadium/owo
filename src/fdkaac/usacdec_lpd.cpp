@@ -2078,7 +2078,7 @@ AAC_DECODER_ERROR CLpd_RenderTimeSignal(
 	int nrSamples = 0;
 	int facFB     = 1;
 	int nbDiv     = NB_DIV;
-/* clang-format off */
+	/* clang-format off */
 	int lDiv      = lFrame / nbDiv; /* length of division (acelp or
 		 tcx20 frame)*/
 /* clang-format off */

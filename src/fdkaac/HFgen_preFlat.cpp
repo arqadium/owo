@@ -1105,7 +1105,7 @@ static void backsubst_bw( const int numBands,
 		/* sum's sf but disregarding
 		   SUM_SAFETY (added at the
 		   iteration's end) */
-		int sum_sf   = x_sf[i];
+		int sum_sf = x_sf[i];
 
 		for( k = i + 1; k <= POLY_ORDER; ++k, ++m )
 		{

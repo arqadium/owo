@@ -11,7 +11,7 @@
 #include <stdarg.h>
 
 const char * const k_levels[OWO_LOG_MAX_LEVEL] = {
-	"error", "warn ", "note ", "debug", "?????" };
+	"?????", "error", "warn ", "note ", "debug" };
 
 void owo_log( enum owo_log_level level, const chr * fmt, ... )
 {

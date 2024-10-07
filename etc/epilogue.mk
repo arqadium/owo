@@ -710,26 +710,26 @@ check: $(.L_TARGETS)
 
 # C
 %.c.fmt: %.c
-#	$(call .FN_FILE,FMT,$<)
-	cat $< | $(FMT) $(FMTFLAGS) > $@
-	mv $@ $<
+	$(call .FN_FILE,FMT,$<)
+	@cat $< | $(FMT) $(FMTFLAGS) > $@
+	@mv $@ $<
 
 # C++
 %.cpp.fmt: %.cpp
-#	$(call .FN_FILE,FMT,$<)
-	cat $< | $(FMT) $(FMTFLAGS) > $@
-	mv $@ $<
+	$(call .FN_FILE,FMT,$<)
+	@cat $< | $(FMT) $(FMTFLAGS) > $@
+	@mv $@ $<
 
 # Objective-C
 %.m.fmt: %.m
-#	$(call .FN_FILE,FMT,$<)
-	cat $< | $(FMT) $(FMTFLAGS) > $@
-	mv $@ $<
+	$(call .FN_FILE,FMT,$<)
+	@cat $< | $(FMT) $(FMTFLAGS) > $@
+	@mv $@ $<
 
 %.h.fmt: %.h
-#	$(call .FN_FILE,FMT,$<)
-	cat $< | $(FMT) $(FMTFLAGS) > $@
-	mv $@ $<
+	$(call .FN_FILE,FMT,$<)
+	@cat $< | $(FMT) $(FMTFLAGS) > $@
+	@mv $@ $<
 
 # Ofile recipes.
 

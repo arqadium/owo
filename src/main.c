@@ -46,7 +46,7 @@ struct owo_state * owo_init( const struct owo_init_opts opts )
 	if( opts.win_title != NULL )
 	{
 		const ptri win_title_sz =
-			strlen( (const char *)opts.win_title );
+			strlen( opts.win_title );
 
 		memcpy( &( ret->win_title ),
 			opts.win_title,
@@ -54,7 +54,7 @@ struct owo_state * owo_init( const struct owo_init_opts opts )
 	}
 	else
 	{
-		strcpy( (char *)&( ret->win_title ),
+		strcpy( ret->win_title,
 			"Thoth Game Engine" );
 	}
 

@@ -162,19 +162,19 @@ void filtLP( const FIXP_DBL * syn,
 void bass_pf_1sf_delay(
 	FIXP_DBL * syn, /* (i) : 12.8kHz synthesis to postfilter */
 	const INT * T_sf, /* (i) : Pitch period for all subframes
-			     (T_sf[16]) */
+                             (T_sf[16]) */
 	FIXP_DBL * pit_gain,
 	const int frame_length, /* (i) : frame length (should be
-				   768|1024) */
+                                   768|1024) */
 	const INT l_frame,
 	const INT l_next, /* (i) : look ahead for symmetric filtering
-			   */
+                           */
 	PCM_DEC * synth_out, /* (o) : filtered synthesis (with delay of
-				1 subfr)   */
+                                1 subfr)   */
 	const INT aacOutDataHeadroom, /* (i) : headroom of the output
-					 time signal to prevent
-					 clipping
-				       */
+                                         time signal to prevent
+                                         clipping
+                                       */
 	FIXP_DBL mem_bpf[] ) /* i/o : memory state [L_FILT+L_SUBFR] */
 {
 	INT i, sf, i_subfr, T, T2, lg;
@@ -183,12 +183,12 @@ void bass_pf_1sf_delay(
 	FIXP_DBL *noise, *noise_in;
 	FIXP_DBL
 	noise_buf[L_FILT + ( 2 * L_SUBFR )]; // L_FILT = 12, L_SUBFR =
-					     // 64 => 140
+	                                     // 64 => 140
 	const FIXP_DBL *x, *y;
 
 	{
 		noise = noise_buf + L_FILT; // L_FILT = 12 delay of
-					    // upsampling filter
+		                            // upsampling filter
 		noise_in = noise_buf + L_FILT + L_SUBFR;
 		/* Input scaling of the BPF memory */
 		scaleValues( mem_bpf, ( L_FILT + L_SUBFR ), 1 );
@@ -1697,8 +1697,8 @@ AAC_DECODER_ERROR CLpdChannelStream_Read( HANDLE_FDK_BITSTREAM hBs,
 					.fac_data_e,
 				pAacDecoderChannelInfo
 					->granuleLength, /* ==
-							    fac_length
-							  */
+			                                    fac_length
+			                                  */
 				0,
 				k );
 			if( err != 0 )
@@ -1761,7 +1761,7 @@ AAC_DECODER_ERROR CLpdChannelStream_Read( HANDLE_FDK_BITSTREAM hBs,
 			mod,
 			first_lpd_flag,
 			/* if last lpc4 is available from concealment
-			   do not extrapolate lpc0 from lpc2 */
+		           do not extrapolate lpc0 from lpc2 */
 			( mod[0] & 0x3 )
 				? 0
 				: ( last_lpc_lost &&
@@ -1880,7 +1880,7 @@ AAC_DECODER_ERROR CLpdChannelStream_Read( HANDLE_FDK_BITSTREAM hBs,
 				   with a value of 1 if the
 				   window_sequence of the previous
 				   frame was 2 (EIGHT_SHORT_SEQUENCE).
-						    Otherwise
+				                    Otherwise
 				   short_fac_flag shall be encoded with
 				   a value of 0. */
 				error = AAC_DEC_PARSE_ERROR;
@@ -1930,9 +1930,9 @@ bail:
 		{
 			/* Something got wrong! */
 			/* error = AAC_DEC_PARSE_ERROR; */ /* Throwing
-							      errors
-							      does not
-							      help */
+			                                      errors
+			                                      does not
+			                                      help */
 		}
 		else if( ( pAacDecoderChannelInfo->data.usac
 					 .core_mode_last == LPD ) &&
@@ -1945,9 +1945,9 @@ bail:
 		{
 			/* Something got wrong! */
 			/* error = AAC_DEC_PARSE_ERROR; */ /* Throwing
-							      errors
-							      does not
-							      help */
+			                                      errors
+			                                      does not
+			                                      help */
 		}
 	}
 
@@ -1971,7 +1971,7 @@ void CLpdChannelStream_Decode(
 	last_lpd_mode =
 		pAacDecoderChannelInfo->data.usac
 			.lpd_mode_last; /* could be different to what
-					   has been rendered */
+	                                   has been rendered */
 	while( k < nbDiv )
 	{
 		if( mod[k] == 0 )
@@ -2036,8 +2036,8 @@ void CLpdChannelStream_Decode(
 						.usac.fac_data[k],
 					pAacDecoderChannelInfo
 						->granuleLength /* ==
-								   fac_length
-								 */
+				                                   fac_length
+				                                 */
 					,
 					pAacDecoderChannelInfo->data
 						.usac.tcx_gain[k],

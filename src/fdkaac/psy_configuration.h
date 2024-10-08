@@ -129,7 +129,7 @@ typedef struct
 {
 	INT sfbCnt; /* number of existing sf bands */
 	INT sfbActive; /* number of sf bands containing energy after
-			  lowpass */
+	                  lowpass */
 	INT sfbActiveLFE;
 	INT sfbOffset[MAX_SFB + 1];
 
@@ -151,7 +151,7 @@ typedef struct
 	FIXP_DBL sfbMaskHighFactorSprEn[MAX_SFB];
 
 	FIXP_DBL sfbMinSnrLdData[MAX_SFB]; /* minimum snr (formerly
-					      known as bmax) */
+	                                      known as bmax) */
 
 	TNS_CONFIG tnsConf;
 	PNS_CONFIG pnsConf;
@@ -165,7 +165,7 @@ typedef struct
 {
 	UCHAR sfbCnt; /* Number of scalefactor bands */
 	UCHAR sfbWidth[MAX_SFB_LONG]; /* Width of scalefactor bands for
-					 long blocks */
+	                                 long blocks */
 } SFB_PARAM_LONG;
 
 typedef struct
@@ -173,8 +173,8 @@ typedef struct
 	UCHAR sfbCnt; /* Number of scalefactor bands */
 	UCHAR
 	sfbWidth[MAX_SFB_SHORT]; /* Width of scalefactor bands for
-				  * short blocks
-				  */
+	                          * short blocks
+	                          */
 } SFB_PARAM_SHORT;
 
 AAC_ENCODER_ERROR FDKaacEnc_InitPsyConfiguration( INT bitrate,

@@ -127,9 +127,9 @@ static void FDKaacEnc_FDKaacEnc_CalculateChaosMeasurePeakFast(
 	/* calculate chaos measure by "peak filter" */
 	/* make even and odd pass through data */
 	FIXP_DBL left_0_div2, center_0; /* left, center tap of filter,
-					   even numbered */
+	                                   even numbered */
 	FIXP_DBL left_1_div2, center_1; /* left, center tap of filter,
-					   odd numbered */
+	                                   odd numbered */
 
 	left_0_div2 =
 		(FIXP_DBL)( ( (LONG)paMDCTDataNM0[0] ^

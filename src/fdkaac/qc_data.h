@@ -168,27 +168,27 @@ struct QC_INIT
 	INT bitRes;
 	INT sampleRate; /* output sample rate                   */
 	INT isLowDelay; /* if set, calc bits2PE factor depending on
-			 * samplerate
-			 */
+	                 * samplerate
+	                 */
 	INT staticBits; /* Bits per frame consumed by transport layers.
-			 */
+	                 */
 	QCDATA_BR_MODE bitrateMode;
 	INT meanPe;
 	INT chBitrate; /* Bitrate/channel */
 	INT invQuant;
 	INT maxIterations; /* Maximum number of allowed iterations
-			      before FDKaacEnc_crashRecovery() is
-			      applied. */
+	                      before FDKaacEnc_crashRecovery() is
+	                      applied. */
 	FIXP_DBL maxBitFac;
 	INT bitrate;
 	INT nSubFrames; /* helper variable */
 	INT minBits; /* minimal number of bits in one frame*/
 	AACENC_BITRES_MODE bitResMode; /* 0: full bitreservoir, 1:
-					  reduced bitreservoir, 2:
-					  disabled bitreservoir */
+	                                  reduced bitreservoir, 2:
+	                                  disabled bitreservoir */
 	INT bitDistributionMode; /* Configure element-wise execution or
-				    execution over all elements for the
-				    pe-dependent threshold-adaption */
+	                            execution over all elements for the
+	                            pe-dependent threshold-adaption */
 
 	PADDING padding;
 };
@@ -232,11 +232,11 @@ typedef struct
 	INT dynBitsUsed; /* for verification purposes */
 
 	INT extBitsUsed; /* bit consumption of extended fill elements
-			  */
+	                  */
 	INT nExtensions; /* number of extension payloads for this
-			    element */
+	                    element */
 	QC_OUT_EXTENSION extension[( 1 )]; /* reffering extension
-					      payload */
+	                                      payload */
 
 	INT grantedDynBits;
 
@@ -249,16 +249,16 @@ typedef struct
 
 	UCHAR
 	*dynMem_Ah_Flag; /* pointer to dynamic buffer used by AhFlag in
-			    function FDKaacEnc_adaptThresholdsToPe() */
+	                    function FDKaacEnc_adaptThresholdsToPe() */
 	UCHAR
 	*dynMem_Thr_Exp; /* pointer to dynamic buffer used by ThrExp in
-			    function FDKaacEnc_adaptThresholdsToPe() */
+	                    function FDKaacEnc_adaptThresholdsToPe() */
 	UCHAR * dynMem_SfbNActiveLinesLdData; /* pointer to dynamic
-						 buffer used by
-						 sfbNActiveLinesLdData
-						 in function
-						 FDKaacEnc_correctThresh()
-					       */
+	                                         buffer used by
+	                                         sfbNActiveLinesLdData
+	                                         in function
+	                                         FDKaacEnc_correctThresh()
+	                                       */
 
 } QC_OUT_ELEMENT;
 
@@ -267,16 +267,16 @@ typedef struct
 	QC_OUT_ELEMENT * qcElement[( ( 8 ) )];
 	QC_OUT_CHANNEL * pQcOutChannels[( 8 )];
 	QC_OUT_EXTENSION extension[( 2 + 2 )]; /* global extension
-						  payload */
+	                                          payload */
 	INT nExtensions; /* number of extension payloads for this AU */
 	INT maxDynBits; /* maximal allowed dynamic bits in frame */
 	INT grantedDynBits; /* granted dynamic bits in frame */
 	INT totFillBits; /* fill bits */
 	INT elementExtBits; /* element associated extension payload
-			       bits, e.g. sbr, drc ... */
+	                       bits, e.g. sbr, drc ... */
 	INT globalExtBits; /* frame/au associated extension payload
-			      bits (anc data
-			      ...) */
+	                      bits (anc data
+	                      ...) */
 	INT staticBits; /* aac side info bits */
 
 	INT totalNoRedPe;
@@ -285,20 +285,20 @@ typedef struct
 	INT usedDynBits; /* number of dynamic bits in use */
 	INT alignBits; /* AU alignment bits */
 	INT totalBits; /* sum of static, dyn, sbr, fill, align and dse
-			  bits */
+	                  bits */
 
 } QC_OUT;
 
 typedef struct
 {
 	INT chBitrateEl; /* channel bitrate in element
-			    (totalbitrate*el_relativeBits/el_channels)
-			  */
+	                    (totalbitrate*el_relativeBits/el_channels)
+	                  */
 	INT maxBitsEl; /* used in crash recovery */
 	INT bitResLevelEl; /* update bitreservoir level in each call of
-			      FDKaacEnc_QCMain */
+	                      FDKaacEnc_QCMain */
 	INT maxBitResBitsEl; /* nEffChannels*6144 - averageBitsInFrame
-			      */
+	                      */
 	FIXP_DBL relativeBitsEl; /* Bits relative to total Bits*/
 } ELEMENT_BITS;
 
@@ -308,19 +308,19 @@ typedef struct
 
 	INT globHdrBits;
 	INT maxBitsPerFrame; /* maximal allowed bits per frame,
-				6144*nChannelsEff */
+	                        6144*nChannelsEff */
 	INT minBitsPerFrame; /* minimal allowd bits per fram,
-				superframing - DRM */
+	                        superframing - DRM */
 	INT nElements;
 	QCDATA_BR_MODE bitrateMode;
 	AACENC_BITRES_MODE bitResMode; /* 0: full bitreservoir, 1:
-					  reduced bitreservoir, 2:
-					  disabled bitreservoir */
+	                                  reduced bitreservoir, 2:
+	                                  disabled bitreservoir */
 	INT bitResTot;
 	INT bitResTotMax;
 	INT maxIterations; /* Maximum number of allowed iterations
-			      before FDKaacEnc_crashRecovery() is
-			      applied. */
+	                      before FDKaacEnc_crashRecovery() is
+	                      applied. */
 	INT invQuant;
 
 	FIXP_DBL vbrQualFactor;

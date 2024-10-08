@@ -152,8 +152,8 @@ typedef enum
 typedef enum
 {
 	DUCKER_AUTOMATIC, /**< FDKdecorrelateInit() chooses correct
-			     ducker type depending on provided
-			     parameters. */
+	                     ducker type depending on provided
+	                     parameters. */
 	DUCKER_MPS, /**< Force ducker type to MPS. */
 	DUCKER_PS /**< Force ducker type to PS. */
 } FDK_DUCKER_TYPE;
@@ -164,19 +164,19 @@ typedef enum
 typedef enum
 {
 	NOT_EXIST, /**< Mark reverb band as non-existing (number of
-		    * bands = 0).
-		    */
+	            * bands = 0).
+	            */
 	DELAY, /**< Reverb bands just contains delay elements and no
-		* allpass filters.
-		*/
+	        * allpass filters.
+	        */
 	COMMON_REAL, /**< Real filter coeffs, common filter coeffs
-			within one reverb band */
+	                within one reverb band */
 	COMMON_CPLX, /**< Complex filter coeffs, common filter coeffs
-			within one reverb band */
+	                within one reverb band */
 	INDEP_CPLX, /**< Complex filter coeffs, independent filter
-		       coeffs for each hybrid band */
+	               coeffs for each hybrid band */
 	INDEP_CPLX_PS /**< PS optimized implementation of general
-			 INDEP_CPLX type */
+	                 INDEP_CPLX type */
 } REVBAND_FILT_TYPE;
 
 typedef struct DECORR_DEC * HANDLE_DECORR_DEC;

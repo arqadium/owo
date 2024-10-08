@@ -203,9 +203,9 @@ channel expansion in the PCM time domain.
 typedef struct
 {
 	SCHAR x; /* horizontal position:  center (0), left (-), right
-		    (+) */
+	            (+) */
 	SCHAR y; /* deepth position:      front, side, back, position
-		  */
+	          */
 	SCHAR z; /* heigth positions:     normal, top, bottom, lfe */
 } PCM_DMX_SPEAKER_POSITION;
 
@@ -322,7 +322,7 @@ static const FIXP_DMX lfeMixLvlValueTab[16] = {
 
 /* MPEG matrix mixdown:
     Set 1:  L' = (1 + 2^-0.5 + A )^-1 * [L + C * 2^-0.5 + A * Ls];
-	    R' = (1 + 2^-0.5 + A )^-1 * [R + C * 2^-0.5 + A * Rs];
+            R' = (1 + 2^-0.5 + A )^-1 * [R + C * 2^-0.5 + A * Rs];
 
     Set 2:  L' = (1 + 2^-0.5 + 2A )^-1 * [L + C * 2^-0.5 - A * (Ls +
    Rs)]; R' = (1 + 2^-0.5 + 2A )^-1 * [R + C * 2^-0.5 + A * (Ls + Rs)];
@@ -377,11 +377,11 @@ typedef struct
 	UCHAR matrixMixdownIdx;
 	/* Attributes: */
 	SCHAR pseudoSurround; /*!< If set to 1 the signal is pseudo
-				 surround compatible. The value 0 tells
-				 that it is not. If the value is -1 the
-				 information is not available.  */
+	                         surround compatible. The value 0 tells
+	                         that it is not. If the value is -1 the
+	                         information is not available.  */
 	UINT expiryCount; /*!< Counter to monitor the life time of a
-			     meta data set. */
+	                     meta data set. */
 
 } DMX_BS_META_DATA;
 
@@ -395,19 +395,19 @@ static const DMX_BS_META_DATA dfltMetaData = {
 typedef struct
 {
 	DMX_PROFILE_TYPE dmxProfile; /*!< Linked to DMX_PRFL_STANDARD
-				      */
+	                              */
 	UINT expiryFrame; /*!< Linked to DMX_BS_DATA_EXPIRY_FRAME */
 	DUAL_CHANNEL_MODE dualChannelMode; /*!< Linked to
-					    * DMX_DUAL_CHANNEL_MODE
-					    */
+	                                    * DMX_DUAL_CHANNEL_MODE
+	                                    */
 	PSEUDO_SURROUND_MODE
 	pseudoSurrMode; /*!< Linked to DMX_PSEUDO_SURROUND_MODE */
 	SHORT numOutChannelsMin; /*!< Linked to
-				  * MIN_NUMBER_OF_OUTPUT_CHANNELS
-				  */
+	                          * MIN_NUMBER_OF_OUTPUT_CHANNELS
+	                          */
 	SHORT numOutChannelsMax; /*!< Linked to
-				  * MAX_NUMBER_OF_OUTPUT_CHANNELS
-				  */
+	                          * MAX_NUMBER_OF_OUTPUT_CHANNELS
+	                          */
 	UCHAR frameDelay; /*!< Linked to DMX_BS_DATA_DELAY */
 
 } PCM_DMX_USER_PARAMS;
@@ -420,8 +420,8 @@ struct PCM_DMX_INSTANCE
 	PCM_DMX_USER_PARAMS userParams;
 
 	UCHAR applyProcessing; /*!< Flag to en-/disable modules
-				  processing. The max channel limiting
-				  is done independently. */
+	                          processing. The max channel limiting
+	                          is done independently. */
 };
 
 /* Memory allocation macro */
@@ -604,18 +604,18 @@ static UINT validateIndices( UINT numChannels,
 					if( found == TRUE )
 					{
 						return 0; /* Found
-							     channel
-							     index a
-							     second
-							     time
-							   */
+						             channel
+						             index a
+						             second
+						             time
+						           */
 					}
 					else
 					{
 						found = TRUE; /* Found
-								 channel
-								 index
-							       */
+						                 channel
+						                 index
+						               */
 					}
 				}
 			}
@@ -680,7 +680,7 @@ static PCMDMX_ERROR getChannelMode( const UINT numChannels, /* in */
 	{
 		unsigned chGrp = fMax( ( channelType[ch] & 0x0F ) - 1,
 			0 ); /* Assign all undefined channels
-				(ACT_NONE) to front channels. */
+		                (ACT_NONE) to front channels. */
 		numCh[channelType[ch] >> 4][chGrp] += 1;
 	}
 
@@ -730,7 +730,7 @@ static PCMDMX_ERROR getChannelMode( const UINT numChannels, /* in */
 		unsigned mapCh, mapPos = (unsigned)-1;
 		unsigned chGrp = fMax( ( channelType[ch] & 0x0F ) - 1,
 			0 ); /* Assign all undefined channels
-				(ACT_NONE) to front channels. */
+		                (ACT_NONE) to front channels. */
 
 		spkrPos[ch] = getSpeakerPos( channelType[ch],
 			channelIndices[ch],
@@ -795,7 +795,7 @@ static PCMDMX_ERROR getChannelMode( const UINT numChannels, /* in */
 				( ( ( spkrPos[ch].x != 0 ) &&
 					  ( spkrSlotPos[mapPos].x !=
 						  0 ) ) /* XOR
-							 */
+			                                 */
 					||
 					( ( spkrPos[ch].x == 0 ) &&
 						( spkrSlotPos[mapPos]
@@ -975,7 +975,7 @@ static void getChannelDescription(
 			AUDIO_CHANNEL_TYPE type = ACT_NONE;
 			int chMapPos = 0, maxChannels = 0;
 			int chIdx = 0; /* Index of channel within the
-					  specific group */
+			                  specific group */
 
 			switch( grpIdx )
 			{
@@ -1337,8 +1337,8 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 		switch( inChMode )
 		{
 		case CH_MODE_3_2_1_1: /* chCfg 11 but with side
-				       * channels
-				       */
+		                       * channels
+		                       */
 		case CH_MODE_3_2_1_0:
 			isValidCfg = FALSE;
 			err        = PCMDMX_INVALID_MODE;
@@ -1350,10 +1350,10 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 			dmxClearChannel( mixFactors,
 				mixScales,
 				RIGHT_MULTIPRPS_CHANNEL ); /* clear
-							      empty
-							      input
-							      channel
-							    */
+			                                      empty
+			                                      input
+			                                      channel
+			                                    */
 			dmxSetChannel( mixFactors,
 				mixScales,
 				LEFT_REAR_CHANNEL,
@@ -1414,8 +1414,8 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 			dmxClearChannel( mixFactors,
 				mixScales,
 				RIGHT_REAR_CHANNEL ); /* clear empty
-							 input channel
-						       */
+			                                 input channel
+			                               */
 			dmxSetChannel( mixFactors,
 				mixScales,
 				RIGHT_REAR_CHANNEL,
@@ -1650,7 +1650,7 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 			switch( pParams->dualChannelMode )
 			{
 			case CH1_MODE: /* L' = 0.707 * Ch1;
-					  R' = 0.707 * Ch1; */
+			                  R' = 0.707 * Ch1; */
 				dmxSetChannel( mixFactors,
 					mixScales,
 					LEFT_FRONT_CHANNEL,
@@ -1665,7 +1665,7 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 					0 );
 				break;
 			case CH2_MODE: /* L' = 0.707 * Ch2;
-					  R' = 0.707 * Ch2; */
+			                  R' = 0.707 * Ch2; */
 				dmxSetChannel( mixFactors,
 					mixScales,
 					LEFT_FRONT_CHANNEL,
@@ -1680,7 +1680,7 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 					0 );
 				break;
 			case MIXED_MODE: /* L' = 0.5*Ch1 + 0.5*Ch2;
-					    R' = 0.5*Ch1 + 0.5*Ch2; */
+			                    R' = 0.5*Ch1 + 0.5*Ch2; */
 				dmxSetChannel( mixFactors,
 					mixScales,
 					LEFT_FRONT_CHANNEL,
@@ -2077,8 +2077,8 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 						 */
 						flev = mpegMixDownIdx2Coef
 							[0]; /* a =
-								0.707
-							      */
+						                0.707
+						              */
 					}
 					else
 					{ /* 3/2 input: L' =
@@ -2109,8 +2109,8 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 						 */
 						flev = mpegMixDownIdx2Coef
 							[0]; /* a =
-								0.707
-							      */
+						                0.707
+						              */
 					}
 					else
 					{ /* 3/2 input: L' =
@@ -2132,7 +2132,7 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 				/* common factor */
 				clev = FX_DBL2FX_DMX( fMult( flev,
 					mpegMixDownIdx2Coef[0] /* 0.707
-								*/
+				                                */
 					) );
 
 				dmxSetChannel( mixFactors,
@@ -2210,7 +2210,7 @@ static PCMDMX_ERROR getMixFactors( const UCHAR inModeIsCfg,
 		dmxClearChannel( mixFactors,
 			mixScales,
 			CENTER_FRONT_CHANNEL ); /* C is not in the mix
-						 */
+		                                 */
 
 		if( dmxMethod == DMX_METHOD_MPEG_LEGACY )
 		{ /* C' = (3+2*A)^-1 * [C+L+R+A*Ls+A+Rs]; */
@@ -2606,7 +2606,7 @@ PCMDMX_ERROR pcmDmx_SetParam( HANDLE_PCM_DOWNMIX self,
 			( (DUAL_CHANNEL_MODE)value != STEREO_MODE )
 			? 1
 			: 0; /* Force processing if necessary.
-			      */
+		              */
 		break;
 
 	case DMX_PSEUDO_SURROUND_MODE:
@@ -2969,7 +2969,7 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 	PCM_DMX_CHANNEL_MODE inChMode;
 	PCM_DMX_CHANNEL_MODE outChMode;
 	INT devNull; /* Just a dummy to avoid a lot of branches in the
-			code */
+	                code */
 	int numOutChannels, numInChannels;
 	int inStride, outStride, offset;
 	int dmxMaxScale, dmxScale;
@@ -2999,7 +2999,7 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 	{
 		/* Apply the scaling internally. */
 		pDmxOutScale = &devNull; /* redirect to temporal stack
-					    memory */
+		                            memory */
 		dmxMaxScale = 0;
 	}
 
@@ -3374,15 +3374,15 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 			pInPcm[CENTER_FRONT_CHANNEL] =
 				&pPcmBuf[( frameSize - 1 ) *
 					inStride]; /* Considering
-						      input mapping
-						      could lead to
-						      a invalid
-						      pointer here
-						      if the channel
-						      is not
-						      declared to be
-						      a front
-						      channel. */
+			                              input mapping
+			                              could lead to
+			                              a invalid
+			                              pointer here
+			                              if the channel
+			                              is not
+			                              declared to be
+			                              a front
+			                              channel. */
 
 			/* Set output channel pointer (for this stage).
 			 */
@@ -3428,9 +3428,9 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 			UCHAR inChIndices[( 8 )];
 			UCHAR numChPerGrp[2][( 4 )];
 			int nContentCh = 0; /* Number of channels with
-					       content */
+			                       content */
 			int nEmptyCh = 0; /* Number of channels with
-					     content */
+			                     content */
 			int ch, chGrp, isCompatible = 1;
 
 			/* Do not change the signalling which is the
@@ -3729,17 +3729,17 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 				inStride = numInChannels;
 				outStride =
 					2; /* fixed !!! (below
-					      stereo is donwmixed to
-					      mono if required */
+				              stereo is donwmixed to
+				              mono if required */
 				offset = 1; /* Channel specific offset
-					       factor */
+				               factor */
 			}
 			else
 			{
 				inStride  = 1;
 				outStride = 1;
 				offset = frameSize; /* Channel specific
-						       offset factor */
+				                       offset factor */
 			}
 
 			/* Set input channel pointer */
@@ -3763,8 +3763,8 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 			switch( dualChannelMode )
 			{
 			case CH1_MODE: /* L' = 0.707 * Ch1;  R' = 0.707
-					* * Ch1
-					*/
+			                * * Ch1
+			                */
 				for( sample = 0; sample < frameSize;
 					sample++ )
 				{
@@ -3783,8 +3783,8 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 				}
 				break;
 			case CH2_MODE: /* L' = 0.707 * Ch2;  R' = 0.707
-					* * Ch2
-					*/
+			                * * Ch2
+			                */
 				for( sample = 0; sample < frameSize;
 					sample++ )
 				{
@@ -3803,7 +3803,7 @@ PCMDMX_ERROR pcmDmx_ApplyFrame( HANDLE_PCM_DOWNMIX self,
 				}
 				break;
 			case MIXED_MODE: /* L' = 0.5*Ch1 + 0.5*Ch2;  R'
-					    = 0.5*Ch1 + 0.5*Ch2 */
+			                    = 0.5*Ch1 + 0.5*Ch2 */
 				for( sample = 0; sample < frameSize;
 					sample++ )
 				{
@@ -3891,17 +3891,17 @@ PCMDMX_ERROR pcmDmx_GetLibInfo( LIB_INFO * info )
 
 	/* Set flags */
 	info[i].flags = 0 | CAPF_DMX_BLIND /* At least blind downmixing
-					      is possible */
+	                                      is possible */
 		| CAPF_DMX_PCE /* Guided downmix with data from
-				  MPEG-2/4 Program Config Elements
-				  (PCE). */
+	                          MPEG-2/4 Program Config Elements
+	                          (PCE). */
 		| CAPF_DMX_ARIB /* PCE guided downmix with slightly
-				   different equations and levels. */
+	                           different equations and levels. */
 		| CAPF_DMX_DVB /* Guided downmix with data from DVB
-				  ancillary data fields. */
+	                          ancillary data fields. */
 		| CAPF_DMX_CH_EXP /* Simple upmixing by dublicating
-				     channels or adding zero channels.
-				   */
+	                             channels or adding zero channels.
+	                           */
 		| CAPF_DMX_6_CH | CAPF_DMX_8_CH;
 
 	/* Add lib info for FDK tools (if not yet done). */

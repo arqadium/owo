@@ -140,7 +140,7 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMainPrepare( ELEMENT_INFO * elInfo,
 	ATS_ELEMENT * RESTRICT adjThrStateElement,
 	PSY_OUT_ELEMENT * RESTRICT psyOutElement,
 	QC_OUT_ELEMENT * RESTRICT qcOutElement, /* returns error code
-						 */
+                                                 */
 	AUDIO_OBJECT_TYPE aot,
 	UINT syntaxFlags,
 	SCHAR epConfig );

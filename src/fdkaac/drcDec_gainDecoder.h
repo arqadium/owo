@@ -159,7 +159,7 @@ typedef struct
 {
 	GAIN_INTERPOLATION_TYPE gainInterpolationType;
 	int nNodes[NUM_LNB_FRAMES]; /* number of nodes, saturated to 16
-				     */
+	                             */
 	NODE_LIN linearNode[NUM_LNB_FRAMES][16];
 } LINEAR_NODE_BUFFER;
 
@@ -184,7 +184,7 @@ typedef struct
 	UCHAR gainElementForGroup[8];
 	UCHAR channelGroupIsParametricDrc[8];
 	UCHAR gainElementCount; /* number of different DRC gains
-				   inluding all DRC bands */
+	                           inluding all DRC bands */
 	int lnbIndexForChannel[8][NUM_LNB_FRAMES];
 	int subbandGainsReady;
 } ACTIVE_DRC;

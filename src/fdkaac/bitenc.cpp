@@ -785,7 +785,7 @@ static INT FDKaacEnc_encodeTnsData( TNS_INFO * tnsInfo,
 								1 ); /*coef_compres*/
 							tnsBits +=
 								1; /*coef_compression
-								    */
+							            */
 							for( k = 0; k <
 								tnsInfo->order
 									[i]
@@ -847,7 +847,7 @@ static INT FDKaacEnc_encodeTnsData( TNS_INFO * tnsInfo,
 									1; /*direction*/
 								tnsBits +=
 									1; /*coef_compression
-									    */
+								            */
 								if( tnsInfo->coefRes
 										[i] ==
 									4 )
@@ -1048,9 +1048,9 @@ static INT FDKaacEnc_writeExtensionPayload(
 				FDKwriteBits( hBitStream,
 					0x00,
 					DATA_EL_VERSION_BITS ); /* data_element_version
-								   =
-								   ANC_DATA
-								 */
+				                                   =
+				                                   ANC_DATA
+				                                 */
 
 				for( i = 1; i < loopCounter; i++ )
 				{
@@ -1085,8 +1085,8 @@ static INT FDKaacEnc_writeExtensionPayload(
 					0x00,
 					FILL_NIBBLE_BITS );
 				writeBits -= 8; /* acount for the
-						   extension type and
-						   the fill nibble */
+				                   extension type and
+				                   the fill nibble */
 				while( writeBits >= 8 )
 				{
 					FDKwriteBits( hBitStream,
@@ -1330,13 +1330,13 @@ INT FDKaacEnc_writeExtensionData( HANDLE_TRANSPORTENC hTpEnc,
 							FILL_EL_ESC_COUNT_BITS;
 						esc_count =
 							0; /* write
-							      esc_count
-							      even if
-							      cnt
-							      becomes
-							      smaller
-							      15
-							    */
+						              esc_count
+						              even if
+						              cnt
+						              becomes
+						              smaller
+						              15
+						            */
 					}
 					alignBits = 0;
 				}
@@ -1384,7 +1384,7 @@ INT FDKaacEnc_writeExtensionData( HANDLE_TRANSPORTENC hTpEnc,
 
 				cnt = fixMin( cnt * 8,
 					payloadBits ); /* convert back
-							  to bits */
+				                          to bits */
 				extBitsUsed +=
 					FDKaacEnc_writeExtensionPayload(
 						hBitStream,
@@ -1826,19 +1826,19 @@ AAC_ENCODER_ERROR FDKaacEnc_WriteBitstream( HANDLE_TRANSPORTENC hTpEnc,
 					  psyOut->psyOutElement[i]
 						  ->psyOutChannel,
 					  syntaxFlags, /* syntaxFlags
-							  (ER
-							  tools
-							  ...)
-							*/
+			                                  (ER
+			                                  tools
+			                                  ...)
+			                                */
 					  aot, /* aot:
-						  AOT_AAC_LC,
-						  AOT_SBR,
-						  AOT_PS
-						*/
+			                          AOT_AAC_LC,
+			                          AOT_SBR,
+			                          AOT_PS
+			                        */
 					  epConfig, /* epConfig
-						     * -1, 0,
-						     * 1
-						     */
+			                             * -1, 0,
+			                             * 1
+			                             */
 					  NULL,
 					  0 ) ) )
 			{
@@ -1889,7 +1889,7 @@ AAC_ENCODER_ERROR FDKaacEnc_WriteBitstream( HANDLE_TRANSPORTENC hTpEnc,
 	{
 		UCHAR channelElementExtensionWritten[( ( 8 ) )][(
 			1 )]; /* 0: extension not touched, 1: extension
-				 already written */
+		                 already written */
 
 		FDKmemclear( channelElementExtensionWritten,
 			sizeof( channelElementExtensionWritten ) );

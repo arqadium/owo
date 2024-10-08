@@ -157,7 +157,7 @@ amm-info@iis.fraunhofer.de
 #define MAX_MDCT_COEFFS ( 1024 )
 #define SACDEC_RESIDUAL_BS_BUF_SIZE \
 	( 1024 ) /* used to setup and check residual bitstream buffer \
-		  */
+	          */
 
 #define MAX_NUM_PARAMS \
 	( MAX_NUM_OTT + 4 * MAX_NUM_TTT + MAX_INPUT_CHANNELS )
@@ -167,7 +167,7 @@ amm-info@iis.fraunhofer.de
 
 #define MAX_M2_INPUT \
 	( MAX_OUTPUT_CHANNELS ) /* 3 direct + 5 diffuse \
-				 */
+	                         */
 
 #define MAX_QMF_BANDS_TO_HYBRID \
 	( 3 ) /* 3 bands are filtered again in "40 bands" case */
@@ -185,7 +185,7 @@ amm-info@iis.fraunhofer.de
 typedef enum
 {
 	UPMIXTYPE_BYPASS = -1, /*just bypass the input channels without
-				  processing*/
+	                          processing*/
 	UPMIXTYPE_NORMAL =
 		0 /*multichannel loudspeaker upmix with spatial data*/
 } UPMIXTYPE;
@@ -216,7 +216,7 @@ typedef struct
 	SCHAR bsFreqResStrideXXX[MAX_PARAMETER_SETS];
 	SCHAR nocmpQuantCoarseXXX[MAX_PARAMETER_SETS];
 	LOSSLESSSTATE * state; /* Link to persistent state information
-				*/
+	                        */
 } LOSSLESSDATA;
 
 struct SPATIAL_BS_FRAME_struct
@@ -248,8 +248,8 @@ struct SPATIAL_BS_FRAME_struct
 	UCHAR bsFreqResStrideSmg[MAX_PARAMETER_SETS];
 	UCHAR bsSmgData[MAX_PARAMETER_SETS]
 		       [MAX_PARAMETER_BANDS]; /* smoothing flags, one
-						 if band is smoothed,
-						 otherwise zero */
+	                                         if band is smoothed,
+	                                         otherwise zero */
 
 	/* Arbitrary Downmix */
 	SCHAR( *cmpArbdmxGainIdx )
@@ -268,19 +268,19 @@ struct SPATIAL_BS_FRAME_struct
 	int OpdSmoothingMode;
 
 	UCHAR tempShapeEnableChannelGES[MAX_OUTPUT_CHANNELS]; /*!< GES
-								 side
-								 info.
-							       */
+	                                                         side
+	                                                         info.
+	                                                       */
 	UCHAR bsEnvShapeData[MAX_OUTPUT_CHANNELS]
 			    [MAX_TIME_SLOTS]; /*!< GES
-						 side info
-						 (quantized).
-					       */
+	                                         side info
+	                                         (quantized).
+	                                       */
 
 	UCHAR tempShapeEnableChannelSTP[MAX_OUTPUT_CHANNELS]; /*!< STP
-								 side
-								 info.
-							       */
+	                                                         side
+	                                                         info.
+	                                                       */
 
 	TSD_DATA TsdData[1]; /*!< TSD data structure. */
 };
@@ -347,8 +347,8 @@ struct spatialDec_struct
 {
 	SACDEC_ERROR
 	errInt; /* Field to store internal errors.
-		   Will be clear at the very beginning of each process
-		   call. */
+	           Will be clear at the very beginning of each process
+	           call. */
 	int staticDecScale; /* static scale of decoder */
 
 	/* GENERAL */
@@ -362,7 +362,7 @@ struct spatialDec_struct
 	int numComplexProcessingBands;
 
 	int treeConfig; /* TREE_5151 = 5151, TREE_5152 = 5152, TREE_525
-			   = 525, defined in sac_bitdec.h */
+	                   = 525, defined in sac_bitdec.h */
 
 	int numInputChannels; /* 1 (M) or 2 (L,R) */
 	int numOutputChannels; /* 6 for 3/2.1 (FL,FR,FC,LF,BL,BR) */
@@ -370,26 +370,26 @@ struct spatialDec_struct
 	int numM2rows;
 
 	int numOutputChannelsAT; /* Number of output channels after
-				    arbitrary tree processing */
+	                            arbitrary tree processing */
 
 	int quantMode; /* QUANT_FINE, QUANT_EBQ1, QUANT_EBQ2, defined
-			* in sac_bitdec.h
-			*/
+	                * in sac_bitdec.h
+	                */
 	int arbitraryDownmix; /* (arbitraryDownmix != 0) 1 arbitrary
-				 downmix data present, 2 arbitrary
-				 downmix residual data present*/
+	                         downmix data present, 2 arbitrary
+	                         downmix residual data present*/
 	int residualCoding; /* (residualCoding != 0) => residual coding
-			     * data present
-			     */
+	                     * data present
+	                     */
 	UCHAR nrResidualFrame;
 	UCHAR nrArbDownmixResidualFrame;
 	FDK_BITSTREAM ** hResidualBitstreams;
 	int tempShapeConfig; /* */
 	int decorrType; /* Indicates to use PS or none PS decorrelator.
-			 */
+	                 */
 	int decorrConfig; /* chosen decorrelator */
 	int envQuantMode; /* quantization mode of envelope reshaping
-			     data */
+	                     data */
 
 	FIXP_DBL clipProtectGain__FDK; /* global gain for upmix */
 	char clipProtectGainSF__FDK; /* global gain for upmix */
@@ -397,24 +397,24 @@ struct spatialDec_struct
 	/* Currently ignoring center decorr
 	   numVChannels = numDirektSignals + numDecorSignals */
 	int numDirektSignals; /* needed for W, Number of direkt signals
-				 515 -> 1 525
-				 -> 3 */
+	                         515 -> 1 525
+	                         -> 3 */
 	int wStartResidualIdx; /* Where to start read residuals for W,
-				  = 0 for 515, = 1 for 525 since one
-				  residual is used in V */
+	                          = 0 for 515, = 1 for 525 since one
+	                          residual is used in V */
 	int numDecorSignals; /* needed for W, Number of residual and
-				decorrelated signals, = 2, 3 for center
-				deccorelation*/
+	                        decorrelated signals, = 2, 3 for center
+	                        deccorelation*/
 	int numVChannels; /* direct signals + decorelator signals */
 	int numXChannels; /* direct input signals + TTT-residuals */
 
 	int timeSlots; /* length of spatial frame in QMF samples */
 	int curTimeSlot; /* pointer to the current time slot used for
-			    hyperframing */
+	                    hyperframing */
 	int prevTimeSlot; /*  */
 	int curPs;
 	int frameLength; /* number of output waveform
-			    samples/channel/frame */
+	                    samples/channel/frame */
 	UPMIXTYPE upmixType;
 	int partiallyComplex;
 	int useFDreverb;
@@ -422,49 +422,49 @@ struct spatialDec_struct
 	int bShareDelayWithSBR;
 
 	int tp_hybBandBorder; /* Hybrid band indicating the HP filter
-			       * cut-off.
-			       */
+	                       * cut-off.
+	                       */
 
 	/* FREQUENCY MAPPING */
 	int qmfBands;
 	int hybridBands;
 	const SCHAR * kernels; /* Mapping hybrid band to parameter
-				* band.
-				*/
+	                        * band.
+	                        */
 
 	int TsdTs; /**< TSD QMF slot counter 0<= ts < numSlots */
 
 	int * param2hyb; /* Mapping parameter bands to hybrid bands */
 	int kernels_width[MAX_PARAMETER_BANDS]; /* Mapping parmeter
-						   band to hybrid band
-						   offsets. */
+	                                           band to hybrid band
+	                                           offsets. */
 
 	/* Residual coding */
 	int residualSamplingFreq;
 	UCHAR residualPresent[MAX_NUM_OTT + MAX_NUM_TTT];
 	UCHAR residualBands[MAX_NUM_OTT + MAX_NUM_TTT]; /* 0, if no
-							   residual
-							   data present
-							   for this box
-							 */
+	                                                   residual
+	                                                   data present
+	                                                   for this box
+	                                                 */
 	UCHAR
 	residualQMFBands[MAX_NUM_OTT + MAX_NUM_TTT]; /* needed for
-							optimized
-							mdct2qmf
-							calculation
-						      */
+	                                                optimized
+	                                                mdct2qmf
+	                                                calculation
+	                                              */
 	SPATIAL_SPECIFIC_CONFIG * pConfigCurrent;
 
 	int arbdmxFramesPerSpatialFrame;
 	int arbdmxUpdQMF;
 
 	int numParameterBands; /* Number of parameter bands 40, 28, 20,
-				  14, 10,
-				  ...
-				  .*/
+	                          14, 10,
+	                          ...
+	                          .*/
 	int bitstreamParameterBands;
 	int * numOttBands; /* number of bands for each ott, is !=
-			      numParameterBands for LFEs */
+	                      numParameterBands for LFEs */
 
 	/* 1 MAPPING */
 	UCHAR extendFrame;
@@ -498,7 +498,7 @@ struct spatialDec_struct
 	SCHAR *** ottICC__FDK;
 
 	SCHAR *** arbdmxGain__FDK; /* Holds the artistic downmix
-				      correction index.*/
+	                              correction index.*/
 
 	FIXP_DBL * arbdmxAlpha__FDK;
 	FIXP_DBL * arbdmxAlphaPrev__FDK;
@@ -527,7 +527,7 @@ struct spatialDec_struct
 	FIXP_DBL *** qmfInputImagDelayBuffer__FDK;
 
 	int pc_filterdelay; /* additional delay to align HQ with LP
-			       before hybird analysis */
+	                       before hybird analysis */
 	int qmfInputDelayBufPos;
 	FIXP_DBL ** qmfInputReal__FDK;
 	FIXP_DBL ** qmfInputImag__FDK;
@@ -569,29 +569,29 @@ struct spatialDec_struct
 
 	FDK_ANA_HYB_FILTER
 	*hybridAnalysis; /*!< pointer Analysis hybrid filterbank array.
-			  */
+	                  */
 	FDK_SYN_HYB_FILTER
 	*hybridSynthesis; /*!< pointer Synthesis hybrid filterbank
-			     array. */
+	                     array. */
 	FIXP_DBL ** pHybridAnaStatesLFdmx; /*!< pointer to analysis
-					      hybrid filter states LF
-					    */
+	                                      hybrid filter states LF
+	                                    */
 	FIXP_DBL ** pHybridAnaStatesHFdmx; /*!< pointer to analysis
-					      hybrid filter states HF
-					    */
+	                                      hybrid filter states HF
+	                                    */
 	FIXP_DBL ** pHybridAnaStatesLFres; /*!< pointer to analysis
-					      hybrid filter states LF
-					    */
+	                                      hybrid filter states LF
+	                                    */
 	FIXP_DBL ** pHybridAnaStatesHFres; /*!< pointer to analysis
-					      hybrid filter states HF
-					    */
+	                                      hybrid filter states HF
+	                                    */
 
 	DECORR_DEC * apDecor; /*!< pointer decorrelator array. */
 	FIXP_DBL ** pDecorBufferCplx;
 
 	SMOOTHING_STATE * smoothState; /*!< Pointer to smoothing
-					* states.
-					*/
+	                                * states.
+	                                */
 
 	RESHAPE_BBENV_STATE * reshapeBBEnvState; /*!< GES handle. */
 	SCHAR row2channelDmxGES[MAX_OUTPUT_CHANNELS];
@@ -601,13 +601,13 @@ struct spatialDec_struct
 	const UCHAR * pActivM2ParamBands;
 
 	int bOverwriteM1M2prev; /* Overwrite previous M2/M2 params with
-				   first set of new frame after SSC
-				   change (aka
-				   decodeAfterConfigHasChangedFlag). */
+	                           first set of new frame after SSC
+	                           change (aka
+	                           decodeAfterConfigHasChangedFlag). */
 	SpatialDecConcealmentInfo concealInfo;
 
 	INT sacInDataHeadroom; /* Headroom of the SAC input time signal
-				  to prevent clipping */
+	                          to prevent clipping */
 };
 
 #define SACDEC_SYNTAX_MPS 1

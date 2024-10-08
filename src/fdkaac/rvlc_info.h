@@ -148,17 +148,17 @@ amm-info@iis.fraunhofer.de
 typedef struct
 {
 	/* ------- ESC 1 Data: --------- */ /* order of RVLC-bitstream
-					       components in bitstream
-					       (RVLC-initialization),
-					       every component appears
-					       only once in bitstream
-					     */
+	                                       components in bitstream
+	                                       (RVLC-initialization),
+	                                       every component appears
+	                                       only once in bitstream
+	                                     */
 	INT sf_concealment; /* 1          */
 	INT rev_global_gain; /* 2          */
 	SHORT length_of_rvlc_sf;
 	/* 3          */ /* original value, gets modified
-			    (subtract 9) in case of noise
-			    (PNS); is kept for later use */
+	                    (subtract 9) in case of noise
+	                    (PNS); is kept for later use */
 	INT dpcm_noise_nrg; /* 4 optional */
 	INT sf_escapes_present; /* 5          */
 	SHORT length_of_rvlc_escapes; /* 6 optional */
@@ -167,11 +167,11 @@ typedef struct
 	INT dpcm_is_last_position;
 
 	SHORT length_of_rvlc_sf_fwd; /* length_of_rvlc_sf used for
-					forward decoding */
+	                                forward decoding */
 	SHORT
 	length_of_rvlc_sf_bwd; /* length_of_rvlc_sf used for backward
-				* decoding
-				*/
+	                        * decoding
+	                        */
 
 	/* for RVL-Codeword decoder to distinguish between fwd and bwd
 	 * decoding
@@ -188,14 +188,14 @@ typedef struct
 	/* bitstream indices */
 	INT bsAnchor; /* hcr bit buffer reference index */
 	INT bitstreamIndexRvlFwd; /* base address of
-				     RVL-coded-scalefactor data (ESC 2)
-				     for forward  decoding */
+	                             RVL-coded-scalefactor data (ESC 2)
+	                             for forward  decoding */
 	INT bitstreamIndexRvlBwd; /* base address of
-				     RVL-coded-scalefactor data (ESC 2)
-				     for backward decoding */
+	                             RVL-coded-scalefactor data (ESC 2)
+	                             for backward decoding */
 	INT bitstreamIndexEsc; /* base address where RVLC-escapes start
-				* (ESC 2)
-				*/
+	                        * (ESC 2)
+	                        */
 
 	/* decoding trees */
 	const UINT * pHuffTreeRvlCodewds;
@@ -203,11 +203,11 @@ typedef struct
 
 	/* escape counters */
 	UCHAR numDecodedEscapeWordsFwd; /* when decoding RVL-codes
-					   forward  */
+	                                   forward  */
 	UCHAR numDecodedEscapeWordsBwd; /* when decoding RVL-codes
-					   backward */
+	                                   backward */
 	UCHAR numDecodedEscapeWordsEsc; /* when decoding the
-					   escape-Words */
+	                                   escape-Words */
 
 	SCHAR noise_used;
 	SCHAR intensity_used;

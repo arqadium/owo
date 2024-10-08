@@ -200,7 +200,7 @@ static TRANSPORTDEC_ERROR CLatmDemux_ReadAudioMuxElement(
 					*bs = bsAnchorDummyParse;
 					pLatmDemux->applyAsc =
 						1; /* apply new config
-						      immediate */
+					              immediate */
 				}
 			}
 
@@ -380,8 +380,8 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 	UCHAR configChanged )
 {
 	CSAudioSpecificConfig ascDummy; /* the actual config is needed
-					   for flushing, after that new
-					   config can be parsed */
+	                                   for flushing, after that new
+	                                   config can be parsed */
 	CSAudioSpecificConfig * pAscDummy;
 	pAscDummy                          = &ascDummy;
 	pLatmDemux->usacExplicitCfgChanged = 0;
@@ -496,11 +496,11 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 									.UsacConfigBits +
 								7 ) >>
 							3; /* store
-							      previous
-							      USAC
-							      config
-							      length
-							    */
+						              previous
+						              USAC
+						              config
+						              length
+						            */
 						if( usacConfigLengthPrev >
 							TP_USAC_MAX_CONFIG_LEN )
 						{
@@ -520,7 +520,7 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 								 .m_usacConfig
 								 .UsacConfig,
 							usacConfigLengthPrev ); /* store previous
-										   USAC config */
+						                                   USAC config */
 					}
 					if( pLatmDemux->m_AudioMuxVersion ==
 						1 )
@@ -592,10 +592,10 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 						}
 						FDKpushFor( bs,
 							ascLen ); /* position
-								     bitstream
-								     after
-								     ASC
-								   */
+						                     bitstream
+						                     after
+						                     ASC
+						                   */
 					}
 					else
 					{
@@ -692,7 +692,7 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 										 .m_usacConfig
 										 .UsacConfig,
 									usacConfigLength ); /* store
-											       new USAC config */
+								                               new USAC config */
 								pAsc[TPDEC_TRACKINDEX(
 									     prog,
 									     lay )]
@@ -772,7 +772,7 @@ TRANSPORTDEC_ERROR CLatmDemux_ReadStreamMuxConfig(
 									pLatmDemux
 										->newCfgHasAudioPreRoll =
 										1; /* if dummy parsed cfg has audioPreRoll we first flush
-										      before applying new cfg */
+									              before applying new cfg */
 								}
 							}
 						}

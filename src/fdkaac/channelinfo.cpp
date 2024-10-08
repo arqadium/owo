@@ -175,8 +175,8 @@ IcsRead( HANDLE_FDK_BITSTREAM bs,
 			{
 				pIcsInfo->WindowShape =
 					2; /* select low overlap
-					    * instead of KBD
-					    */
+				            * instead of KBD
+				            */
 			}
 		}
 	}
@@ -202,11 +202,11 @@ IcsRead( HANDLE_FDK_BITSTREAM bs,
 			    ( AC_ELD | AC_SCALABLE | AC_BSAC |
 				    AC_USAC | AC_RSVD50 |
 				    AC_RSV603DA ) ) ) /* If not ELD nor
-							 Scalable nor
-							 BSAC nor USAC
-							 syntax then
-							 ...
-						       */
+		                                         Scalable nor
+		                                         BSAC nor USAC
+		                                         syntax then
+		                                         ...
+		                                       */
 		{
 			if( (UCHAR)FDKreadBits( bs, 1 ) !=
 				0 ) /* UCHAR PredictorDataPresent */
@@ -265,9 +265,9 @@ bail:
    10 (82w) |  2 (39w)
   SCL (65w) |  4 (38w)
     3 (39w) |  5 (41w)
-	    |  6 (40w)
-	    |  7 (31w)
-	    |  8 (31w)
+            |  6 (40w)
+            |  7 (31w)
+            |  8 (31w)
      (270w)     (271w)
 */
 

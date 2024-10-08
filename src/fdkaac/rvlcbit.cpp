@@ -123,11 +123,11 @@ amm-info@iis.fraunhofer.de
 according to read direction. It is called very often, therefore it
 makes sense to inline it (runtime).
 -----------------------------------------------------------------------------------------------
-	input:     - bitstream
-		   - pPosition
-		   - readDirection
+        input:     - bitstream
+                   - pPosition
+                   - readDirection
 -----------------------------------------------------------------------------------------------
-	return:    - bit from bitstream
+        return:    - bit from bitstream
 --------------------------------------------------------------------------------------------
 */
 

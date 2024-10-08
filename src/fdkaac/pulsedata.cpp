@@ -165,8 +165,8 @@ INT CPulseData_Read( HANDLE_FDK_BITSTREAM bs,
 void CPulseData_Apply(
 	CPulseData * PulseData, /*!< pointer to pulse data side info */
 	const short * pScaleFactorBandOffsets, /*!< pointer to
-						  scalefactor band
-						  offsets */
+                                                  scalefactor band
+                                                  offsets */
 	FIXP_DBL * coef ) /*!< pointer to spectrum */
 {
 	int i, k;

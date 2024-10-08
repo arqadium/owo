@@ -206,7 +206,7 @@ INT mdct_block( H_MDCT hMdct,
 		{
 #if SAMPLE_BITS == \
 	DFRACT_BITS /* SPC_BITS and DFRACT_BITS should be equal. \
-		     */
+                     */
 			mdctData[( tl / 2 ) + i] =
 				-( (FIXP_DBL)timeData[tl - i - 1] >>
 					( 1 ) );
@@ -259,7 +259,7 @@ INT mdct_block( H_MDCT hMdct,
 		for( i = 0; i < nr; i++ )
 		{
 #if SAMPLE_BITS == DFRACT_BITS /* This should be SPC_BITS instead of \
-				  DFRACT_BITS. */
+                                  DFRACT_BITS. */
 			mdctData[( tl / 2 ) - 1 - i] = -(
 				(FIXP_DBL)timeData[tl + i] >> ( 1 ) );
 #else
@@ -267,8 +267,8 @@ INT mdct_block( H_MDCT hMdct,
 				-(FIXP_DBL)timeData[tl + i]
 				<< ( DFRACT_BITS - SAMPLE_BITS -
 					   1 ); /* -C flipped at
-						 * placing
-						 */
+			                         * placing
+			                         */
 #endif
 		}
 
@@ -302,10 +302,10 @@ INT mdct_block( H_MDCT hMdct,
 				(FIXP_PCM)timeData[( tl * 2 ) - nr -
 					i - 1],
 				wrs[i].v.im ); /* -(C*window+Dr*window)
-						  and flip
-						  before placing
-						  -> -Cr -
-						  D */
+			                          and flip
+			                          before placing
+			                          -> -Cr -
+			                          D */
 		}
 
 		/* We pass the shortened folded data (-D-Cr,A-Br) to
@@ -349,7 +349,7 @@ void imdct_gain( FIXP_DBL * pGain_m, int * pGain_e, int tl )
 	switch( ( tl ) >> ( log2_tl - 2 ) )
 	{
 	case 0x7: /* 10 ms, 1/tl = 1.0/(FDKpow(2.0, -log2_tl) *
-		     0.53333333333333333333) */
+	             0.53333333333333333333) */
 		if( gain_m == (FIXP_DBL)0 )
 		{
 			gain_m = FL2FXCONST_DBL(
@@ -363,7 +363,7 @@ void imdct_gain( FIXP_DBL * pGain_m, int * pGain_e, int tl )
 		}
 		break;
 	case 0x6: /* 3/4 of radix 2, 1/tl = 1.0/(FDKpow(2.0, -log2_tl)
-		   * 2.0/3.0) */
+	           * 2.0/3.0) */
 		if( gain_m == (FIXP_DBL)0 )
 		{
 			gain_m = FL2FXCONST_DBL( 2.0 / 3.0f );
@@ -375,7 +375,7 @@ void imdct_gain( FIXP_DBL * pGain_m, int * pGain_e, int tl )
 		}
 		break;
 	case 0x5: /* 0.8 of radix 2 (e.g. tl 160), 1/tl
-		   * = 1.0/(FDKpow(2.0, -log2_tl) 0.8/1.5) */
+	           * = 1.0/(FDKpow(2.0, -log2_tl) 0.8/1.5) */
 		if( gain_m == (FIXP_DBL)0 )
 		{
 			gain_m = FL2FXCONST_DBL(

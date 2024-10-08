@@ -117,7 +117,7 @@ amm-info@iis.fraunhofer.de
 #define TDL_ATTACK_DEFAULT_MS ( 15 ) /* default attack  time in ms */
 #define TDL_RELEASE_DEFAULT_MS \
 	( 50 ) /* default release time in ms \
-		*/
+	        */
 
 #ifdef __cplusplus
 extern "C" {

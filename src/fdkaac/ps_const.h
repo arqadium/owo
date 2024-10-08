@@ -163,13 +163,13 @@ typedef enum
 {
 	PSENC_OK = 0x0000, /*!< No error happened. All fine. */
 	PSENC_INVALID_HANDLE = 0x0020, /*!< Handle passed to function
-					  call was invalid. */
+	                                  call was invalid. */
 	PSENC_MEMORY_ERROR = 0x0021, /*!< Memory allocation failed. */
 	PSENC_INIT_ERROR =
 		0x0040, /*!< General initialization error. */
 	PSENC_ENCODE_ERROR =
 		0x0060 /*!< The encoding process was interrupted
-			  by an unexpected error. */
+	                  by an unexpected error. */
 
 } FDK_PSENC_ERROR;
 

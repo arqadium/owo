@@ -199,10 +199,10 @@ void Pred_lt4( FIXP_DBL exc[], /* in/out: excitation buffer */
 	x = &exc[-T0 - L_INTERPOL2 + 1];
 
 	/* remap frac and x:
-		 0 -> 3   x (unchanged)
-		 1 -> 0   x--
-		 2 -> 1   x--
-		 3 -> 2   x--
+	         0 -> 3   x (unchanged)
+	         1 -> 0   x--
+	         2 -> 1   x--
+	         3 -> 2   x--
 	*/
 
 	if( --frac < 0 )
@@ -286,7 +286,7 @@ void Pred_lt4( FIXP_DBL exc[], /* in/out: excitation buffer */
 }
 
 void Pred_lt4_postfilter( FIXP_DBL exc[] /* in/out: excitation buffer
-					  */
+                                          */
 )
 {
 	/*

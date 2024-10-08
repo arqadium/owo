@@ -151,7 +151,7 @@ static UINT mapChannel( spatialDec * self, UINT ch )
 {
 	static const UCHAR chanelIdx[][8] = {
 		{ 0, 1, 2, 3, 4, 5, 6, 7 }, /*  binaural, TREE_212,
-					       arbitrary tree */
+	                                       arbitrary tree */
 	};
 
 	int idx = 0;
@@ -199,7 +199,7 @@ SACDEC_ERROR SpatialDecQMFAnalysis( spatialDec * self,
 					.nBandsAnalysis];
 			FIXP_DBL * pQmfRealAnalysis =
 				qmfReal[ch]; /* no delay in blind mode
-					      */
+			                      */
 			FIXP_DBL * pQmfImagAnalysis = qmfImag[ch];
 
 			CalculateSpaceAnalysisQmf(
@@ -254,7 +254,7 @@ SACDEC_ERROR SpatialDecFeedQMF( spatialDec * self,
 		{
 			FIXP_DBL * pQmfRealAnalysis =
 				qmfReal__FDK[ch]; /* no delay in blind
-						     mode */
+			                             mode */
 			FIXP_DBL * pQmfImagAnalysis = qmfImag__FDK[ch];
 
 			/* Write Input data to pQmfRealAnalysis. */
@@ -527,7 +527,7 @@ SACDEC_ERROR SpatialDecApplyM1_CreateW_Mode212( spatialDec * self,
 			vReal[0], /* input: v_x */
 			vImag[0],
 			vReal[1], /* input: d_{x,nonTr}; output:
-				     d_{x,nonTr} + d_{x,Tr} */
+		                     d_{x,nonTr} + d_{x,Tr} */
 			vImag[1] );
 	}
 
@@ -891,16 +891,16 @@ SACDEC_ERROR SpatialDecApplyM2( spatialDec * self,
 					if( self->pActivM2ParamBands[MAX_M2_INPUT *
 							    row +
 						    col] ) /* table
-							      with
-							      activ
-							      and
-							      inactiv
-							      bands
-							      exists
-							      for
-							      current
-							      configuration
-							    */
+					                      with
+					                      activ
+					                      and
+					                      inactiv
+					                      bands
+					                      exists
+					                      for
+					                      current
+					                      configuration
+					                    */
 						activParamBands = 1;
 					else
 						activParamBands = 0;
@@ -1055,16 +1055,16 @@ SACDEC_ERROR SpatialDecApplyM2( spatialDec * self,
 					if( self->pActivM2ParamBands[MAX_M2_INPUT *
 							    row +
 						    col] ) /* table
-							      with
-							      activ
-							      and
-							      inactiv
-							      bands
-							      exists
-							      for
-							      current
-							      configuration
-							    */
+					                      with
+					                      activ
+					                      and
+					                      inactiv
+					                      bands
+					                      exists
+					                      for
+					                      current
+					                      configuration
+					                    */
 						activParamBands = 1;
 					else
 						activParamBands = 0;
@@ -1556,8 +1556,8 @@ void SpatialDecApplyPhase( spatialDec * self,
 {
 	int pb, qs;
 	FIXP_DBL ppb[MAX_PARAMETER_BANDS * 4]; /* left real, imag -
-						  right real, imag
-						  interleaved */
+	                                          right real, imag
+	                                          interleaved */
 
 	const FIXP_DBL pi_x2 = PIx2__IPD;
 	for( pb = 0; pb < self->numParameterBands; pb++ )

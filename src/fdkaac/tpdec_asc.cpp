@@ -267,7 +267,7 @@ static int CProgramConfig_ReadHeightExt( CProgramConfig * pPce,
 				PC_NUM_HEIGHT_LAYER )
 			{
 				err = -2; /* height information is out
-					     of the valid range */
+				             of the valid range */
 			}
 		}
 		for( i = 0; i < pPce->NumSideChannelElements; i++ )
@@ -278,7 +278,7 @@ static int CProgramConfig_ReadHeightExt( CProgramConfig * pPce,
 				PC_NUM_HEIGHT_LAYER )
 			{
 				err = -2; /* height information is out
-					     of the valid range */
+				             of the valid range */
 			}
 		}
 		for( i = 0; i < pPce->NumBackChannelElements; i++ )
@@ -289,7 +289,7 @@ static int CProgramConfig_ReadHeightExt( CProgramConfig * pPce,
 				PC_NUM_HEIGHT_LAYER )
 			{
 				err = -2; /* height information is out
-					     of the valid range */
+				             of the valid range */
 			}
 		}
 		FDKbyteAlign( bs, alignmentAnchor );
@@ -661,7 +661,7 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 			{
 				result =
 					2; /* different number of front
-					      channel elements */
+				              channel elements */
 			}
 			else
 			{
@@ -677,8 +677,8 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 					{
 						result =
 							2; /* different
-							      height
-							      info */
+						              height
+						              info */
 						break;
 					}
 					numCh1 +=
@@ -696,8 +696,8 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 				{
 					result =
 						2; /* different number
-						      of front channels
-						    */
+					              of front channels
+					            */
 				}
 			}
 			/* Side channels */
@@ -705,7 +705,7 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 				pPce2->NumSideChannelElements )
 			{
 				result = 2; /* different number of side
-					       channel elements */
+				               channel elements */
 			}
 			else
 			{
@@ -721,8 +721,8 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 					{
 						result =
 							2; /* different
-							      height
-							      info */
+						              height
+						              info */
 						break;
 					}
 					numCh1 +=
@@ -739,8 +739,8 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 				if( numCh1 != numCh2 )
 				{
 					result = 2; /* different number
-						       of side channels
-						     */
+					               of side channels
+					             */
 				}
 			}
 			/* Back channels */
@@ -748,7 +748,7 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 				pPce2->NumBackChannelElements )
 			{
 				result = 2; /* different number of back
-					       channel elements */
+				               channel elements */
 			}
 			else
 			{
@@ -764,8 +764,8 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 					{
 						result =
 							2; /* different
-							      height
-							      info */
+						              height
+						              info */
 						break;
 					}
 					numCh1 +=
@@ -782,8 +782,8 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 				if( numCh1 != numCh2 )
 				{
 					result = 2; /* different number
-						       of back channels
-						     */
+					               of back channels
+					             */
 				}
 			}
 			/* LFE channels */
@@ -791,8 +791,8 @@ int CProgramConfig_Compare( const CProgramConfig * const pPce1,
 				pPce2->NumLfeChannelElements )
 			{
 				result = 2; /* different number of lfe
-					     * channels
-					     */
+				             * channels
+				             */
 			}
 			/* LFEs are always SCEs so we don't need to
 			 * count the channels. */
@@ -810,13 +810,13 @@ void CProgramConfig_GetDefault(
 	/* Init PCE */
 	CProgramConfig_Init( pPce );
 	pPce->Profile = 1; /* Set AAC LC because it is the only
-			      supported object type. */
+	                      supported object type. */
 
 	switch( channelConfig )
 	{
 	/* - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 	case 32: /* 7.1 side channel configuration as defined in
-		    FDK_audio.h */
+	            FDK_audio.h */
 		pPce->NumFrontChannelElements = 2;
 		pPce->FrontElementIsCpe[0]    = 0;
 		pPce->FrontElementIsCpe[1]    = 1;
@@ -1032,7 +1032,7 @@ static void getImplicitAudioChannelTypeAndIndex(
 				*chType  = ACT_FRONT_TOP;
 				*chIndex = index -
 					6; /* handle the top layer
-					      independently */
+				              independently */
 				break;
 			}
 			break;
@@ -1177,7 +1177,8 @@ int CProgramConfig_LookupElement( CProgramConfig * pPce,
 						int h, elIdx = ec[heightLayer],
 						       chIdx = cc
 							       [heightLayer];
-						AUDIO_CHANNEL_TYPE aChType =
+						AUDIO_CHANNEL_TYPE
+						aChType =
 							(AUDIO_CHANNEL_TYPE)( ( heightLayer
 										      << 4 ) |
 								ACT_FRONT );
@@ -1316,7 +1317,8 @@ int CProgramConfig_LookupElement( CProgramConfig * pPce,
 						int h, elIdx = ec[heightLayer],
 						       chIdx = cc
 							       [heightLayer];
-						AUDIO_CHANNEL_TYPE aChType =
+						AUDIO_CHANNEL_TYPE
+						aChType =
 							(AUDIO_CHANNEL_TYPE)( ( heightLayer
 										      << 4 ) |
 								ACT_SIDE );
@@ -1458,7 +1460,8 @@ int CProgramConfig_LookupElement( CProgramConfig * pPce,
 						int h, elIdx = ec[heightLayer],
 						       chIdx = cc
 							       [heightLayer];
-						AUDIO_CHANNEL_TYPE aChType =
+						AUDIO_CHANNEL_TYPE
+						aChType =
 							(AUDIO_CHANNEL_TYPE)( ( heightLayer
 										      << 4 ) |
 								ACT_BACK );
@@ -1581,12 +1584,12 @@ int CProgramConfig_LookupElement( CProgramConfig * pPce,
 				break;
 
 			case ID_LFE: { /* Unfortunately we have to go
-					  through all normal height
-					  layer elements to get the
-					  position of the LFE channels.
-					  Start with counting the front
-					  channels/elements at normal
-					  height */
+				          through all normal height
+				          layer elements to get the
+				          position of the LFE channels.
+				          Start with counting the front
+				          channels/elements at normal
+				          height */
 				for( i = 0; i <
 					pPce->NumFrontChannelElements;
 					i += 1 )
@@ -1641,9 +1644,9 @@ int CProgramConfig_LookupElement( CProgramConfig * pPce,
 				{
 					int elIdx =
 						ec[0]; /* LFE channels
-							  belong to the
-							  normal height
-							  layer */
+					                  belong to the
+					                  normal height
+					                  layer */
 					int chIdx = cc[0];
 					if( pPce->LfeElementTagSelect
 							[i] == tag )
@@ -2135,13 +2138,13 @@ static TRANSPORTDEC_ERROR GaSpecificConfig_Parse(
 		{
 			asc->m_vcb11Flag = FDKreadBits( bs,
 				1 ); /* aacSectionDataResilienceFlag
-				      */
+			              */
 			asc->m_rvlcFlag = FDKreadBits( bs,
 				1 ); /* aacScalefactorDataResilienceFlag
-				      */
+			              */
 			asc->m_hcrFlag = FDKreadBits( bs,
 				1 ); /* aacSpectralDataResilienceFlag
-				      */
+			              */
 		}
 
 		self->m_extensionFlag3 = FDKreadBits( bs, 1 );
@@ -2158,7 +2161,7 @@ static INT skipSbrHeader( HANDLE_FDK_BITSTREAM hBs, int isUsac )
 	{
 		bitsToSkip = 6;
 		FDKpushFor( hBs, 6 ); /* amp res 1, xover freq 3,
-					 reserved 2 */
+		                         reserved 2 */
 	}
 	bitsToSkip += 8;
 	FDKpushFor( hBs, 8 ); /* start / stop freq */
@@ -2268,7 +2271,7 @@ static TRANSPORTDEC_ERROR EldSpecificConfig_Parse(
 	{
 		esc->m_sbrSamplingRate =
 			FDKreadBits( hBs, 1 ); /* 0: single rate, 1:
-						  dual rate */
+		                                  dual rate */
 		esc->m_sbrCrcFlag = FDKreadBits( hBs, 1 );
 
 		asc->m_extensionSamplingFrequency =
@@ -2357,8 +2360,8 @@ static TRANSPORTDEC_ERROR EldSpecificConfig_Parse(
 					asc->m_channelConfiguration,
 					1, /* stereoConfigIndex */
 					-1, /* nTimeSlots: read from
-					     * bitstream
-					     */
+				             * bitstream
+				             */
 					eldExtLen,
 					asc->configMode,
 					&asc->SacConfigChanged );
@@ -2370,7 +2373,7 @@ static TRANSPORTDEC_ERROR EldSpecificConfig_Parse(
 					asc->m_samplingFrequency )
 				{
 					return TRANSPORTDEC_UNSUPPORTED_FORMAT; /* ELDv2 w/ ELD downscaled
-										   mode not allowed */
+					                                           mode not allowed */
 				}
 				break;
 			}
@@ -2402,13 +2405,13 @@ static TRANSPORTDEC_ERROR EldSpecificConfig_Parse(
 			if( esc->m_useLdQmfTimeAlign == 1 )
 			{
 				return TRANSPORTDEC_UNSUPPORTED_FORMAT; /* ELDv2
-									   w/
-									   ELD
-									   downscaled
-									   mode
-									   not
-									   allowed
-									 */
+				                                           w/
+				                                           ELD
+				                                           downscaled
+				                                           mode
+				                                           not
+				                                           allowed
+				                                         */
 			}
 			break;
 		}
@@ -2426,7 +2429,7 @@ static TRANSPORTDEC_ERROR EldSpecificConfig_Parse(
 	if( esc->m_sbrPresentFlag == 1 && numSbrHeader != 0 )
 	{
 		INT dsFactor = 1; /* Downscale factor must be 1 or even
-				     for SBR */
+		                     for SBR */
 		if( esc->m_downscaledSamplingFrequency != 0 )
 		{
 			if( asc->m_samplingFrequency %
@@ -2440,30 +2443,30 @@ static TRANSPORTDEC_ERROR EldSpecificConfig_Parse(
 			if( dsFactor != 1 && ( dsFactor ) & 1 )
 			{
 				return TRANSPORTDEC_UNSUPPORTED_FORMAT; /* SBR
-									   needs
-									   an
-									   even
-									   downscale
-									   factor
-									 */
+				                                           needs
+				                                           an
+				                                           even
+				                                           downscale
+				                                           factor
+				                                         */
 			}
 			if( dsFactor != 1 && dsFactor != 2 &&
 				dsFactor != 4 )
 			{
 				dsFactor = 1; /* don't apply dsf for
-						 not yet supported even
-						 dsfs */
+				                 not yet supported even
+				                 dsfs */
 			}
 			if( (INT)asc->m_samplesPerFrame % dsFactor !=
 				0 )
 			{
 				return TRANSPORTDEC_UNSUPPORTED_FORMAT; /* frameSize/dsf
-									   must
-									   be
-									   an
-									   integer
-									   number
-									 */
+				                                           must
+				                                           be
+				                                           an
+				                                           integer
+				                                           number
+				                                         */
 			}
 		}
 		eldExtLenSum = eldExtLenSum - FDKgetValidBits( hBs );
@@ -2483,9 +2486,9 @@ not change.
 */
 static UINT StoreConfigAsBitstream( HANDLE_FDK_BITSTREAM hBs,
 	const INT configSize_bits, /* If < 0 (> 0) config
-				      to read is before
-				      (after) current bit
-				      stream position. */
+                                      to read is before
+                                      (after) current bit
+                                      stream position. */
 	UCHAR * configTargetBuffer,
 	const USHORT configTargetBufferSize_bytes )
 {
@@ -2575,7 +2578,7 @@ static TRANSPORTDEC_ERROR extElementConfig(
 	INT bsAnchor;
 
 	if( FDKreadBit( hBs ) ) /* usacExtElementDefaultLengthPresent
-				 */
+	                         */
 		extElement->usacExtElementDefaultLength =
 			escapedValue( hBs, 8, 16, 0 ) + 1;
 	else
@@ -2654,7 +2657,7 @@ static TRANSPORTDEC_ERROR configExtension( CSUsacConfig * usc,
 	int usacConfigExtLength;
 	int loudnessInfoSetIndex =
 		-1; /* index of loudnessInfoSet config
-		       extension. -1 if not contained. */
+	               extension. -1 if not contained. */
 	int tmp_subStreamIndex    = 0;
 	AUDIO_OBJECT_TYPE tmp_aot = AOT_USAC;
 
@@ -2760,10 +2763,10 @@ static TRANSPORTDEC_ERROR UsacRsv60DecoderConfig_Parse(
 	CSUsacConfig * usc             = &asc->m_sc.m_usacConfig;
 	int i, numberOfElements;
 	int channelElementIdx = 0; /* index for elements which contain
-				      audio channels (sce, cpe, lfe) */
+	                              audio channels (sce, cpe, lfe) */
 	SC_CHANNEL_CONFIG sc_chan_config = { 0, 0, 0, 0 };
 	int uniDrcElement = -1; /* index of uniDrc extension element.
-				   -1 if not contained. */
+	                           -1 if not contained. */
 
 	numberOfElements = (int)escapedValue( hBs, 4, 8, 16 ) + 1;
 	usc->m_usacNumElements = numberOfElements;
@@ -2789,10 +2792,11 @@ static TRANSPORTDEC_ERROR UsacRsv60DecoderConfig_Parse(
 	{
 		MP4_ELEMENT_ID usacElementType =
 			(MP4_ELEMENT_ID)( FDKreadBits( hBs, 2 ) |
-				USAC_ID_BIT ); /* set USAC_ID_BIT to
-						  map usacElementType
-						  to MP4_ELEMENT_ID
-						  enum */
+				USAC_ID_BIT ); /* set USAC_ID_BIT
+		                                  to map
+		                                  usacElementType
+		                                  to MP4_ELEMENT_ID
+		                                  enum */
 		usc->element[i].usacElementType = usacElementType;
 
 		/* sanity check: update element counter */
@@ -2940,7 +2944,7 @@ static TRANSPORTDEC_ERROR UsacRsv60DecoderConfig_Parse(
 				usc->element[i].m_stereoConfigIndex =
 					FDKreadBits( hBs,
 						2 ); /* Needed in RM5
-							syntax */
+				                        syntax */
 
 				if( usc->element[i]
 						.m_stereoConfigIndex >
@@ -2976,22 +2980,22 @@ static TRANSPORTDEC_ERROR UsacRsv60DecoderConfig_Parse(
 							    asc->m_extensionSamplingFrequency,
 							    samplesPerFrame,
 							    1, /* only
-								  downmix
-								  channels
-								  (residual
-								  channels
-								  are
-								  not
-								  counted)
-								*/
+						                  downmix
+						                  channels
+						                  (residual
+						                  channels
+						                  are
+						                  not
+						                  counted)
+						                */
 							    usc->element[i]
 								    .m_stereoConfigIndex,
 							    usc->m_coreSbrFrameLengthIndex,
 							    0, /* don't
-								  know
-								  the
-								  length
-								*/
+						                  know
+						                  the
+						                  length
+						                */
 							    asc->configMode,
 							    &asc->SacConfigChanged ) )
 						{
@@ -3214,17 +3218,17 @@ static TRANSPORTDEC_ERROR UsacConfig_Parse(
 	if( channelConfigurationIndex > 2 )
 	{
 		return TRANSPORTDEC_PARSE_ERROR; /* only
-						    channelConfigurationIndex
-						    = [1,2] are
-						    supported */
+		                                    channelConfigurationIndex
+		                                    = [1,2] are
+		                                    supported */
 	}
 
 	if( channelConfigurationIndex == 0 )
 	{
 		return TRANSPORTDEC_PARSE_ERROR; /* only
-						    channelConfigurationIndex
-						    = [1,2] are
-						    supported */
+		                                    channelConfigurationIndex
+		                                    = [1,2] are
+		                                    supported */
 	}
 	asc->m_channelConfiguration = channelConfigurationIndex;
 
@@ -3400,12 +3404,12 @@ static TRANSPORTDEC_ERROR AudioSpecificConfig_ExtensionParse(
 					}
 					FDKpushFor( bs,
 						sscLen ); /* Skip SSC
-							     to be able
-							     to read
-							     the next
-							     extension
-							     if there
-							     is one. */
+					                     to be able
+					                     to read
+					                     the next
+					                     extension
+					                     if there
+					                     is one. */
 
 					bitsAvailable -= sscLen * 8;
 				}
@@ -3603,7 +3607,7 @@ TRANSPORTDEC_ERROR AudioSpecificConfig_Parse(
 				    self->m_channelConfiguration,
 				    1,
 				    -1, /* nTimeSlots: read from
-					   bitstream */
+			                   bitstream */
 				    0, /* don't know the length */
 				    self->configMode,
 				    &self->SacConfigChanged ) )
@@ -3721,8 +3725,8 @@ static TRANSPORTDEC_ERROR Drm_xHEAACDecoderConfig(
 	HANDLE_FDK_BITSTREAM hBs,
 	int audioMode,
 	CSTpCallBacks * cb /* use cb == NULL to signal
-			    * config check only mode
-			    */
+                            * config check only mode
+                            */
 )
 {
 	TRANSPORTDEC_ERROR ErrorStatus = TRANSPORTDEC_OK;
@@ -3733,7 +3737,7 @@ static TRANSPORTDEC_ERROR Drm_xHEAACDecoderConfig(
 
 	usc->m_usacNumElements =
 		1; /* Currently all extension elements are skipped
-		      -> only one SCE or CPE. */
+	              -> only one SCE or CPE. */
 
 	switch( audioMode )
 	{
@@ -3897,28 +3901,28 @@ static TRANSPORTDEC_ERROR Drm_xHEAACDecoderConfig(
 							cb->cbSscData,
 							hBs,
 							AOT_DRM_USAC, /* syntax
-									 differs
-									 from
-									 MPEG
-									 Mps212Config()
-								       */
+					                                 differs
+					                                 from
+					                                 MPEG
+					                                 Mps212Config()
+					                               */
 							asc->m_extensionSamplingFrequency,
 							samplesPerFrame,
 							1, /* only
-							      downmix
-							      channels
-							      (residual
-							      channels
-							      are not
-							      counted)
-							    */
+					                      downmix
+					                      channels
+					                      (residual
+					                      channels
+					                      are not
+					                      counted)
+					                    */
 							usc->element[elemIdx]
 								.m_stereoConfigIndex,
 							usc->m_coreSbrFrameLengthIndex,
 							0, /* don't
-							      know the
-							      length
-							    */
+					                      know the
+					                      length
+					                    */
 							asc->configMode,
 							&asc->SacConfigChanged );
 				}
@@ -3942,8 +3946,8 @@ TRANSPORTDEC_ERROR Drm_xHEAACStaticConfig( CSAudioSpecificConfig * asc,
 	HANDLE_FDK_BITSTREAM bs,
 	int audioMode,
 	CSTpCallBacks * cb /* use cb == NULL to signal
-			    * config check only mode
-			    */
+                            * config check only mode
+                            */
 )
 {
 	int coreSbrFrameLengthIndexDrm = FDKreadBits( bs, 2 );
@@ -3983,8 +3987,8 @@ TRANSPORTDEC_ERROR DrmRawSdcAudioConfig_Parse(
 	CSAudioSpecificConfig * self,
 	HANDLE_FDK_BITSTREAM bs,
 	CSTpCallBacks * cb, /* use cb == NULL to signal config check
-			     * only mode
-			     */
+                             * only mode
+                             */
 	UCHAR configMode,
 	UCHAR configChanged )
 {
@@ -4100,16 +4104,16 @@ TRANSPORTDEC_ERROR DrmRawSdcAudioConfig_Parse(
 			{
 				self->m_aot =
 					AOT_DRM_SURROUND; /* Set pseudo
-							     AOT for
-							     Drm
-							     Surround
-							   */
+				                             AOT for
+				                             Drm
+				                             Surround
+				                           */
 			}
 			else
 			{
 				self->m_aot =
 					AOT_DRM_AAC; /* Set pseudo AOT
-							for Drm AAC */
+				                        for Drm AAC */
 			}
 			switch( audioMode )
 			{

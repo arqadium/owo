@@ -209,10 +209,10 @@ inline void cplxMultDiv2( FIXP_DBL * c_Re,
 	asm( "smulwb %0, %3, %5;\n" /* %7   = -a_Im * b_Im */
 	     "rsb %1,%0,#0;\n"
 	     "smlawb %0, %2, %4, %1;\n" /* tmp1 =  a_Re * b_Re - a_Im *
-					   b_Im */
+	                                   b_Im */
 	     "smulwb %1, %2, %5;\n" /* %7   =  a_Re * b_Im */
 	     "smlawb %1, %3, %4, %1;\n" /* tmp2 =  a_Im * b_Re + a_Re *
-					   b_Im */
+	                                   b_Im */
 		: "=&r"( tmp1 ), "=&r"( tmp2 )
 		: "r"( a_Re ), "r"( a_Im ), "r"( b_Re ), "r"( b_Im ) );
 

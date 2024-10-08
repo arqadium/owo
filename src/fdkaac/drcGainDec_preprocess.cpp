@@ -117,7 +117,7 @@ amm-info@iis.fraunhofer.de
 
 #define SLOPE_FACTOR_DB_TO_LINEAR \
 	FL2FXCONST_DBL( 0.1151f * (float)( 1 << 3 ) ) /* ln(10) / 20 \
-						       */
+	                                               */
 
 typedef struct
 {
@@ -215,8 +215,8 @@ static DRC_ERROR _getSlopeSign(
 			if( ( slopeSign || tmp_slopeSign ) &&
 				( slopeSign == -tmp_slopeSign ) )
 				return DE_NOT_OK; /* DRC characteristic
-						     is not invertible
-						   */
+				                     is not invertible
+				                   */
 			else
 				slopeSign = tmp_slopeSign;
 		}
@@ -248,7 +248,7 @@ static DRC_ERROR _isSlopeNegative(
 	if( ( slopeSign[CS_LEFT] || slopeSign[CS_RIGHT] ) &&
 		( slopeSign[CS_LEFT] == -slopeSign[CS_RIGHT] ) )
 		return DE_NOT_OK; /* DRC characteristic is not
-				     invertible */
+		                     invertible */
 
 	*pSlopeIsNegative = ( slopeSign[CS_LEFT] < 0 );
 	return DE_OK;
@@ -408,7 +408,7 @@ static DRC_ERROR _compressorIO_sigmoid(
 	else
 	{
 		*outGainDb = tmp; /* scaling of outGainDb (7) is equal
-				     to scaling of tmp (7) */
+		                     to scaling of tmp (7) */
 	}
 	if( pCChar->flipSign == 1 )
 	{
@@ -730,7 +730,7 @@ static DRC_ERROR _toLinear( const NODE_MODIFICATION * nodeMod,
 	const int drcBand,
 	const FIXP_SGL gainDb, /* in: gain value in dB, e = 7 */
 	const FIXP_SGL slopeDb, /* in: slope value in dB/deltaTmin, e =
-				   2 */
+                                   2 */
 	FIXP_DBL * gainLin, /* out: linear gain value, e = 7 */
 	FIXP_DBL * slopeLin ) /* out: linear slope value, e = 7 */
 {
@@ -783,10 +783,10 @@ static DRC_ERROR _toLinear( const NODE_MODIFICATION * nodeMod,
 						FX_SGL2FX_DBL(
 							gainDb ),
 						&gainRatio_e ); /* target
-								   characteristic
-								   in
-								   payload
-								 */
+					                           characteristic
+					                           in
+					                           payload
+					                         */
 				}
 			}
 
@@ -818,10 +818,10 @@ static DRC_ERROR _toLinear( const NODE_MODIFICATION * nodeMod,
 						FX_SGL2FX_DBL(
 							gainDb ),
 						&gainRatio_e ); /* target
-								   characteristic
-								   in
-								   payload
-								 */
+					                           characteristic
+					                           in
+					                           payload
+					                         */
 				}
 			}
 		}
@@ -863,7 +863,7 @@ static DRC_ERROR _toLinear( const NODE_MODIFICATION * nodeMod,
 
 	gainDb_modified =
 		fMultDiv2( gainDb, gainRatio_m ); /* resulting e: 7 +
-						     gainRatio_e + 1*/
+	                                             gainRatio_e + 1*/
 	gainDb_offset = (FIXP_DBL)0;
 
 	if( ( pGMod != NULL ) && ( pGMod->gainOffsetPresent == 1 ) )
@@ -920,10 +920,10 @@ static DRC_ERROR _toLinear( const NODE_MODIFICATION * nodeMod,
 	{
 		tmp_dbl = fMult( slopeDb,
 			SLOPE_FACTOR_DB_TO_LINEAR ); /* resulting e: 2
-							- 3 = -1 */
+		                                        - 3 = -1 */
 		tmp_dbl = fMult(
 			tmp_dbl, gainRatio_m ); /* resulting e: -1 +
-						   gainRatio_e */
+		                                   gainRatio_e */
 		if( gainDb_offset != (FIXP_DBL)0 )
 		{ /* recalculate gainLin from gainDb that wasn't
 		     modified by gainOffset and limiterPeakTarget */

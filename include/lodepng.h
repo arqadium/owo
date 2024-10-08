@@ -398,10 +398,10 @@ struct LodePNGDecompressSettings
 	/* Check LodePNGDecoderSettings for more ignorable errors such
 	 * as ignore_crc */
 	unsigned ignore_adler32; /*if 1, continue and don't give an
-				    error message if the Adler32
-				    checksum is corrupted*/
+	                            error message if the Adler32
+	                            checksum is corrupted*/
 	unsigned ignore_nlen; /*ignore complement of len checksum in
-				 uncompressed blocks*/
+	                         uncompressed blocks*/
 
 	/*Maximum decompressed size, beyond this the decoder may (and
 	is encouraged to) stop decoding, return an error, output a data
@@ -431,7 +431,7 @@ struct LodePNGDecompressSettings
 		const LodePNGDecompressSettings * );
 
 	const void * custom_context; /*optional custom settings for
-					custom functions*/
+	                                custom functions*/
 };
 
 extern const LodePNGDecompressSettings
@@ -450,20 +450,20 @@ struct LodePNGCompressSettings /*deflate = compress*/
 {
 	/*LZ77 related settings*/
 	unsigned btype; /*the block type for LZ (0, 1, 2 or 3, see zlib
-			   standard). Should be 2 for proper
-			   compression.*/
+	                   standard). Should be 2 for proper
+	                   compression.*/
 	unsigned use_lz77; /*whether or not to use LZ77. Should be 1
-			      for proper compression.*/
+	                      for proper compression.*/
 	unsigned windowsize; /*must be a power of two <= 32768. higher
-				compresses more but is slower. Default
-				value: 2048.*/
+	                        compresses more but is slower. Default
+	                        value: 2048.*/
 	unsigned minmatch; /*minimum lz77 length. 3 is normally best, 6
-			      can be better for some PNGs. Default: 0*/
+	                      can be better for some PNGs. Default: 0*/
 	unsigned nicematch; /*stop searching if >= this length found.
-			       Set to 258 for best compression.
-			       Default: 128*/
+	                       Set to 258 for best compression.
+	                       Default: 128*/
 	unsigned lazymatching; /*use lazy matching: better compression
-				  but a bit slower. Default: true*/
+	                          but a bit slower. Default: true*/
 
 	/*use custom zlib encoder instead of built in one (default:
 	 * null)*/
@@ -482,7 +482,7 @@ struct LodePNGCompressSettings /*deflate = compress*/
 		const LodePNGCompressSettings * );
 
 	const void * custom_context; /*optional custom settings for
-					custom functions*/
+	                                custom functions*/
 };
 
 extern const LodePNGCompressSettings lodepng_default_compress_settings;
@@ -501,11 +501,11 @@ typedef struct LodePNGColorMode
 {
 	/*header (IHDR)*/
 	LodePNGColorType colortype; /*color type, see PNG standard or
-				       documentation further in this
-				       header file*/
+	                               documentation further in this
+	                               header file*/
 	unsigned bitdepth; /*bits per sample, see PNG standard or
-			      documentation further in this header
-			      file*/
+	                      documentation further in this header
+	                      file*/
 
 	/*
 	palette (PLTE and tRNS)
@@ -527,10 +527,10 @@ typedef struct LodePNGColorMode
 	The palette is only supported for color type 3.
 	*/
 	unsigned char * palette; /*palette in RGBARGBA... order. Must
-				    be either 0, or when allocated must
-				    have 1024 bytes*/
+	                            be either 0, or when allocated must
+	                            have 1024 bytes*/
 	size_t palettesize; /*palette size in number of colors (amount
-			       of used bytes is 4 * palettesize)*/
+	                       of used bytes is 4 * palettesize)*/
 
 	/*
 	transparent color key (tRNS)
@@ -546,7 +546,7 @@ typedef struct LodePNGColorMode
 	The color key is only supported for color types 0 and 2.
 	*/
 	unsigned key_defined; /*is a transparent color key given? 0 =
-				 false, 1 = true*/
+	                         false, 1 = true*/
 	unsigned key_r; /*red/grayscale component of color key*/
 	unsigned key_g; /*green component of color key*/
 	unsigned key_b; /*blue component of color key*/
@@ -620,12 +620,12 @@ typedef struct LodePNGInfo
 	/*header (IHDR), palette (PLTE) and transparency (tRNS)
 	 * chunks*/
 	unsigned compression_method; /*compression method of the
-					original file. Always 0.*/
+	                                original file. Always 0.*/
 	unsigned filter_method; /*filter method of the original file*/
 	unsigned interlace_method; /*interlace method of the original
-				      file: 0=none, 1=Adam7*/
+	                              file: 0=none, 1=Adam7*/
 	LodePNGColorMode color; /*color type and bits, palette and
-				   transparency of the PNG file*/
+	                           transparency of the PNG file*/
 
 #ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS
 	/*
@@ -661,13 +661,13 @@ typedef struct LodePNGInfo
 	feature.
 	*/
 	unsigned background_defined; /*is a suggested background color
-					given?*/
+	                                given?*/
 	unsigned background_r; /*red/gray/palette component of
-				  suggested background color*/
+	                          suggested background color*/
 	unsigned background_g; /*green component of suggested
-				  background color*/
+	                          background color*/
 	unsigned background_b; /*blue component of suggested background
-				  color*/
+	                          color*/
 
 	/*
 	Non-international text chunks (tEXt and zTXt)
@@ -695,9 +695,9 @@ typedef struct LodePNGInfo
 	Latin-1.
 	*/
 	size_t text_num; /*the amount of texts in these char** buffers
-			    (there may be more texts in itext)*/
+	                    (there may be more texts in itext)*/
 	char ** text_keys; /*the keyword of a text chunk (e.g.
-			      "Comment")*/
+	                      "Comment")*/
 	char ** text_strings; /*the actual text*/
 
 	/*
@@ -710,27 +710,27 @@ typedef struct LodePNGInfo
 	strings are any length.
 	*/
 	size_t itext_num; /*the amount of international texts in this
-			     PNG*/
+	                     PNG*/
 	char ** itext_keys; /*the English keyword of the text chunk
-			       (e.g. "Comment")*/
+	                       (e.g. "Comment")*/
 	char ** itext_langtags; /*language tag for this text's
-				   language, ISO/IEC 646 string, e.g.
-				   ISO 639 language tag*/
+	                           language, ISO/IEC 646 string, e.g.
+	                           ISO 639 language tag*/
 	char ** itext_transkeys; /*keyword translated to the
-				    international language - UTF-8
-				    string*/
+	                            international language - UTF-8
+	                            string*/
 	char ** itext_strings; /*the actual international text - UTF-8
-				  string*/
+	                          string*/
 
 	/*time chunk (tIME)*/
 	unsigned time_defined; /*set to 1 to make the encoder generate
-				  a tIME chunk*/
+	                          a tIME chunk*/
 	LodePNGTime time;
 
 	/*phys chunk (pHYs)*/
 	unsigned phys_defined; /*if 0, there is no pHYs chunk and the
-				  values below are undefined, if 1 else
-				  there is one*/
+	                          values below are undefined, if 1 else
+	                          there is one*/
 	unsigned phys_x; /*pixels per unit in x direction*/
 	unsigned phys_y; /*pixels per unit in y direction*/
 	unsigned phys_unit; /*may be 0 (unknown unit) or 1 (metre)*/
@@ -751,13 +751,13 @@ typedef struct LodePNGInfo
 	/* gAMA chunk: optional, overridden by sRGB or iCCP if those
 	 * are present. */
 	unsigned gama_defined; /* Whether a gAMA chunk is present (0 =
-				  not present, 1 = present). */
+	                          not present, 1 = present). */
 	unsigned gama_gamma; /* Gamma exponent times 100000 */
 
 	/* cHRM chunk: optional, overridden by sRGB or iCCP if those
 	 * are present. */
 	unsigned chrm_defined; /* Whether a cHRM chunk is present (0 =
-				  not present, 1 = present). */
+	                          not present, 1 = present). */
 	unsigned chrm_white_x; /* White Point x times 100000 */
 	unsigned chrm_white_y; /* White Point y times 100000 */
 	unsigned chrm_red_x; /* Red x times 100000 */
@@ -774,10 +774,10 @@ typedef struct LodePNGInfo
 	31270,32900,64000,33000,30000,60000,15000,6000.
 	*/
 	unsigned srgb_defined; /* Whether an sRGB chunk is present (0 =
-				  not present, 1 = present). */
+	                          not present, 1 = present). */
 	unsigned srgb_intent; /* Rendering intent: 0=perceptual, 1=rel.
-				 colorimetric, 2=saturation, 3=abs.
-				 colorimetric */
+	                         colorimetric, 2=saturation, 3=abs.
+	                         colorimetric */
 
 	/*
 	iCCP chunk: optional. May not appear at the same time as sRGB.
@@ -811,9 +811,9 @@ typedef struct LodePNGInfo
 	compute it carefully to avoid the above problems.
 	*/
 	unsigned iccp_defined; /* Whether an iCCP chunk is present (0 =
-				  not present, 1 = present). */
+	                          not present, 1 = present). */
 	char * iccp_name; /* Null terminated string with profile name,
-			     1-79 bytes */
+	                     1-79 bytes */
 	/*
 	The ICC profile in iccp_profile_size bytes.
 	Don't allocate this buffer yourself. Use the init/cleanup
@@ -822,8 +822,8 @@ typedef struct LodePNGInfo
 	*/
 	unsigned char * iccp_profile;
 	unsigned iccp_profile_size; /* The size of iccp_profile in
-				     * bytes
-				     */
+	                             * bytes
+	                             */
 
 	/*
 	sBIT chunk: significant bits. Optional metadata, only set this
@@ -873,7 +873,7 @@ typedef struct LodePNGInfo
 	efficient 8-bit mode.
 	*/
 	unsigned sbit_defined; /*is significant bits given? if not, the
-				  values below are unused*/
+	                          values below are unused*/
 	unsigned sbit_r; /*red or gray component of significant bits*/
 	unsigned sbit_g; /*green component of significant bits*/
 	unsigned sbit_b; /*blue component of significant bits*/
@@ -905,8 +905,8 @@ typedef struct LodePNGInfo
 	*/
 	unsigned char * unknown_chunks_data[3];
 	size_t unknown_chunks_size[3]; /*size in bytes of the unknown
-					  chunks, given for
-					  protection*/
+	                                  chunks, given for
+	                                  protection*/
 #endif /*LODEPNG_COMPILE_ANCILLARY_CHUNKS*/
 } LodePNGInfo;
 
@@ -923,17 +923,17 @@ unsigned lodepng_add_text( LodePNGInfo * info,
 	const char * str ); /*push back both texts at once*/
 void lodepng_clear_text(
 	LodePNGInfo * info ); /*use this to clear the texts again after
-				 you filled them in*/
+                                 you filled them in*/
 
 unsigned lodepng_add_itext( LodePNGInfo * info,
 	const char * key,
 	const char * langtag,
 	const char * transkey,
 	const char * str ); /*push back the 4 texts of 1 chunk at
-			       once*/
+                               once*/
 void lodepng_clear_itext(
 	LodePNGInfo * info ); /*use this to clear the itexts again
-				 after you filled them in*/
+                                 after you filled them in*/
 
 /*replaces if exists*/
 unsigned lodepng_set_icc( LodePNGInfo * info,
@@ -942,7 +942,7 @@ unsigned lodepng_set_icc( LodePNGInfo * info,
 	unsigned profile_size );
 void lodepng_clear_icc(
 	LodePNGInfo * info ); /*use this to clear the texts again after
-				 you filled them in*/
+                                 you filled them in*/
 #endif /*LODEPNG_COMPILE_ANCILLARY_CHUNKS*/
 
 /*
@@ -972,16 +972,16 @@ Zlib decoder, but not the Info settings from the Info structs.
 typedef struct LodePNGDecoderSettings
 {
 	LodePNGDecompressSettings zlibsettings; /*in here is the
-						   setting to ignore
-						   Adler32 checksums*/
+	                                           setting to ignore
+	                                           Adler32 checksums*/
 
 	/* Check LodePNGDecompressSettings for more ignorable errors
 	 * such as ignore_adler32 */
 	unsigned ignore_crc; /*ignore CRC checksums*/
 	unsigned ignore_critical; /*ignore unknown critical chunks*/
 	unsigned ignore_end; /*ignore issues at end of file if possible
-				(missing IEND chunk, too large chunk,
-				...)*/
+	                        (missing IEND chunk, too large chunk,
+	                        ...)*/
 	/* TODO: make a system involving warnings with levels and a
 	   strict mode instead. Other potentially recoverable errors:
 	   srgb rendering intent value, size of content of ancillary
@@ -990,13 +990,13 @@ typedef struct LodePNGDecoderSettings
 	   unknown chunks, allowed characters in string keys, etc... */
 
 	unsigned color_convert; /*whether to convert the PNG to the
-				   color type you want. Default: yes*/
+	                           color type you want. Default: yes*/
 
 #ifdef LODEPNG_COMPILE_ANCILLARY_CHUNKS
 	unsigned read_text_chunks; /*if false but
-				      remember_unknown_chunks is true,
-				      they're stored in the unknown
-				      chunks*/
+	                              remember_unknown_chunks is true,
+	                              they're stored in the unknown
+	                              chunks*/
 
 	/*store all bytes from unknown chunks in the LodePNGInfo (off
 	 * by default, useful for a png editor)*/
@@ -1063,34 +1063,34 @@ typedef struct LodePNGColorStats
 {
 	unsigned colored; /*not grayscale*/
 	unsigned key; /*image is not opaque and color key is possible
-			 instead of full alpha*/
+	                 instead of full alpha*/
 	unsigned short key_r; /*key values, always as 16-bit, in 8-bit
-				 case the byte is duplicated, e.g.
-				 65535 means 255*/
+	                         case the byte is duplicated, e.g.
+	                         65535 means 255*/
 	unsigned short key_g;
 	unsigned short key_b;
 	unsigned alpha; /*image is not opaque and alpha channel or
-			   alpha palette required*/
+	                   alpha palette required*/
 	unsigned numcolors; /*amount of colors, up to 257. Not valid if
-			       bits == 16 or allow_palette is
-			       disabled.*/
+	                       bits == 16 or allow_palette is
+	                       disabled.*/
 	unsigned char palette[1024]; /*Remembers up to the first 256
-					RGBA colors, in no particular
-					order, only valid when
-					numcolors is valid*/
+	                                RGBA colors, in no particular
+	                                order, only valid when
+	                                numcolors is valid*/
 	unsigned bits; /*bits per channel (not for palette). 1,2 or 4
-			  for grayscale only. 16 if 16-bit per channel
-			  required.*/
+	                  for grayscale only. 16 if 16-bit per channel
+	                  required.*/
 	size_t numpixels;
 
 	/*user settings for computing/using the stats*/
 	unsigned allow_palette; /*default 1. if 0, disallow choosing
-				   palette colortype in
-				   auto_choose_color, and don't count
-				   numcolors*/
+	                           palette colortype in
+	                           auto_choose_color, and don't count
+	                           numcolors*/
 	unsigned allow_greyscale; /*default 1. if 0, choose RGB or RGBA
-				     even if the image only has gray
-				     colors*/
+	                             even if the image only has gray
+	                             colors*/
 } LodePNGColorStats;
 
 void lodepng_color_stats_init( LodePNGColorStats * stats );
@@ -1107,11 +1107,11 @@ unsigned lodepng_compute_color_stats( LodePNGColorStats * stats,
 typedef struct LodePNGEncoderSettings
 {
 	LodePNGCompressSettings zlibsettings; /*settings for the zlib
-						 encoder, such as
-						 window size, ...*/
+	                                         encoder, such as
+	                                         window size, ...*/
 
 	unsigned auto_convert; /*automatically choose output PNG color
-				  type. Default: true*/
+	                          type. Default: true*/
 
 	/*If true, follows the official PNG heuristic: if the PNG uses
 	a palette or lower than 8 bit depth, set all filters to zero.
@@ -1167,10 +1167,10 @@ typedef struct LodePNGState
 	LodePNGEncoderSettings encoder; /*the encoding settings*/
 #endif /*LODEPNG_COMPILE_ENCODER*/
 	LodePNGColorMode info_raw; /*specifies the format in which you
-				      would like to get the raw pixel
-				      buffer*/
+	                              would like to get the raw pixel
+	                              buffer*/
 	LodePNGInfo info_png; /*info of the PNG image obtained after
-				 decoding*/
+	                         decoding*/
 	unsigned error;
 } LodePNGState;
 
@@ -1180,7 +1180,7 @@ void lodepng_state_cleanup( LodePNGState * state );
 void lodepng_state_copy(
 	LodePNGState * dest, const LodePNGState * source );
 #endif /* defined(LODEPNG_COMPILE_DECODER) || \
-	  defined(LODEPNG_COMPILE_ENCODER) */
+          defined(LODEPNG_COMPILE_ENCODER) */
 
 #ifdef LODEPNG_COMPILE_DECODER
 /*

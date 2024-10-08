@@ -160,14 +160,14 @@ typedef struct
 
 #if( SBRDEC_MAX_HB_FADE_FRAMES > 0 )
 	INT highBandFadeCnt; /* counter for fading in high-band signal
-			      * smoothly
-			      */
+	                      * smoothly
+	                      */
 
 #endif
 	FIXP_DBL ** tmp_memory; /* shared memory between
-				   hbeLightTimeDelayBuffer and
-				   hQmfHBESlotsReal
-				 */
+	                           hbeLightTimeDelayBuffer and
+	                           hQmfHBESlotsReal
+	                         */
 
 	FIXP_DBL ** hQmfHBESlotsReal;
 	FIXP_DBL ** hQmfHBESlotsImag;
@@ -193,16 +193,16 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 	LONG * timeIn, /*!< pointer to input time signal */
 	LONG * timeOut, /*!< pointer to output time signal */
 	HANDLE_SBR_DEC hSbrDecRight, /*!< handle to Decoder channel
-					right */
+                                        right */
 	LONG * timeOutRight, /*!< pointer to output time signal */
 	INT strideOut, /*!< Time data traversal strideOut */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA hFrameData, /*!< Control data of current
-					     frame */
+                                             frame */
 	HANDLE_SBR_PREV_FRAME_DATA hPrevFrameData, /*!< Some control
-						      data of last
-						      frame
-						    */
+                                                      data of last
+                                                      frame
+                                                    */
 	const int applyProcessing, /*!< Flag for SBR operation */
 	HANDLE_PS_DEC h_ps_d,
 	const UINT flags,

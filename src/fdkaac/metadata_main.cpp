@@ -149,7 +149,7 @@ typedef struct AAC_METADATA
 	{
 		/* Heavy Compression */
 		UCHAR compression_on; /* flag, if compression value
-					 should be written */
+		                         should be written */
 		UCHAR compression_value; /* compression value */
 		AACENC_METADATA_DRC_PROFILE comp_profile;
 		INT comp_TargetRefLevel; /* used for Limiter */
@@ -165,32 +165,32 @@ typedef struct AAC_METADATA
 			UCHAR ext_lfe_downmix_status;
 			UCHAR
 			ext_dmix_a_idx; /* extended downmix level
-					 * (0..7, according to table)
-					 */
+			                 * (0..7, according to table)
+			                 */
 			UCHAR
 			ext_dmix_b_idx; /* extended downmix level
-					 * (0..7, according to table)
-					 */
+			                 * (0..7, according to table)
+			                 */
 			UCHAR dmx_gain_5_sgn;
 			UCHAR dmx_gain_5_idx;
 			UCHAR dmx_gain_2_sgn;
 			UCHAR dmx_gain_2_idx;
 			UCHAR ext_dmix_lfe_idx; /* extended downmix
-						   level for lfe
-						   (0..15, according to
-						   table)
-						 */
+			                           level for lfe
+			                           (0..15, according to
+			                           table)
+			                         */
 
 		} extAncData;
 
 	} etsiAncData;
 
 	SCHAR centerMixLevel; /* center downmix level (0...7, according
-				 to table) */
+	                         to table) */
 	SCHAR
 	surroundMixLevel; /* surround downmix level (0...7, according
-			   * to table)
-			   */
+	                   * to table)
+	                   */
 	UCHAR WritePCEMixDwnIdx; /* flag */
 	UCHAR DmxLvl_On; /* flag */
 
@@ -199,8 +199,8 @@ typedef struct AAC_METADATA
 
 	UCHAR
 	metadataMode; /* indicate meta data mode in current frame
-		       * (delay line)
-		       */
+	               * (delay line)
+	               */
 
 } AAC_METADATA;
 
@@ -211,7 +211,7 @@ typedef struct FDK_METADATA_ENCODER
 	AACENC_MetaData submittedMetaData;
 
 	INT nAudioDataDelay; /* Additional delay to round up to next
-				frame border (in samples) */
+	                        frame border (in samples) */
 	INT nMetaDataDelay; /* Meta data delay (in frames) */
 	INT nChannels;
 	CHANNEL_MODE channelMode;
@@ -230,15 +230,15 @@ typedef struct FDK_METADATA_ENCODER
 	INT nExtensions;
 
 	UINT maxChannels; /* Maximum number of audio channels to be
-			   * supported.
-			   */
+	                   * supported.
+	                   */
 
 	INT finalizeMetaData; /* Delay switch off by one frame and
-				 write default configuration to
-				 finalize the metadata setup. */
+	                         write default configuration to
+	                         finalize the metadata setup. */
 	INT initializeMetaData; /* Fill up delay line with first meta
-				   data info. This is required to have
-				   meta data already in first frame. */
+	                           data info. This is required to have
+	                           meta data already in first frame. */
 } FDK_METADATA_ENCODER;
 
 /*---------------- constants -----------------------*/
@@ -573,10 +573,10 @@ FDK_METADATA_ERROR FDK_MetadataEnc_Init(
 
 	hMetaData->finalizeMetaData =
 		0; /* finalize meta data only while
-		      on/off switching, else disabled */
+	              on/off switching, else disabled */
 	hMetaData->initializeMetaData =
 		0; /* fill up meta data delay line only
-		      at a reset otherwise disabled */
+	              at a reset otherwise disabled */
 
 	/* Reset delay lines. */
 	if( resetStates || ( hMetaData->nAudioDataDelay != -delay ) ||
@@ -733,7 +733,7 @@ FDK_METADATA_ERROR FDK_MetadataEnc_Init(
 		hMetaData->metaDataDelayIdx = 0;
 		hMetaData->initializeMetaData =
 			1; /* fill up delay line with first meta data
-			      info */
+		              info */
 	}
 	else
 	{
@@ -832,8 +832,8 @@ static FDK_METADATA_ERROR ProcessCompressor( AAC_METADATA * pMetadata,
 	{
 		pMetadata->etsiAncData.compression_value =
 			0x80; /* to ensure no external
-				 values will be written
-				 if not configured */
+		                 values will be written
+		                 if not configured */
 	}
 
 	/* in case of embedding external values, copy this now (limiter
@@ -1139,7 +1139,7 @@ static FDK_METADATA_ERROR WriteMetadataPayload(
 		if( ( pMetadata->metadataMode == 2 ) ||
 			( pMetadata->metadataMode ==
 				3 ) ) /* MP4_METADATA_MPEG_ETSI
-				       */
+		                       */
 		{
 			hMetaData->exPayload[hMetaData->nExtensions]
 				.pData = hMetaData->drcDsePayload;
@@ -1180,14 +1180,14 @@ static INT WriteDynamicRangeInfoPayload(
 	/* dynamic_range_info() */
 	FDKwriteBits(
 		&bsWriter, pce_tag_present, 1 ); /* pce_tag_present
-						  */
+	                                          */
 	if( pce_tag_present )
 	{
 		FDKwriteBits( &bsWriter, 0x0, 4 ); /* pce_instance_tag
-						    */
+		                                    */
 		FDKwriteBits(
 			&bsWriter, 0x0, 4 ); /* drc_tag_reserved_bits
-					      */
+		                              */
 	}
 
 	/* Exclude channels */
@@ -1228,7 +1228,7 @@ static INT WriteDynamicRangeInfoPayload(
 		FDKwriteBits( &bsWriter,
 			prog_ref_lev_res_bits,
 			1 ); /* prog_ref_level_reserved_bits
-			      */
+		              */
 	}
 
 	/* DRC Values */
@@ -1262,7 +1262,7 @@ static INT WriteEtsiAncillaryDataPayload(
 	FDKwriteBits( &bsWriter,
 		pMetadata->dolbySurroundMode,
 		2 ); /* dolby_surround_mode
-		      */
+	              */
 	FDKwriteBits( &bsWriter,
 		pMetadata->drcPresentationMode,
 		2 ); /* DRC presentation mode */
@@ -1271,11 +1271,11 @@ static INT WriteEtsiAncillaryDataPayload(
 
 	/* ancillary_data_status */
 	FDKwriteBits( &bsWriter, 0, 3 ); /* 3 bit Reserved, set to "0"
-					  */
+	                                  */
 	FDKwriteBits( &bsWriter,
 		( pMetadata->DmxLvl_On ) ? 1 : 0,
 		1 ); /* downmixing_levels_MPEG4_status
-		      */
+	              */
 	FDKwriteBits( &bsWriter,
 		pMetadata->etsiAncData.extAncDataStatus,
 		1 ); /* ext_anc_data_status */
@@ -1304,8 +1304,8 @@ static INT WriteEtsiAncillaryDataPayload(
 	if( pMetadata->etsiAncData.compression_on )
 	{
 		FDKwriteBits( &bsWriter, 0x01, 8 ); /* audio coding
-						     * mode
-						     */
+		                                     * mode
+		                                     */
 		FDKwriteBits( &bsWriter,
 			pMetadata->etsiAncData.compression_value,
 			8 ); /* compression value */
@@ -1315,15 +1315,15 @@ static INT WriteEtsiAncillaryDataPayload(
 	if( pMetadata->etsiAncData.timecode_coarse_status )
 	{
 		FDKwriteBits( &bsWriter, 0x0, 16 ); /* not yet
-						     * supported
-						     */
+		                                     * supported
+		                                     */
 	}
 
 	if( pMetadata->etsiAncData.timecode_fine_status )
 	{
 		FDKwriteBits( &bsWriter, 0x0, 16 ); /* not yet
-						     * supported
-						     */
+		                                     * supported
+		                                     */
 	}
 
 	/* extended ancillary data structure */
@@ -1331,8 +1331,8 @@ static INT WriteEtsiAncillaryDataPayload(
 	{
 		/* ext_ancillary_data_status */
 		FDKwriteBits( &bsWriter, 0, 1 ); /* Reserved, set to
-						  * "0"
-						  */
+		                                  * "0"
+		                                  */
 		FDKwriteBits( &bsWriter,
 			pMetadata->etsiAncData.extAncData
 				.ext_downmix_lvl_status,
@@ -1346,8 +1346,8 @@ static INT WriteEtsiAncillaryDataPayload(
 				.ext_lfe_downmix_status,
 			1 ); /* ext_downmixing_lfe_level_status" */
 		FDKwriteBits( &bsWriter, 0, 4 ); /* Reserved, set to
-						  * "0"
-						  */
+		                                  * "0"
+		                                  */
 
 		/* ext_downmixing_levels */
 		if( pMetadata->etsiAncData.extAncData
@@ -1362,8 +1362,8 @@ static INT WriteEtsiAncillaryDataPayload(
 					.ext_dmix_b_idx,
 				3 ); /* dmix_b_idx */
 			FDKwriteBits( &bsWriter, 0, 2 ); /* Reserved,
-							    set to "0"
-							  */
+			                                    set to "0"
+			                                  */
 		}
 
 		/* ext_downmixing_gains */
@@ -1379,8 +1379,8 @@ static INT WriteEtsiAncillaryDataPayload(
 					.dmx_gain_5_idx,
 				6 ); /* dmx_gain_5_idx */
 			FDKwriteBits( &bsWriter, 0, 1 ); /* Reserved,
-							    set to "0"
-							  */
+			                                    set to "0"
+			                                  */
 			FDKwriteBits( &bsWriter,
 				pMetadata->etsiAncData.extAncData
 					.dmx_gain_2_sgn,
@@ -1390,8 +1390,8 @@ static INT WriteEtsiAncillaryDataPayload(
 					.dmx_gain_2_idx,
 				6 ); /* dmx_gain_2_idx */
 			FDKwriteBits( &bsWriter, 0, 1 ); /* Reserved,
-							    set to "0"
-							  */
+			                                    set to "0"
+			                                  */
 		}
 
 		if( pMetadata->etsiAncData.extAncData
@@ -1402,8 +1402,8 @@ static INT WriteEtsiAncillaryDataPayload(
 					.ext_dmix_lfe_idx,
 				4 ); /* dmix_lfe_idx */
 			FDKwriteBits( &bsWriter, 0, 4 ); /* Reserved,
-							    set to "0"
-							  */
+			                                    set to "0"
+			                                  */
 		}
 	}
 
@@ -1464,15 +1464,15 @@ static FDK_METADATA_ERROR LoadSubmittedMetadata(
 			{
 				pAacMetaData->mpegDrc.drc_profile =
 					AACENC_METADATA_DRC_NONE; /* MPEG
-								     DRC
-								     gains
-								     are
-								     always
-								     present
-								     in
-								     BS
-								     syntax
-								   */
+				                                     DRC
+				                                     gains
+				                                     are
+				                                     always
+				                                     present
+				                                     in
+				                                     BS
+				                                     syntax
+				                                   */
 				/* we should give a warning, but
 				 * ErrorHandler does not support this
 				 */
@@ -1483,7 +1483,7 @@ static FDK_METADATA_ERROR LoadSubmittedMetadata(
 				pAacMetaData->dolbySurroundMode =
 					hMetadata
 						->dolbySurroundMode; /* dolby_surround_mode
-								      */
+				                                      */
 			}
 			else
 			{
@@ -1506,8 +1506,8 @@ static FDK_METADATA_ERROR LoadSubmittedMetadata(
 					-( 20 << 16 ),
 					pAacMetaData->etsiAncData
 						.comp_TargetRefLevel ); /* implies
-									   -23dB
-									 */
+				                                           -23dB
+				                                         */
 			}
 			if( pAacMetaData->drcPresentationMode == 2 )
 			{
@@ -1547,15 +1547,15 @@ static FDK_METADATA_ERROR LoadSubmittedMetadata(
 			pAacMetaData->etsiAncData
 				.timecode_coarse_status =
 				0; /* not yet supported - attention:
-				      Update
-				      GetEstMetadataBytesPerFrame() if
-				      enable this! */
+			              Update
+			              GetEstMetadataBytesPerFrame() if
+			              enable this! */
 			pAacMetaData->etsiAncData
 				.timecode_fine_status =
 				0; /* not yet supported - attention:
-				      Update
-				      GetEstMetadataBytesPerFrame() if
-				      enable this! */
+			              Update
+			              GetEstMetadataBytesPerFrame() if
+			              enable this! */
 
 			/* extended ancillary data */
 			pAacMetaData->etsiAncData.extAncDataStatus =
@@ -1694,7 +1694,7 @@ static FDK_METADATA_ERROR LoadSubmittedMetadata(
 		{
 			pAacMetaData->metadataMode =
 				0; /* there is no configuration
-				      available */
+			              available */
 		}
 	}
 

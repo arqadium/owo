@@ -127,8 +127,8 @@ closed to the scalefactorband conceal_min. The same is done for
 intensity data and noise energies.
 -----------------------------------------------------------------------------------------------
   output:        - reference value scf
-		 - reference value internsity data
-		 - reference value noise energy
+                 - reference value internsity data
+                 - reference value noise energy
 -----------------------------------------------------------------------------------------------
   return:        -
 --------------------------------------------------------------------------------------------
@@ -190,7 +190,7 @@ static void calcRefValFwd( CErRvlcInfo * pRvlc,
 							.aRvlcScfFwd
 								[bnds];
 					idIs = 0; /* reference value
-						     has been set */
+					             has been set */
 				}
 				break;
 			case NOISE_HCB:
@@ -203,7 +203,7 @@ static void calcRefValFwd( CErRvlcInfo * pRvlc,
 							.aRvlcScfFwd
 								[bnds];
 					idNrg = 0; /* reference value
-						      has been set */
+					              has been set */
 				}
 				break;
 			default:
@@ -216,7 +216,7 @@ static void calcRefValFwd( CErRvlcInfo * pRvlc,
 							.aRvlcScfFwd
 								[bnds];
 					idScf = 0; /* reference value
-						      has been set */
+					              has been set */
 				}
 				break;
 			}
@@ -233,8 +233,8 @@ closed to the scalefactorband conceal_max. The same is done for
 intensity data and noise energies.
 -----------------------------------------------------------------------------------------------
   output:        - reference value scf
-		 - reference value internsity data
-		 - reference value noise energy
+                 - reference value internsity data
+                 - reference value noise energy
 -----------------------------------------------------------------------------------------------
   return:        -
 --------------------------------------------------------------------------------------------
@@ -299,7 +299,7 @@ static void calcRefValBwd( CErRvlcInfo * pRvlc,
 							.aRvlcScfBwd
 								[bnds];
 					idIs = 0; /* reference value
-						     has been set */
+					             has been set */
 				}
 				break;
 			case NOISE_HCB:
@@ -312,7 +312,7 @@ static void calcRefValBwd( CErRvlcInfo * pRvlc,
 							.aRvlcScfBwd
 								[bnds];
 					idNrg = 0; /* reference value
-						      has been set */
+					              has been set */
 				}
 				break;
 			default:
@@ -325,7 +325,7 @@ static void calcRefValBwd( CErRvlcInfo * pRvlc,
 							.aRvlcScfBwd
 								[bnds];
 					idScf = 0; /* reference value
-						      has been set */
+					              has been set */
 				}
 				break;
 			}
@@ -882,12 +882,12 @@ void StatisticalEstimation(
 	int sumIsFwd,
 		sumIsBwd; /* sum of intensity data forward/backward */
 	int sumNrgFwd, sumNrgBwd; /* sum of noise energy data
-				     forward/backward */
+	                             forward/backward */
 	int sumScfFwd, sumScfBwd; /* sum of scalefactor data
-				     forward/backward */
+	                             forward/backward */
 	int useIsFwd, useNrgFwd,
 		useScfFwd; /* the flags signals the elements which
-			      are used for the final result */
+	                      are used for the final result */
 
 	sumIsFwd = sumIsBwd = sumNrgFwd = sumNrgBwd = sumScfFwd =
 		sumScfBwd                           = 0;
@@ -1038,7 +1038,7 @@ void StatisticalEstimation(
 
 /*---------------------------------------------------------------------------------------------
   description:   Approach by means of predictive interpolation
-		 This approach by means of predictive estimation is
+                 This approach by means of predictive estimation is
 generally performed when the error cannot be isolated between
 'conceal_min' and 'conceal_max', the 'sf_concealment' flag is set and
 the previous frame has the same block type as the current frame. Check

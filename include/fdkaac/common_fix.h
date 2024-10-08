@@ -163,20 +163,20 @@ amm-info@iis.fraunhofer.de
  * AS SCALE VALUES !! */
 #define MAXVAL_SGL \
 	( (signed)0x00007FFF ) /* this has to be synchronized to \
-				* FRACT_BITS \
-				*/
+	                        * FRACT_BITS \
+	                        */
 #define MINVAL_SGL \
 	( (signed)0xFFFF8000 ) /* this has to be synchronized to \
-				* FRACT_BITS \
-				*/
+	                        * FRACT_BITS \
+	                        */
 #define MAXVAL_DBL \
 	( (signed)0x7FFFFFFF ) /* this has to be synchronized to \
-				* DFRACT_BITS \
-				*/
+	                        * DFRACT_BITS \
+	                        */
 #define MINVAL_DBL \
 	( (signed)0x80000000 ) /* this has to be synchronized to \
-				* DFRACT_BITS \
-				*/
+	                        * DFRACT_BITS \
+	                        */
 
 #define FX_DBL2FXCONST_SGL( val ) \
 	( ( ( ( ( ( val ) >> ( DFRACT_BITS - FRACT_BITS - 1 ) ) + \
@@ -282,14 +282,14 @@ typedef LONG FIXP_DBL;
  */
 
 /* #define FX_DBL2FL(val)  ((float)(pow(2.,-31.)*(float)val)) */ /* version
-								  * #1
-								  */
+                                                                  * #1
+                                                                  */
 #define FX_DBL2FL( val ) \
 	( (float)( (double)( val ) / \
 		(double)DFRACT_FIX_SCALE ) ) /* version #2 - \
-						identical to class \
-						dfract cast from \
-						dfract to float */
+	                                        identical to class \
+	                                        dfract cast from \
+	                                        dfract to float */
 #define FX_DBL2DOUBLE( val ) \
 	( ( (double)( val ) / (double)DFRACT_FIX_SCALE ) )
 

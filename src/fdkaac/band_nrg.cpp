@@ -227,7 +227,7 @@ INT FDKaacEnc_CalcBandEnergyOptimLong(
 	{
 		INT leadingBits = sfbMaxScaleSpec[i] -
 			4; /* max sfbWidth = 96 ; 2^7=128
-			      => 7/2 = 4 (spc*spc) */
+		              => 7/2 = 4 (spc*spc) */
 		FIXP_DBL tmp = FL2FXCONST_DBL( 0.0 );
 		/* don't use scaleValue() here, it increases workload
 		 * quite sufficiently...
@@ -325,7 +325,7 @@ void FDKaacEnc_CalcBandEnergyOptimShort(
 	{
 		int leadingBits = sfbMaxScaleSpec[i] -
 			3; /* max sfbWidth = 36 ; 2^6=64
-			      => 6/2 = 3 (spc*spc) */
+		              => 6/2 = 3 (spc*spc) */
 		FIXP_DBL tmp = FL2FXCONST_DBL( 0.0 );
 		for( j = bandOffset[i]; j < bandOffset[i + 1]; j++ )
 		{
@@ -340,8 +340,8 @@ void FDKaacEnc_CalcBandEnergyOptimShort(
 	{
 		INT scale = ( 2 * ( sfbMaxScaleSpec[i] - 3 ) ) -
 			1; /* max sfbWidth = 36 ; 2^6=64 => 6/2 = 3
-			    * (spc*spc)
-			    */
+		            * (spc*spc)
+		            */
 		scale = fixMax( fixMin( scale, ( DFRACT_BITS - 1 ) ),
 			-( DFRACT_BITS - 1 ) );
 		bandEnergy[i] =

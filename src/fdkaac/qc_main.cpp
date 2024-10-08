@@ -131,23 +131,25 @@ typedef struct
 
 static const TAB_VBR_QUAL_FACTOR tableVbrQualFactor[] = {
 	{ QCDATA_BR_MODE_VBR_1,
-		FL2FXCONST_DBL( 0.150f ) }, /* Approx.  32 kbps mono
-					       AAC-LC + SBR + PS */
+		FL2FXCONST_DBL( 0.150f ) }, /* Approx.  32 kbps
+                                               mono AAC-LC +
+                                               SBR + PS */
 	{ QCDATA_BR_MODE_VBR_2,
-		FL2FXCONST_DBL( 0.162f ) }, /* Approx.  64 kbps stereo
-					       AAC-LC + SBR      */
+		FL2FXCONST_DBL( 0.162f ) }, /* Approx.  64 kbps
+                                               stereo AAC-LC +
+                                               SBR      */
 	{ QCDATA_BR_MODE_VBR_3,
 		FL2FXCONST_DBL( 0.176f ) }, /* Approx.  96
-					       kbps stereo
-					       AAC-LC */
+                                               kbps stereo
+                                               AAC-LC */
 	{ QCDATA_BR_MODE_VBR_4,
 		FL2FXCONST_DBL( 0.120f ) }, /* Approx. 128
-					       kbps stereo
-					       AAC-LC */
+                                               kbps stereo
+                                               AAC-LC */
 	{ QCDATA_BR_MODE_VBR_5, FL2FXCONST_DBL( 0.070f ) } /* Approx.
-							      192 kbps
-							      stereo
-							      AAC-LC */
+                                                              192 kbps
+                                                              stereo
+                                                              AAC-LC */
 };
 
 static INT isConstantBitrateMode( const QCDATA_BR_MODE bitrateMode )
@@ -266,9 +268,9 @@ static INT FDKaacEnc_framePadding( INT bitRate,
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_QCOutNew
-	 description:
-	 return:
+         functionname: FDKaacEnc_QCOutNew
+         description:
+         return:
 
 **********************************************************************************/
 AAC_ENCODER_ERROR FDKaacEnc_QCOutNew( QC_OUT ** phQC,
@@ -340,9 +342,9 @@ QCOutNew_bail:
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_QCOutInit
-	 description:
-	 return:
+         functionname: FDKaacEnc_QCOutInit
+         description:
+         return:
 
 **********************************************************************************/
 AAC_ENCODER_ERROR FDKaacEnc_QCOutInit( QC_OUT * phQC[( 1 )],
@@ -372,9 +374,9 @@ AAC_ENCODER_ERROR FDKaacEnc_QCOutInit( QC_OUT * phQC[( 1 )],
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_QCNew
-	 description:
-	 return:
+         functionname: FDKaacEnc_QCNew
+         description:
+         return:
 
 **********************************************************************************/
 AAC_ENCODER_ERROR
@@ -422,9 +424,9 @@ QCNew_bail:
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_QCInit
-	 description:
-	 return:
+         functionname: FDKaacEnc_QCInit
+         description:
+         return:
 
 **********************************************************************************/
 AAC_ENCODER_ERROR FDKaacEnc_QCInit(
@@ -488,12 +490,12 @@ AAC_ENCODER_ERROR FDKaacEnc_QCInit(
 			AACENC_DZQ_BR_THR &&
 		init->isLowDelay !=
 			0 ) /* watch out here: init->bitrate is the
-			       bitrate "minus" the standard SBR
-			       bitrate
-			       (=2500kbps) --> for the FDK the OFFSTE
-			       tuning should start somewhere below
-			       32000kbps-2500kbps ... so everything
-			       is fine here */
+	                       bitrate "minus" the standard SBR
+	                       bitrate
+	                       (=2500kbps) --> for the FDK the
+	                       OFFSTE tuning should start somewhere
+	                       below 32000kbps-2500kbps ... so
+	                       everything is fine here */
 	{
 		hQC->dZoneQuantEnable = 1;
 	}
@@ -509,9 +511,9 @@ AAC_ENCODER_ERROR FDKaacEnc_QCInit(
 		init->sampleRate, /* output sample rate */
 		init->bitrate, /* total bitrate */
 		init->isLowDelay, /* if set, calc bits2PE factor
-				     depending on samplerate */
+	                             depending on samplerate */
 		init->bitResMode /* for a small bitreservoir, the pe
-				    correction is calc'd differently */
+	                            correction is calc'd differently */
 		,
 		hQC->dZoneQuantEnable,
 		init->bitDistributionMode,
@@ -523,9 +525,9 @@ bail:
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_QCMainPrepare
-	 description:
-	 return:
+         functionname: FDKaacEnc_QCMainPrepare
+         description:
+         return:
 
 **********************************************************************************/
 AAC_ENCODER_ERROR FDKaacEnc_QCMainPrepare( ELEMENT_INFO * elInfo,
@@ -541,7 +543,7 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMainPrepare( ELEMENT_INFO * elInfo,
 
 	PSY_OUT_CHANNEL ** RESTRICT psyOutChannel =
 		psyOutElement->psyOutChannel; /* may be modified
-						 in-place */
+	                                         in-place */
 
 	FDKaacEnc_CalcFormFactor(
 		qcOutElement->qcOutChannel, psyOutChannel, nChannels );
@@ -570,8 +572,8 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMainPrepare( ELEMENT_INFO * elInfo,
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_AdjustBitrate
-	 description:  adjusts framelength via padding on a frame to
+         functionname: FDKaacEnc_AdjustBitrate
+         description:  adjusts framelength via padding on a frame to
 frame basis, to achieve a bitrate that demands a non byte aligned
 framelength return: errorcode
 
@@ -609,10 +611,10 @@ AAC_ENCODER_ERROR FDKaacEnc_AdjustBitrate( QC_STATE * RESTRICT hQC,
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_distributeElementDynBits
-	 description:  distributes all bits over all elements. The
+         functionname: FDKaacEnc_distributeElementDynBits
+         description:  distributes all bits over all elements. The
 relative bit distibution is described in the ELEMENT_INFO of the
-		       appropriate element. The bit distribution table
+                       appropriate element. The bit distribution table
 is initialized in FDKaacEnc_InitChannelMapping(). return: errorcode
 
 **********************************************************************************/
@@ -719,8 +721,8 @@ static int checkMinFrameBitsDemand( QC_OUT ** qcOut,
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_getMinimalStaticBitdemand
-	 description:  calculate minmal size of static bits by
+         functionname: FDKaacEnc_getMinimalStaticBitdemand
+         description:  calculate minmal size of static bits by
 reduction , to zero spectrum and deactivating tns and MS return: number
 of static bits
 
@@ -927,7 +929,7 @@ static INT FDKaacEnc_getTotalConsumedBits( QC_OUT ** qcOut,
 		totalUsedBits += ( 8 - ( dataBits ) % 8 ) % 8;
 		totalUsedBits +=
 			dataBits + globHdrBits; /* header bits for
-						   every frame */
+		                                   every frame */
 	}
 	return totalUsedBits;
 }
@@ -1270,7 +1272,8 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMain( QC_STATE * RESTRICT hQC,
 								calculateQuant
 									[c]
 									[i]
-									[ch] = 0; /* calculate quantization only if necessary */
+									[ch] = 0; /* calculate
+								                     quantization only if necessary */
 
 								/*--------------------------------------------
 								 */
@@ -1338,11 +1341,11 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMain( QC_STATE * RESTRICT hQC,
 						!constraintsFulfilled
 							[c]
 							[i] ); /* does
-								  not
-								  regard
-								  bit
-								  consumption
-								*/
+					                          not
+					                          regard
+					                          bit
+					                          consumption
+					                        */
 
 					/*--------------------------------------------
 					 */
@@ -1350,8 +1353,8 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMain( QC_STATE * RESTRICT hQC,
 					 */
 					qcElement[c][i]->dynBitsUsed =
 						0; /* reset dynamic
-						    * bits
-						    */
+					            * bits
+					            */
 
 					/* quantization valid in
 					 * current channel! */
@@ -1447,7 +1450,7 @@ AAC_ENCODER_ERROR FDKaacEnc_QCMain( QC_STATE * RESTRICT hQC,
 		{
 			quantizationDone =
 				0; /* bit consumption not valid in
-				      all sub frames */
+			              all sub frames */
 		}
 		else
 		{
@@ -1607,8 +1610,8 @@ static AAC_ENCODER_ERROR FDKaacEnc_reduceBitConsumption(
 					->globalGain += gainAdjustment;
 				calculateQuant[ch] =
 					1; /* global gain has changed,
-					      recalculate quantization
-					      in next iteration! */
+				              recalculate quantization
+				              in next iteration! */
 			}
 		}
 	}
@@ -1730,9 +1733,9 @@ AAC_ENCODER_ERROR FDKaacEnc_updateFillBits( CHANNEL_MAPPING * cm,
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_calcMaxValueInSfb
-	 description:
-	 return:
+         functionname: FDKaacEnc_calcMaxValueInSfb
+         description:
+         return:
 
 **********************************************************************************/
 
@@ -1769,9 +1772,9 @@ static INT FDKaacEnc_calcMaxValueInSfb( INT sfbCnt,
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_updateBitres
-	 description:
-	 return:
+         functionname: FDKaacEnc_updateBitres
+         description:
+         return:
 
 **********************************************************************************/
 void FDKaacEnc_updateBitres(
@@ -1807,9 +1810,9 @@ void FDKaacEnc_updateBitres(
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_FinalizeBitConsumption
-	 description:
-	 return:
+         functionname: FDKaacEnc_FinalizeBitConsumption
+         description:
+         return:
 
 **********************************************************************************/
 AAC_ENCODER_ERROR FDKaacEnc_FinalizeBitConsumption(
@@ -1855,7 +1858,7 @@ AAC_ENCODER_ERROR FDKaacEnc_FinalizeBitConsumption(
 			const INT bitsToBitres =
 				qcKernel->globHdrBits - exactTpBits;
 			FDK_ASSERT( bitsToBitres >= 0 ); /* is always
-							    positive */
+			                                    positive */
 
 			/* If bitreservoir can not take all bits, move
 			 * ramaining bits to fillbits
@@ -1954,9 +1957,9 @@ AAC_ENCODER_ERROR FDKaacEnc_FinalizeBitConsumption(
 
 /*********************************************************************************
 
-	 functionname: FDKaacEnc_crashRecovery
-	 description:  fulfills constraints by means of brute force...
-		       => bits are saved by cancelling out spectral
+         functionname: FDKaacEnc_crashRecovery
+         description:  fulfills constraints by means of brute force...
+                       => bits are saved by cancelling out spectral
 lines!! (beginning at the highest frequencies) return:       errorcode
 
 **********************************************************************************/

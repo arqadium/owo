@@ -147,8 +147,8 @@ typedef struct
 	PSENC_STEREO_BANDS_CONFIG nStereoBands;
 	PSENC_NENV_CONFIG nEnvelopes;
 	LONG iidQuantErrorThreshold; /* quantization threshold to
-					switch between coarse and fine
-					iid quantization */
+	                                switch between coarse and fine
+	                                iid quantization */
 
 } psTuningTable_t;
 
@@ -181,7 +181,8 @@ typedef struct T_PARAMETRIC_STEREO
 
 	FIXP_DBL __staticHybAnaStatesLF[MAX_PS_CHANNELS][2 *
 		HYBRID_FILTER_LENGTH * HYBRID_MAX_QMF_BANDS];
-	FIXP_DBL __staticHybAnaStatesHF[MAX_PS_CHANNELS][2 *
+	FIXP_DBL
+	__staticHybAnaStatesHF[MAX_PS_CHANNELS][2 *
 		HYBRID_FILTER_DELAY * ( 64 - HYBRID_MAX_QMF_BANDS )];
 	FDK_ANA_HYB_FILTER fdkHybAnaFilter[MAX_PS_CHANNELS];
 	FDK_SYN_HYB_FILTER fdkHybSynFilter;

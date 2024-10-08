@@ -131,7 +131,7 @@ typedef enum
 	FF_UNKNOWN = -1, /**< Unknown format.        */
 	FF_RAW =
 		0, /**< No container, bit stream data conveyed "as is".
-		    */
+	            */
 
 	FF_MP4_3GPP = 3, /**< 3GPP file format.      */
 	FF_MP4_MP4F = 4, /**< MPEG-4 File format.     */
@@ -147,7 +147,7 @@ typedef enum
 {
 	TT_UNKNOWN = -1, /**< Unknown format.            */
 	TT_MP4_RAW = 0, /**< "as is" access units (packet based since
-			   there is obviously no sync layer) */
+	                   there is obviously no sync layer) */
 	TT_MP4_ADIF = 1, /**< ADIF bitstream format.     */
 	TT_MP4_ADTS = 2, /**< ADTS bitstream format.     */
 
@@ -155,12 +155,12 @@ typedef enum
 		6, /**< Audio Mux Elements with muxConfigPresent = 1 */
 	TT_MP4_LATM_MCP0 =
 		7, /**< Audio Mux Elements with muxConfigPresent =
-		      0, out of band StreamMuxConfig */
+	              0, out of band StreamMuxConfig */
 
 	TT_MP4_LOAS = 10, /**< Audio Sync Stream.         */
 
 	TT_DRM = 12 /**< Digital Radio Mondial (DRM30/DRM+) bitstream
-		       format. */
+	               format. */
 
 } TRANSPORT_TYPE;
 
@@ -230,17 +230,17 @@ typedef enum
 	AOT_MP2_AAC_LC =
 		129, /**< Virtual AOT MP2 Low Complexity profile */
 	AOT_MP2_SBR = 132, /**< Virtual AOT MP2 Low Complexity Profile
-			      with SBR    */
+	                      with SBR    */
 
 	AOT_DRM_AAC = 143, /**< Virtual AOT for DRM (ER-AAC-SCAL
-			      without SBR) */
+	                      without SBR) */
 	AOT_DRM_SBR =
 		144, /**< Virtual AOT for DRM (ER-AAC-SCAL with SBR) */
 	AOT_DRM_MPEG_PS = 145, /**< Virtual AOT for DRM (ER-AAC-SCAL
-				  with SBR and MPEG-PS) */
+	                          with SBR and MPEG-PS) */
 	AOT_DRM_SURROUND =
 		146, /**< Virtual AOT for DRM Surround (ER-AAC-SCAL
-			(+SBR) +MPS) */
+	                (+SBR) +MPS) */
 	AOT_DRM_USAC = 147 /**< Virtual AOT for DRM with USAC */
 
 } AUDIO_OBJECT_TYPE;
@@ -299,10 +299,10 @@ typedef enum
 	ACT_BACK =
 		0x03, /*!< Back speaker position (at normal height) */
 	ACT_LFE = 0x04, /*!< Low frequency effect speaker postion
-			   (front) */
+	                   (front) */
 
 	ACT_TOP = 0x10, /*!< Top speaker area (for combination with
-			   speaker positions) */
+	                   speaker positions) */
 	ACT_FRONT_TOP =
 		0x11, /*!< Top front speaker = (ACT_FRONT|ACT_TOP) */
 	ACT_SIDE_TOP =
@@ -311,13 +311,13 @@ typedef enum
 		0x13, /*!< Top back speaker  = (ACT_BACK |ACT_TOP) */
 
 	ACT_BOTTOM = 0x20, /*!< Bottom speaker area (for combination
-			      with speaker positions) */
+	                      with speaker positions) */
 	ACT_FRONT_BOTTOM = 0x21, /*!< Bottom front speaker =
-				    (ACT_FRONT|ACT_BOTTOM) */
+	                            (ACT_FRONT|ACT_BOTTOM) */
 	ACT_SIDE_BOTTOM = 0x22, /*!< Bottom side speaker  = (ACT_SIDE
-				   |ACT_BOTTOM) */
+	                           |ACT_BOTTOM) */
 	ACT_BACK_BOTTOM = 0x23 /*!< Bottom back speaker  = (ACT_BACK
-				  |ACT_BOTTOM) */
+	                          |ACT_BOTTOM) */
 
 } AUDIO_CHANNEL_TYPE;
 
@@ -335,13 +335,13 @@ typedef enum
  */
 #define AC_ER_VCB11 \
 	0x000001 /*!< aacSectionDataResilienceFlag     flag (from \
-		    ASC): 1 means use virtual codebooks  */
+	            ASC): 1 means use virtual codebooks  */
 #define AC_ER_RVLC \
 	0x000002 /*!< aacSpectralDataResilienceFlag     flag (from \
-		    ASC): 1 means use huffman codeword reordering */
+	            ASC): 1 means use huffman codeword reordering */
 #define AC_ER_HCR \
 	0x000004 /*!< aacSectionDataResilienceFlag     flag (from \
-		    ASC): 1 means use virtual codebooks  */
+	            ASC): 1 means use virtual codebooks  */
 #define AC_SCALABLE 0x000008 /*!< AAC Scalable*/
 #define AC_ELD 0x000010 /*!< AAC-ELD */
 #define AC_LD 0x000020 /*!< AAC-LD */
@@ -354,37 +354,37 @@ typedef enum
 #define AC_SBR_PRESENT 0x008000 /*!< SBR present flag (from ASC) */
 #define AC_SBRCRC \
 	0x010000 /*!< SBR CRC present flag. Only relevant for AAC-ELD \
-		    for now. */
+	            for now. */
 #define AC_PS_PRESENT \
 	0x020000 /*!< PS present flag (from ASC or implicit) */
 #define AC_MPS_PRESENT \
 	0x040000 /*!< MPS present flag (from ASC or implicit) \
-		  */
+	          */
 #define AC_DRM 0x080000 /*!< DRM bit stream syntax */
 #define AC_INDEP 0x100000 /*!< Independency flag */
 #define AC_MPEGD_RES \
 	0x200000 /*!< MPEG-D residual individual channel data. \
-		  */
+	          */
 #define AC_SAOC_PRESENT 0x400000 /*!< SAOC Present Flag */
 #define AC_DAB 0x800000 /*!< DAB bit stream syntax */
 #define AC_ELD_DOWNSCALE 0x1000000 /*!< ELD Downscaled playout */
 #define AC_LD_MPS 0x2000000 /*!< Low Delay MPS. */
 #define AC_DRC_PRESENT \
 	0x4000000 /*!< Dynamic Range Control (DRC) data found. \
-		   */
+	           */
 #define AC_USAC_SCFGI3 \
 	0x8000000 /*!< USAC flag: If stereoConfigIndex is 3 the flag \
-		   * is set. \
-		   */
+	           * is set. \
+	           */
 /**
  * Audio Codec flags (reconfiguration).
  */
 #define AC_CM_DET_CFG_CHANGE \
 	0x000001 /*!< Config mode signalizes the callback to work in \
-		    config change detection mode */
+	            config change detection mode */
 #define AC_CM_ALLOC_MEM \
 	0x000002 /*!< Config mode signalizes the callback to work in \
-		    memory allocation mode */
+	            memory allocation mode */
 
 /**
  * Audio Codec flags (element specific).
@@ -393,30 +393,30 @@ typedef enum
 	0x000001 /*!< USAC time warped filter bank is active */
 #define AC_EL_USAC_NOISE \
 	0x000002 /*!< USAC noise filling is active \
-		  */
+	          */
 #define AC_EL_USAC_ITES \
 	0x000004 /*!< USAC SBR inter-TES tool is active */
 #define AC_EL_USAC_PVC \
 	0x000008 /*!< USAC SBR predictive vector coding tool is \
-		  * active \
-		  */
+	          * active \
+	          */
 #define AC_EL_USAC_MPS212 0x000010 /*!< USAC MPS212 tool is active */
 #define AC_EL_USAC_LFE 0x000020 /*!< USAC element is LFE */
 #define AC_EL_USAC_CP_POSSIBLE \
 	0x000040 /*!< USAC may use Complex Stereo Prediction in this \
-		  * channel element \
-		  */
+	          * channel element \
+	          */
 #define AC_EL_ENHANCED_NOISE 0x000080 /*!< Enhanced noise filling*/
 #define AC_EL_IGF_AFTER_TNS 0x000100 /*!< IGF after TNS */
 #define AC_EL_IGF_INDEP_TILING \
 	0x000200 /*!< IGF independent tiling \
-		  */
+	          */
 #define AC_EL_IGF_USE_ENF \
 	0x000400 /*!< IGF use enhanced noise filling */
 #define AC_EL_FULLBANDLPD 0x000800 /*!< enable fullband LPD tools */
 #define AC_EL_LPDSTEREOIDX \
 	0x001000 /*!< LPD-stereo-tool stereo index \
-		  */
+	          */
 #define AC_EL_LFE 0x002000 /*!< The element is of type LFE. */
 
 /* CODER_CONFIG::flags */
@@ -439,49 +439,49 @@ typedef struct
 {
 	AUDIO_OBJECT_TYPE aot; /**< Audio Object Type (AOT). */
 	AUDIO_OBJECT_TYPE extAOT; /**< Extension Audio Object Type
-				     (SBR). */
+	                             (SBR). */
 	CHANNEL_MODE channelMode; /**< Channel mode. */
 	UCHAR channelConfigZero; /**< Use channel config zero + pce
-				    although a standard channel config
-				    could be signaled.
-				  */
+	                            although a standard channel config
+	                            could be signaled.
+	                          */
 	INT samplingRate; /**< Sampling rate.                     */
 	INT extSamplingRate; /**< Extended samplerate (SBR).         */
 	INT downscaleSamplingRate; /**< Downscale sampling rate (ELD
-				    * downscaled mode)
-				    */
+	                            * downscaled mode)
+	                            */
 	INT bitRate; /**< Average bitrate.                   */
 	int samplesPerFrame; /**< Number of PCM samples per codec frame
-				and audio channel. */
+	                        and audio channel. */
 	int noChannels; /**< Number of audio channels.          */
 	int bitsFrame;
 	int nSubFrames; /**< Amount of encoder subframes. 1 means no
-			   subframing. */
+	                   subframing. */
 	int BSACnumOfSubFrame; /**< The number of the sub-frames which
-				  are grouped and transmitted in a
-				  super-frame (BSAC). */
+	                          are grouped and transmitted in a
+	                          super-frame (BSAC). */
 	int BSAClayerLength; /**< The average length of the large-step
-				layers in bytes (BSAC). */
+	                        layers in bytes (BSAC). */
 	UINT flags; /**< flags */
 	UCHAR matrixMixdownA; /**< Matrix mixdown index to put into
-				 PCE. Default value 0 means no mixdown
-				 coefficient, valid values are 1-4
-				 which correspond to matrix_mixdown_idx
-				 0-3.
-			       */
+	                         PCE. Default value 0 means no mixdown
+	                         coefficient, valid values are 1-4
+	                         which correspond to matrix_mixdown_idx
+	                         0-3.
+	                       */
 	UCHAR headerPeriod; /**< Frame period for sending in band
-			       configuration buffers in the transport
-			       layer. */
+	                       configuration buffers in the transport
+	                       layer. */
 
 	UCHAR stereoConfigIndex; /**< USAC MPS stereo mode */
 	UCHAR sbrMode; /**< USAC SBR mode */
 	SBR_PS_SIGNALING sbrSignaling; /**< 0: implicit signaling, 1:
-					  backwards compatible explicit
-					  signaling, 2: hierarcical
-					  explicit signaling */
+	                                  backwards compatible explicit
+	                                  signaling, 2: hierarcical
+	                                  explicit signaling */
 
 	UCHAR rawConfig[64]; /**< raw codec specific config as bit
-				stream */
+	                        stream */
 	int rawConfigBits; /**< Size of rawConfig in bits */
 
 	UCHAR sbrPresent;
@@ -514,7 +514,7 @@ typedef enum
 	ID_USAC_LFE = 2 + USAC_ID_BIT, /**< LFE Channel Element. */
 	ID_USAC_EXT = 3 + USAC_ID_BIT, /**< Extension Element. */
 	ID_USAC_END = 4 + USAC_ID_BIT, /**< Arnie (End Element =
-					  Terminator). */
+	                                  Terminator). */
 	ID_LAST
 } MP4_ELEMENT_ID;
 
@@ -596,7 +596,7 @@ typedef enum
 typedef enum
 {
 	TC_NOTHING = 0, /* No configuration available -> in-band
-			   configuration.   */
+	                   configuration.   */
 	TC_RAW_ADTS = 2, /* Transfer type is ADTS. */
 	TC_RAW_LATM_MCP1 =
 		6, /* Transfer type is LATM with SMC present.    */
@@ -639,13 +639,13 @@ typedef enum
 	0x00000001 /**< Support flag for AAC Low Complexity. */
 #define CAPF_ER_AAC_LD \
 	0x00000002 /**< Support flag for AAC Low Delay with Error \
-		    * Resilience tools. \
-		    */
+	            * Resilience tools. \
+	            */
 #define CAPF_ER_AAC_SCAL \
 	0x00000004 /**< Support flag for AAC Scalable. */
 #define CAPF_ER_AAC_LC \
 	0x00000008 /**< Support flag for AAC Low Complexity with \
-		      Error Resilience tools. */
+	              Error Resilience tools. */
 #define CAPF_AAC_480 \
 	0x00000010 /**< Support flag for AAC with 480 framelength. */
 #define CAPF_AAC_512 \
@@ -654,44 +654,44 @@ typedef enum
 	0x00000040 /**< Support flag for AAC with 960 framelength. */
 #define CAPF_AAC_1024 \
 	0x00000080 /**< Support flag for AAC with 1024 framelength. \
-		    */
+	            */
 #define CAPF_AAC_HCR \
 	0x00000100 /**< Support flag for AAC with Huffman Codeword \
-		      Reordering.    */
+	              Reordering.    */
 #define CAPF_AAC_VCB11 \
 	0x00000200 /**< Support flag for AAC Virtual Codebook 11. */
 #define CAPF_AAC_RVLC \
 	0x00000400 /**< Support flag for AAC Reversible Variable \
-		      Length Coding.   */
+	              Length Coding.   */
 #define CAPF_AAC_MPEG4 \
 	0x00000800 /**< Support flag for MPEG file format. */
 #define CAPF_AAC_DRC \
 	0x00001000 /**< Support flag for AAC Dynamic Range Control. \
-		    */
+	            */
 #define CAPF_AAC_CONCEALMENT \
 	0x00002000 /**< Support flag for AAC concealment. */
 #define CAPF_AAC_DRM_BSFORMAT \
 	0x00004000 /**< Support flag for AAC DRM bistream format. */
 #define CAPF_ER_AAC_ELD \
 	0x00008000 /**< Support flag for AAC Enhanced Low Delay with \
-		      Error Resilience tools.  */
+	              Error Resilience tools.  */
 #define CAPF_ER_AAC_BSAC \
 	0x00010000 /**< Support flag for AAC BSAC. \
-		    */
+	            */
 #define CAPF_AAC_ELD_DOWNSCALE \
 	0x00040000 /**< Support flag for AAC-ELD Downscaling */
 #define CAPF_AAC_USAC_LP \
 	0x00100000 /**< Support flag for USAC low power mode. */
 #define CAPF_AAC_USAC \
 	0x00200000 /**< Support flag for Unified Speech and Audio \
-		      Coding (USAC). */
+	              Coding (USAC). */
 #define CAPF_ER_AAC_ELDV2 \
 	0x00800000 /**< Support flag for AAC Enhanced Low Delay with \
-		    * MPS 212. \
-		    */
+	            * MPS 212. \
+	            */
 #define CAPF_AAC_UNIDRC \
 	0x01000000 /**< Support flag for MPEG-D Dynamic Range Control \
-		      (uniDrc). */
+	              (uniDrc). */
 
 /* Transport capability flags */
 #define CAPF_ADTS \
@@ -704,11 +704,11 @@ typedef enum
 	0x00000008 /**< Support flag for LOAS transport format. */
 #define CAPF_RAWPACKETS \
 	0x00000010 /**< Support flag for RAW PACKETS transport \
-		    * format. \
-		    */
+	            * format. \
+	            */
 #define CAPF_DRM \
 	0x00000020 /**< Support flag for DRM/DRM+ transport format. \
-		    */
+	            */
 #define CAPF_RSVD50 \
 	0x00000040 /**< Support flag for RSVD50 transport format */
 
@@ -722,7 +722,7 @@ typedef enum
 	0x00000008 /**< Support flag for SBR concealment. */
 #define CAPF_SBR_DRC \
 	0x00000010 /**< Support flag for SBR Dynamic Range Control. \
-		    */
+	            */
 #define CAPF_SBR_PS_MPEG \
 	0x00000020 /**< Support flag for MPEG Parametric Stereo. */
 #define CAPF_SBR_PS_DRM \
@@ -736,72 +736,72 @@ typedef enum
 	0x00000001 /**< Support flag for blind downmixing. */
 #define CAPF_DMX_PCE \
 	0x00000002 /**< Support flag for guided downmix with data \
-		      from MPEG-2/4 Program Config Elements (PCE). */
+	              from MPEG-2/4 Program Config Elements (PCE). */
 #define CAPF_DMX_ARIB \
 	0x00000004 /**< Support flag for PCE guided downmix with \
-		      slightly different equations and levels to \
-		      fulfill ARIB standard. */
+	              slightly different equations and levels to \
+	              fulfill ARIB standard. */
 #define CAPF_DMX_DVB \
 	0x00000008 /**< Support flag for guided downmix with data \
-		      from DVB ancillary data fields. */
+	              from DVB ancillary data fields. */
 #define CAPF_DMX_CH_EXP \
 	0x00000010 /**< Support flag for simple upmixing by \
-		      dublicating channels or adding zero channels. \
-		    */
+	              dublicating channels or adding zero channels. \
+	            */
 #define CAPF_DMX_6_CH \
 	0x00000020 /**< Support flag for 5.1 channel configuration \
-		      (input and output). */
+	              (input and output). */
 #define CAPF_DMX_8_CH \
 	0x00000040 /**< Support flag for 6 and 7.1 channel \
-		      configurations (input and output). */
+	              configurations (input and output). */
 #define CAPF_DMX_24_CH \
 	0x00000080 /**< Support flag for 22.2 channel configuration \
-		      (input and output). */
+	              (input and output). */
 #define CAPF_LIMITER \
 	0x00002000 /**< Support flag for signal level limiting. \
-		    */
+	            */
 
 /* MPEG Surround capability flags */
 #define CAPF_MPS_STD \
 	0x00000001 /**< Support flag for MPEG Surround.           */
 #define CAPF_MPS_LD \
 	0x00000002 /**< Support flag for Low Delay MPEG Surround. \
-		    */
+	            */
 #define CAPF_MPS_USAC \
 	0x00000004 /**< Support flag for USAC MPEG Surround.      */
 #define CAPF_MPS_HQ \
 	0x00000010 /**< Support flag indicating if high quality \
-		      processing is supported */
+	              processing is supported */
 #define CAPF_MPS_LP \
 	0x00000020 /**< Support flag indicating if partially complex \
-		      (low power) processing is supported */
+	              (low power) processing is supported */
 #define CAPF_MPS_BLIND \
 	0x00000040 /**< Support flag indicating if blind processing \
-		      is supported */
+	              is supported */
 #define CAPF_MPS_BINAURAL \
 	0x00000080 /**< Support flag indicating if binaural output is \
-		      possible */
+	              possible */
 #define CAPF_MPS_2CH_OUT \
 	0x00000100 /**< Support flag indicating if 2ch output is \
-		      possible */
+	              possible */
 #define CAPF_MPS_6CH_OUT \
 	0x00000200 /**< Support flag indicating if 6ch output is \
-		      possible */
+	              possible */
 #define CAPF_MPS_8CH_OUT \
 	0x00000400 /**< Support flag indicating if 8ch output is \
-		      possible */
+	              possible */
 #define CAPF_MPS_1CH_IN \
 	0x00001000 /**< Support flag indicating if 1ch dmx input is \
-		    * possible \
-		    */
+	            * possible \
+	            */
 #define CAPF_MPS_2CH_IN \
 	0x00002000 /**< Support flag indicating if 2ch dmx input is \
-		    * possible \
-		    */
+	            * possible \
+	            */
 #define CAPF_MPS_6CH_IN \
 	0x00004000 /**< Support flag indicating if 5ch dmx input is \
-		    * possible \
-		    */
+	            * possible \
+	            */
 
 /* \endcond */
 
@@ -910,21 +910,21 @@ static FDK_AUDIO_INLINE INT FDKlibInfo_lookup(
 typedef struct FDK_bufDescr
 {
 	void ** ppBase; /*!< Pointer to an array containing buffer base
-			   addresses. Set to NULL for buffer
-			   requirement info.
-			 */
+	                   addresses. Set to NULL for buffer
+	                   requirement info.
+	                 */
 	UINT * pBufSize; /*!< Pointer to an array containing the number
-			    of elements that can be placed in the
-			    specific buffer.
-			  */
+	                    of elements that can be placed in the
+	                    specific buffer.
+	                  */
 	UINT * pEleSize; /*!< Pointer to an array containing the
-			    element size for each buffer in bytes. That
-			    is mostly the number returned by the
-			    sizeof() operator for the data type used
-			    for the specific buffer. */
+	                    element size for each buffer in bytes. That
+	                    is mostly the number returned by the
+	                    sizeof() operator for the data type used
+	                    for the specific buffer. */
 	UINT * pBufType; /*!< Pointer to an array of bit fields
-			    containing a description for each buffer.
-			    See XXX below for more details.  */
+	                    containing a description for each buffer.
+	                    See XXX below for more details.  */
 	UINT numBufs; /*!< Total number of buffers. */
 
 } FDK_bufDescr;

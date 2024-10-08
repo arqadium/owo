@@ -576,8 +576,8 @@ static INT getStopFreq( INT fsCore, const INT stop_freq )
 	}
 
 	FDKsbrEnc_Shellsort_int( v_dstop, 13 ); /* Sort bandwidth
-						 * changes
-						 */
+	                                         * changes
+	                                         */
 
 	result = k1_min;
 	for( i = 0; i < stop_freq; i++ )
@@ -595,13 +595,13 @@ static INT getStopFreq( INT fsCore, const INT stop_freq )
  Description:
 
  Arguments:     srSbr            SBR sampling freqency
-		srCore           AAC core sampling freqency
-		noChannels       Number of QMF channels
-		startFreq        SBR start frequency in QMF bands
-		stopFreq         SBR start frequency in QMF bands
+                srCore           AAC core sampling freqency
+                noChannels       Number of QMF channels
+                startFreq        SBR start frequency in QMF bands
+                stopFreq         SBR start frequency in QMF bands
 
-	       *k0               Output parameter
-	       *k2               Output parameter
+               *k0               Output parameter
+               *k2               Output parameter
 
  Return:       Error code (0 is OK)
  *******************************************************************************/
@@ -620,9 +620,9 @@ INT FDKsbrEnc_FindStartAndStopBand( const INT srSbr,
 	if( srSbr * noChannels < *k0 * srCore )
 	{
 		return ( 1 ); /* raise the cross-over frequency and/or
-				 lower the number of target bands per
-				 octave (or lower the sampling
-				 frequency) */
+		                 lower the number of target bands per
+		                 octave (or lower the sampling
+		                 frequency) */
 	}
 
 	/*Update stopFreq struct */
@@ -649,16 +649,16 @@ INT FDKsbrEnc_FindStartAndStopBand( const INT srSbr,
 	if( ( srCore == 22050 ) &&
 		( ( *k2 - *k0 ) > MAX_FREQ_COEFFS_FS44100 ) )
 		return ( 1 ); /* Number of bands exceeds valid range of
-				 MAX_FREQ_COEFFS for fs=44.1kHz */
+		                 MAX_FREQ_COEFFS for fs=44.1kHz */
 
 	if( ( srCore >= 24000 ) &&
 		( ( *k2 - *k0 ) > MAX_FREQ_COEFFS_FS48000 ) )
 		return ( 1 ); /* Number of bands exceeds valid range of
-				 MAX_FREQ_COEFFS for fs>=48kHz */
+		                 MAX_FREQ_COEFFS for fs>=48kHz */
 
 	if( ( *k2 - *k0 ) > MAX_FREQ_COEFFS )
 		return ( 1 ); /*Number of bands exceeds valid range of
-				 MAX_FREQ_COEFFS */
+		                 MAX_FREQ_COEFFS */
 
 	if( ( *k2 - *k0 ) < 0 )
 		return ( 1 ); /* Number of bands is negative */
@@ -714,11 +714,11 @@ INT FDKsbrEnc_UpdateFreqScale( UCHAR * v_k_master,
 		else
 			warp = FL2FXCONST_DBL(
 				1.0f / 2.6f ); /* 1.0/(1.3*2.0);
-						*/
+			                        */
 
 		if( 4 * k2 >=
 			9 * k0 ) /*two or more regions (how many times
-				    the basis band is copied)*/
+		                    the basis band is copied)*/
 		{
 			k1 = 2 * k0;
 
@@ -733,36 +733,36 @@ INT FDKsbrEnc_UpdateFreqScale( UCHAR * v_k_master,
 				k0,
 				k1,
 				num_bands0 ); /*CalcBands1
-						 => diff0
-					       */
+			                         => diff0
+			                       */
 			FDKsbrEnc_Shellsort_int( diff0,
 				num_bands0 ); /*SortBands sort diff0 */
 
 			if( diff0[0] == 0 ) /* too wide FB bands for
-					       target tuning */
+			                       target tuning */
 			{
 				return ( 1 ); /* raise the cross-over
-						 frequency and/or lower
-						 the number of target
-						 bands per octave (or
-						 lower the sampling
-						 frequency */
+				                 frequency and/or lower
+				                 the number of target
+				                 bands per octave (or
+				                 lower the sampling
+				                 frequency */
 			}
 
 			cumSum( k0,
 				diff0,
 				num_bands0,
 				v_k_master ); /* cumsum
-					       */
+			                       */
 
 			CalcBands( diff1,
 				k1,
 				k2,
 				num_bands1 ); /* CalcBands2
-						 => diff1 */
+			                         => diff1 */
 			FDKsbrEnc_Shellsort_int(
 				diff1, num_bands1 ); /* SortBands sort
-							diff1 */
+			                                diff1 */
 			if( diff0[num_bands0 - 1] >
 				diff1[0] ) /* max(1) > min(2) */
 			{
@@ -792,27 +792,27 @@ INT FDKsbrEnc_UpdateFreqScale( UCHAR * v_k_master,
 				k0,
 				k1,
 				num_bands0 ); /* CalcBands1
-						 => diff0 */
+			                         => diff0 */
 			FDKsbrEnc_Shellsort_int(
 				diff0, num_bands0 ); /* SortBands sort
-							diff0 */
+			                                diff0 */
 
 			if( diff0[0] == 0 ) /* too wide FB bands for
-					       target tuning */
+			                       target tuning */
 			{
 				return ( 1 ); /* raise the cross-over
-						 frequency and/or lower
-						 the number of target
-						 bands per octave (or
-						 lower the sampling
-						 frequency */
+				                 frequency and/or lower
+				                 the number of target
+				                 bands per octave (or
+				                 lower the sampling
+				                 frequency */
 			}
 
 			cumSum( k0,
 				diff0,
 				num_bands0,
 				v_k_master ); /* cumsum
-					       */
+			                       */
 			*h_num_bands =
 				num_bands0; /* Output nr of bands */
 		}
@@ -825,7 +825,7 @@ INT FDKsbrEnc_UpdateFreqScale( UCHAR * v_k_master,
 			num_bands0 = 2 *
 				( ( k2 - k0 ) /
 					2 ); /* FLOOR to get to few
-						number of bands*/
+			                        number of bands*/
 		}
 		else
 		{
@@ -833,8 +833,8 @@ INT FDKsbrEnc_UpdateFreqScale( UCHAR * v_k_master,
 			num_bands0 = 2 *
 				( ( ( k2 - k0 ) / dk + 1 ) /
 					2 ); /* ROUND to get closest
-					      * fit
-					      */
+			                      * fit
+			                      */
 		}
 
 		k2_achived = k0 + num_bands0 * dk;
@@ -871,7 +871,7 @@ INT FDKsbrEnc_UpdateFreqScale( UCHAR * v_k_master,
 			diff_tot,
 			num_bands0,
 			v_k_master ); /* cumsum
-				       */
+		                       */
 		*h_num_bands = num_bands0; /* Output nr of bands */
 	}
 
@@ -969,8 +969,8 @@ INT FDKsbrEnc_UpdateHiRes( UCHAR * h_hires,
 
 	if( ( v_k_master[*xover_band] >
 		    32 ) || /* v_k_master[*xover_band] >
-			       noQMFChannels(dualRate)/divider
-			     */
+	                       noQMFChannels(dualRate)/divider
+	                     */
 		( *xover_band > num_master ) )
 	{
 		/* xover_band error, too big for this startFreq. Will
@@ -981,7 +981,7 @@ INT FDKsbrEnc_UpdateHiRes( UCHAR * h_hires,
 		max2 = num_master;
 		while( ( v_k_master[max1 + 1] <
 			       32 ) && /* noQMFChannels(dualRate)/divider
-					*/
+		                        */
 			( ( max1 + 1 ) < max2 ) )
 		{
 			max1++;

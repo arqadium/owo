@@ -133,7 +133,7 @@ enum
 	APPLY_M2_MODE212 = 2, /* apply m2 for 212 mode */
 	APPLY_M2_MODE212_Res_PhaseCoding =
 		3 /* apply m2 for 212 mode with residuals and phase
-		     coding */
+	             coding */
 };
 
 /******************************************************************************************/
@@ -696,7 +696,7 @@ instance
  Arguments:
 
  Return: 1: all okay
-	 0: configuration not supported
+         0: configuration not supported
 *******************************************************************************/
 static int isValidConfig( spatialDec const * const self,
 	const SPATIAL_DEC_UPMIX_TYPE upmixType,
@@ -1008,13 +1008,13 @@ SACDEC_ERROR FDK_SpatialDecInit( spatialDec * self,
 			{
 				outputScale +=
 					self->clipProtectGainSF__FDK; /* consider
-									 clip
-									 protection
-									 scaling
-									 at
-									 synthesis
-									 qmf
-								       */
+				                                         clip
+				                                         protection
+				                                         scaling
+				                                         at
+				                                         synthesis
+				                                         qmf
+				                                       */
 			}
 
 			scale += outputScale;
@@ -1160,8 +1160,8 @@ SACDEC_ERROR FDK_SpatialDecInit( spatialDec * self,
 	self->prevTimeSlot = -1;
 	self->curTimeSlot =
 		MAX_TIME_SLOTS + 1; /* Initialize with a invalid value
-				       to trigger concealment if first
-				       frame has no valid data. */
+	                               to trigger concealment if first
+	                               frame has no valid data. */
 	self->curPs = 0;
 
 	subbandTPInit( self->hStpDec );
@@ -1387,7 +1387,7 @@ static void SpatialDecApplyBypass( spatialDec * self,
 		int ch;
 		int rf = -1, lf = -1,
 		    cf = -1; /* Right Front, Left Front, Center Front
-			      */
+		              */
 
 		/* Determine output channel indices according to tree
 		 * config */
@@ -1561,7 +1561,7 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 				err = SpatialDecCalculateM1andM2( self,
 					ps,
 					frame ); /* input: ottCLD,
-						    ottICC, ... */
+				                    ottICC, ... */
 				/* output: M1param(Real/Imag),
 				 * M2(Real/Imag) */
 				if( err != MPS_OK )
@@ -1587,8 +1587,8 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 				 */
 				SpatialDecBufferMatrices(
 					self ); /* input:
-						   M(1/2)param(Real/Imag)
-						 */
+				                   M(1/2)param(Real/Imag)
+				                 */
 				/* output: M(1/2)param(Real/Imag)Prev
 				 */
 				self->bOverwriteM1M2prev = 0;
@@ -1599,8 +1599,8 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 				SpatialDecSmoothM1andM2( self,
 					frame,
 					ps ); /* input:
-						 M1param(Real/Imag)(Prev),
-						 M2(Real/Imag)(Prev) */
+				                 M1param(Real/Imag)(Prev),
+				                 M2(Real/Imag)(Prev) */
 			} /* output: M1param(Real/Imag), M2(Real/Imag)
 			   */
 		}
@@ -1744,7 +1744,7 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 
 		SpatialDecHybridAnalysis(
 			self, /* input: qmfInput(Real/Imag),
-				 qmfResidual(Real/Imag) */
+		                 qmfResidual(Real/Imag) */
 			self->qmfInputReal__FDK,
 			self->qmfInputImag__FDK,
 			self->hybInputReal__FDK,
@@ -1756,12 +1756,12 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 		{
 			SpatialDecApplyBypass( self,
 				self->hybInputReal__FDK, /* input:
-							    hybInput(Real/Imag)
-							  */
+			                                    hybInput(Real/Imag)
+			                                  */
 				self->hybInputImag__FDK,
 				self->hybOutputRealDry__FDK, /* output:
-								hybOutput(Real/Imag)Dry
-							      */
+			                                        hybOutput(Real/Imag)Dry
+			                                      */
 				self->hybOutputImagDry__FDK,
 				numInputChannels );
 		}
@@ -1774,9 +1774,9 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 
 			SpatialDecCreateX( self,
 				self->hybInputReal__FDK, /* input:
-							    hybInput(Real/Imag),
-							    hybResidual(Real/Imag)
-							  */
+			                                    hybInput(Real/Imag),
+			                                    hybResidual(Real/Imag)
+			                                  */
 				self->hybInputImag__FDK,
 				pxReal,
 				pxImag );
@@ -1788,8 +1788,8 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 					pxReal,
 					pxImag,
 					self->wReal__FDK, /* output:
-							     w(Real/Imag)
-							   */
+				                             w(Real/Imag)
+				                           */
 					self->wImag__FDK );
 			}
 			if( err != MPS_OK )
@@ -1859,9 +1859,9 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 				SpatialDecReshapeBBEnv( self,
 					frame,
 					ts ); /* input:
-						 reshapeBBEnvState,
-						 hybOutput(Real/Imag)(Dry/Wet),
-						 hybInput(Real/Imag) */
+				                 reshapeBBEnvState,
+				                 hybOutput(Real/Imag)(Dry/Wet),
+				                 hybInput(Real/Imag) */
 			} /* output: hybOutput(Real/Imag)Dry */
 
 			/* Merge parts of the dry and wet QMF buffers.
@@ -1899,8 +1899,8 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 				} /* loop ch */
 				err = subbandTPApply( self,
 					frame ); /* input: hStpDec,
-						    hybOutput(Real/Imag)Dry/Wet
-						  */
+				                    hybOutput(Real/Imag)Dry/Wet
+				                  */
 				/* output: hStpDec,
 				 * hybOutput(Real/Imag)Dry */
 				if( err != MPS_OK )
@@ -1968,8 +1968,8 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 			SpatialDecApplyPhase( self,
 				alpha,
 				( ts == currSlot ) /* signal the last
-						      slot of the set
-						    */
+			                              slot of the set
+			                            */
 			);
 		}
 
@@ -1980,8 +1980,8 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 		err = SpatialDecSynthesis( self,
 			ts_io,
 			self->hybOutputRealDry__FDK, /* input:
-							hybOutput(Real/Imag)Dry
-						      */
+		                                        hybOutput(Real/Imag)Dry
+		                                      */
 			self->hybOutputImagDry__FDK,
 			self->timeOut__FDK, /* output: timeOut */
 			numInputChannels,
@@ -1997,8 +1997,8 @@ static SACDEC_ERROR SpatialDecApplyParameterSets( spatialDec * self,
 		{
 			SpatialDecBufferMatrices(
 				self ); /* input:
-					 * M(1/2)param(Real/Imag)
-					 */
+			                 * M(1/2)param(Real/Imag)
+			                 */
 			/* output: M(1/2)param(Real/Imag)Prev */
 
 			prevSlot = currSlot;
@@ -2027,7 +2027,7 @@ SACDEC_ERROR SpatialDecApplyFrame( spatialDec * self,
 	FIXP_DBL ** qmfInDataImag, /* QMF domain data l/r */
 	PCM_MPS *
 		pcmOutBuf, /* MAX_OUTPUT_CHANNELS*MAX_TIME_SLOTS*NUM_QMF_BANDS]
-			    */
+                            */
 	UINT nSamples,
 	UINT * pControlFlags,
 	int numInputChannels,
@@ -2053,7 +2053,7 @@ SACDEC_ERROR SpatialDecApplyFrame( spatialDec * self,
 	{
 		numInputChannels =
 			1; /* Do not count residual channel as input
-			      channel. It is handled seperately. */
+		              channel. It is handled seperately. */
 	}
 
 	/* Check if input amount of channels is consistent */
@@ -2073,8 +2073,8 @@ SACDEC_ERROR SpatialDecApplyFrame( spatialDec * self,
 	fDecAndMapFrameData = frame->newBsData;
 
 	if( ( ( fDecAndMapFrameData == 0 ) /* assures that conceal flag
-					      will not be set for blind
-					      mode */
+	                                      will not be set for blind
+	                                      mode */
 		    && ( self->curTimeSlot +
 				       (int)nSamples / self->qmfBands >
 			       self->timeSlots ) ) ||
@@ -2100,8 +2100,9 @@ SACDEC_ERROR SpatialDecApplyFrame( spatialDec * self,
 	SpatialDecConcealment_UpdateState( &self->concealInfo,
 		( controlFlags & MPEGS_CONCEAL )
 			? 0
-			: 1 ); /* convert from conceal flag to frame ok
-				  flag */
+			: 1 ); /* convert from
+	                          conceal flag to
+	                          frame ok flag */
 
 	if( fDecAndMapFrameData )
 	{

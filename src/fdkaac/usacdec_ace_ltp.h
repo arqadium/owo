@@ -132,7 +132,7 @@ void Pred_lt4( FIXP_DBL exc[], /* in/out: excitation buffer */
  * (input/output)
  */
 void Pred_lt4_postfilter( FIXP_DBL exc[] /* in/out: excitation buffer
-					  */
+                                          */
 );
 
 #endif /* USACDEC_ACE_LTP_H */

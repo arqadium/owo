@@ -166,7 +166,7 @@ inline void scramble( FIXP_DBL x[], INT n )
 	     "add     r2, r2, #1;\n" /* r2++;                        */
 	     "cmp     r2, r3;\n"
 	     "bcc     scramble_m_loop%=;\n" /* } while (r2(m) <
-					       r3(n-1));   */
+	                                       r3(n-1));   */
 		:
 		: "r"( x ), "r"( n )
 #ifdef USE_LDRD_STRD

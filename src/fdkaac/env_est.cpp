@@ -146,7 +146,7 @@ quota matrix \brief      Energies - energy matrix \brief      startBand
 numberCols - number of QMF subsamples
 
   \return     mean tonality of the 5 bands with the highest energy
-	      scaled by 2^(RELAXATION_SHIFT+2)*RELAXATION_FRACT
+              scaled by 2^(RELAXATION_SHIFT+2)*RELAXATION_FRACT
 
 ****************************************************************************/
 static FIXP_DBL FDKsbrEnc_GetTonality(
@@ -272,7 +272,7 @@ static FIXP_DBL FDKsbrEnc_GetTonality(
 /*!
 
   \brief      Calculates energy form real and imaginary part of
-	      the QMF subsamples
+              the QMF subsamples
 
   \return     none
 
@@ -280,11 +280,11 @@ static FIXP_DBL FDKsbrEnc_GetTonality(
 LNK_SECTION_CODE_L1
 static void FDKsbrEnc_getEnergyFromCplxQmfData(
 	FIXP_DBL ** RESTRICT energyValues, /*!< the result of the
-					      operation */
+                                              operation */
 	FIXP_DBL ** RESTRICT realValues, /*!< the real part of the QMF
-					    subsamples */
+                                            subsamples */
 	FIXP_DBL ** RESTRICT imagValues, /*!< the imaginary part of the
-					    QMF subsamples */
+                                            QMF subsamples */
 	INT numberBands, /*!< number of QMF bands */
 	INT numberCols, /*!< number of QMF subsamples */
 	INT * qmfScale, /*!< sclefactor of QMF subsamples */
@@ -378,7 +378,7 @@ static void FDKsbrEnc_getEnergyFromCplxQmfData(
 	/* energyScale: scalefactor energies of current frame */
 	*energyScale = 2 * ( *qmfScale ) -
 		1; /* if qmfScale > 0: nr of right shifts
-		      otherwise nr of left shifts */
+	              otherwise nr of left shifts */
 
 	/* Scale timeslot pair energies and write to output buffer */
 	scale = CountLeadingBits( max_val );
@@ -402,11 +402,11 @@ static void FDKsbrEnc_getEnergyFromCplxQmfData(
 LNK_SECTION_CODE_L1
 static void FDKsbrEnc_getEnergyFromCplxQmfDataFull(
 	FIXP_DBL ** RESTRICT energyValues, /*!< the result of the
-					      operation */
+                                              operation */
 	FIXP_DBL ** RESTRICT realValues, /*!< the real part of the QMF
-					    subsamples */
+                                            subsamples */
 	FIXP_DBL ** RESTRICT imagValues, /*!< the imaginary part of the
-					    QMF subsamples */
+                                            QMF subsamples */
 	int numberBands, /*!< number of QMF bands */
 	int numberCols, /*!< number of QMF subsamples */
 	int * qmfScale, /*!< scalefactor of QMF subsamples */
@@ -484,7 +484,7 @@ static void FDKsbrEnc_getEnergyFromCplxQmfDataFull(
 	/* energyScale: scalefactor energies of current frame */
 	*energyScale = 2 * ( *qmfScale ) -
 		1; /* if qmfScale > 0: nr of right shifts
-		      otherwise nr of left shifts */
+	              otherwise nr of left shifts */
 
 	/* Scale timeslot pair energies and write to output buffer */
 	scale = CountLeadingBits( max_val );
@@ -558,7 +558,7 @@ static INT mapPanorama( INT nrgVal, /*! integer value of the energy */
 static void sbrNoiseFloorLevelsQuantisation(
 	SCHAR * RESTRICT iNoiseLevels, /*! quantized noise levels */
 	FIXP_DBL * RESTRICT NoiseLevels, /*! the noise levels. Exponent
-					    = LD_DATA_SHIFT  */
+                                            = LD_DATA_SHIFT  */
 	INT coupling /*! the coupling flag */
 )
 {
@@ -594,9 +594,9 @@ static void sbrNoiseFloorLevelsQuantisation(
 			tmp = ( ( ( (INT)NoiseLevels[i] ) >>
 				( DFRACT_BITS - 1 -
 					LD_DATA_SHIFT ) ) ); /* conversion
-								to
-								integer
-							      */
+			                                        to
+			                                        integer
+			                                      */
 			if( tmp != 0 )
 				tmp += 1;
 		}
@@ -620,9 +620,9 @@ static void sbrNoiseFloorLevelsQuantisation(
 ****************************************************************************/
 static void coupleNoiseFloor(
 	FIXP_DBL * RESTRICT noise_level_left, /*! noise level left
-						 (modified)*/
+                                                 (modified)*/
 	FIXP_DBL * RESTRICT noise_level_right /*! noise level right
-						 (modified)*/
+                                                 (modified)*/
 )
 {
 	FIXP_DBL cmpValLeft, cmpValRight;
@@ -653,10 +653,10 @@ static void coupleNoiseFloor(
 			temp1 = temp1 << ( DFRACT_BITS - 1 -
 					LD_DATA_SHIFT -
 					1 ); /* INT to fract conversion
-						of result, if input of
-						CalcInvLdData is
-						positiv
-					      */
+			                        of result, if input of
+			                        CalcInvLdData is
+			                        positiv
+			                      */
 		}
 
 		if( cmpValLeft < FL2FXCONST_DBL( 0.0f ) )
@@ -671,10 +671,10 @@ static void coupleNoiseFloor(
 			temp2 = temp2 << ( DFRACT_BITS - 1 -
 					LD_DATA_SHIFT -
 					1 ); /* INT to fract conversion
-						of result, if input of
-						CalcInvLdData is
-						positiv
-					      */
+			                        of result, if input of
+			                        CalcInvLdData is
+			                        positiv
+			                      */
 		}
 
 		if( ( cmpValLeft < FL2FXCONST_DBL( 0.0f ) ) &&
@@ -684,12 +684,12 @@ static void coupleNoiseFloor(
 				( CalcLdData( ( ( temp1 >> 1 ) +
 					( temp2 >>
 						1 ) ) ) ); /* no
-							      scaling
-							      needed!
-							      both
-							      values
-							      are
-							      dfract */
+			                                      scaling
+			                                      needed!
+			                                      both
+			                                      values
+			                                      are
+			                                      dfract */
 			noise_level_right[i] = CalcLdData( temp2 ) -
 				CalcLdData( temp1 );
 		}
@@ -702,9 +702,9 @@ static void coupleNoiseFloor(
 					  ( temp2 >> 1 ) ) ) +
 					FL2FXCONST_DBL(
 						0.109375f ) ); /* scaled
-								  with
-								  7/64
-								*/
+			                                          with
+			                                          7/64
+			                                        */
 			noise_level_right[i] = CalcLdData( temp2 ) -
 				CalcLdData( temp1 );
 		}
@@ -718,9 +718,9 @@ static void coupleNoiseFloor(
 						  ( temp2 >> 1 ) ) ) +
 					FL2FXCONST_DBL(
 						0.109375f ) ); /* scaled
-								  with
-								  7/64
-								*/
+			                                          with
+			                                          7/64
+			                                        */
 			noise_level_right[i] =
 				( CalcLdData( temp2 ) +
 					FL2FXCONST_DBL( 0.109375f ) ) -
@@ -735,16 +735,16 @@ static void coupleNoiseFloor(
 					  ( temp2 >> ( 7 + 1 ) ) ) ) +
 					FL2FXCONST_DBL(
 						0.109375f ) ); /* scaled
-								  with
-								  7/64
-								*/
+			                                          with
+			                                          7/64
+			                                        */
 			noise_level_right[i] = CalcLdData( temp2 ) -
 				( CalcLdData( temp1 ) +
 					FL2FXCONST_DBL(
 						0.109375f ) ); /* scaled
-								  with
-								  7/64
-								*/
+			                                          with
+			                                          7/64
+			                                        */
 		}
 	}
 }
@@ -842,12 +842,12 @@ static FIXP_DBL mhLoweringEnergy( FIXP_DBL nrg, INT M )
 		nrg = fMult( nrg,
 			FL2FXCONST_DBL(
 				0.398107267f ) ); /* The maximum boost
-						     is 1.584893, so
-						     the maximum
-						     attenuation should
-						     be
-						     square(1/1.584893)
-						     = 0.398107267 */
+		                                     is 1.584893, so
+		                                     the maximum
+		                                     attenuation should
+		                                     be
+		                                     square(1/1.584893)
+		                                     = 0.398107267 */
 		nrg >>= tmpScale;
 	}
 	else
@@ -906,9 +906,9 @@ static void calculateSbrEnvelope(
 	FIXP_DBL ** RESTRICT YBufferLeft, /*! energy buffer left */
 	FIXP_DBL ** RESTRICT YBufferRight, /*! energy buffer right */
 	int * RESTRICT YBufferScaleLeft, /*! scale energy buffer left
-					  */
+                                          */
 	int * RESTRICT YBufferScaleRight, /*! scale energy buffer right
-					   */
+                                           */
 	const SBR_FRAME_INFO * frame_info, /*! frame info vector */
 	SCHAR * RESTRICT sfb_nrgLeft, /*! sfb energy buffer left */
 	SCHAR * RESTRICT sfb_nrgRight, /*! sfb energy buffer right */
@@ -916,7 +916,7 @@ static void calculateSbrEnvelope(
 	HANDLE_ENV_CHANNEL h_sbr, /*! envelope channel handle */
 	SBR_STEREO_MODE stereoMode, /*! stereo coding mode */
 	INT * maxQuantError, /*! maximum quantization error, for
-				panorama. */
+                                panorama. */
 	int YBufferSzShift ) /*! Energy buffer index scale */
 
 {
@@ -928,7 +928,7 @@ static void calculateSbrEnvelope(
 	INT oneBitLess = 0;
 	if( ca == 2 )
 		oneBitLess = 1; /* LD_DATA_SHIFT => ld64 scaling; one
-				   bit less for rounding */
+		                   bit less for rounding */
 
 	INT quantError;
 	INT nEnvelopes = frame_info->nEnvelopes;
@@ -982,11 +982,11 @@ static void calculateSbrEnvelope(
 		if( env == short_env )
 		{
 			j = fMax( 2, timeStep ); /* consider at least 2
-						    QMF slots less for
-						    short envelopes
-						    (envelopes just
-						    before transients)
-						  */
+			                            QMF slots less for
+			                            short envelopes
+			                            (envelopes just
+			                            before transients)
+			                          */
 			if( ( stop_pos - start_pos - j ) > 0 )
 			{
 				stop_pos = stop_pos - j;
@@ -1230,7 +1230,7 @@ static void calculateSbrEnvelope(
 					<< ( DFRACT_BITS - 1 -
 						   LD_DATA_SHIFT -
 						   1 ); /* scaled by
-							   1/64 */
+				                           1/64 */
 				tmp2 = ( (FIXP_DBL)( count[j] * 64 ) )
 					<< ( DFRACT_BITS - 1 - 14 -
 						   1 );
@@ -1278,10 +1278,10 @@ static void calculateSbrEnvelope(
 					( (FIXP_DBL)( sc0 - sc1 ) )
 					<< ( DFRACT_BITS - 1 -
 						   LD_DATA_SHIFT ); /* scale
-								       value in
-								       ld64
-								       representation
-								     */
+				                                       value in
+				                                       ld64
+				                                       representation
+				                                     */
 				nrgRight =
 					CalcLdData( nrgLeft2 << sc0 ) -
 					CalcLdData( nrgRight << sc1 ) -
@@ -1344,7 +1344,7 @@ static void calculateSbrEnvelope(
 /*!
 
   \brief  calculates the noise floor and the envelope values from the
-	  energies, depending on framing and stereo mode
+          energies, depending on framing and stereo mode
 
   FDKsbrEnc_extractSbrEnvelope is the main function for encoding and
 writing the envelope and the noise floor. The function includes the
@@ -1481,7 +1481,7 @@ void FDKsbrEnc_extractSbrEnvelope1(
 /*!
 
   \brief  calculates the noise floor and the envelope values from the
-	  energies, depending on framing and stereo mode
+          energies, depending on framing and stereo mode
 
   FDKsbrEnc_extractSbrEnvelope is the main function for encoding and
 writing the envelope and the noise floor. The function includes the
@@ -1703,8 +1703,8 @@ void FDKsbrEnc_extractSbrEnvelope2(
 			ed->transient_info[1]; /* tran_flag */
 		hEnvChan->encEnvData.noOfEnvelopes = ed->nEnvelopes =
 			ed->frame_info->nEnvelopes; /* number of
-						       envelopes of
-						       current frame */
+		                                       envelopes of
+		                                       current frame */
 		hEnvChan->encEnvData.currentAmpResFF =
 			(AMP_RES)h_con->initAmpResFF;
 
@@ -1723,13 +1723,13 @@ void FDKsbrEnc_extractSbrEnvelope2(
 			{
 				/* Note: global_tonality_float_value ==
 				   ((float)hEnvChan->encEnvData.global_tonality/((INT64)(1)<<(31-(19+2)))/0.524288*(2.0/3.0)));
-					 threshold_float_value ==
+				         threshold_float_value ==
 				   ((float)h_con->thresholdAmpResFF_m/((INT64)(1)<<(31-(h_con->thresholdAmpResFF_e)))/0.524288*(2.0/3.0)));
 				 */
 				/* decision of SBR_AMP_RES */
 				if( fIsLessThan( /* global_tonality >
-						    threshold
-						    ? */
+				                    threshold
+				                    ? */
 					    h_con->thresholdAmpResFF_m,
 					    h_con->thresholdAmpResFF_e,
 					    hEnvChan->encEnvData
@@ -1803,8 +1803,8 @@ void FDKsbrEnc_extractSbrEnvelope2(
 					.prevHighBandEnergy >
 				FL2FX_DBL( 0.03 )
 			/* The fix needs the non-fast transient
-			   detector running. It sets prevLowBandEnergy
-			   and prevHighBandEnergy.      */
+		           detector running. It sets prevLowBandEnergy
+		           and prevHighBandEnergy.      */
 			&& !( h_con->sbrSyntaxFlags &
 				   SBR_SYNTAX_LOW_DELAY ) )
 		{
@@ -2777,10 +2777,10 @@ INT FDKsbrEnc_GetEnvEstDelay( HANDLE_SBR_EXTRACT_ENVELOPE hSbr )
 	return hSbr->no_rows *
 		( ( hSbr->YBufferWriteOffset ) *
 				2 /* mult 2 because nrg's
-				     are grouped half */
+	                             are grouped half */
 			- hSbr->rBufferReadOffset ); /* in reference
-							hold half spec
-							and calc nrg's
-							on overlapped
-							spec */
+	                                                hold half spec
+	                                                and calc nrg's
+	                                                on overlapped
+	                                                spec */
 }

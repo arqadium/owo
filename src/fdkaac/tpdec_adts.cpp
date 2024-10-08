@@ -121,8 +121,8 @@ void adtsRead_CrcInit(
 int adtsRead_CrcStartReg(
 	HANDLE_ADTS pAdts, /*!< pointer to adts stucture */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to current bit buffer
-				   * structure
-				   */
+                                   * structure
+                                   */
 	int mBits /*!< number of bits in crc region */
 )
 {
@@ -137,8 +137,8 @@ int adtsRead_CrcStartReg(
 void adtsRead_CrcEndReg(
 	HANDLE_ADTS pAdts, /*!< pointer to adts crc info stucture */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to current bit buffer
-				   * structure
-				   */
+                                   * structure
+                                   */
 	int reg /*!< crc region */
 )
 {
@@ -246,7 +246,7 @@ TRANSPORTDEC_ERROR adtsRead_DecodeHeader( HANDLE_ADTS pAdts,
 	if( !bs.protection_absent )
 	{
 		FDKpushBack( hBs, 56 ); /* complete fixed and variable
-					   header! */
+		                           header! */
 		crcReg = FDKcrcStartReg( &pAdts->crcInfo, hBs, 0 );
 		FDKpushFor( hBs, 56 );
 	}
@@ -310,7 +310,7 @@ TRANSPORTDEC_ERROR adtsRead_DecodeHeader( HANDLE_ADTS pAdts,
 	/* check if valid header */
 	if( ( bs.layer != 0 ) || // we only support MPEG ADTS
 		( bs.sample_freq_index >= 13 ) // we only support 96kHz
-					       // - 7350kHz
+	                                       // - 7350kHz
 	)
 	{
 		FDKpushFor( hBs,
@@ -408,29 +408,29 @@ TRANSPORTDEC_ERROR adtsRead_DecodeHeader( HANDLE_ADTS pAdts,
 						&tmpPce, &oldPce ) )
 					{
 					case 0: /* Nothing to do
-						   because PCE matches
-						   the old one exactly.
-						 */
+					           because PCE matches
+					           the old one exactly.
+					         */
 					case 1: /* Channel
-						   configuration not
-						   changed. Just new
-						   metadata.
-						 */
+					           configuration not
+					           changed. Just new
+					           metadata.
+					         */
 						FDKmemcpy(
 							&pAsc->m_progrConfigElement,
 							&tmpPce,
 							sizeof( CProgramConfig ) );
 						break;
 					case 2: /* The number of
-						 * channels are
-						 * identical but not
-						 * the config
-						 */
+					         * channels are
+					         * identical but not
+					         * the config
+					         */
 					case -1: /* The channel
-						    configuration is
-						    completely
-						    different
-						  */
+					            configuration is
+					            completely
+					            different
+					          */
 					default:
 						FDKmemcpy(
 							&pAsc->m_progrConfigElement,
@@ -493,21 +493,21 @@ TRANSPORTDEC_ERROR adtsRead_DecodeHeader( HANDLE_ADTS pAdts,
 				( bs.sample_freq_index ==
 					pAdts->bs
 						.sample_freq_index ) /* we
-									could
-									compare
-									the
-									complete
-									fixed
-									header
-									(bytes)
-									here!
-								      */
+			                                                could
+			                                                compare
+			                                                the
+			                                                complete
+			                                                fixed
+			                                                header
+			                                                (bytes)
+			                                                here!
+			                                              */
 				&&
 				( bs.channel_config ==
 					pAdts->bs
 						.channel_config ) /* ==
-								     0
-								   */
+			                                             0
+			                                           */
 				&&
 				( bs.mpeg_id == pAdts->bs.mpeg_id ) )
 			{ /* Restore previous PCE which is still valid
@@ -555,7 +555,7 @@ int adtsRead_GetRawDataBlockLength( HANDLE_ADTS pAdts, INT blockNum )
 	{
 		length = ( pAdts->bs.frame_length - 7 )
 			<< 3; /* aac_frame_length subtracted by the
-				 header size (7 bytes). */
+		                 header size (7 bytes). */
 		if( pAdts->bs.protection_absent == 0 )
 			length -= 16; /* substract 16 bit CRC */
 	}
@@ -565,7 +565,7 @@ int adtsRead_GetRawDataBlockLength( HANDLE_ADTS pAdts, INT blockNum )
 		{
 			length =
 				-1; /* raw data block length is unknown
-				     */
+			             */
 		}
 		else
 		{

@@ -355,7 +355,7 @@ static INT encodeSbrHeader( HANDLE_SBR_HEADER_DATA sbrHeaderData,
 
     functionname: encodeSbrHeaderData
     description:  writes sbr_header()
-		  bs_protocol_version through bs_header_extra_2
+                  bs_protocol_version through bs_header_extra_2
     returns:      number of bits written
     input:
     output:
@@ -736,7 +736,7 @@ static INT ceil_ln2( INT x )
 
     functionname: encodeSbrGrid
     description:  if hBitStream != NULL writes bits that describes the
-		  time/frequency grouping of a frame; else counts them
+                  time/frequency grouping of a frame; else counts them
 only returns:      number of bits written or counted input: output:
 
 *****************************************************************************/
@@ -879,9 +879,9 @@ static INT encodeSbrGrid( HANDLE_SBR_ENV_DATA sbrEnvData,
 
     functionname: encodeLowDelaySbrGrid
     description:  if hBitStream != NULL writes bits that describes the
-		  time/frequency grouping of a frame;
-		  else counts them only
-		  (this function only write the FIXFIXonly Bitstream
+                  time/frequency grouping of a frame;
+                  else counts them only
+                  (this function only write the FIXFIXonly Bitstream
 data) returns:      number of bits written or counted input: output:
 
 *****************************************************************************/
@@ -1384,7 +1384,7 @@ static INT writeSyntheticCodingData( HANDLE_SBR_ENV_DATA sbrEnvData,
 
     functionname: getSbrExtendedDataSize
     description:  counts the number of bits needed for encoding the
-		  extended data (including extension id)
+                  extended data (including extension id)
 
     returns:      number of bits needed for the extended data
     input:

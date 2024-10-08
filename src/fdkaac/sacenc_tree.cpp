@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Max Neuendorf
 
    Description: Encoder Library Interface
-		Tree Structure for Space Encoder
+                Tree Structure for Space Encoder
 
 *******************************************************************************/
 
@@ -490,9 +490,9 @@ FDK_SACENC_ERROR fdk_sacenc_spaceTree_Apply( HANDLE_SPACE_TREE hST,
 	 =============================================================================================================================
 	    TREE_212
 	 =============================================================================================================================
-			       _______
+	                       _______
 	      L -- TTO_CH_0 --|       |
-			      | TTO_0 |-- TTO_CH_0
+	                      | TTO_0 |-- TTO_CH_0
 	      R -- TTO_CH_1 --|_______|
 
 	\endverbatim */

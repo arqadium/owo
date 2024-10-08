@@ -172,11 +172,11 @@ typedef struct
 
 	UCHAR startFreq; /*!< bs_start_freq */
 	UCHAR startFreqSpeech; /*!< bs_start_freq for speech config
-				* flag
-				*/
+	                        * flag
+	                        */
 	UCHAR stopFreq; /*!< bs_stop_freq */
 	UCHAR stopFreqSpeech; /*!< bs_stop_freq for speech config flag
-			       */
+	                       */
 
 	UCHAR numNoiseBands; /*!<   */
 	UCHAR noiseFloorOffset; /*!<   */
@@ -192,24 +192,24 @@ typedef struct sbrConfiguration
 	*/
 	CODEC_PARAM
 	codecSettings; /*!< Core coder settings. To be set from core
-			  coder. */
+	                  coder. */
 	INT SendHeaderDataTime; /*!< SBR header send update frequency
-				   in ms. */
+	                           in ms. */
 	INT useWaveCoding; /*!< Flag: usage of wavecoding tool. */
 	INT crcSbr; /*!< Flag: usage of SBR-CRC. */
 	INT dynBwSupported; /*!< Flag: support for dynamic bandwidth in
-			       this combination. */
+	                       this combination. */
 	INT parametricCoding; /*!< Flag: usage of parametric coding
-				 tool. */
+	                         tool. */
 	INT downSampleFactor; /*!< Sampling rate relation between the
-				 SBR and the core encoder. */
+	                         SBR and the core encoder. */
 	FREQ_RES freq_res_fixfix[2]; /*!< Frequency resolution of
-					envelopes in frame class
-					FIXFIX, for non-split case and
-					split case */
+	                                envelopes in frame class
+	                                FIXFIX, for non-split case and
+	                                split case */
 	UCHAR fResTransIsLow; /*!< Frequency resolution of envelopes in
-				 transient frames: low (0) or variable
-				 (1) */
+	                         transient frames: low (0) or variable
+	                         (1) */
 
 	/*
 	   core coder dependent tuning parameters
@@ -217,14 +217,14 @@ typedef struct sbrConfiguration
 	INT tran_thr; /*!< SBR transient detector threshold (* 100). */
 	INT noiseFloorOffset; /*!< Noise floor offset.      */
 	UINT useSpeechConfig; /*!< Flag: adapt tuning parameters
-			       * according to speech.
-			       */
+	                       * according to speech.
+	                       */
 
 	/*
 	   core coder independent configurations
 	*/
 	INT sbrFrameSize; /*!< SBR frame size in samples. Will be
-			     calculated from core coder settings. */
+	                     calculated from core coder settings. */
 	INT sbr_data_extra; /*!< Flag usage of data extra. */
 	INT amp_res; /*!< Amplitude resolution. */
 	INT ana_max_level; /*!< Noise insertion maximum level. */
@@ -233,13 +233,13 @@ typedef struct sbrConfiguration
 	INT spread; /*!< Flag: usage of SBR spread. */
 	INT stat; /*!< Flag: usage of static framing. */
 	INT e; /*!< Number of envelopes when static framing is chosen.
-		*/
+	        */
 	SBR_STEREO_MODE stereoMode; /*!< SBR stereo mode. */
 	INT deltaTAcrossFrames; /*!< Flag: allow time-delta coding. */
 	FIXP_DBL dF_edge_1stEnv; /*!< Extra fraction delta-F coding is
-				    allowed to be more expensive. */
+	                            allowed to be more expensive. */
 	FIXP_DBL dF_edge_incr; /*!< Increment dF_edge_1stEnv this much
-				  if dT-coding was used this frame. */
+	                          if dT-coding was used this frame. */
 	INT sbr_invf_mode; /*!< Inverse filtering mode. */
 	INT sbr_xpos_mode; /*!< Transposer mode. */
 	INT sbr_xpos_ctrl; /*!< Transposer control. */
@@ -249,7 +249,7 @@ typedef struct sbrConfiguration
 	INT useSaPan; /*!< Flag: usage of SAPAN stereo. */
 	INT dynBwEnabled; /*!< Flag: usage of dynamic bandwidth. */
 	INT bParametricStereo; /*!< Flag: usage of parametric stereo
-				  coding tool. */
+	                          coding tool. */
 
 	/*
 	   header_extra1 configuration
@@ -264,11 +264,11 @@ typedef struct sbrConfiguration
 	INT sbr_limiter_bands; /*!< Number of limiter bands. */
 	INT sbr_limiter_gains; /*!< Gain of limiter. */
 	INT sbr_interpol_freq; /*!< Flag: use interpolation in freq.
-				* direction.
-				*/
+	                        * direction.
+	                        */
 	INT sbr_smoothing_length; /*!< Flag: choose length 4 or 0 (=on,
-				   * off).
-				   */
+	                           * off).
+	                           */
 	UCHAR init_amp_res_FF;
 	FIXP_DBL threshold_AmpRes_FF_m;
 	SCHAR threshold_AmpRes_FF_e;
@@ -280,39 +280,39 @@ typedef struct SBR_CONFIG_DATA
 	INT nChannels; /**< Number of channels.  */
 
 	INT nSfb[2]; /**< Number of SBR scalefactor bands for LO_RES
-			and HI_RES
-			(?) */
+	                and HI_RES
+	                (?) */
 	INT num_Master; /**< Number of elements in v_k_master. */
 	INT sampleFreq; /**< SBR sampling frequency. */
 	INT frameSize;
 	INT xOverFreq; /**< The SBR start frequency. */
 	INT dynXOverFreq; /**< Used crossover frequency when dynamic
-			     bandwidth is enabled. */
+	                     bandwidth is enabled. */
 
 	INT noQmfBands; /**< Number of QMF frequency bands. */
 	INT noQmfSlots; /**< Number of QMF slots. */
 
 	UCHAR * freqBandTable[2]; /**< Frequency table for low and
-				     hires, only MAX_FREQ_COEFFS/2 +1
-				     coeffs actually needed for lowres.
-				   */
+	                             hires, only MAX_FREQ_COEFFS/2 +1
+	                             coeffs actually needed for lowres.
+	                           */
 	UCHAR
 	*v_k_master; /**< Master BandTable where freqBandTable is
-		      * derived from.
-		      */
+	              * derived from.
+	              */
 
 	SBR_STEREO_MODE stereoMode;
 	INT noEnvChannels; /**< Number of envelope channels. */
 
 	INT useWaveCoding; /**< Flag indicates whether to use wave
-			      coding at all. */
+	                      coding at all. */
 	INT useParametricCoding; /**< Flag indicates whether to use
-				    para coding at all.      */
+	                            para coding at all.      */
 	INT xposCtrlSwitch; /**< Flag indicates whether to switch xpos
-			       ctrl on the fly. */
+	                       ctrl on the fly. */
 	INT switchTransposers; /**< Flag indicates whether to switch
-				* xpos on the fly .
-				*/
+	                        * xpos on the fly .
+	                        */
 	UCHAR initAmpResFF;
 	FIXP_DBL thresholdAmpResFF_m;
 	SCHAR thresholdAmpResFF_e;
@@ -325,7 +325,7 @@ typedef struct
 	int instanceTag;
 	UCHAR fParametricStereo;
 	UCHAR fDualMono; /**< This flags allows to disable coupling in
-			    sbr channel pair element */
+	                    sbr channel pair element */
 	UCHAR nChannelsInEl;
 	UCHAR ChannelIndex[2];
 } SBR_ELEMENT_INFO;

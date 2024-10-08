@@ -127,9 +127,9 @@ enum /* permitted values for its `has_arg' field...	*/
 {
 	no_argument = 0, /* option never takes an argument	*/
 	required_argument, /* option always requires an argument
-			    */
+	                    */
 	optional_argument /* option may take an argument
-			   */
+	                   */
 };
 
 extern int getopt_long( int nargc,
@@ -203,8 +203,8 @@ enum
    */
 	getopt_no_match = 0, /* no successful match */
 	getopt_abbreviated_match, /* argument is an abbreviation for an
-				   * option
-				   */
+	                           * option
+	                           */
 	getopt_exact_match /* argument matches the full option name */
 };
 
@@ -375,15 +375,15 @@ static int getopt_match_long(
 	}
 	return *optname
 		/*
-		 * if we DIDN'T match the ENTIRE text of the
-		 * option name, then it's a possible abbreviated
-		 * match ...
-		 */
+	         * if we DIDN'T match the ENTIRE text of the
+	         * option name, then it's a possible abbreviated
+	         * match ...
+	         */
 		? getopt_abbreviated_match
 		/*
-		 * but if we DID match the entire option name,
-		 * then it's a DEFINITE EXACT match.
-		 */
+	         * but if we DID match the entire option name,
+	         * then it's a DEFINITE EXACT match.
+	         */
 		: getopt_exact_match;
 }
 
@@ -928,34 +928,34 @@ static
 							if( ( mode ==
 								    getopt_mode_long_only )
 								/*
-								 * However,
-								 * in
-								 * the
-								 * case
-								 * of
-								 * getopt_long_only(),
-								 * if
-								 * the
-								 * entire
-								 * ambiguously
-								 * matched
-								 * string
-								 * represents
-								 * a
-								 * valid
-								 * short
-								 * option
-								 * specification,
-								 * then
-								 * we
-								 * may
-								 * proceed
-								 * to
-								 * interpret
-								 * it
-								 * as
-								 * such.
-								 */
+							         * However,
+							         * in
+							         * the
+							         * case
+							         * of
+							         * getopt_long_only(),
+							         * if
+							         * the
+							         * entire
+							         * ambiguously
+							         * matched
+							         * string
+							         * represents
+							         * a
+							         * valid
+							         * short
+							         * option
+							         * specification,
+							         * then
+							         * we
+							         * may
+							         * proceed
+							         * to
+							         * interpret
+							         * it
+							         * as
+							         * such.
+							         */
 								&&
 								getopt_verify(
 									nextchar,
@@ -1030,13 +1030,13 @@ static
 				 */
 				if( ( mode < getopt_mode_long_only )
 					/*
-					 * ... although paradoxically,
-					 * `mode ==
-					 * getopt_mode_long_only'
-					 * allows us to still try to
-					 * match it as a short form
-					 * option.
-					 */
+				         * ... although paradoxically,
+				         * `mode ==
+				         * getopt_mode_long_only'
+				         * allows us to still try to
+				         * match it as a short form
+				         * option.
+				         */
 					||
 					( getopt_verify( nextchar,
 						  optstring ) == 0 ) )
@@ -1149,4 +1149,4 @@ __weak_alias( getopt, _getopt )
 #endif
 
 #endif /* !defined(__UNISTD_H_SOURCED__) && \
-	  !defined(__GETOPT_LONG_H__) */
+          !defined(__GETOPT_LONG_H__) */

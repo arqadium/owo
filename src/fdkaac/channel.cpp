@@ -169,8 +169,8 @@ static void MapMidSideMaskToPnsCorrelation(
 						->jointStereoData
 						.MsUsed[band] ^=
 						groupMask; /* clear the
-							      groupMask-bit
-							    */
+					                      groupMask-bit
+					                    */
 			}
 		}
 	}
@@ -203,11 +203,11 @@ static void Clean_Complex_Prediction_coefficients(
 */
 void CChannelElement_Decode(
 	CAacDecoderChannelInfo * pAacDecoderChannelInfo[2], /*!<
-							       pointer
-							       to aac
-							       decoder
-							       channel
-							       info */
+                                                               pointer
+                                                               to aac
+                                                               decoder
+                                                               channel
+                                                               info */
 	CAacDecoderStaticChannelInfo * pAacDecoderStaticChannelInfo[2],
 	SamplingRateInfo * pSamplingRateInfo,
 	UINT flags,
@@ -257,8 +257,8 @@ void CChannelElement_Decode(
 				}
 			}
 			/* if tns_on_lr == 1 run MS */ /* &&
-							  (pAacDecoderChannelInfo[L]->pDynData->specificTo.usac.tns_active
-							  == 1) */
+			                                  (pAacDecoderChannelInfo[L]->pDynData->specificTo.usac.tns_active
+			                                  == 1) */
 			if( ( ( flags &
 				      ( AC_USAC | AC_RSVD50 |
 					      AC_RSV603DA ) ) &&
@@ -321,8 +321,8 @@ void CChannelElement_Decode(
 		     (pAacDecoderChannelInfo[L]->pDynData->RawDataInfo.CommonWindow)*/
 
 		/* apply intensity stereo */ /* modifies
-					      * pAacDecoderChannelInfo[]->aSpecSfb
-					      */
+		                              * pAacDecoderChannelInfo[]->aSpecSfb
+		                              */
 		if( !( flags &
 			    ( AC_USAC | AC_RSVD50 | AC_RSV603DA ) ) )
 		{
@@ -898,9 +898,9 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 				    max_sfb_ste,
 				    max_sfb_ste_clear,
 				    /* jointStereoPersistentData and
-				       cplxPredictionData are only
-				       available/allocated if cplxPred
-				       is active. */
+			               cplxPredictionData are only
+			               available/allocated if cplxPred
+			               is active. */
 				    ( ( cplxPred == 0 ) ||
 					    ( pAacDecoderStaticChannelInfo ==
 						    NULL ) )
@@ -951,10 +951,10 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 			CChannel_CodebookTableInit(
 				pAacDecoderChannelInfo
 					[ch] ); /*  equals
-						   ReadSectionData(self,
-						   bs) in float
-						   soft. block.c
-						   line: ~599 */
+			                           ReadSectionData(self,
+			                           bs) in float
+			                           soft. block.c
+			                           line: ~599 */
 			/* Note: The missing "break" is intentional
 			 * here, since we need to call
 			 * CBlock_ReadScaleFactorData(). */
@@ -984,14 +984,14 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 					     .PulseData,
 				    pSamplingRateInfo
 					    ->ScaleFactorBands_Long, /* pulse
-									data is
-									only
-									allowed
-									to be
-									present
-									in long
-									blocks!
-								      */
+			                                                data is
+			                                                only
+			                                                allowed
+			                                                to be
+			                                                present
+			                                                in long
+			                                                blocks!
+			                                              */
 				    (void *)&pAacDecoderChannelInfo[ch]
 					    ->icsInfo,
 				    frame_length ) != 0 )
@@ -1099,15 +1099,15 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 					.fd_noise_level_and_offset =
 					FDKreadBits( hBs,
 						3 + 5 ); /* Noise level
-							  */
+				                          */
 			}
 			break;
 		case lpd_channel_stream:
 
 		{
 			error = CLpdChannelStream_Read( /* =
-							   lpd_channel_stream()
-							 */
+			                                   lpd_channel_stream()
+			                                 */
 				hBs,
 				pAacDecoderChannelInfo[ch],
 				pAacDecoderStaticChannelInfo[ch],
@@ -1268,10 +1268,10 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 				num_gain_element_lists++;
 				cc_target_is_cpe = FDKreadBit(
 					hBs ); /* cc_target_is_cpe[c]
-						*/
+				                */
 				FDKreadBits( hBs,
 					4 ); /* cc_target_tag_select[c]
-					      */
+				              */
 
 				if( cc_target_is_cpe )
 				{
@@ -1314,14 +1314,14 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 				{
 					cge = FDKreadBits( hBs,
 						1 ); /* common_gain_element_present[c]
-						      */
+					              */
 				}
 				if( cge )
 				{
 					/* Huffman */
 					CBlock_DecodeHuffmanWord( hBs,
 						hcb ); /* hcod_sf[common_gain_element[c]]
-							  1..19 */
+					                  1..19 */
 				}
 				else
 				{
@@ -1348,7 +1348,7 @@ AAC_DECODER_ERROR CChannelElement_Read( HANDLE_FDK_BITSTREAM hBs,
 								CBlock_DecodeHuffmanWord(
 									hBs,
 									hcb ); /* hcod_sf[dpcm_gain_element[c][g][sfb]]
-										  1..19 */
+								                  1..19 */
 							}
 						}
 					}

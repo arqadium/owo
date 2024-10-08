@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Markus Multrus
 
    Description: Encoder Library Interface
-		constants to MPEG-4 spatial encoder lib
+                constants to MPEG-4 spatial encoder lib
 
 *******************************************************************************/
 

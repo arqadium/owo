@@ -396,10 +396,10 @@ static void mapLowResEnergyVal( SCHAR currVal,
  Description:
 
  Arguments:     INT delta,
-		INT codeBookScfLavLevel,
-		INT codeBookScfLavBalance,
-		const UCHAR * hufftableLevel,
-		const UCHAR * hufftableBalance, INT coupling, INT
+                INT codeBookScfLavLevel,
+                INT codeBookScfLavBalance,
+                const UCHAR * hufftableLevel,
+                const UCHAR * hufftableBalance, INT coupling, INT
 channel)
 
  Return:        INT
@@ -480,16 +480,16 @@ static INT computeBits( SCHAR * delta,
  Description:
 
  Arguments:     INT *sfb_nrg,
-		const FREQ_RES *freq_res,
-		SBR_CODE_ENVELOPE * h_sbrCodeEnvelope,
-		INT *directionVec, INT scalable, INT nEnvelopes, INT
+                const FREQ_RES *freq_res,
+                SBR_CODE_ENVELOPE * h_sbrCodeEnvelope,
+                INT *directionVec, INT scalable, INT nEnvelopes, INT
 channel, INT headerActive)
 
  Return:        none
-		h_sbrCodeEnvelope->sfb_nrg_prev is modified !
-		sfb_nrg is modified
-		h_sbrCodeEnvelope->update is modfied !
-		*directionVec is modified
+                h_sbrCodeEnvelope->sfb_nrg_prev is modified !
+                sfb_nrg is modified
+                h_sbrCodeEnvelope->update is modfied !
+                *directionVec is modified
 
 *******************************************************************************/
 void FDKsbrEnc_codeEnvelope( SCHAR * sfb_nrg,
@@ -575,7 +575,7 @@ void FDKsbrEnc_codeEnvelope( SCHAR * sfb_nrg,
 	if( coupling == 1 && channel == 1 )
 		envDataTableCompFactor =
 			1; /*should be one when the new
-			      huffman-tables are ready*/
+		              huffman-tables are ready*/
 	else
 		envDataTableCompFactor = 0;
 

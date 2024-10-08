@@ -148,7 +148,7 @@ typedef enum
 #define LOCATION_MP4_COMPRESSION_VALUE 0x3
 #define LOCATION_SELECTED \
 	LOCATION_MP4_INSTREAM_UNIDRC /* set to location selected by \
-					system */
+	                                system */
 
 #define MAX_REQUESTS_DOWNMIX_ID 15
 #define MAX_REQUESTS_DRC_FEATURE 7

@@ -392,7 +392,7 @@ static SACDEC_ERROR SpatialDecCalculateM1andM2_212(
 		SpatialDecSmoothOPD( self,
 			frame,
 			ps ); /* INPUT: PhaseLeft, PhaseRight,
-				 (opdLeftState, opdRightState) */
+		                 (opdLeftState, opdRightState) */
 	}
 
 	return err;
@@ -771,8 +771,8 @@ FDK_INLINE void param2UMX_Prediction_Core__FDK( FIXP_DBL * H11re,
 {
 #define MAX_WEIGHT ( 1.2f )
 	FDK_ASSERT( ( H12im == NULL ) && ( H22im == NULL ) ); /* always
-							       * == 0
-							       */
+	                                                       * == 0
+	                                                       */
 
 	if( ( band < numOttBandsIPD ) && ( cldIdx == 15 ) &&
 		( iccIdx == 0 ) && ( ipdIdx == 8 ) )
@@ -794,9 +794,9 @@ FDK_INLINE void param2UMX_Prediction_Core__FDK( FIXP_DBL * H11re,
 			*H12re = (FIXP_DBL)0;
 			*H22re = (FIXP_DBL)0;
 		}
-		if( ( H11im != NULL )
-		    && ( H21im != NULL
-		    ) /*&& (H12im!=NULL) && (H22im!=NULL)*/ )
+		if( ( H11im != NULL ) &&
+		( H21im !=
+		NULL ) /*&& (H12im!=NULL) && (H22im!=NULL)*/ )
 		{
 			*H11im = (FIXP_DBL)0;
 			*H21im = (FIXP_DBL)0;
@@ -990,8 +990,8 @@ static void param2UMX_Prediction__FDK( spatialDec * self,
 {
 	int band;
 	FDK_ASSERT( ( H12im == NULL ) && ( H22im == NULL ) ); /* always
-							       * == 0
-							       */
+	                                                       * == 0
+	                                                       */
 
 	for( band = 0; band < self->numParameterBands; band++ )
 	{

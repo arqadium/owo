@@ -122,10 +122,10 @@ amm-info@iis.fraunhofer.de
 	160 /* Minimum pitch lag with resolution 1        */
 #define TILT_CODE2 \
 	FL2FXCONST_SGL( 0.3f * 2.0f ) /* ACELP code pre-emphasis \
-					 factor ( *2 ) */
+	                                 factor ( *2 ) */
 #define PIT_SHARP \
 	FL2FXCONST_SGL( 0.85f ) /* pitch sharpening factor \
-				 */
+	                         */
 #define PREEMPH_FAC \
 	FL2FXCONST_SGL( 0.68f ) /* ACELP synth pre-emphasis factor */
 
@@ -157,7 +157,7 @@ void E_UTIL_preemph( const FIXP_DBL * in, FIXP_DBL * out, INT L )
  * codebook vector. \param[in,out] x innovative codebook vector.
  */
 static void Preemph_code( FIXP_COD x[] /* (i/o)   : input signal
-					  overwritten by the output */
+                                          overwritten by the output */
 )
 {
 	int i;
@@ -178,7 +178,7 @@ static void Preemph_code( FIXP_COD x[] /* (i/o)   : input signal
  * \param[in] pit_lag decoded pitch lag.
  */
 static void Pit_shrp( FIXP_COD x[], /* in/out: impulse response (or
-				       algebraic code) */
+                                       algebraic code) */
 	int pit_lag /* input : pitch lag                            */
 )
 {
@@ -472,18 +472,18 @@ static FIXP_DBL calc_period_factor( FIXP_DBL exc[],
  * \return gain_code smoothed gain of code g_sc, exponent = SF_GAIN_C.
  */
 static FIXP_DBL noise_enhancer( /* (o) : smoothed gain g_sc SF_GAIN_C
-				 */
+                                 */
 	FIXP_DBL gain_code, /* (i) : Quantized codebook gain
-			     * SF_GAIN_C
-			     */
+                             * SF_GAIN_C
+                             */
 	FIXP_DBL period_fac, /* (i) : periodicity factor
-				(-1=unvoiced to 1=voiced),
-				SF_PFAC */
+                                (-1=unvoiced to 1=voiced),
+                                SF_PFAC */
 	FIXP_SGL stab_fac, /* (i) : stability factor (0 <= ...
-			      < 1.0) SF_STAB   */
+                              < 1.0) SF_STAB   */
 	FIXP_DBL * p_gc_threshold ) /* (io): gain of code threshold
-				     * SF_GAIN_C
-				     */
+                                     * SF_GAIN_C
+                                     */
 {
 	FIXP_DBL fac, L_tmp, gc_thres;
 
@@ -493,8 +493,9 @@ static FIXP_DBL noise_enhancer( /* (o) : smoothed gain g_sc SF_GAIN_C
 	if( L_tmp < gc_thres )
 	{
 		L_tmp += fMultDiv2( gain_code,
-			FL2FXCONST_SGL( 2.0 *
-				0.19f ) ); /* +1.5dB => *(1.0+0.19) */
+			FL2FXCONST_SGL( 2.0 * 0.19f ) ); /* +1.5dB =>
+		                                          *(1.0+0.19)
+		                                          */
 		if( L_tmp > gc_thres )
 		{
 			L_tmp = gc_thres;
@@ -505,8 +506,8 @@ static FIXP_DBL noise_enhancer( /* (o) : smoothed gain g_sc SF_GAIN_C
 		L_tmp = fMult( gain_code,
 			FL2FXCONST_SGL(
 				1.0f / 1.19f ) ); /* -1.5dB =>
-						   *10^(-1.5/20)
-						   */
+		                                   *10^(-1.5/20)
+		                                   */
 		if( L_tmp < gc_thres )
 		{
 			L_tmp = gc_thres;
@@ -516,7 +517,7 @@ static FIXP_DBL noise_enhancer( /* (o) : smoothed gain g_sc SF_GAIN_C
 
 	/* voicing factor     lambda = 0.5*(1-period_fac) */
 	/* gain smoothing factor S_m = lambda*stab_fac  (=fac)
-				     = 0.5(stab_fac - stab_fac *
+	                             = 0.5(stab_fac - stab_fac *
 	   period_fac) */
 	fac = ( FX_SGL2FX_DBL( stab_fac ) >> ( SF_PFAC + 1 ) ) -
 		fMultDiv2( stab_fac, period_fac );
@@ -550,13 +551,13 @@ void BuildAdaptiveExcitation(
 	FIXP_COD code[], /* (i) : algebraic codevector c(n) Q9  */
 	FIXP_DBL exc[], /* (io): filtered adaptive codebook v(n) Q15 */
 	FIXP_SGL gain_pit, /* (i) : adaptive codebook gain g_p Q14
-			    */
+                            */
 	FIXP_DBL gain_code, /* (i) : innovative codebook gain g_c Q16
-			     */
+                             */
 	FIXP_DBL gain_code_smoothed, /* (i) : smoothed innov. codebook
-					gain g_sc Q16 */
+                                        gain g_sc Q16 */
 	FIXP_DBL period_fac, /* (i) : periodicity factor r_v Q15
-			      */
+                              */
 	FIXP_DBL exc2[] /* (o) : post-processed excitation u(n) Q15 */
 )
 {
@@ -614,7 +615,7 @@ void BuildAdaptiveExcitation(
 		cpe_code_smooth = fMultDiv2( cpe, code_smooth );
 		*exc2++         = ( tmp - cpe_code_smooth )
 			<< SF_HEADROOM; /* tmp - c_pe * g_sc * c(i+1)
-					 */
+		                         */
 	} while( --i != 0 );
 
 	/* u'(n) */
@@ -646,7 +647,7 @@ void int_lpc_acelp(
 	int subfr_nr,
 	int nb_subfr,
 	FIXP_LPC A[], /* output: interpolated LP coefficients for
-			 current subframe */
+                         current subframe */
 	INT * A_exp )
 {
 	int i;
@@ -682,7 +683,7 @@ void int_lpc_acelp(
 
 /* static */
 void Syn_filt( const FIXP_LPC a[], /* (i) : a[m] prediction
-				      coefficients Q12 */
+                                      coefficients Q12 */
 	const INT a_exp,
 	INT length, /* (i) : length of input/output signal (64|128) */
 	FIXP_DBL x[], /* (i) : input signal Qx  */
@@ -1032,47 +1033,47 @@ void CLpd_AcelpDecode( CAcelpStaticMem * acelp_mem,
 		}
 		D_gain2_plus( pAcelpData->gains[subfr_nr],
 			code, /* (i)  : Innovative code vector,
-				 exponent = SF_CODE */
+		                 exponent = SF_CODE */
 			&gain_pit, /* (o)  : Quantized pitch gain,
-				      exponent = SF_GAIN_P */
+		                      exponent = SF_GAIN_P */
 			&gain_code, /* (o)  : Quantized codebook gain
-				     */
+		                     */
 			pAcelpData->mean_energy, /* (i)  : mean_ener
-						    defined in
-						    open-loop (2 bits)
-						  */
+		                                    defined in
+		                                    open-loop (2 bits)
+		                                  */
 			bfi,
 			&acelp_mem->past_gpit,
 			&acelp_mem->past_gcode,
 			&Ener_code, /* (o)  : Innovative code vector
-				       energy */
+		                       energy */
 			&Ener_code_e ); /* (o)  : Innovative code
-					   vector energy exponent */
+		                           vector energy exponent */
 
 		pit_gain[pit_gain_index++] = FX_SGL2FX_DBL( gain_pit );
 
 		/* calc periodicity factor r_v */
 		period_fac = calc_period_factor( /* (o) : factor
-						    (-1=unvoiced to
-						    1=voiced)    */
+		                                    (-1=unvoiced to
+		                                    1=voiced)    */
 			&exc[i_subfr], /* (i) :
-					  pitch
-					  excitation,
-					  exponent
-					  = SF_EXC
-					*/
+		                          pitch
+		                          excitation,
+		                          exponent
+		                          = SF_EXC
+		                        */
 			gain_pit, /* (i) : gain of
-				     pitch,
-				     exponent =
-				     SF_GAIN_P */
+		                     pitch,
+		                     exponent =
+		                     SF_GAIN_P */
 			gain_code, /* (i) : gain of
-				    * code
-				    */
+		                    * code
+		                    */
 			Ener_code, /* (i) : Energy
-				      of code[] */
+		                      of code[] */
 			Ener_code_e ); /* (i) : Exponent of energy of
-					* code[]
-					*/
+		                        * code[]
+		                        */
 
 		if( lastLpcLost && frameCnt == 0 )
 		{
@@ -1085,20 +1086,20 @@ void CLpd_AcelpDecode( CAcelpStaticMem * acelp_mem,
 		}
 
 		gain_code_smooth = noise_enhancer( /* (o) : smoothed
-						      gain g_sc
-						      exponent =
-						      SF_GAIN_C */
+		                                      gain g_sc
+		                                      exponent =
+		                                      SF_GAIN_C */
 			gain_code, /* (i) : Quantized
-				      codebook gain  */
+		                      codebook gain  */
 			period_fac, /* (i) :
-				       periodicity
-				       factor
-				       (-1=unvoiced to
-				       1=voiced)  */
+		                       periodicity
+		                       factor
+		                       (-1=unvoiced to
+		                       1=voiced)  */
 			stab_fac, /* (i) : stability
-				     factor (0 <= ... <
-				     1), exponent = 1
-				   */
+		                     factor (0 <= ... <
+		                     1), exponent = 1
+		                   */
 			&acelp_mem->gc_threshold );
 
 		/* Compute adaptive codebook update u'(n), pitch
@@ -1121,7 +1122,7 @@ void CLpd_AcelpDecode( CAcelpStaticMem * acelp_mem,
 			subfr_nr, /* input : ACELP subframe index */
 			coreCoderFrameLength / L_DIV,
 			A, /* output: LP coefficients of this subframe
-			    */
+		            */
 			&A_exp );
 
 		Syn_filt( A, /* (i) : a[m] prediction coefficients */
@@ -1129,8 +1130,8 @@ void CLpd_AcelpDecode( CAcelpStaticMem * acelp_mem,
 			L_SUBFR, /* (i) : length */
 			exc2, /* (i) : input signal */
 			&syn[i_subfr] /* (i/o) : filter states / output
-				       * signal
-				       */
+		                       * signal
+		                       */
 		);
 
 	} /* end of subframe loop */
@@ -1152,7 +1153,7 @@ void CLpd_AcelpDecode( CAcelpStaticMem * acelp_mem,
 		synth,
 		l_div,
 		&acelp_mem->de_emph_mem ); /* ref soft: mem
-					      = synth[-1] */
+	                                      = synth[-1] */
 
 	scaleValues( synth, l_div, -ACELP_OUTSCALE );
 	acelp_mem->deemph_mem_wsyn = acelp_mem->de_emph_mem;
@@ -1269,14 +1270,14 @@ void CLpd_TcxTDConceal( CAcelpStaticMem * acelp_mem,
 			L_SUBFR, /* (i) : length */
 			&exc[i_subfr], /* (i) : input signal */
 			&syn[i_subfr] /* (i/o) : filter states / output
-				       * signal
-				       */
+		                       * signal
+		                       */
 		);
 
 		E_LPC_a_weight(
 			A, A, M_LP_FILTER_ORDER ); /* overwrite A as it
-						      is not needed any
-						      longer */
+		                                      is not needed any
+		                                      longer */
 
 		E_UTIL_residu(
 			A, A_exp, &syn[i_subfr], tRes, L_SUBFR );
@@ -1309,8 +1310,8 @@ void CLpd_TcxTDConceal( CAcelpStaticMem * acelp_mem,
 			L_SUBFR, /* (i) : length */
 			tRes, /* (i) : input signal */
 			&syn[i_subfr] /* (i/o) : filter states / output
-				       * signal
-				       */
+		                       * signal
+		                       */
 		);
 
 		FDKmemmove( &synth[i_subfr],

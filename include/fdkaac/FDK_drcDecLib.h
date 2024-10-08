@@ -131,7 +131,7 @@ typedef struct s_selection_process_output * HANDLE_SEL_PROC_OUTPUT;
 typedef enum
 {
 	DRC_DEC_SELECTION = 0x1, /* DRC decoder instance for DRC set
-				    selection only */
+	                            selection only */
 	DRC_DEC_GAIN =
 		0x2, /* DRC decoder instance for applying DRC only */
 	DRC_DEC_ALL = 0x3 /* DRC decoder with full functionality */
@@ -145,8 +145,8 @@ typedef enum
 	/* set only userparams */
 	DRC_DEC_LOUDNESS_NORMALIZATION_ON,
 	DRC_DEC_TARGET_LOUDNESS, /**< target loudness in dB, with
-				    exponent e =
-				    7 */
+	                            exponent e =
+	                            7 */
 	DRC_DEC_EFFECT_TYPE,
 	DRC_DEC_EFFECT_TYPE_FALLBACK_CODE,
 	DRC_DEC_LOUDNESS_MEASUREMENT_METHOD,
@@ -154,12 +154,12 @@ typedef enum
 	/* set only system (not user) parameters */
 	DRC_DEC_DOWNMIX_ID,
 	DRC_DEC_TARGET_CHANNEL_COUNT_REQUESTED, /**< number of output
-						   channels notified to
-						   FDK_drcDecLib for
-						   choosing an
-						   appropriate
-						   downmixInstruction
-						 */
+	                                           channels notified to
+	                                           FDK_drcDecLib for
+	                                           choosing an
+	                                           appropriate
+	                                           downmixInstruction
+	                                         */
 	DRC_DEC_BASE_CHANNEL_COUNT,
 	DRC_DEC_FRAME_SIZE,
 	DRC_DEC_SAMPLE_RATE,
@@ -167,19 +167,19 @@ typedef enum
 	DRC_DEC_IS_MULTIBAND_DRC_1,
 	DRC_DEC_IS_MULTIBAND_DRC_2,
 	DRC_DEC_IS_ACTIVE, /**< MPEG-D DRC payload is present and at
-			      least one of Dynamic Range Control (DRC)
-			      or Loudness Normalization (LN) is
-			      activated */
+	                      least one of Dynamic Range Control (DRC)
+	                      or Loudness Normalization (LN) is
+	                      activated */
 	DRC_DEC_TARGET_CHANNEL_COUNT_SELECTED, /**< number of output
-						  channels if
-						  appropriate
-						  downmixInstruction
-						  exists */
+	                                          channels if
+	                                          appropriate
+	                                          downmixInstruction
+	                                          exists */
 	DRC_DEC_OUTPUT_LOUDNESS /**< output loudness in dB, with
-				   exponent e = 7, or
-				   DRC_DEC_LOUDNESS_NOT_PRESENT if no
-				   loudness is contained in the
-				   bitstream */
+	                           exponent e = 7, or
+	                           DRC_DEC_LOUDNESS_NOT_PRESENT if no
+	                           loudness is contained in the
+	                           bitstream */
 } DRC_DEC_USERPARAM;
 
 typedef enum

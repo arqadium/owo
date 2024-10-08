@@ -180,20 +180,20 @@ typedef struct
 {
 	int lb_scale; /*!< Scale of low band area                   */
 	int ov_lb_scale; /*!< Scale of adjusted overlap low band area
-			  */
+	                  */
 	int hb_scale; /*!< Scale of high band area                  */
 	int ov_hb_scale; /*!< Scale of adjusted overlap high band area
-			  */
+	                  */
 } QMF_SCALE_FACTOR;
 
 struct QMF_FILTER_BANK
 {
 	const FIXP_PFT * p_filter; /*!< Pointer to filter coefficients
-				    */
+	                            */
 
 	void * FilterStates; /*!< Pointer to buffer of filter states
-				  FIXP_PCM in analyse and
-				  FIXP_DBL in synthesis filter */
+	                          FIXP_PCM in analyse and
+	                          FIXP_DBL in synthesis filter */
 	int FilterSize; /*!< Size of prototype filter. */
 	const FIXP_QTW * t_cos; /*!< Modulation tables. */
 	const FIXP_QTW * t_sin;
@@ -205,12 +205,12 @@ struct QMF_FILTER_BANK
 	int usb; /*!< Top of high subbands */
 
 	int synScalefactor; /*!< Scale factor of synthesis qmf (syn
-			       only) */
+	                       only) */
 	int outScalefactor; /*!< Scale factor of output data (syn only)
-			     */
+	                     */
 	FIXP_DBL outGain_m; /*!< Mantissa of gain output data (syn
-			       only) (init with 0x80000000 to ignore)
-			     */
+	                       only) (init with 0x80000000 to ignore)
+	                     */
 	int outGain_e; /*!< Exponent of gain output data (syn only) */
 
 	UINT flags; /*!< flags */
@@ -222,7 +222,7 @@ typedef struct QMF_FILTER_BANK * HANDLE_QMF_FILTER_BANK;
 int qmfInitAnalysisFilterBank(
 	HANDLE_QMF_FILTER_BANK h_Qmf, /*!< QMF Handle */
 	FIXP_QAS * pFilterStates, /*!< Pointer to filter state buffer
-				   */
+                                   */
 	int noCols, /*!< Number of time slots  */
 	int lsb, /*!< Number of lower bands */
 	int usb, /*!< Number of upper bands */
@@ -233,7 +233,7 @@ int qmfInitAnalysisFilterBank(
 int qmfInitAnalysisFilterBank(
 	HANDLE_QMF_FILTER_BANK h_Qmf, /*!< QMF Handle */
 	FIXP_DBL * pFilterStates, /*!< Pointer to filter state buffer
-				   */
+                                   */
 	int noCols, /*!< Number of time slots  */
 	int lsb, /*!< Number of lower bands */
 	int usb, /*!< Number of upper bands */
@@ -243,64 +243,64 @@ int qmfInitAnalysisFilterBank(
 
 void qmfAnalysisFiltering(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Analysis Bank
-					*/
+                                        */
 	FIXP_DBL ** qmfReal, /*!< Pointer to real subband slots */
 	FIXP_DBL ** qmfImag, /*!< Pointer to imag subband slots */
 	QMF_SCALE_FACTOR * scaleFactor, /*!< Scale factors of QMF data
-					 */
+                                         */
 	const INT_PCM * timeIn, /*!< Time signal */
 	const int timeIn_e, /*!< Exponent of audio data        */
 	const int stride, /*!< Stride factor of audio data   */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporal working buffer
-				*/
+                                */
 );
 #if SAMPLE_BITS == 16
 
 void qmfAnalysisFiltering(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Analysis Bank
-					*/
+                                        */
 	FIXP_DBL ** qmfReal, /*!< Pointer to real subband slots */
 	FIXP_DBL ** qmfImag, /*!< Pointer to imag subband slots */
 	QMF_SCALE_FACTOR * scaleFactor, /*!< Scale factors of QMF data
-					 */
+                                         */
 	const LONG * timeIn, /*!< Time signal */
 	const int timeIn_e, /*!< Exponent of audio data        */
 	const int stride, /*!< Stride factor of audio data   */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporary working buffer
-				*/
+                                */
 );
 #endif
 
 void qmfAnalysisFilteringSlot(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL * qmfReal, /*!< Low and High band, real */
 	FIXP_DBL * qmfImag, /*!< Low and High band, imag */
 	const INT_PCM * timeIn, /*!< Pointer to input */
 	const int stride, /*!< stride factor of input */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporal working buffer
-				*/
+                                */
 );
 #if SAMPLE_BITS == 16
 
 void qmfAnalysisFilteringSlot(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL * qmfReal, /*!< Low and High band, real */
 	FIXP_DBL * qmfImag, /*!< Low and High band, imag */
 	const LONG * timeIn, /*!< Pointer to input */
 	const int stride, /*!< stride factor of input */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporary working buffer
-				*/
+                                */
 );
 #endif
 
 int qmfInitSynthesisFilterBank(
 	HANDLE_QMF_FILTER_BANK h_Qmf, /*!< QMF Handle */
 	FIXP_QSS * pFilterStates, /*!< Pointer to filter state buffer
-				   */
+                                   */
 	int noCols, /*!< Number of time slots  */
 	int lsb, /*!< Number of lower bands */
 	int usb, /*!< Number of upper bands */
@@ -309,37 +309,37 @@ int qmfInitSynthesisFilterBank(
 
 void qmfSynthesisFiltering(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL ** QmfBufferReal, /*!< Pointer to real subband slots
-				    */
+                                    */
 	FIXP_DBL ** QmfBufferImag, /*!< Pointer to imag subband slots
-				    */
+                                    */
 	const QMF_SCALE_FACTOR * scaleFactor, /*!< Scale factors of QMF
-						 data */
+                                                 data */
 	const int ov_len, /*!< Length of band overlap        */
 	INT_PCM * timeOut, /*!< Time signal */
 	const INT stride, /*!< Stride factor of audio data   */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporary working
-				  buffer. It must be aligned */
+                                  buffer. It must be aligned */
 );
 #if SAMPLE_BITS == 16
 
 void qmfSynthesisFiltering(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL ** QmfBufferReal, /*!< Pointer to real subband slots
-				    */
+                                    */
 	FIXP_DBL ** QmfBufferImag, /*!< Pointer to imag subband slots
-				    */
+                                    */
 	const QMF_SCALE_FACTOR * scaleFactor, /*!< Scale factors of QMF
-						 data */
+                                                 data */
 	const int ov_len, /*!< Length of band overlap        */
 	LONG * timeOut, /*!< Time signal */
 	const int timeOut_e, /*!< Target exponent for timeOut  */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporary working buffer
-				*/
+                                */
 );
 #endif
 
@@ -365,22 +365,22 @@ void qmfSynthesisFilteringSlot( HANDLE_QMF_FILTER_BANK synQmf,
 
 void qmfChangeOutScalefactor(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	int outScalefactor /*!< New scaling factor for output data */
 );
 
 int qmfGetOutScalefactor(
 	HANDLE_QMF_FILTER_BANK synQmf /*!< Handle of Qmf Synthesis Bank
-				       */
+                                       */
 );
 
 void qmfChangeOutGain(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL outputGain, /*!< New gain for output data (mantissa)
-			      */
+                              */
 	int outputGainScale /*!< New gain for output data (exponent) */
 );
 

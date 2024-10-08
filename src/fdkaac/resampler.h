@@ -152,7 +152,7 @@ typedef struct
  */
 INT FDKaacEnc_InitDownsampler(
 	DOWNSAMPLER * DownSampler, /*!< pointer to downsampler instance
-				    */
+                                    */
 	INT Wc, /*!< normalized cutoff freq * 1000 */
 	INT ratio ); /*!< downsampler ratio */
 
@@ -162,11 +162,11 @@ INT FDKaacEnc_InitDownsampler(
  */
 INT FDKaacEnc_Downsample(
 	DOWNSAMPLER * DownSampler, /*!< pointer to downsampler instance
-				    */
+                                    */
 	INT_PCM * inSamples, /*!< pointer to input samples */
 	INT numInSamples, /*!< number  of input samples  */
 	INT_PCM * outSamples, /*!< pointer to output samples */
 	INT * numOutSamples ); /*!< pointer tp number of output samples
-				*/
+                                */
 
 #endif /* RESAMPLER_H */

@@ -134,13 +134,13 @@ implementation.
 #define ATI_SCALE ( (float)( 1 << ATI_SF ) )
 #define ATO_SF \
 	( ( DFRACT_BITS - 1 ) - Q_ATANOUT ) /* 1   ] -pi/2 .. pi/2 [ \
-					     */
+	                                     */
 #define ATO_SCALE ( (float)( 1 << ATO_SF ) )
 /* --- fixp_atan2() ---    */
 #define Q_ATAN2OUT ( 29 )
 #define AT2O_SF \
 	( ( DFRACT_BITS - 1 ) - Q_ATAN2OUT ) /* 2   ] -pi   .. pi   ] \
-					      */
+	                                      */
 #define AT2O_SCALE ( (float)( 1 << AT2O_SF ) )
 // --------------------
 

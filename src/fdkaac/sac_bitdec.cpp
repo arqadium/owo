@@ -302,8 +302,8 @@ static SACDEC_ERROR SpatialDecParseExtensionConfig(
 
 		tmp = (INT)FDKgetValidBits(
 			bitstream ); /* Extension config payload start
-				      * anchor.
-				      */
+		                      * anchor.
+		                      */
 		if( ( tmp <= 0 ) || ( tmp < (INT)sacExtLen * 8 ) ||
 			( ba < (INT)sacExtLen * 8 ) )
 		{
@@ -523,7 +523,7 @@ SACDEC_ERROR SpatialDecParseMps212Config(
 
 	pSpatialSpecificConfig->samplingFreq =
 		samplingRate; /* wrong for stereoConfigIndex == 3 but
-				 value is unused */
+	                         value is unused */
 	pSpatialSpecificConfig->treeConfig = SPATIALDEC_MODE_RSVD7;
 	pSpatialSpecificConfig->nOttBoxes =
 		treePropertyTable[pSpatialSpecificConfig->treeConfig]
@@ -693,7 +693,7 @@ SACDEC_ERROR SpatialDecParseSpecificConfig(
 		if( bTttDualMode )
 		{
 			FDKreadBits( bitstream, 8 ); /* not supported
-						      */
+			                              */
 		}
 	}
 
@@ -721,27 +721,27 @@ SACDEC_ERROR SpatialDecParseSpecificConfig(
 				FDKpushFor( bitstream,
 					HRTFnumBand *
 						6 ); /* HRTFlevelLeft[hc][hb]
-						      */
+				                      */
 				if( HRTFasymmetric )
 				{
 					FDKpushFor( bitstream,
 						HRTFnumBand *
 							6 ); /* HRTFlevelRight[hc][hb]
-							      */
+					                      */
 				}
 				if( FDKreadBits( bitstream, 1 ) )
 				{ /* HRTFphase[hc] ? */
 					FDKpushFor( bitstream,
 						HRTFnumBand *
 							6 ); /* HRTFphaseLR[hc][hb]
-							      */
+					                      */
 				}
 				if( FDKreadBits( bitstream, 1 ) )
 				{ /* HRTFicc[hc] ? */
 					FDKpushFor( bitstream,
 						HRTFnumBand *
 							6 ); /* HRTFiccLR[hc][hb]
-							      */
+					                      */
 				}
 			}
 		}
@@ -749,9 +749,9 @@ SACDEC_ERROR SpatialDecParseSpecificConfig(
 
 	FDKbyteAlign( bitstream,
 		cfgStartPos ); /* ISO/IEC FDIS 23003-1: 5.2. ...
-				  byte alignment with respect to the
-				  beginning of the syntactic element
-				  in which ByteAlign() occurs. */
+	                          byte alignment with respect to the
+	                          beginning of the syntactic element
+	                          in which ByteAlign() occurs. */
 
 	numHeaderBits =
 		cfgStartPos - (INT)FDKgetValidBits( bitstream );
@@ -774,8 +774,8 @@ SACDEC_ERROR SpatialDecParseSpecificConfig(
 
 	FDKbyteAlign( bitstream,
 		cfgStartPos ); /* Same alignment anchor as above
-				  because SpatialExtensionConfig()
-				  always reads full bytes */
+	                          because SpatialExtensionConfig()
+	                          always reads full bytes */
 
 	pSpatialSpecificConfig->coreCodec = coreCodec;
 
@@ -1314,13 +1314,13 @@ SACDEC_ERROR SpatialDecParseFrameData( spatialDec_struct * self,
 	int bsNumOutputChannels =
 		treePropertyTable[pSpatialSpecificConfig->treeConfig]
 			.numOutputChannels; /* CAUTION: Maybe different
-					       to
-					       pSpatialSpecificConfig->treeConfig
-					       in some modes! */
+	                                       to
+	                                       pSpatialSpecificConfig->treeConfig
+	                                       in some modes! */
 	int paramSetErr  = 0;
 	UINT alignAnchor = FDKgetValidBits(
 		bitstream ); /* Anchor for ByteAlign() function. See
-				comment below. */
+	                        comment below. */
 	UINT syntaxFlags;
 
 	syntaxFlags = pSpatialSpecificConfig->syntaxFlags;
@@ -1613,8 +1613,8 @@ SACDEC_ERROR SpatialDecParseFrameData( spatialDec_struct * self,
 				break;
 			case 2: /* GES */
 			{
-				UCHAR gesChannelEnable
-					[MAX_OUTPUT_CHANNELS];
+				UCHAR
+				gesChannelEnable[MAX_OUTPUT_CHANNELS];
 
 				for( i = 0; i < numTempShapeChan; i++ )
 				{
@@ -1688,10 +1688,10 @@ SACDEC_ERROR SpatialDecParseFrameData( spatialDec_struct * self,
 	{
 		FDKbyteAlign( bitstream,
 			alignAnchor ); /* ISO/IEC FDIS 23003-1: 5.2.
-					  ... byte alignment with
-					  respect to the beginning of
-					  the syntactic element in
-					  which ByteAlign() occurs. */
+		                          ... byte alignment with
+		                          respect to the beginning of
+		                          the syntactic element in
+		                          which ByteAlign() occurs. */
 	}
 
 bail:
@@ -1911,8 +1911,8 @@ static FIXP_DBL factorFunct( FIXP_DBL ottVsTotDb, INT quantMode )
 			FDK_ASSERT( SF_FACTOR == 3 );
 			factor = (FIXP_DBL)
 				MAXVAL_DBL; /* avoid warning:
-					       FL2FXCONST_DBL(8.0f/SCALE_FACTOR)
-					     */
+			                       FL2FXCONST_DBL(8.0f/SCALE_FACTOR)
+			                     */
 		}
 		else if( ottVsTotDb <=
 			FL2FXCONST_DBL( 1.0f / SCALE_CLD_C1C2 ) )
@@ -2201,7 +2201,7 @@ static SACDEC_ERROR mapIndexData( LOSSLESSDATA * llData,
 				else
 				{
 					yi = y1 /*+
-						   (xi-x1)*(y2-y1)/1e-12*/
+					           (xi-x1)*(y2-y1)/1e-12*/
 						;
 				}
 				outputIdxData[xttIdx][i][band] = yi;
@@ -2314,33 +2314,33 @@ static SACDEC_ERROR decodeAndMapFrameOtt(
 			err = mapIndexData(
 				&pCurBs->CLDLosslessData
 					 [i], /* LOSSLESSDATA
-					       *llData,*/
+			                       *llData,*/
 				self->ottCLD__FDK,
 				self->outIdxData,
 				pCurBs->cmpOttCLDidx, /* int
-							 cmpIdxData[MAX_NUM_OTT][MAX_PARAMETER_SETS][MAX_PARAMETER_BANDS],
-						       */
+			                                 cmpIdxData[MAX_NUM_OTT][MAX_PARAMETER_SETS][MAX_PARAMETER_BANDS],
+			                               */
 				NULL, /* no differential data */
 				i, /*  int   xttIdx,  Which ott/ttt
-				      index to use for input and output
-				      buffers */
+			              index to use for input and output
+			              buffers */
 				self->ottCLDidxPrev, /* int
-							idxPrev[MAX_NUM_OTT][MAX_PARAMETER_BANDS],
-						      */
+			                                idxPrev[MAX_NUM_OTT][MAX_PARAMETER_BANDS],
+			                              */
 				i,
 				t_CLD,
 				0, /* int   startBand, */
 				self->pConfigCurrent->bitstreamOttBands
 					[i], /*  int
-						stopBand,
-					      */
+			                        stopBand,
+			                      */
 				self->pConfigCurrent->ottCLDdefault
 					[i], /* int
-						defaultValue,
-					      */
+			                        defaultValue,
+			                      */
 				pCurBs->numParameterSets, /* int
-							     numParameterSets)
-							   */
+			                                     numParameterSets)
+			                                   */
 				pCurBs->paramSlot,
 				self->extendFrame,
 				self->quantMode,
@@ -2361,30 +2361,30 @@ static SACDEC_ERROR decodeAndMapFrameOtt(
 		/* Read ICC */
 		err = mapIndexData( &pCurBs->ICCLosslessData
 					     [ottIdx], /* LOSSLESSDATA
-							*llData,*/
+		                                        *llData,*/
 			self->ottICC__FDK,
 			self->outIdxData,
 			pCurBs->cmpOttICCidx, /* int
-						 cmpIdxData[MAX_NUM_OTT][MAX_PARAMETER_SETS][MAX_PARAMETER_BANDS],
-					       */
+		                                 cmpIdxData[MAX_NUM_OTT][MAX_PARAMETER_SETS][MAX_PARAMETER_BANDS],
+		                               */
 			self->ottICCdiffidx, /* differential data */
 			ottIdx, /* int   xttIdx,  Which ott/ttt index
-				   to use for input and output buffers
-				 */
+		                   to use for input and output buffers
+		                 */
 			self->ottICCidxPrev, /* int
-					      * idxPrev[MAX_NUM_OTT][MAX_PARAMETER_BANDS],
-					      */
+		                              * idxPrev[MAX_NUM_OTT][MAX_PARAMETER_BANDS],
+		                              */
 			ottIdx,
 			t_ICC,
 			0, /* int   startBand, */
 			self->pConfigCurrent->bitstreamOttBands
 				[ottIdx], /* int
-					     stopBand,
-					   */
+		                             stopBand,
+		                           */
 			ICCdefault, /* int   defaultValue, */
 			pCurBs->numParameterSets, /* int
-						     numParameterSets)
-						   */
+		                                     numParameterSets)
+		                                   */
 			pCurBs->paramSlot,
 			self->extendFrame,
 			self->quantMode,
@@ -2735,8 +2735,8 @@ SACDEC_ERROR SpatialDecDecodeHeader( spatialDec * self,
 			break;
 		default:
 			return MPS_INVALID_PARAMETERBANDS; /* unsupported
-							      numParameterBands
-							    */
+			                                      numParameterBands
+			                                    */
 		}
 	}
 	else
@@ -2766,8 +2766,8 @@ SACDEC_ERROR SpatialDecDecodeHeader( spatialDec * self,
 			break;
 		default:
 			return MPS_INVALID_PARAMETERBANDS; /* unsupported
-							      numParameterBands
-							    */
+			                                      numParameterBands
+			                                    */
 		}
 	}
 
@@ -2876,8 +2876,8 @@ SACDEC_ERROR SpatialDecDecodeHeader( spatialDec * self,
 								[i]] +
 						3 - 10,
 					3 ); /* simplification for the
-						lowest 10 hybrid bands
-					      */
+				                lowest 10 hybrid bands
+				              */
 			}
 			else
 			{
@@ -2929,7 +2929,7 @@ SACDEC_ERROR SpatialDecDecodeHeader( spatialDec * self,
  Description: Create spatial bitstream structure
 
  Arguments:   spatialDec* self
-	      const SPATIAL_BS_FRAME **bsFrame
+              const SPATIAL_BS_FRAME **bsFrame
 
  Return:      -
 

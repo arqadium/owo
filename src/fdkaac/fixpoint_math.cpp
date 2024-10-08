@@ -153,34 +153,34 @@ LNK_SECTION_CONSTDATA_L1
 static const FIXP_DBL pow2Coeff[MAX_POW2_PRECISION] = {
 	FL2FXCONST_DBL(
 		0.693147180559945309417232121458177 ), /* ln(2)^1
-							  /1! */
+                                                          /1! */
 	FL2FXCONST_DBL(
 		0.240226506959100712333551263163332 ), /* ln(2)^2
-							  /2! */
+                                                          /2! */
 	FL2FXCONST_DBL(
 		0.0555041086648215799531422637686218 ), /* ln(2)^3
-							   /3!
-							 */
+                                                           /3!
+                                                         */
 	FL2FXCONST_DBL(
 		0.00961812910762847716197907157365887 ), /* ln(2)^4
-							    /4!
-							  */
+                                                            /4!
+                                                          */
 	FL2FXCONST_DBL(
 		0.00133335581464284434234122219879962 ), /* ln(2)^5
-							    /5!
-							  */
+                                                            /5!
+                                                          */
 	FL2FXCONST_DBL(
 		1.54035303933816099544370973327423e-4 ), /* ln(2)^6
-							    /6!
-							  */
+                                                            /6!
+                                                          */
 	FL2FXCONST_DBL(
 		1.52527338040598402800254390120096e-5 ), /* ln(2)^7
-							    /7!
-							  */
+                                                            /7!
+                                                          */
 	FL2FXCONST_DBL(
 		1.32154867901443094884037582282884e-6 ) /* ln(2)^8
-							   /8!
-							 */
+                                                           /8!
+                                                         */
 };
 #else
 RAM_ALIGN
@@ -188,34 +188,34 @@ LNK_SECTION_CONSTDATA_L1
 static const FIXP_SGL pow2Coeff[MAX_POW2_PRECISION] = {
 	FL2FXCONST_SGL(
 		0.693147180559945309417232121458177 ), /* ln(2)^1
-							  /1! */
+                                                          /1! */
 	FL2FXCONST_SGL(
 		0.240226506959100712333551263163332 ), /* ln(2)^2
-							  /2! */
+                                                          /2! */
 	FL2FXCONST_SGL(
 		0.0555041086648215799531422637686218 ), /* ln(2)^3
-							   /3!
-							 */
+                                                           /3!
+                                                         */
 	FL2FXCONST_SGL(
 		0.00961812910762847716197907157365887 ), /* ln(2)^4
-							    /4!
-							  */
+                                                            /4!
+                                                          */
 	FL2FXCONST_SGL(
 		0.00133335581464284434234122219879962 ), /* ln(2)^5
-							    /5!
-							  */
+                                                            /5!
+                                                          */
 	FL2FXCONST_SGL(
 		1.54035303933816099544370973327423e-4 ), /* ln(2)^6
-							    /6!
-							  */
+                                                            /6!
+                                                          */
 	FL2FXCONST_SGL(
 		1.52527338040598402800254390120096e-5 ), /* ln(2)^7
-							    /7!
-							  */
+                                                            /7!
+                                                          */
 	FL2FXCONST_SGL(
 		1.32154867901443094884037582282884e-6 ) /* ln(2)^8
-							   /8!
-							 */
+                                                           /8!
+                                                         */
 };
 #endif
 
@@ -223,10 +223,10 @@ static const FIXP_SGL pow2Coeff[MAX_POW2_PRECISION] = {
 
   functionname: CalcInvLdData
   description:  Delivers the inverse of function CalcLdData().
-		Delivers 2^(op*LD_DATA_SCALING)
+                Delivers 2^(op*LD_DATA_SCALING)
   input:        Input op is assumed to be fractional -1.0 < op < 1.0
   output:       For op == 0, the result is MAXVAL_DBL (almost 1.0).
-		For negative input values the output should be treated
+                For negative input values the output should be treated
 as a positive fractional value. For positive input values the output
 should be treated as a positive integer value. This function does not
 output negative values.
@@ -724,8 +724,8 @@ FIXP_DBL CalcLdInt( INT i )
 	FDK_ASSERT( ( LD_INT_TAB_LEN > 0 ) &&
 		( (FIXP_DBL)ldIntCoeff[0] ==
 			(FIXP_DBL)0x80000001 ) ); /* tab has to be
-						   * initialized
-						   */
+	                                           * initialized
+	                                           */
 
 	if( ( i > 0 ) && ( i < LD_INT_TAB_LEN ) )
 		return ldIntCoeff[i];
@@ -1204,7 +1204,7 @@ FIXP_DBL fixp_floor( FIXP_DBL f_inp, INT sf )
 }
 
 INT fixp_ceilToInt( FIXP_DBL f_inp, INT sf ) // sf  mantissaBits left
-					     // of dot
+                                             // of dot
 {
 	FDK_ASSERT( sf >= 0 );
 	INT sx = ( DFRACT_BITS - 1 ) -
@@ -1217,7 +1217,7 @@ INT fixp_ceilToInt( FIXP_DBL f_inp, INT sf ) // sf  mantissaBits left
 	if( inpINT & mask )
 	{
 		ceilInt++; // increment only, if there is at least one
-			   // set mantissaBit right of dot [in inpINT]
+		           // set mantissaBit right of dot [in inpINT]
 	}
 
 	return ceilInt;
@@ -1230,7 +1230,7 @@ FIXP_DBL fixp_ceil( FIXP_DBL f_inp, INT sf )
 	INT ceilInt = fixp_ceilToInt( f_inp, sf );
 	ULONG mask  = (ULONG)0x1 << ( DFRACT_BITS - 1 ); // 0x80000000
 	ceilInt     = ceilInt << sx; // no fract warn bec. shift into
-				 // saturation done on int side
+	                         // saturation done on int side
 
 	if( ( f_inp > FL2FXCONST_DBL( 0.0f ) ) && ( ceilInt & mask ) )
 	{
@@ -1250,18 +1250,18 @@ point Same as which is done when a float is casted to (INT) :
    returns INT
 *****************************************************************************/
 INT fixp_truncateToInt( FIXP_DBL f_inp, INT sf ) // sf  mantissaBits
-						 // left of dot
-						 // (without sign) e.g.
-						 // at width 32 this
-						 // would be [sign]7.
-						 // supposed sf
-						 // equals 8.
+                                                 // left of dot
+                                                 // (without sign) e.g.
+                                                 // at width 32 this
+                                                 // would be [sign]7.
+                                                 // supposed sf
+                                                 // equals 8.
 {
 	FDK_ASSERT( sf >= 0 );
 	INT sx = ( DFRACT_BITS - 1 ) -
 		sf; // sx  mantissaBits right of
-		    // dot at width 32 this would
-		    // be .24 supposed sf equals 8.
+	            // dot at width 32 this would
+	            // be .24 supposed sf equals 8.
 	INT fbaccu = (INT)f_inp;
 	INT mask   = ( 0x1 << sx );
 

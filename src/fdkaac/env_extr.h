@@ -146,22 +146,22 @@ amm-info@iis.fraunhofer.de
 #define MASK_M \
 	( ( ( 1 << ( FRACT_BITS - EXP_BITS ) ) - 1 ) \
 		<< EXP_BITS ) /*!< Mask for extracting the mantissa \
-				 of a pseudo float envelope value */
+	                         of a pseudo float envelope value */
 #define MASK_E \
 	( ( 1 << EXP_BITS ) - \
 		1 ) /*!< Mask for extracting the exponent \
-		       of a pseudo float envelope value */
+	               of a pseudo float envelope value */
 
 #define SIGN_EXT \
 	( ( ( SCHAR ) - 1 ) ^ \
 		MASK_E ) /*!< a CHAR-constant with all bits \
-			    above our sign-bit set */
+	                    above our sign-bit set */
 #define ROUNDING \
 	( (FIXP_SGL)( 1 << ( EXP_BITS - 1 ) ) ) /*!< 0.5-offset for \
-						   rounding the \
-						   mantissa of a \
-						   pseudo-float \
-						   envelope value */
+	                                           rounding the \
+	                                           mantissa of a \
+	                                           pseudo-float \
+	                                           envelope value */
 #define NRG_EXP_OFFSET \
 	16 /*!< Will be added to the reference energy's exponent to \
 	      prevent negative numbers */
@@ -197,30 +197,30 @@ typedef enum
 typedef struct
 {
 	UCHAR nSfb[2]; /*!< Number of SBR-bands for low and high
-			  freq-resolution */
+	                  freq-resolution */
 	UCHAR nNfb; /*!< Actual number of noise bands to read from the
-		       bitstream*/
+	               bitstream*/
 	UCHAR numMaster; /*!< Number of SBR-bands in v_k_master */
 	UCHAR lowSubband; /*!< QMF-band where SBR frequency range
-			   * starts
-			   */
+	                   * starts
+	                   */
 	UCHAR highSubband; /*!< QMF-band where SBR frequency range ends
-			    */
+	                    */
 	UCHAR ov_highSubband; /*!< if headerchange applies this value
-				 holds the old highband value ->
-				 highband value of overlap area;
-				 required for overlap in usac when
-				 headerchange occurs between XVAR and
-				 VARX frame */
+	                         holds the old highband value ->
+	                         highband value of overlap area;
+	                         required for overlap in usac when
+	                         headerchange occurs between XVAR and
+	                         VARX frame */
 	UCHAR limiterBandTable[MAX_NUM_LIMITERS + 1]; /*!< Limiter band
-						       * table.
-						       */
+	                                               * table.
+	                                               */
 	UCHAR noLimiterBands; /*!< Number of limiter bands. */
 	UCHAR nInvfBands; /*!< Number of bands for inverse filtering */
 	UCHAR
 	*freqBandTable[2]; /*!< Pointers to freqBandTableLo and
-			    * freqBandTableHi
-			    */
+	                    * freqBandTableHi
+	                    */
 	UCHAR freqBandTableLo[MAX_FREQ_COEFFS / 2 + 1];
 	/*!< Mapping of SBR bands to QMF bands for low frequency
 	 * resolution */
@@ -264,7 +264,7 @@ typedef FREQ_BAND_DATA * HANDLE_FREQ_BAND_DATA;
 	      */
 #define SBRDEC_ELD_DOWNSCALE \
 	4096 /* Flag indicating that ELD downscaled mode decoding is \
-		used */
+	        used */
 #define SBRDEC_DOWNSAMPLE \
 	8192 /* Flag indicating that the downsampling mode is used. \
 	      */
@@ -276,10 +276,10 @@ typedef FREQ_BAND_DATA * HANDLE_FREQ_BAND_DATA;
 	       */
 #define SBRDEC_SKIP_QMF_ANA \
 	( 1 << 21 ) /* Flag indicating that the input data is \
-		       provided in the QMF domain. */
+	               provided in the QMF domain. */
 #define SBRDEC_SKIP_QMF_SYN \
 	( 1 << 22 ) /* Flag indicating that the output data is \
-		       exported in the QMF domain. */
+	               exported in the QMF domain. */
 
 #define SBRDEC_HDR_STAT_RESET 1
 #define SBRDEC_HDR_STAT_UPDATE 2
@@ -287,10 +287,10 @@ typedef FREQ_BAND_DATA * HANDLE_FREQ_BAND_DATA;
 typedef struct
 {
 	UCHAR ampResolution; /*!< Amplitude resolution of envelope
-				values (0: 1.5dB, 1: 3dB) */
+	                        values (0: 1.5dB, 1: 3dB) */
 	UCHAR
 	xover_band; /*!< Start index in #v_k_master[] used for dynamic
-		       crossover frequency */
+	               crossover frequency */
 	UCHAR sbr_preprocessing; /*!< SBR prewhitening flag. */
 	UCHAR pvc_mode; /*!< Predictive vector coding mode */
 } SBR_HEADER_DATA_BS_INFO;
@@ -301,20 +301,20 @@ typedef struct
 	UCHAR startFreq; /*!< Index for SBR start frequency */
 	UCHAR stopFreq; /*!< Index for SBR highest frequency */
 	UCHAR freqScale; /*!< 0: linear scale,  1-3 logarithmic scales
-			  */
+	                  */
 	UCHAR alterScale; /*!< Flag for coarser frequency resolution */
 	UCHAR noise_bands; /*!< Noise bands per octave, read from
-			      bitstream*/
+	                      bitstream*/
 
 	/* don't require reset */
 	UCHAR limiterBands; /*!< Index for number of limiter bands per
-			     * octave
-			     */
+	                     * octave
+	                     */
 	UCHAR limiterGains; /*!< Index to select gain limit */
 	UCHAR interpolFreq; /*!< Select gain calculation method (1: per
-			       QMF channel, 0: per SBR band) */
+	                       QMF channel, 0: per SBR band) */
 	UCHAR smoothingLength; /*!< Smoothing of gains over time (0: on
-				  1: off) */
+	                          1: off) */
 
 } SBR_HEADER_DATA_BS;
 
@@ -322,33 +322,33 @@ typedef struct
 {
 	SBR_SYNC_STATE
 	syncState; /*!< The current initialization status of the header
-		    */
+	            */
 
 	UCHAR status; /*!< Flags field used for signaling a reset right
-			 before the processing starts and an update
-			 from config (e.g. ASC). */
+	                 before the processing starts and an update
+	                 from config (e.g. ASC). */
 	UCHAR
 	frameErrorFlag; /*!< Frame data valid flag. CAUTION: This
-			   variable will be overwritten by the flag
-			   stored in the element structure. This is
-			   necessary because of the frame delay. There
-			   it might happen that different slots use the
-			   same header. */
+	                   variable will be overwritten by the flag
+	                   stored in the element structure. This is
+	                   necessary because of the frame delay. There
+	                   it might happen that different slots use the
+	                   same header. */
 	UCHAR numberTimeSlots; /*!< AAC: 16,15 */
 	UCHAR numberOfAnalysisBands; /*!< Number of QMF analysis bands
-				      */
+	                              */
 	UCHAR timeStep; /*!< Time resolution of SBR in QMF-slots */
 	UINT sbrProcSmplRate; /*!< SBR processing sampling frequency
-				 (!= OutputSamplingRate) (always:
-				 CoreSamplingRate * UpSamplingFactor;
-				 even in single rate mode) */
+	                         (!= OutputSamplingRate) (always:
+	                         CoreSamplingRate * UpSamplingFactor;
+	                         even in single rate mode) */
 
 	SBR_HEADER_DATA_BS bs_data; /*!< current SBR header. */
 	SBR_HEADER_DATA_BS bs_dflt; /*!< Default sbr header. */
 	SBR_HEADER_DATA_BS_INFO bs_info; /*!< SBR info. */
 
 	FREQ_BAND_DATA freqBandData; /*!< Pointer to struct
-					#FREQ_BAND_DATA */
+	                                #FREQ_BAND_DATA */
 	UCHAR pvcIDprev;
 } SBR_HEADER_DATA;
 
@@ -359,18 +359,18 @@ typedef struct
 	UCHAR frameClass; /*!< Select grid type */
 	UCHAR nEnvelopes; /*!< Number of envelopes */
 	UCHAR borders[MAX_ENVELOPES + 1]; /*!< Envelope borders (in
-					     SBR-timeslots, e.g.
-					     mp3PRO: 0..11)
-					   */
+	                                     SBR-timeslots, e.g.
+	                                     mp3PRO: 0..11)
+	                                   */
 	UCHAR freqRes[MAX_ENVELOPES]; /*!< Frequency resolution for
-					 each envelope (0=low, 1=high)
-				       */
+	                                 each envelope (0=low, 1=high)
+	                               */
 	SCHAR tranEnv; /*!< Transient envelope, -1 if none */
 	UCHAR nNoiseEnvelopes; /*!< Number of noise envelopes */
 	UCHAR
 	bordersNoise[MAX_NOISE_ENVELOPES + 1]; /*!< borders of noise
-						* envelopes
-						*/
+	                                        * envelopes
+	                                        */
 	UCHAR pvcBorders[MAX_PVC_ENVELOPES + 1];
 	UCHAR noisePosition;
 	UCHAR varLength;
@@ -379,23 +379,23 @@ typedef struct
 typedef struct
 {
 	FIXP_SGL sfb_nrg_prev[MAX_FREQ_COEFFS]; /*!< Previous envelope
-						   (required for
-						   differential-coded
-						   values)
-						 */
+	                                           (required for
+	                                           differential-coded
+	                                           values)
+	                                         */
 	FIXP_SGL
 	prevNoiseLevel[MAX_NOISE_COEFFS]; /*!< Previous noise envelope
-					     (required for
-					     differential-coded values)
-					   */
+	                                     (required for
+	                                     differential-coded values)
+	                                   */
 	COUPLING_MODE coupling; /*!< Stereo-mode of previous frame */
 	INVF_MODE sbr_invf_mode[MAX_INVF_BANDS]; /*!< Previous strength
-						    of filtering in
-						    transposer */
+	                                            of filtering in
+	                                            transposer */
 	UCHAR ampRes; /*!< Previous amplitude resolution (0: 1.5dB, 1:
-			 3dB) */
+	                 3dB) */
 	UCHAR stopPos; /*!< Position in time where last envelope ended
-			*/
+	                */
 	UCHAR frameErrorFlag; /*!< Previous frame status */
 	UCHAR prevSbrPitchInBins; /*!< Previous frame pitchInBins */
 	FRAME_INFO prevFrameInfo;
@@ -406,47 +406,47 @@ typedef SBR_PREV_FRAME_DATA * HANDLE_SBR_PREV_FRAME_DATA;
 typedef struct
 {
 	int nScaleFactors; /*!< total number of scalefactors in frame
-			    */
+	                    */
 
 	FRAME_INFO frameInfo; /*!< time grid for current frame */
 	UCHAR domain_vec[MAX_ENVELOPES]; /*!< Bitfield containing
-					    direction of delta-coding
-					    for each envelope
-					    (0:frequency, 1:time) */
+	                                    direction of delta-coding
+	                                    for each envelope
+	                                    (0:frequency, 1:time) */
 	UCHAR domain_vec_noise[MAX_NOISE_ENVELOPES]; /*!< Same as
-							above, but for
-							noise envelopes
-						      */
+	                                                above, but for
+	                                                noise envelopes
+	                                              */
 
 	INVF_MODE
 	sbr_invf_mode[MAX_INVF_BANDS]; /*!< Strength of filtering in
-					* transposer
-					*/
+	                                * transposer
+	                                */
 	COUPLING_MODE coupling; /*!< Stereo-mode */
 	int ampResolutionCurrentFrame; /*!< Amplitude resolution of
-					  envelope values (0: 1.5dB, 1:
-					  3dB) */
+	                                  envelope values (0: 1.5dB, 1:
+	                                  3dB) */
 
 	ULONG addHarmonics[ADD_HARMONICS_FLAGS_SIZE]; /*!< Flags for
-							 synthetic sine
-							 addition
-							 (aligned to
-							 MSB) */
+	                                                 synthetic sine
+	                                                 addition
+	                                                 (aligned to
+	                                                 MSB) */
 
 	FIXP_SGL iEnvelope[MAX_NUM_ENVELOPE_VALUES]; /*!< Envelope data
-						      */
+	                                              */
 	FIXP_SGL sbrNoiseFloorLevel[MAX_NUM_NOISE_VALUES]; /*!< Noise
-							      envelope
-							      data */
+	                                                      envelope
+	                                                      data */
 	UCHAR iTESactive; /*!< One flag for each envelope to enable
-			     USAC inter-TES */
+	                     USAC inter-TES */
 	UCHAR
 	interTempShapeMode
 		[MAX_ENVELOPES]; /*!< USAC inter-TES:
-				    bs_inter_temp_shape_mode[ch][env]
-				    value */
+	                            bs_inter_temp_shape_mode[ch][env]
+	                            value */
 	UCHAR pvcID[PVC_NTIMESLOT]; /*!< One PVC ID value for each time
-				       slot */
+	                               slot */
 	UCHAR ns;
 	UCHAR sinusoidal_position;
 
@@ -469,8 +469,8 @@ and table 4.82
 \return  mapped sampling frequency
 */
 UINT sbrdec_mapToStdSampleRate( UINT fs, UINT isUsac ); /*!< Output
-							   sampling
-							   frequency */
+                                                           sampling
+                                                           frequency */
 
 void initSbrPrevFrameData(
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data, int timeSlots );

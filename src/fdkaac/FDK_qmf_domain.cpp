@@ -765,8 +765,8 @@ int FDK_QmfDomain_InitFilterBank(
 		FIXP_DBL * ptrOv =
 			qd->QmfDomainIn[ch]
 				.pOverlapBuffer; /* persistent
-						    memory for
-						    overlap */
+		                                    memory for
+		                                    overlap */
 		if( ( ptrOv == NULL ) && ( gc->nQmfOvTimeSlots != 0 ) )
 		{
 			err = 1;
@@ -782,7 +782,7 @@ int FDK_QmfDomain_InitFilterBank(
 							1,
 						0 ) )]
 				.pWorkBuffer; /* non-persistent
-						 workbuffer */
+		                                 workbuffer */
 		USHORT workBufferOffset =
 			qd
 				->QmfDomainIn[fMin( ch,
@@ -1274,12 +1274,12 @@ QMF_DOMAIN_ERROR FDK_QmfDomain_Configure( HANDLE_FDK_QMF_DOMAIN hqd )
 
 		hgc->nQmfProcChannels =
 			hgc->nQmfProcChannels_requested; /* keep
-							    highest
-							    value
-							    encountered
-							    so far as
-							    allocated
-							  */
+		                                            highest
+		                                            value
+		                                            encountered
+		                                            so far as
+		                                            allocated
+		                                          */
 
 		hasChanged = 1;
 	}

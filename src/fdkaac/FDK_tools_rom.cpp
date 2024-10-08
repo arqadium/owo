@@ -9143,7 +9143,7 @@ const FIXP_WTP * const windowSlopes[2][4][9] = {
 			NULL,
 			KBDWindow96,
 			SineWindow192, /* This entry might be accessed
-					  for erred bit streams. */
+                                          for erred bit streams. */
 			NULL,
 			KBDWindow768 },
 		{ NULL, NULL, NULL, NULL } } };
@@ -9166,7 +9166,7 @@ const FIXP_WTP * FDKgetWindowSlope( int length, int shape )
 	case 0x8: /* radix 2 */
 		raster = 0;
 		ld2_length--; /* revert + 1 because of
-				 ceil(log2(length)) from above. */
+		                 ceil(log2(length)) from above. */
 		break;
 	case 0xf: /* 10 ms */
 		raster = 1;
@@ -9211,7 +9211,7 @@ const FIXP_WTP * FDKgetWindowSlope( int length, int shape )
 /*!
   \name QMF
   \brief  QMF-Table
-	  64 channels, N = 640, optimized by PE 010516
+          64 channels, N = 640, optimized by PE 010516
 
   The coeffs are rearranged compared with the reference in the
   following way, exploiting symmetry : sbr_qmf_64[5] = p_64_640_qmf[0];
@@ -11679,7 +11679,7 @@ const FIXP_QTW qmf_phaseshift_sin64_cldfb[64] = {
 /*!
   \name QMF
   \brief  QMF-Table
-	  64 channels, N = 640, optimized by PE 010516
+          64 channels, N = 640, optimized by PE 010516
 
   The coeffs are rearranged compared with the reference in the
   following way: sbr_qmf_64[0] = sbr_qmf_64_reference[0]; sbr_qmf_64[1]
@@ -12945,7 +12945,7 @@ const FIXP_PFT qmf_cldfb_80[QMF80_CLDFB_PFT_TABLE_SIZE] = {
 /*!
   \name QMF
   \brief  QMF-Table
-	  32 channels, N = 320,
+          32 channels, N = 320,
 
   The coefficients are derived from the MPS Low Delay coefficient set
   with 640 samples. The coefficients are interpolated and rearranged
@@ -13308,7 +13308,7 @@ const FIXP_PFT qmf_mpsldfb_320[QMF320_MPSLDFB_PFT_TABLE_SIZE] = {
 /*!
   \name QMF
   \brief  QMF-Table
-	  64 channels, N = 640,
+          64 channels, N = 640,
 
   The coeffs are rearranged compared with the reference in the
   following way:
@@ -14357,8 +14357,8 @@ static const rbd_id_t el_aac_cpe0_epc0[] = {
 	global_gain,
 	ics_info,
 	/* ltp_data_present,
-	   ltp_data,
-	*/
+           ltp_data,
+        */
 	section_data,
 	scale_factor_data,
 	pulse,
@@ -14378,8 +14378,8 @@ static const rbd_id_t el_aac_cpe0_epc0[] = {
 	global_gain,
 	ics_info,
 	/* ltp_data_present,
-	   ltp_data,
-	*/
+           ltp_data,
+        */
 	section_data,
 	scale_factor_data,
 	pulse,
@@ -14400,12 +14400,12 @@ static const rbd_id_t el_aac_cpe1_epc0[] = {
 	/* ESC 0: */
 	ics_info,
 	/* ltp_data_present,
-	   ltp_data,
-	   next_channel,
-	   ltp_data_present,
-	   ltp_data,
-	   next_channel,
-	*/
+           ltp_data,
+           next_channel,
+           ltp_data_present,
+           ltp_data,
+           next_channel,
+        */
 	ms,
 
 	/* ESC 1: */
@@ -14417,8 +14417,8 @@ static const rbd_id_t el_aac_cpe1_epc0[] = {
 	gain_control_data_present,
 	/*gain_control_data,*/
 	esc1_hcr, /* length_of_reordered_spectral_data,
-		   * length_of_longest_codeword
-		   */
+                   * length_of_longest_codeword
+                   */
 	/* ESC 2: */
 	esc2_rvlc, /* rvlc_cod_sf, rvlc_esc_sf */
 	/* ESC 3: */
@@ -14436,8 +14436,8 @@ static const rbd_id_t el_aac_cpe1_epc0[] = {
 	gain_control_data_present,
 	/*gain_control_data,*/
 	esc1_hcr, /* length_of_reordered_spectral_data,
-		   * length_of_longest_codeword
-		   */
+                   * length_of_longest_codeword
+                   */
 	/* ESC 2: */
 	esc2_rvlc, /* rvlc_cod_sf, rvlc_esc_sf */
 	/* ESC 3: */
@@ -14835,11 +14835,11 @@ static const rbd_id_t list_usac_cpe0000_epc0[] = {
 
 static const rbd_id_t list_usac_cpe0001_epc0[] = {
 	/*
-	core_mode0 = 0
-	core_mode1 = 0
-	common_window = 0
-	common_tw = 1
-	*/
+        core_mode0 = 0
+        core_mode1 = 0
+        common_window = 0
+        common_tw = 1
+        */
 	tw_data,
 	tns_data_present_usac,
 	global_gain,

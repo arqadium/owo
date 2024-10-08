@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Tobias Chalupka
 
    Description: FDKaacLdEnc_MdctTransform480:
-		The module FDKaacLdEnc_MdctTransform will perform the
+                The module FDKaacLdEnc_MdctTransform will perform the
 MDCT. The MDCT supports the sine window and the zero padded window. The
 algorithm of the MDCT can be divided in  Windowing, PreModulation, Fft
 and PostModulation.

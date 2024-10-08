@@ -127,7 +127,7 @@ typedef struct
 {
 	SHORT m_numberLinesPrev;
 	UCHAR c_prev[( 1024 / 2 ) + 4]; /* 2-tuple context of previous
-					   frame, 4 bit */
+	                                   frame, 4 bit */
 } CArcoData;
 
 /* prototypes */

@@ -121,15 +121,15 @@ typedef struct
 {
 	/* calculated by FDKaacEnc_prepareSfbPe */
 	INT sfbNLines[MAX_GROUPED_SFB]; /* number of relevant lines in
-					   sfb */
+	                                   sfb */
 	/* the rest is calculated by FDKaacEnc_calcSfbPe */
 	INT sfbPe[MAX_GROUPED_SFB]; /* pe for each sfb */
 	INT sfbConstPart[MAX_GROUPED_SFB]; /* constant part for each
-					    * sfb
-					    */
+	                                    * sfb
+	                                    */
 	INT sfbNActiveLines[MAX_GROUPED_SFB]; /* number of active lines
-					       * in sfb
-					       */
+	                                       * in sfb
+	                                       */
 	INT pe; /* sum of sfbPe */
 	INT constPart; /* sum of sfbConstPart */
 	INT nActiveLines; /* sum of sfbNActiveLines */

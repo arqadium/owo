@@ -138,20 +138,20 @@ static const FIXP_DBL SnrLdMin1 =
 	(FIXP_DBL)0xfcad0ddf; /*FL2FXCONST_DBL(FDKlog(0.316)/FDKlog(2.0)/LD_DATA_SCALING);*/
 static const FIXP_DBL SnrLdMin2 =
 	(FIXP_DBL)0x0351e1a2; /*FL2FXCONST_DBL(FDKlog(3.16)
-				 /FDKlog(2.0)/LD_DATA_SCALING);*/
+                                 /FDKlog(2.0)/LD_DATA_SCALING);*/
 static const FIXP_DBL SnrLdFac =
 	(FIXP_DBL)0xff5b2c3e; /*FL2FXCONST_DBL(FDKlog(0.8)
-				 /FDKlog(2.0)/LD_DATA_SCALING);*/
+                                 /FDKlog(2.0)/LD_DATA_SCALING);*/
 
 static const FIXP_DBL SnrLdMin3 =
 	(FIXP_DBL)0xfe000000; /*FL2FXCONST_DBL(FDKlog(0.5)
-				 /FDKlog(2.0)/LD_DATA_SCALING);*/
+                                 /FDKlog(2.0)/LD_DATA_SCALING);*/
 static const FIXP_DBL SnrLdMin4 =
 	(FIXP_DBL)0x02000000; /*FL2FXCONST_DBL(FDKlog(2.0)
-				 /FDKlog(2.0)/LD_DATA_SCALING);*/
+                                 /FDKlog(2.0)/LD_DATA_SCALING);*/
 static const FIXP_DBL SnrLdMin5 =
 	(FIXP_DBL)0xfc000000; /*FL2FXCONST_DBL(FDKlog(0.25)
-				 /FDKlog(2.0)/LD_DATA_SCALING);*/
+                                 /FDKlog(2.0)/LD_DATA_SCALING);*/
 
 /*
 The bits2Pe factors are choosen for the case that some times
@@ -179,7 +179,7 @@ typedef struct
 
 static const BIT_PE_SFAC S_Bits2PeTab16000[] = {
 	/* bitrate|   afterburner off              |   afterburner on |
-	   | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
+           | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
 	{ 10000,
 		{ { FL2B2PE( 1.60f ), FL2B2PE( 0.00f ) },
 			{ FL2B2PE( 1.40f ), FL2B2PE( 0.00f ) } } },
@@ -207,7 +207,7 @@ static const BIT_PE_SFAC S_Bits2PeTab16000[] = {
 
 static const BIT_PE_SFAC S_Bits2PeTab22050[] = {
 	/* bitrate|   afterburner off              |   afterburner on |
-	   | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
+           | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
 	{ 16000,
 		{ { FL2B2PE( 1.60f ), FL2B2PE( 1.40f ) },
 			{ FL2B2PE( 1.20f ), FL2B2PE( 0.80f ) } } },
@@ -235,7 +235,7 @@ static const BIT_PE_SFAC S_Bits2PeTab22050[] = {
 
 static const BIT_PE_SFAC S_Bits2PeTab24000[] = {
 	/* bitrate|   afterburner off              |   afterburner on |
-	   | nCh=1 |   nCh=2       |   nCh=1      |   nCh=2         */
+           | nCh=1 |   nCh=2       |   nCh=1      |   nCh=2         */
 	{ 16000,
 		{ { FL2B2PE( 1.40f ), FL2B2PE( 1.40f ) },
 			{ FL2B2PE( 1.20f ), FL2B2PE( 0.80f ) } } },
@@ -263,7 +263,7 @@ static const BIT_PE_SFAC S_Bits2PeTab24000[] = {
 
 static const BIT_PE_SFAC S_Bits2PeTab32000[] = {
 	/* bitrate|   afterburner off              |   afterburner on |
-	   | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
+           | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
 	{ 16000,
 		{ { FL2B2PE( 1.20f ), FL2B2PE( 1.40f ) },
 			{ FL2B2PE( 0.80f ), FL2B2PE( 0.80f ) } } },
@@ -300,7 +300,7 @@ static const BIT_PE_SFAC S_Bits2PeTab32000[] = {
 
 static const BIT_PE_SFAC S_Bits2PeTab44100[] = {
 	/* bitrate|   afterburner off              |   afterburner on |
-	   | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
+           | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
 	{ 16000,
 		{ { FL2B2PE( 1.20f ), FL2B2PE( 1.60f ) },
 			{ FL2B2PE( 0.80f ), FL2B2PE( 1.00f ) } } },
@@ -337,7 +337,7 @@ static const BIT_PE_SFAC S_Bits2PeTab44100[] = {
 
 static const BIT_PE_SFAC S_Bits2PeTab48000[] = {
 	/* bitrate|   afterburner off              |   afterburner on |
-	   | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
+           | nCh=1 |   nCh=2       |   nCh=1       |   nCh=2        */
 	{ 16000,
 		{ { FL2B2PE( 1.40f ), FL2B2PE( 0.00f ) },
 			{ FL2B2PE( 0.80f ), FL2B2PE( 0.00f ) } } },
@@ -404,8 +404,8 @@ enum _avoid_hole_state
 /*  Q format definitions */
 #define Q_BITFAC \
 	( 24 ) /* Q scaling used in FDKaacEnc_bitresCalcBitFac() \
-		* calculation \
-		*/
+	        * calculation \
+	        */
 #define Q_AVGBITS ( 17 ) /* scale bit values */
 
 /*****************************************************************************
@@ -450,25 +450,25 @@ static void FDKaacEnc_InitBits2PeFactor( FIXP_DBL * bits2PeFactor_m,
 		if( ( peTab != NULL ) && ( size != 0 ) )
 		{
 			INT startB = -1; /* bitrate entry in table that
-					    is the next-lower to actual
-					    bitrate  */
+			                    is the next-lower to actual
+			                    bitrate  */
 			INT stopB = -1; /* bitrate entry in table that
-					   is the next-higher to actual
-					   bitrate */
+			                   is the next-higher to actual
+			                   bitrate */
 			FIXP_DBL startPF = FL2FXCONST_DBL(
 				0.0f ); /* bits2PE factor entry in
-					   table that is the next-lower
-					   to actual bits2PE factor  */
+			                   table that is the next-lower
+			                   to actual bits2PE factor  */
 			FIXP_DBL stopPF = FL2FXCONST_DBL(
 				0.0f ); /* bits2PE factor entry in
-					   table that is the
-					   next-higher to actual
-					   bits2PE factor */
+			                   table that is the
+			                   next-higher to actual
+			                   bits2PE factor */
 			FIXP_DBL slope = FL2FXCONST_DBL(
-				0.0f ); /* the slope from the start
-					   bits2Pe entry to the next
-					   one
-					 */
+				0.0f ); /* the slope from the
+			                   start bits2Pe entry
+			                   to the next one
+			                 */
 			const int qualityIdx =
 				( invQuant == 0 ) ? 0 : 1;
 
@@ -481,9 +481,9 @@ static void FDKaacEnc_InitBits2PeFactor( FIXP_DBL * bits2PeFactor_m,
 				   accordingly. */
 				startB = peTab[size - 1].bitrate;
 				stopB  = bitRate +
-					1; /* Can be an arbitrary value
-					      greater than startB and
-					      bitrate. */
+					1; /* Can be an arbitrary
+				              value greater than
+				              startB and bitrate. */
 				startPF = peTab[size - 1].bits2PeFactor
 						  [qualityIdx]
 						  [nChannels - 1];
@@ -549,7 +549,7 @@ static void FDKaacEnc_InitBits2PeFactor( FIXP_DBL * bits2PeFactor_m,
 					bit2PE_m = bit2PE;
 					bit2PE_e =
 						2; /*  table is fixed
-						      scaled */
+					              scaled */
 				}
 			} /* br */
 		} /* sr */
@@ -705,8 +705,8 @@ static void FDKaacEnc_adaptMinSnr(
 			avgEnLD64 = avgEnLD64 +
 				FL2FXCONST_DBL( 0.09375f ) -
 				nSfbLD64; /* 0.09375f: compensate
-					   * shift with 6
-					   */
+			                   * shift with 6
+			                   */
 		}
 
 		/* reduce minSnr requirement by minSnr^minSnrRed
@@ -738,10 +738,10 @@ static void FDKaacEnc_adaptMinSnr(
 				minSnrRed  = msaParam_redOffs +
 					fMult( msaParam_redRatioFac,
 						dbRatio ); /* scaled
-							      by 1.0f/64.0f*/
+				                              by 1.0f/64.0f*/
 				minSnrRed = fixMax( minSnrRed,
 					msaParam_maxRed ); /* scaled
-							      by 1.0f/64.0f*/
+				                              by 1.0f/64.0f*/
 				minSnrRed = ( fMult( sfbMinSnrLdData,
 						    minSnrRed ) )
 					<< 6;
@@ -905,7 +905,8 @@ static void FDKaacEnc_initAvoidHoleFlag(
 							FL2FXCONST_DBL(
 								0.0 ) ) )
 					{
-						FIXP_DBL tmpMinSnrLdData =
+						FIXP_DBL
+						tmpMinSnrLdData =
 							avgEnLdData -
 							sfbEnLdData -
 							(FIXP_DBL)
@@ -1248,27 +1249,27 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 								[ch]
 							.sfbNLines[sfbGrp +
 								sfb]; /* relevant
-									 lines
-								       */
+					                                 lines
+					                               */
 					nrgTotal +=
 						( psyOutChan->sfbEnergy[sfbGrp +
 							  sfb] >>
 							6 ); /* sum up
-								nrg */
+					                        nrg */
 					nrgSum12 += ( nrgFac12 >>
 						6 ); /* sum up
-						      * nrg^(2/4)
-						      */
+					              * nrg^(2/4)
+					              */
 					nrgSum14 += ( nrgFac14 >>
 						6 ); /* sum up
-						      * nrg^(1/4)
-						      */
+					              * nrg^(1/4)
+					              */
 					nrgSum34 +=
 						( fMult( nrgFac14,
 							  nrgFac12 ) >>
 							6 ); /* sum up
-								nrg^(3/4)
-							      */
+					                        nrg^(3/4)
+					                      */
 				}
 			}
 
@@ -1277,13 +1278,13 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 
 			nrgFacLd_14 = CalcLdData( nrgSum14 ) -
 				nrgTotal; /* ld64(nrgSum14/nrgTotal)
-					   */
+			                   */
 			nrgFacLd_12 = CalcLdData( nrgSum12 ) -
 				nrgTotal; /* ld64(nrgSum12/nrgTotal)
-					   */
+			                   */
 			nrgFacLd_34 = CalcLdData( nrgSum34 ) -
 				nrgTotal; /* ld64(nrgSum34/nrgTotal)
-					   */
+			                   */
 
 			/* Note: nLinesSum cannot be larger than the
 			 * number of total lines, thats taken care of
@@ -1353,7 +1354,7 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 											    sfb] >>
 											  1 ) ) ) >>
 									1 ); /* sfbEnergy^(3/4)
-									      */
+							                      */
 						}
 						else if(
 							adjThrStateElement
@@ -1370,7 +1371,7 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 										  ->sfbEnergyLdData[sfbGrp +
 											  sfb] ) >>
 									1 ); /* sfbEnergy^(2/4)
-									      */
+							                      */
 						}
 						else
 						{
@@ -1382,7 +1383,7 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 										    sfb] >>
 										  1 ) ) >>
 									1 ); /* sfbEnergy^(1/4)
-									      */
+							                      */
 						}
 						qcOutChannel[ch]->sfbEnFacLd
 							[sfbGrp + sfb] = fixMin(
@@ -1405,7 +1406,7 @@ static void FDKaacEnc_calcWeighting( const PE_DATA * const peData,
 				FL2FXCONST_DBL( 0.75f );
 			adjThrStateElement->lastEnFacPatch[ch] =
 				TRUE; /* allow use of sfbEnFac patch in
-					 upcoming frame */
+			                 upcoming frame */
 		}
 
 	} /* ch loop */
@@ -1700,7 +1701,7 @@ static FIXP_DBL FDKaacEnc_calcChaosMeasure(
 {
 #define SCALE_FORM_FAC \
 	( 4 ) /* (SCALE_FORM_FAC+FORM_FAC_SHIFT) >= \
-		 ld(FRAME_LENGTH)*/
+	         ld(FRAME_LENGTH)*/
 #define SCALE_NRGS ( 8 )
 #define SCALE_NLINES ( 16 )
 #define SCALE_NRGS_SQRT4 ( 2 ) /* 0.25 * SCALE_NRGS */
@@ -1796,7 +1797,7 @@ static void FDKaacEnc_reduceThresholdsVBR(
 {
 	INT ch, sfbGrp, sfb;
 	FIXP_DBL chGroupEnergy[TRANS_FAC][2]; /*energy for each group
-						 and channel*/
+	                                         and channel*/
 	FIXP_DBL chChaosMeasure[2];
 	FIXP_DBL frameEnergy  = FL2FXCONST_DBL( 1e-10f );
 	FIXP_DBL chaosMeasure = FL2FXCONST_DBL( 0.f );
@@ -1805,8 +1806,8 @@ static void FDKaacEnc_reduceThresholdsVBR(
 	FIXP_DBL chaosMeasureAvg;
 	INT groupCnt; /* loop counter */
 	FIXP_DBL redVal[TRANS_FAC]; /* reduction values; in short-block
-				       case one redVal for each group
-				     */
+	                               case one redVal for each group
+	                             */
 	QC_OUT_CHANNEL * qcOutChan         = NULL;
 	const PSY_OUT_CHANNEL * psyOutChan = NULL;
 
@@ -1851,8 +1852,8 @@ static void FDKaacEnc_reduceThresholdsVBR(
 		{
 			chChaosMeasure[ch] = FL2FXCONST_DBL(
 				0.5f ); /* assume a constant chaos
-					   measure of 0.5f for short
-					   blocks */
+			                   measure of 0.5f for short
+			                   blocks */
 		}
 		else
 		{
@@ -1880,10 +1881,10 @@ static void FDKaacEnc_reduceThresholdsVBR(
 		fMult( CONST_CHAOS_MEAS_AVG_FAC_0, chaosMeasure ) +
 		fMult( CONST_CHAOS_MEAS_AVG_FAC_1,
 			*chaosMeasureOld ); /* averaging chaos measure
-					     */
+	                                     */
 	*chaosMeasureOld = chaosMeasure = ( fixMin( chaosMeasure,
-		chaosMeasureAvg ) ); /* use min-value, safe for next
-					frame */
+		chaosMeasureAvg ) ); /* use min-value, safe for
+	                                next frame */
 
 	/* characteristic curve
 	   chaosMeasure = 0.2f + 0.7f/0.3f * (chaosMeasure - 0.2f);
@@ -1917,10 +1918,10 @@ static void FDKaacEnc_reduceThresholdsVBR(
 			{
 				groupEnergy += chGroupEnergy
 					[groupCnt][ch]; /* adding
-							   up the
-							   channels
-							   groupEnergy
-							 */
+				                           up the
+				                           channels
+				                           groupEnergy
+				                         */
 			}
 
 			FDK_ASSERT(
@@ -1929,23 +1930,23 @@ static void FDKaacEnc_reduceThresholdsVBR(
 			groupEnergy = fMult( groupEnergy,
 				invInt[psyOutChannel[0]->groupLen
 						[groupCnt]] ); /* correction
-								  of
-								  group
-								  energy
-								*/
+			                                          of
+			                                          group
+			                                          energy
+			                                        */
 			groupEnergy = fixMin( groupEnergy,
 				frameEnergy >>
 					WIN_TYPE_SCALE ); /* do not
-							     allow an
-							     higher
-							     redVal as
-							     calculated
-							     framewise
-							   */
+			                                     allow an
+			                                     higher
+			                                     redVal as
+			                                     calculated
+			                                     framewise
+			                                   */
 
 			groupEnergy >>=
 				2; /* 2*WIN_TYPE_SCALE = 6 => 6+2 = 8
-				      ==> 8/4 = int number */
+			              ==> 8/4 = int number */
 
 			redVal[groupCnt] =
 				fMult( fMult( vbrQualFactor,
@@ -2289,7 +2290,7 @@ static void FDKaacEnc_correctThresh( const CHANNEL_MAPPING * const cm,
 								   =
 								   peChanData->sfbNActiveLines[sfbGrp+sfb]
 								   /
-										  (thrExp[elementId][ch][sfbGrp+sfb] +
+								                  (thrExp[elementId][ch][sfbGrp+sfb] +
 								   redVal[elementId]);
 								 */
 
@@ -2311,8 +2312,8 @@ static void FDKaacEnc_correctThresh( const CHANNEL_MAPPING * const cm,
 								 * +
 								 * redVal
 								 * ) */
-								FIXP_DBL sumLd =
-									CalcLdData(
+								FIXP_DBL
+								sumLd = CalcLdData(
 										scaleValue(
 											thrExp[elementId]
 											      [ch]
@@ -2471,7 +2472,8 @@ static void FDKaacEnc_correctThresh( const CHANNEL_MAPPING * const cm,
 								/* new
 								 * threshold
 								 */
-								FIXP_DBL tmp = CalcInvLdData(
+								FIXP_DBL
+								tmp = CalcInvLdData(
 									sfbPeFactorsLdData
 										[elementId]
 										[ch]
@@ -2602,7 +2604,7 @@ static void FDKaacEnc_correctThresh( const CHANNEL_MAPPING * const cm,
 /*****************************************************************************
     functionname: FDKaacEnc_reduceMinSnr
     description:  if the desired pe can not be reached, reduce pe by
-		  reducing minSnr
+                  reducing minSnr
 *****************************************************************************/
 static void FDKaacEnc_reduceMinSnr( const CHANNEL_MAPPING * const cm,
 	QC_OUT_ELEMENT * const qcElement[( ( 8 ) )],
@@ -2888,12 +2890,14 @@ static void FDKaacEnc_allowMoreHoles( const CHANNEL_MAPPING * const cm,
 								.msMask[sfbGrp +
 									sfb] )
 						{
-							FIXP_DBL EnergyLd_L =
+							FIXP_DBL
+							EnergyLd_L =
 								qcOutChannel[0]
 									->sfbWeightedEnergyLdData
 										[sfbGrp +
 											sfb];
-							FIXP_DBL EnergyLd_R =
+							FIXP_DBL
+							EnergyLd_R =
 								qcOutChannel[1]
 									->sfbWeightedEnergyLdData
 										[sfbGrp +
@@ -2989,9 +2993,9 @@ static void FDKaacEnc_allowMoreHoles( const CHANNEL_MAPPING * const cm,
 					if( actPe <= desiredPe )
 					{
 						return; /* stop if
-							   enough has
-							   been saved
-							 */
+						           enough has
+						           been saved
+						         */
 					}
 				} /* sfb */
 			} /* MS possible ? */
@@ -3053,7 +3057,8 @@ static void FDKaacEnc_allowMoreHoles( const CHANNEL_MAPPING * const cm,
 		}
 		avgEn_e = ( DFRACT_BITS -
 			fixnormz_D( (LONG)fMax(
-				0, maxSfb - 1 ) ) ); /* ilog2() */
+				0, maxSfb - 1 ) ) ); /* ilog2()
+		                                      */
 
 		ahCnt     = 0;
 		maxSfb    = 0;
@@ -3851,17 +3856,17 @@ static void FDKaacEnc_AdaptThresholdsVBR(
 
 *****************************************************************************/
 /*
-	bitsave
-		    maxBitSave(%)|   clipLow
-				 |---\
-				 |    \
-				 |     \
-				 |      \
-				 |       \
-				 |--------\--------------> bitres
-				 |         \
-		    minBitSave(%)|          \------------
-					  clipHigh      maxBitres
+        bitsave
+                    maxBitSave(%)|   clipLow
+                                 |---\
+                                 |    \
+                                 |     \
+                                 |      \
+                                 |       \
+                                 |--------\--------------> bitres
+                                 |         \
+                    minBitSave(%)|          \------------
+                                          clipHigh      maxBitres
 */
 static FIXP_DBL FDKaacEnc_calcBitSave( FIXP_DBL fillLevel,
 	const FIXP_DBL clipLow,
@@ -3891,17 +3896,17 @@ static FIXP_DBL FDKaacEnc_calcBitSave( FIXP_DBL fillLevel,
 
 *****************************************************************************/
 /*
-			      bitspend      clipHigh
-		   maxBitSpend(%)|          /-----------maxBitres
-				 |         /
-				 |        /
-				 |       /
-				 |      /
-				 |     /
-				 |----/-----------------> bitres
-				 |   /
-		   minBitSpend(%)|--/
-				   clipLow
+                              bitspend      clipHigh
+                   maxBitSpend(%)|          /-----------maxBitres
+                                 |         /
+                                 |        /
+                                 |       /
+                                 |      /
+                                 |     /
+                                 |----/-----------------> bitres
+                                 |   /
+                   minBitSpend(%)|--/
+                                   clipLow
 */
 static FIXP_DBL FDKaacEnc_calcBitSpend( FIXP_DBL fillLevel,
 	const FIXP_DBL clipLow,
@@ -3996,17 +4001,17 @@ static void FDKaacEnc_adjustPeMinMax(
 
 *****************************************************************************/
 /*
-		     bitfac(%)            pemax
-		   bitspend(%)   |          /-----------maxBitres
-				 |         /
-				 |        /
-				 |       /
-				 |      /
-				 |     /
-				 |----/-----------------> pe
-				 |   /
-		   bitsave(%)    |--/
-				    pemin
+                     bitfac(%)            pemax
+                   bitspend(%)   |          /-----------maxBitres
+                                 |         /
+                                 |        /
+                                 |       /
+                                 |      /
+                                 |     /
+                                 |----/-----------------> pe
+                                 |   /
+                   bitsave(%)    |--/
+                                    pemin
 */
 
 void FDKaacEnc_bitresCalcBitFac( const INT bitresBits,
@@ -4706,13 +4711,13 @@ void FDKaacEnc_AdjustThresholds( ADJ_THR_STATE * const hAdjThr,
 								->grantedPeCorr,
 							hAdjThr->maxIter2ndGuess,
 							1, /* Process
-							      only 1
-							      element
-							    */
+						              only 1
+						              element
+						            */
 							i /* Process
-							     exactly
-							     THIS
-							     element */
+						             exactly
+						             THIS
+						             element */
 						);
 					}
 				} /*  -end- if(ID_SCE || ID_CPE ||
@@ -4739,10 +4744,10 @@ void FDKaacEnc_AdjustThresholds( ADJ_THR_STATE * const hAdjThr,
 					qcOut->totalGrantedPeCorr,
 					hAdjThr->maxIter2ndGuess,
 					cm->nElements, /* Process all
-							* elements
-							*/
+				                        * elements
+				                        */
 					0 ); /* Process exactly THIS
-						element */
+				                element */
 			}
 			else
 			{

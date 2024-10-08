@@ -169,7 +169,7 @@ static void multE2_DinvF_fdk( PCM_DEC * output,
 		FDK_ASSERT( tmp <=
 			( (FIXP_DBL)0x7FFFFFFF -
 				rnd_val_wts1 ) ); /* rounding must not
-						     cause overflow */
+		                                     cause overflow */
 		output[( N * 3 / 4 - 1 - i )] =
 			(PCM_DEC)SATURATE_RIGHT_SHIFT(
 				tmp + rnd_val_wts1,
@@ -211,11 +211,11 @@ static void multE2_DinvF_fdk( PCM_DEC * output,
 		FDK_ASSERT( tmp0 <=
 			( (FIXP_DBL)0x7FFFFFFF -
 				rnd_val_wts0 ) ); /* rounding must not
-						     cause overflow */
+		                                     cause overflow */
 		FDK_ASSERT( tmp1 <=
 			( (FIXP_DBL)0x7FFFFFFF -
 				rnd_val_wts1 ) ); /* rounding must not
-						     cause overflow */
+		                                     cause overflow */
 		output[( i - N / 4 )] = (PCM_DEC)SATURATE_RIGHT_SHIFT(
 			tmp0 + rnd_val_wts0,
 			-WTS0 - 1 + scale,
@@ -248,7 +248,7 @@ static void multE2_DinvF_fdk( PCM_DEC * output,
 		FDK_ASSERT( tmp0 <=
 			( (FIXP_DBL)0x7FFFFFFF -
 				rnd_val_wts0 ) ); /* rounding must not
-						     cause overflow */
+		                                     cause overflow */
 		output[( N * 3 / 4 + i )] =
 			(PCM_DEC)SATURATE_RIGHT_SHIFT(
 				tmp0 + rnd_val_wts0,
@@ -273,7 +273,7 @@ int InvMdctTransformLowDelay_fdk( FIXP_DBL * mdctData,
 	FIXP_DBL gain = (FIXP_DBL)0;
 	int scale     = mdctData_e + MDCT_OUT_HEADROOM -
 		LDFB_HEADROOM; /* The LDFB_HEADROOM is compensated
-				  inside multE2_DinvF_fdk() below */
+	                          inside multE2_DinvF_fdk() below */
 	int i;
 
 	/* Select LD window slope */

@@ -140,12 +140,12 @@ amm-info@iis.fraunhofer.de
 
 #define SFB( dwnsmp ) \
 	( 32 << ( dwnsmp - 1 ) ) /* SBR Frequency bands: 64 for \
-				    dual-rate, 32 for single-rate */
+	                            dual-rate, 32 for single-rate */
 #define STS( fl ) \
 	( ( ( fl ) == 1024 ) ? 32 \
 			     : 30 ) /* SBR Time Slots: 32 for core \
-				       frame length 1024, 30 for core \
-				       frame length 960 */
+	                               frame length 1024, 30 for \
+	                               core frame length 960 */
 
 #define DELAY_QMF_ANA( dwnsmp ) \
 	( ( 320 << ( ( dwnsmp ) - 1 ) ) - \
@@ -156,10 +156,10 @@ amm-info@iis.fraunhofer.de
 	( 32 * ( dwnsmp ) ) /* QMF postprocessing delay */
 #define DELAY_DEC_QMF( dwnsmp ) \
 	( 6 * SFB( dwnsmp ) ) /* Decoder QMF overlap \
-			       */
+	                       */
 #define DELAY_QMF_SYN( dwnsmp ) \
 	( 1 << ( dwnsmp - 1 ) ) /* QMF_NO_POLY/2=2.5, rounded down to \
-				   2, half for single-rate */
+	                           2, half for single-rate */
 #define DELAY_QMF_DS \
 	( 32 ) /* QMF synthesis for downsampled time signal */
 
@@ -179,9 +179,9 @@ amm-info@iis.fraunhofer.de
 #define DELAY_ELDv2SBR( fl, dwnsmp ) \
 	( ( ( ( fl ) / 2 ) * ( dwnsmp ) ) - 1 + \
 		80 * ( dwnsmp ) ) /* 80 is the delay caused \
-				     by the sum of the CLD \
-				     analysis and the MPSLD \
-				     synthesis filterbank */
+	                             by the sum of the CLD \
+	                             analysis and the MPSLD \
+	                             synthesis filterbank */
 
 /* Delay in core path (core and downsampler not taken into account) */
 #define DELAY_COREPATH_SBR( fl, dwnsmp ) \
@@ -213,12 +213,12 @@ amm-info@iis.fraunhofer.de
  * smaller than the sample delay implied by DELAY_AAC2SBR */
 #define MAX_DS_FILTER_DELAY \
 	( 5 ) /* the additional max downsampler filter delay (source \
-		 fs) */
+	         fs) */
 #define MAX_SAMPLE_DELAY \
 	( DELAY_AAC2SBR( 1024, 2 ) + \
 		MAX_DS_FILTER_DELAY ) /* maximum delay: frame \
-					 length of 1024 and \
-					 dual-rate sbr */
+	                                 length of 1024 and \
+	                                 dual-rate sbr */
 
 /***************************************************************************/
 
@@ -227,19 +227,19 @@ amm-info@iis.fraunhofer.de
 typedef struct
 {
 	int dsDelay; /* the delay of the (time-domain) downsampler
-			itself */
+	                itself */
 	int delay; /* overall delay / samples  */
 	int sbrDecDelay; /* SBR decoder's delay */
 	int corePathOffset; /* core path offset / samples; added by
-			       sbrEncoder_Init_delay() */
+	                       sbrEncoder_Init_delay() */
 	int sbrPathOffset; /* SBR path offset / samples; added by
-			      sbrEncoder_Init_delay() */
+	                      sbrEncoder_Init_delay() */
 	int bitstrDelay; /* bitstream delay / frames; added by
-			  * sbrEncoder_Init_delay()
-			  */
+	                  * sbrEncoder_Init_delay()
+	                  */
 	int delayInput2Core; /* delay of the input to the core /
-			      * samples
-			      */
+	                      * samples
+	                      */
 } DELAY_PARAM;
 /***************************************************************************/
 
@@ -249,7 +249,7 @@ typedef struct
 /*!
 
   \brief  Selects the SBR tuning settings to use dependent on number of
-	  channels, bitrate, sample rate and core coder
+          channels, bitrate, sample rate and core coder
 
   \return Index to the appropriate table
 
@@ -258,7 +258,7 @@ typedef struct
 static INT getSbrTuningTableIndex(
 	UINT bitrate, /*! the total bitrate in bits/sec */
 	UINT numChannels, /*! the number of channels for the core coder
-			   */
+                           */
 	UINT sampleRate, /*! the sampling rate of the core coder */
 	AUDIO_OBJECT_TYPE core,
 	UINT * pBitRateClosest )
@@ -277,7 +277,7 @@ static INT getSbrTuningTableIndex(
 	for( i = 0; i < sbrTuningTableSize; i++ )
 	{
 		if( isForThisCore( i ) ) /* tuning table is for this
-					    core codec */
+		                            core codec */
 		{
 			if( numChannels ==
 					sbrTuningTable[i]
@@ -475,8 +475,8 @@ static INT getPsTuningTableIndex(
 /*!
 
   \brief  In case of downsampled SBR we may need to lower the stop freq
-	  of a tuning setting to fit into the lower half of the
-	  spectrum ( which is sampleRate/4 )
+          of a tuning setting to fit into the lower half of the
+          spectrum ( which is sampleRate/4 )
 
   \return the adapted stop frequency index (-1 -> error)
 
@@ -531,8 +531,8 @@ static UINT FDKsbrEnc_IsSbrSettingAvail(
 	UINT bitrate, /*! the total bitrate in bits/sec */
 	UINT vbrMode, /*! the vbr paramter, 0 means constant bitrate */
 	UINT numOutputChannels, /*! the number of channels for the core
-				 * coder
-				 */
+                                 * coder
+                                 */
 	UINT sampleRateInput, /*! the input sample rate [in Hz] */
 	UINT sampleRateCore, /*! the core's sampling rate */
 	AUDIO_OBJECT_TYPE core )
@@ -571,7 +571,7 @@ static UINT FDKsbrEnc_IsSbrSettingAvail(
 /*!
 
   \brief  Adjusts the SBR settings according to the chosen core coder
-	  settings which are accessible via config->codecSettings
+          settings which are accessible via config->codecSettings
 
   \return A flag indicating success: yes (1) or no (0)
 
@@ -584,12 +584,12 @@ static UINT FDKsbrEnc_AdjustSbrSettings(
 	UINT sampleRateSbr, /*! the sbr coder sampling rate in Hz */
 	UINT transFac, /*! the short block to long block ratio */
 	UINT standardBitrate, /*! the standard bitrate per channel in
-			       * bits/sec
-			       */
+                               * bits/sec
+                               */
 	UINT vbrMode, /*! the vbr paramter, 0 poor quality .. 100 high
-			 quality*/
+                         quality*/
 	UINT useSpeechConfig, /*!< adapt tuning parameters for speech ?
-			       */
+                               */
 	UINT lcsMode, /*! the low complexity stereo mode */
 	UINT bParametricStereo, /*!< use parametric stereo */
 	AUDIO_OBJECT_TYPE core ) /* Core audio codec object type */
@@ -709,52 +709,52 @@ static UINT FDKsbrEnc_AdjustSbrSettings(
 				{
 					config->freq_res_fixfix[0] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 non-split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         non-split
+					                         frames
+					                       */
 					config->freq_res_fixfix[1] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         split
+					                         frames
+					                       */
 				}
 				break;
 			case AOT_ER_AAC_ELD:
 				if( bitRate < 36000 )
 					config->freq_res_fixfix[1] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         split
+					                         frames
+					                       */
 				if( bitRate < 26000 )
 				{
 					config->freq_res_fixfix[0] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 non-split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         non-split
+					                         frames
+					                       */
 					config->fResTransIsLow =
 						1; /* for transient
-						      frames, set low
-						      frequency
-						      resolution
-						    */
+					              frames, set low
+					              frequency
+					              resolution
+					            */
 				}
 				break;
 			default:
@@ -771,22 +771,22 @@ static UINT FDKsbrEnc_AdjustSbrSettings(
 				{
 					config->freq_res_fixfix[0] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 non-split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         non-split
+					                         frames
+					                       */
 					config->freq_res_fixfix[1] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         split
+					                         frames
+					                       */
 				}
 				break;
 			case AOT_ER_AAC_ELD:
@@ -794,31 +794,31 @@ static UINT FDKsbrEnc_AdjustSbrSettings(
 				{
 					config->freq_res_fixfix[1] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         split
+					                         frames
+					                       */
 				}
 				if( bitRate < 52000 )
 				{
 					config->freq_res_fixfix[0] =
 						FREQ_RES_LOW; /* set
-								 low
-								 frequency
-								 resolution
-								 for
-								 non-split
-								 frames
-							       */
+					                         low
+					                         frequency
+					                         resolution
+					                         for
+					                         non-split
+					                         frames
+					                       */
 					config->fResTransIsLow =
 						1; /* for transient
-						      frames, set low
-						      frequency
-						      resolution
-						    */
+					              frames, set low
+					              frequency
+					              resolution
+					            */
 				}
 				break;
 			default:
@@ -884,8 +884,8 @@ static UINT FDKsbrEnc_AdjustSbrSettings(
  description:  initializes the SBR configuration
  returns:      error status
  input:        - core codec type,
-	       - factor of SBR to core frame length,
-	       - core frame length
+               - factor of SBR to core frame length,
+               - core frame length
  output:       initialized SBR configuration
 
 *****************************************************************************/
@@ -947,7 +947,7 @@ static UINT FDKsbrEnc_InitializeSbrDefaults(
 	config->freq_res_fixfix[1] = FREQ_RES_HIGH; /* split case */
 	config->fResTransIsLow =
 		0; /* for transient frames, set variable frequency
-		      resolution according to freqResTable */
+	              resolution according to freqResTable */
 
 	/* header_extra_1 */
 	config->freqScale       = SBR_FREQ_SCALE_DEFAULT;
@@ -1202,7 +1202,7 @@ static INT resetEnvChannel( HANDLE_SBR_CONFIG_DATA sbrConfigData,
 static INT FDKsbrEnc_SbrGetXOverFreq(
 	HANDLE_SBR_ELEMENT hEnv, /*!< handle to SBR encoder instance */
 	INT xoverFreq ) /*!< from core coder suggested crossover
-			   frequency */
+                           frequency */
 {
 	INT band;
 	INT lastDiff, newDiff;
@@ -3088,7 +3088,7 @@ INT sbrEncoder_Init( HANDLE_SBR_ENCODER hSbrEncoder,
 				INT Wc, ch;
 
 				Wc = 500; /* Cutoff frequency with full
-					     bandwidth */
+				             bandwidth */
 
 				for( ch = 0; ch <
 					hSbrEl->elInfo.nChannelsInEl;

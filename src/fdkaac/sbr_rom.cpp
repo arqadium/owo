@@ -315,7 +315,7 @@ const USHORT
 const FIXP_DBL FDK_sbrDecoder_sbr_whFactorsTable
 	[NUM_WHFACTOR_TABLE_ENTRIES][6] = {
 		/* OFF_LEVEL, TRANSITION_LEVEL, LOW_LEVEL, MID_LEVEL,
-		   HIGH_LEVEL */
+                   HIGH_LEVEL */
 		{ FL2FXCONST_DBL( 0.00f ),
 			FL2FXCONST_DBL( 0.6f ),
 			FL2FXCONST_DBL( 0.75f ),
@@ -374,18 +374,18 @@ const FIXP_DBL FDK_sbrDecoder_sbr_whFactorsTable
 /*! Mantissas of gain limits */
 const FIXP_SGL FDK_sbrDecoder_sbr_limGains_m[4] = {
 	FL2FXCONST_SGL( 0.5011932025f ), /*!< -3 dB. Gain limit when
-					    limiterGains in frameData
-					    is
-					    0 */
+                                            limiterGains in frameData
+                                            is
+                                            0 */
 	FL2FXCONST_SGL( 0.5f ), /*!< 0 dB.  Gain limit when
-				   limiterGains in frameData is 1 */
+                                   limiterGains in frameData is 1 */
 	FL2FXCONST_SGL( 0.9976346258f ), /*!< +3 dB. Gain limit when
-					    limiterGains in frameData
-					    is
-					    2 */
+                                            limiterGains in frameData
+                                            is
+                                            2 */
 	FL2FXCONST_SGL( 0.6776263578f ) /*!< Inf.   Gain limit when
-					   limiterGains in frameData is
-					   3 */
+                                           limiterGains in frameData is
+                                           3 */
 };
 
 /*! Exponents of gain limits */
@@ -1456,7 +1456,7 @@ static const FIXP_SGL harmonicPhase [2][4] = {
 /* table for 8 time slot index */
 const int FDK_sbrDecoder_envelopeTable_8[8][5] = {
 	/* transientIndex  nEnv, tranIdx, shortEnv, border1, border2,
-	   ... */
+           ... */
 	/* borders from left to right side; -1 = not in use */
 	/*[|T-|------]*/ { 2, 0, 0, 1, -1 },
 	/*[|-T-|-----]*/ { 2, 0, 0, 2, -1 },
@@ -1471,7 +1471,7 @@ const int FDK_sbrDecoder_envelopeTable_8[8][5] = {
 /* table for 15 time slot index */
 const int FDK_sbrDecoder_envelopeTable_15[15][6] = {
 	/* transientIndex  nEnv, tranIdx, shortEnv, border1, border2,
-	   ... */
+           ... */
 	/* length from left to right side; -1 = not in use */
 	/*[|T---|------------]*/ { 2, 0, 0, 4, -1, -1 },
 	/*[|-T---|-----------]*/ { 2, 0, 0, 5, -1, -1 },
@@ -1493,7 +1493,7 @@ const int FDK_sbrDecoder_envelopeTable_15[15][6] = {
 /* table for 16 time slot index */
 const int FDK_sbrDecoder_envelopeTable_16[16][6] = {
 	/* transientIndex  nEnv, tranIdx, shortEnv, border1, border2,
-	   ... */
+           ... */
 	/* length from left to right side; -1 = not in use */
 	/*[|T---|------------|]*/ { 2, 0, 0, 4, -1, -1 },
 	/*[|-T---|-----------|]*/ { 2, 0, 0, 5, -1, -1 },
@@ -1612,31 +1612,31 @@ const FRAME_INFO FDK_sbrDecoder_sbr_frame_info8_16 = { 0,
   \name SBR_HuffmanTables
 
   SBR Huffman Table Overview:        \n
-				     \n
+                                     \n
  o envelope level,   1.5 dB:         \n
     1)  sbr_huffBook_EnvLevel10T[120][2]   \n
     2)  sbr_huffBook_EnvLevel10F[120][2]   \n
-				     \n
+                                     \n
  o envelope balance, 1.5 dB:         \n
     3)  sbr_huffBook_EnvBalance10T[48][2]  \n
     4)  sbr_huffBook_EnvBalance10F[48][2]  \n
-				     \n
+                                     \n
  o envelope level,   3.0 dB:         \n
     5)  sbr_huffBook_EnvLevel11T[62][2]    \n
     6)  sbr_huffBook_EnvLevel11F[62][2]    \n
-				     \n
+                                     \n
  o envelope balance, 3.0 dB:         \n
     7)  sbr_huffBook_EnvBalance11T[24][2]  \n
     8)  sbr_huffBook_EnvBalance11F[24][2]  \n
-				     \n
+                                     \n
  o noise level,      3.0 dB:         \n
     9)  sbr_huffBook_NoiseLevel11T[62][2]  \n
     -) (sbr_huffBook_EnvLevel11F[62][2] is used for freq dir)\n
-				     \n
+                                     \n
  o noise balance,    3.0 dB:         \n
    10)  sbr_huffBook_NoiseBalance11T[24][2]\n
     -) (sbr_huffBook_EnvBalance11F[24][2] is used for freq dir)\n
-				     \n
+                                     \n
   (1.5 dB is never used for noise)
 
 */
@@ -2600,13 +2600,13 @@ const UCHAR FDK_sbrDecoder_aNoIccBins[3] = {
    = 1.000000 0.500976...0.502930          0            0.5 / 0.501953
    = 0.996109 0.502930...0.500488          1            0.5 / 0.503906
    = 0.992248
-	     ...
+             ...
      0.999023...1.000000         255           0.5 / 1.000000 =
    0.500000
 
        for (i=0; i<INV_TABLE_SIZE; i++) {
-	 d = 0.5f / ( 0.5f+(double)(i+1)/(INV_TABLE_SIZE*2) ) ;
-	 invTable[i] = FL2FX_SGL(d);
+         d = 0.5f / ( 0.5f+(double)(i+1)/(INV_TABLE_SIZE*2) ) ;
+         invTable[i] = FL2FX_SGL(d);
        }
 */
 const FIXP_SGL FDK_sbrDecoder_invTable[INV_TABLE_SIZE] = { 0x7f80,

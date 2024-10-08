@@ -540,7 +540,7 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMainInit( PSY_INTERNAL * hPsy,
     description:  psychoacoustic
     returns:      an error code
 
-	This function assumes that enough input data is in the modulo
+        This function assumes that enough input data is in the modulo
 buffer.
 
 *****************************************************************************/
@@ -667,8 +667,8 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 		if( err )
 		{
 			return AAC_ENC_UNSUPPORTED_AOT; /* mixed up LC
-							 * and LD
-							 */
+			                                 * and LD
+			                                 */
 		}
 	}
 	else
@@ -965,7 +965,7 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 			finalShift = psyData[0]->mdctScale + 3;
 
 		FDK_ASSERT( finalShift >= 0 ); /* right shift is not
-						  allowed */
+		                                  allowed */
 
 		/* correct sfbEnergy and sfbEnergyLdData with new
 		 * finalShift */
@@ -1060,11 +1060,11 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 		{
 			psyData[ch]->mdctScale =
 				0; /* otherwise mdctScale would be for
-				    * example 7 and PCM quantization
-				    * thresholds would be shifted 14
-				    * bits to the right causing some of
-				    * them to become 0 (which causes
-				    * problems later) */
+			            * example 7 and PCM quantization
+			            * thresholds would be shifted 14
+			            * bits to the right causing some of
+			            * them to become 0 (which causes
+			            * problems later) */
 			/* clear sfbMaxScaleSpec */
 			for( w = 0; w < nWindows[ch]; w++ )
 			{
@@ -1169,13 +1169,13 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 			{
 				FDK_ASSERT( 1 ==
 					commonWindow ); /* all checks
-							   for TNS do
-							   only work
-							   for common
-							   windows
-							   (which is
-							   always
-							   set)*/
+				                           for TNS do
+				                           only work
+				                           for common
+				                           windows
+				                           (which is
+				                           always
+				                           set)*/
 				for( w = 0; w < nWindows[0]; w++ )
 				{
 					if( isShortWindow[0] )
@@ -1280,7 +1280,7 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 
 					psyData[ch]->mdctScale +=
 						shift; /* update
-							  mdctScale */
+					                  mdctScale */
 
 					/* calc sfbEnergies after
 					 * tnsEncode again ! */
@@ -1303,8 +1303,8 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 						hThisPsyConf[ch]->sfbOffset
 							[psyData[ch]->sfbActive],
 						/*hThisPsyConf[ch]->lowpassLine*/ /* filter stops
-										     before that
-										     line ! */
+					                                             before that
+					                                             line ! */
 							psyData[ch]
 								->mdctSpectrum +
 							wOffset,
@@ -1363,14 +1363,14 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 						{
 							nrgScaling
 								[ch] = /* with
-									  tns,
-									  energy
-									  calculation
-									  can
-									  overflow;
-									  ->
-									  scaling
-									*/
+							                  tns,
+							                  energy
+							                  calculation
+							                  can
+							                  overflow;
+							                  ->
+							                  scaling
+							                */
 								FDKaacEnc_CalcBandEnergyOptimLong(
 									psyData[ch]
 										->mdctSpectrum,
@@ -1388,16 +1388,16 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 								tnsSpecShift,
 								nrgScaling
 									[ch] ); /* nrgScaling
-										   is
-										   set
-										   only
-										   if
-										   nrg
-										   would
-										   have
-										   an
-										   overflow
-										 */
+							                           is
+							                           set
+							                           only
+							                           if
+							                           nrg
+							                           would
+							                           have
+							                           an
+							                           overflow
+							                         */
 						}
 					} /* if tnsActive */
 				}
@@ -1447,13 +1447,13 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 					}
 					psyData[ch]->mdctScale +=
 						tnsSpecShift; /* update
-								 mdctScale;
-								 not
-								 necessary
-								 to
-								 update
-								 sfbMaxScaleSpec
-							       */
+					                         mdctScale;
+					                         not
+					                         necessary
+					                         to
+					                         update
+					                         sfbMaxScaleSpec
+					                       */
 				}
 			} /* end channel loop */
 
@@ -1850,8 +1850,8 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 					.lastWindowSequence,
 				psyData[ch]->sfbActive,
 				maxSfbPerGroup[ch], /* count of Sfb
-						       which are not
-						       zero. */
+			                               which are not
+			                               zero. */
 				psyOutChannel[ch]->sfbThresholdLdData,
 				psyConf[win].sfbOffset,
 				psyData[ch]->mdctSpectrum,
@@ -2010,10 +2010,10 @@ AAC_ENCODER_ERROR FDKaacEnc_psyMain( INT channels,
 				psyData[ch]->sfbEnergyLdData.Long,
 				psyOutChannel[ch]
 					->noiseNrg, /* this is the
-						       energy that
-						       will be written
-						       to the
-						       bitstream */
+			                               energy that
+			                               will be written
+			                               to the
+			                               bitstream */
 				psyOutChannel[ch]
 					->sfbThresholdLdData );
 		}
@@ -2118,12 +2118,12 @@ void FDKaacEnc_PsyClose(
 								 ->pStaticChannels
 									 [i]
 								 ->psyInputBuffer ); /* AUDIO INPUT
-											BUFFER */
+						                                        BUFFER */
 
 					FreeRam_aacEnc_PsyStatic(
 						&hPsyInternal->pStaticChannels
 							 [i] ); /* PSY_STATIC
-								 */
+					                         */
 				}
 			}
 
@@ -2133,7 +2133,7 @@ void FDKaacEnc_PsyClose(
 					FreeRam_aacEnc_PsyElement(
 						&hPsyInternal->psyElement
 							 [i] ); /* PSY_ELEMENT
-								 */
+					                         */
 			}
 
 			FreeRam_aacEnc_PsyInternal( phPsyInternal );
@@ -2153,7 +2153,7 @@ void FDKaacEnc_PsyClose(
 						FreeRam_aacEnc_PsyOutChannel(
 							&phPsyOut[n]->pPsyOutChannels
 								 [i] ); /* PSY_OUT_CHANNEL
-									 */
+						                         */
 				}
 
 				for( i = 0; i < ( ( 8 ) ); i++ )
@@ -2163,7 +2163,7 @@ void FDKaacEnc_PsyClose(
 						FreeRam_aacEnc_PsyOutElements(
 							&phPsyOut[n]->psyOutElement
 								 [i] ); /* PSY_OUT_ELEMENTS
-									 */
+						                         */
 				}
 
 				FreeRam_aacEnc_PsyOut( &phPsyOut[n] );

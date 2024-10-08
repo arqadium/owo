@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Christian Goettlinger
 
    Description: Encoder Library Interfac
-		gain management of the encoder
+                gain management of the encoder
 
 *******************************************************************************/
 

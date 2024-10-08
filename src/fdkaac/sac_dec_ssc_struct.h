@@ -118,7 +118,7 @@ amm-info@iis.fraunhofer.de
 #define MAX_INPUT_CHANNELS 1
 #define MAX_OUTPUT_CHANNELS \
 	2 /* CAUTION: This does NOT restrict the number of \
-				  output channels exclusively! In \
+	                          output channels exclusively! In \
 	     addition it affects the max number of bitstream and \
 	     residual channels! */
 #define MAX_NUM_OTT ( 5 )
@@ -269,7 +269,7 @@ typedef struct T_SPATIAL_SPECIFIC_CONFIG
 	/* ott config */
 	int nOttBoxes; /* derived from  treeConfig */
 	SPATIALDEC_OTT_CONF OttConfig[MAX_NUM_OTT]; /* dimension
-						       nOttBoxes */
+	                                               nOttBoxes */
 
 	/* ttt config */
 	int nTttBoxes; /* derived from  treeConfig */
@@ -277,8 +277,8 @@ typedef struct T_SPATIAL_SPECIFIC_CONFIG
 	/* residual config */
 	SPATIALDEC_RESIDUAL_CONF
 	ResidualConfig[MAX_NUM_OTT + MAX_NUM_TTT]; /* dimension
-						      (nOttBoxes +
-						      nTttBoxes) */
+	                                              (nOttBoxes +
+	                                              nTttBoxes) */
 
 	int sacExtCnt;
 	int sacExtType[MAX_NUM_EXT_TYPES];
@@ -288,8 +288,8 @@ typedef struct T_SPATIAL_SPECIFIC_CONFIG
 
 	UCHAR stereoConfigIndex;
 	UCHAR coreSbrFrameLengthIndex; /* Table 70 in ISO/IEC FDIS
-					* 23003-3:2011
-					*/
+	                                * 23003-3:2011
+	                                */
 	UCHAR bsHighRateMode;
 	UCHAR bsDecorrType;
 	UCHAR bsPseudoLr;

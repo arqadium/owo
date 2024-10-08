@@ -116,7 +116,7 @@ amm-info@iis.fraunhofer.de
 
 static const FIXP_DBL C1LdData =
 	FL2FXCONST_DBL( 3.0 / LD_DATA_SCALING ); /* C1 = 3.0 =
-						    log(8.0)/log(2) */
+                                                    log(8.0)/log(2) */
 static const FIXP_DBL C2LdData = FL2FXCONST_DBL( 1.3219281 /
 	LD_DATA_SCALING ); /* C2 = 1.3219281 = log(2.5)/log(2) */
 static const FIXP_DBL C3LdData =

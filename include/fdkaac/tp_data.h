@@ -208,12 +208,12 @@ typedef struct
 
 	/* Helper variables for administration: */
 	UCHAR isValid; /*!< Flag showing if PCE has been read
-			  successfully. */
+	                  successfully. */
 	UCHAR
 	NumChannels; /*!< Amount of audio channels summing all channel
-			elements including LFEs */
+	                elements including LFEs */
 	UCHAR NumEffectiveChannels; /*!< Amount of audio channels
-				       summing only SCEs and CPEs */
+	                               summing only SCEs and CPEs */
 	UCHAR elCounter;
 
 } CProgramConfig;
@@ -263,8 +263,8 @@ typedef struct
 	UCHAR m_sbrPresentFlag;
 	UCHAR
 	m_useLdQmfTimeAlign; /* Use LD-MPS QMF in SBR to achive time
-			      * alignment
-			      */
+	                      * alignment
+	                      */
 	UCHAR m_sbrSamplingRate;
 	UCHAR m_sbrCrcFlag;
 	UINT m_downscaledSamplingFrequency;
@@ -297,9 +297,9 @@ typedef struct
 	UCHAR m_coreSbrFrameLengthIndex;
 	UCHAR m_sbrRatioIndex;
 	UCHAR m_nUsacChannels; /* number of audio channels signaled in
-				  UsacDecoderConfig() /
-				  rsv603daDecoderConfig() via
-				  numElements and usacElementType */
+	                          UsacDecoderConfig() /
+	                          rsv603daDecoderConfig() via
+	                          numElements and usacElementType */
 	UCHAR m_channelConfigurationIndex;
 	UINT m_usacNumElements;
 	CSUsacElementConfig element[TP_USAC_MAX_ELEMENTS];
@@ -322,22 +322,22 @@ typedef struct
 	{
 		CSGaSpecificConfig
 			m_gaSpecificConfig; /**< General
-					       audio specific
-					       configuration.
-					     */
+		                               audio specific
+		                               configuration.
+		                             */
 		CSEldSpecificConfig
 			m_eldSpecificConfig; /**< ELD
-						specific
-						configuration.
-					      */
+		                                specific
+		                                configuration.
+		                              */
 		CSUsacConfig m_usacConfig; /**< USAC specific
-					      configuration */
+		                              configuration */
 	} m_sc;
 
 	/* Common ASC parameters */
 	CProgramConfig m_progrConfigElement; /**< Program
-					      * configuration.
-					      */
+	                                      * configuration.
+	                                      */
 
 	AUDIO_OBJECT_TYPE m_aot; /**< Audio Object Type.  */
 	UINT m_samplingFrequency; /**< Samplerate. */
@@ -345,11 +345,11 @@ typedef struct
 	UINT m_directMapping; /**< Document this please !! */
 
 	AUDIO_OBJECT_TYPE m_extensionAudioObjectType; /**< Audio object
-							 type */
+	                                                 type */
 	UINT m_extensionSamplingFrequency; /**< Samplerate */
 
 	SCHAR m_channelConfiguration; /**< Channel configuration index
-				       */
+	                               */
 
 	SCHAR m_epConfig; /**< Error protection index */
 	SCHAR m_vcb11Flag; /**< aacSectionDataResilienceFlag */
@@ -357,41 +357,41 @@ typedef struct
 	SCHAR m_hcrFlag; /**< aacSpectralDataResilienceFlag */
 
 	SCHAR m_sbrPresentFlag; /**< Flag indicating the presence of
-				   SBR data in the bitstream */
+	                           SBR data in the bitstream */
 	SCHAR
 	m_psPresentFlag; /**< Flag indicating the presence of
-			    parametric stereo data in the bitstream */
+	                    parametric stereo data in the bitstream */
 	UCHAR m_samplingFrequencyIndex; /**< Samplerate index */
 	UCHAR m_extensionSamplingFrequencyIndex; /**< Samplerate index
-						  */
+	                                          */
 	SCHAR m_extensionChannelConfiguration; /**< Channel
-						* configuration index
-						*/
+	                                        * configuration index
+	                                        */
 
 	UCHAR
 	configMode; /**< The flag indicates if the callback shall work
-		       in memory allocation mode or in config change
-		       detection mode */
+	               in memory allocation mode or in config change
+	               detection mode */
 	UCHAR AacConfigChanged; /**< The flag will be set if at least
-				   one aac config parameter has changed
-				   that requires a memory
-				   reconfiguration, otherwise it will
-				   be cleared */
+	                           one aac config parameter has changed
+	                           that requires a memory
+	                           reconfiguration, otherwise it will
+	                           be cleared */
 	UCHAR SbrConfigChanged; /**< The flag will be set if at least
-				   one sbr config parameter has changed
-				   that requires a memory
-				   reconfiguration, otherwise it will
-				   be cleared */
+	                           one sbr config parameter has changed
+	                           that requires a memory
+	                           reconfiguration, otherwise it will
+	                           be cleared */
 	UCHAR SacConfigChanged; /**< The flag will be set if at least
-				   one sac config parameter has changed
-				   that requires a memory
-				   reconfiguration, otherwise it will
-				   be cleared */
+	                           one sac config parameter has changed
+	                           that requires a memory
+	                           reconfiguration, otherwise it will
+	                           be cleared */
 
 	UCHAR
 	config[TP_USAC_MAX_CONFIG_LEN]; /**< Configuration stored as
-					 * bitstream
-					 */
+	                                 * bitstream
+	                                 */
 	UINT configBits; /**< Configuration length in bits */
 
 } CSAudioSpecificConfig;
@@ -402,17 +402,17 @@ typedef struct
 	UCHAR flushStatus; /**< Flag indicates flush mode: on|off */
 	SCHAR buildUpCnt; /**< Build up frame counter */
 	UCHAR buildUpStatus; /**< Flag indicates build up mode: on|off
-			      */
+	                      */
 	UCHAR cfgChanged; /**< Flag indicates that the config changed
-			     and the decoder needs to be initialized
-			     again via callback. Make sure that memory
-			     is freed before initialization. */
+	                     and the decoder needs to be initialized
+	                     again via callback. Make sure that memory
+	                     is freed before initialization. */
 	UCHAR contentChanged; /**< Flag indicates that the content
-				 changed i.e. a right truncation
-				 occured before */
+	                         changed i.e. a right truncation
+	                         occured before */
 	UCHAR forceCfgChange; /**< Flag indicates if config change has
-				 to be forced even if new config is the
-				 same */
+	                         to be forced even if new config is the
+	                         same */
 } CCtrlCFGChange;
 
 typedef INT ( *cbUpdateConfig_t )( void *,
@@ -460,35 +460,35 @@ typedef INT ( *cbUniDrc_t )( void * self,
 typedef struct
 {
 	cbUpdateConfig_t cbUpdateConfig; /*!< Function pointer for
-					    Config change notify
-					    callback.  */
+	                                    Config change notify
+	                                    callback.  */
 	void * cbUpdateConfigData; /*!< User data pointer for Config
-				      change notify callback. */
+	                              change notify callback. */
 	cbFreeMem_t cbFreeMem; /*!< Function pointer for free memory
-				* callback.
-				*/
+	                        * callback.
+	                        */
 	void * cbFreeMemData; /*!< User data pointer for free memory
-			       * callback.
-			       */
+	                       * callback.
+	                       */
 	cbCtrlCFGChange_t cbCtrlCFGChange; /*!< Function pointer for
-					      config change control
-					      callback. */
+	                                      config change control
+	                                      callback. */
 	void * cbCtrlCFGChangeData; /*!< User data pointer for config
-				       change control callback. */
+	                               change control callback. */
 	cbSsc_t cbSsc; /*!< Function pointer for SSC parser callback.
-			*/
+	                */
 	void * cbSscData; /*!< User data pointer for SSC parser
-			     callback. */
+	                     callback. */
 	cbSbr_t cbSbr; /*!< Function pointer for SBR header parser
-			  callback. */
+	                  callback. */
 	void * cbSbrData; /*!< User data pointer for SBR header parser
-			     callback. */
+	                     callback. */
 	cbUsac_t cbUsac;
 	void * cbUsacData;
 	cbUniDrc_t cbUniDrc; /*!< Function pointer for uniDrcConfig and
-				loudnessInfoSet parser callback. */
+	                        loudnessInfoSet parser callback. */
 	void * cbUniDrcData; /*!< User data pointer for uniDrcConfig
-				and loudnessInfoSet parser callback. */
+	                        and loudnessInfoSet parser callback. */
 } CSTpCallBacks;
 
 static const UINT SamplingRateTable[] = { 96000,

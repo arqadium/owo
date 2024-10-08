@@ -121,18 +121,18 @@ amm-info@iis.fraunhofer.de
 #define AACDEC_DRC_GAIN_INIT_VALUE \
 	( FL2FXCONST_DBL( 1.0f / \
 		( 1 << AACDEC_DRC_GAIN_SCALING ) ) ) /* Init value \
-							for DRC gains \
-						      */
+	                                                for DRC gains \
+	                                              */
 
 #define AACDEC_DRC_DFLT_EXPIRY_FRAMES \
 	( 0 ) /* Default DRC data expiry time in AAC frames   */
 
 /* #define AACDEC_DRC_IGNORE_FRAMES_WITH_MULTIPLE_CH_THREADS */ /* The
-								   name
-								   says
-								   it
-								   all.
-								 */
+                                                                   name
+                                                                   says
+                                                                   it
+                                                                   all.
+                                                                 */
 /* #define AACDEC_DRC_DEBUG */
 
 /**

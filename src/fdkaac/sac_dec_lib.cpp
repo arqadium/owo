@@ -125,7 +125,7 @@ typedef enum
 		0, /*!< MPEG Surround frame, see ISO/IEC 23003-1 */
 	MPEGS_ANCTYPE_HEADER_AND_FRAME =
 		1, /*!< MPEG Surround header and MPEG
-		      Surround frame, see ISO/IEC 23003-1 */
+	              Surround frame, see ISO/IEC 23003-1 */
 	MPEGS_ANCTYPE_RESERVED_1 =
 		2, /*!< reserved, see ISO/IEC 23003-1 */
 	MPEGS_ANCTYPE_RESERVED_2 =
@@ -138,13 +138,13 @@ typedef enum
 typedef enum
 {
 	MPEGS_CONTINUE = 0, /*!< Indicates if data segment continues a
-			       data block. */
+	                       data block. */
 	MPEGS_STOP =
 		1, /*!< Indicates if data segment ends a data block. */
 	MPEGS_START = 2, /*!< Indicates if data segment begins a data
-			    block. */
+	                    block. */
 	MPEGS_START_STOP = 3 /*!< Indicates if data segment begins and
-				ends a data block. */
+	                        ends a data block. */
 } MPEGS_ANCSTARTSTOP;
 
 /**
@@ -156,14 +156,14 @@ typedef enum
 typedef enum
 {
 	MPEGS_SYNC_LOST = 0, /*!< Indicates lost sync because of
-				current discontinuity. */
+	                        current discontinuity. */
 	MPEGS_SYNC_FOUND =
 		1, /*!< Parsed a valid header and (re)intialization
-		      was successfully completed. */
+	              was successfully completed. */
 	MPEGS_SYNC_COMPLETE =
 		2 /*!< In sync and continuous. Found an independent
-		     frame in addition to MPEGS_SYNC_FOUND.
-		       Precondition: MPEGS_SYNC_FOUND. */
+	             frame in addition to MPEGS_SYNC_FOUND.
+	               Precondition: MPEGS_SYNC_FOUND. */
 } MPEGS_SYNCSTATE;
 
 /**
@@ -193,29 +193,29 @@ typedef enum
 		0x00000010, /*!< indicate change of the output mode */
 	MPEGS_INIT_CHANGE_PARTIALLY_COMPLEX =
 		0x00000020, /*!< indicate change of low power/high
-			       quality */
+	                       quality */
 	MPEGS_INIT_CHANGE_TIME_FREQ_INTERFACE =
 		0x00000040, /*!< indicate change of qmf/time interface
-			     */
+	                     */
 	MPEGS_INIT_CHANGE_HEADER =
 		0x00000080, /*!< indicate change of header */
 
 	MPEGS_INIT_ERROR_PAYLOAD =
 		0x00000100, /*!< indicate payload/ancType/ancStartStop
-			       error */
+	                       error */
 
 	MPEGS_INIT_BS_INTERRUPTION =
 		0x00001000, /*!< indicate bitstream interruption  */
 	MPEGS_INIT_CLEAR_HISTORY =
 		0x00002000, /*!< indicate that all states shall be
-			       cleared */
+	                       cleared */
 
 	/* Re-initialization of submodules */
 
 	MPEGS_INIT_CHANGE_CONCEAL_PARAMS =
 		0x00100000, /*!< indicate a change
-			       of at least one error
-			       concealment param */
+	                       of at least one error
+	                       concealment param */
 
 	/* No re-initialization needed, currently not used */
 	MPEGS_INIT_CHANGE_BYPASS_MODE =
@@ -232,16 +232,16 @@ struct MpegSurroundDecoder
 {
 	HANDLE_FDK_QMF_DOMAIN pQmfDomain;
 	UCHAR mpsData[MPS_DATA_BUFFER_SIZE]; /* Buffer for MPS payload
-						accross more than one
-						segment */
+	                                        accross more than one
+	                                        segment */
 	INT mpsDataBits; /* Amount of bits in mpsData */
 	/* MPEG Surround decoder */
 	SPATIAL_SPECIFIC_CONFIG spatialSpecificConfig[1]; /* SSC delay
-							     line which
-							     is used
-							     during
-							     decoding
-							   */
+	                                                     line which
+	                                                     is used
+	                                                     during
+	                                                     decoding
+	                                                   */
 	spatialDec * pSpatialDec;
 	SPATIAL_SPECIFIC_CONFIG
 	spatialSpecificConfigBackup; /* SSC used while parsing */
@@ -250,22 +250,22 @@ struct MpegSurroundDecoder
 	UCHAR mpegSurroundDecoderLevel;
 	/* Run-time parameter */
 	UCHAR mpegSurroundSscIsGlobalCfg; /* Flag telling that the SSC
-					     (::spatialSpecificConfig)
-					     is a out-of-band
-					     configuration. */
+	                                     (::spatialSpecificConfig)
+	                                     is a out-of-band
+	                                     configuration. */
 	UCHAR mpegSurroundUseTimeInterface;
 
 	SPATIAL_BS_FRAME
 	bsFrames[1]; /* Bitstream Structs that contain data read from
-			the SpatialFrame() bitstream element */
+	                the SpatialFrame() bitstream element */
 	BS_LL_STATE llState; /* Bit stream parser state memory */
 	UCHAR bsFrameParse; /* Current parse frame context index */
 	UCHAR bsFrameDecode; /* Current decode/apply frame context
-			      * index
-			      */
+	                      * index
+	                      */
 	UCHAR bsFrameDelay; /* Amount of frames delay between parsing
-			       and processing. Required i.e. for
-			       interpolation error concealment. */
+	                       and processing. Required i.e. for
+	                       interpolation error concealment. */
 
 	/* User prameters */
 	SPATIALDEC_PARAM mpegSurroundUserParams;
@@ -707,8 +707,8 @@ static SACDEC_ERROR initMpegSurroundDecoder(
 			( upmixTypeCurr !=
 				pMpegSurroundDecoder
 					->upmixType ), /* upmixType
-							  changed
-							*/
+		                                          changed
+		                                        */
 			0,
 			( initFlagsDec &
 				MPEGS_INIT_CHANGE_PARTIALLY_COMPLEX )
@@ -1077,18 +1077,18 @@ static MPEGS_OPMODE mpegSurroundOperationMode(
 					.blindEnable == 0 ) )
 		{
 			mode = MPEGS_OPMODE_MPS_PAYLOAD; /* Mode:
-							    Normal,
-							    Stereo or
-							    Binaural
-							  */
+			                                    Normal,
+			                                    Stereo or
+			                                    Binaural
+			                                  */
 		}
 		else
 		{
 			mode = MPEGS_OPMODE_NO_MPS_PAYLOAD; /* Mode: No
-							       MPEG
-							       Surround
-							       Payload
-							     */
+			                                       MPEG
+			                                       Surround
+			                                       Payload
+			                                     */
 			updateMpegSurroundDecoderStatus(
 				pMpegSurroundDecoder,
 				MPEGS_INIT_ERROR_PAYLOAD,
@@ -1371,11 +1371,11 @@ mpegSurroundDecoder_ConfigureQmfDomain(
 				mpegSurroundDecoder_GetNrOfQmfBands(
 					pSSC,
 					coreSamplingRate ); /* coreSamplingRate
-							       ==
-							       outputSamplingRate
-							       for
-							       SAC_INTERFACE_TIME
-							     */
+			                                       ==
+			                                       outputSamplingRate
+			                                       for
+			                                       SAC_INTERFACE_TIME
+			                                     */
 			pGC->nBandsSynthesis_requested =
 				pGC->nBandsAnalysis_requested;
 			pGC->nInputChannels_requested = fMax(
@@ -1396,11 +1396,11 @@ mpegSurroundDecoder_ConfigureQmfDomain(
 				mpegSurroundDecoder_GetNrOfQmfBands(
 					NULL,
 					coreSamplingRate ); /* coreSamplingRate
-							       ==
-							       outputSamplingRate
-							       for
-							       SAC_INTERFACE_TIME
-							     */
+			                                       ==
+			                                       outputSamplingRate
+			                                       for
+			                                       SAC_INTERFACE_TIME
+			                                     */
 			pGC->nBandsSynthesis_requested =
 				pGC->nBandsAnalysis_requested;
 			pGC->nInputChannels_requested =
@@ -2028,12 +2028,12 @@ int mpegSurroundDecoder_Parse(
 						break;
 
 					default: /* added to avoid
-						    compiler warning */
+					            compiler warning */
 						err = MPS_NOTOK;
 						break; /* added to
-							  avoid
-							  compiler
-							  warning */
+						          avoid
+						          compiler
+						          warning */
 					} /* switch (ancType) */
 
 					if( err == MPS_OK )
@@ -2390,7 +2390,7 @@ int mpegSurroundDecoder_Apply(
 			MPEGS_SYNC_LOST,
 			MPEGS_STOP );
 		*frameSize = 0; /* Declare that framework can not use
-				   the data in pTimeOut. */
+		                   the data in pTimeOut. */
 	}
 	else
 	{
@@ -2760,13 +2760,13 @@ UINT mpegSurroundDecoder_GetDelay( const CMpegSurroundDecoder * self )
 				 */
 				outputDelay += 320 +
 					257; /* cos to exp delay +
-						QMF synthesis */
+				                QMF synthesis */
 				if( self->mpegSurroundUseTimeInterface )
 				{
 					outputDelay += 320 +
 						384; /* QMF and
-							hybrid
-							analysis */
+					                hybrid
+					                analysis */
 				}
 			}
 		}

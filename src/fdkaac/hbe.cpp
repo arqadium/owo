@@ -125,9 +125,9 @@ amm-info@iis.fraunhofer.de
 #define QMF_WIN_LEN \
 	( 12 + 6 - 4 - \
 		1 ) /* 6 subband slots extra delay to align with HQ - \
-		       4 slots to compensate for critical sampling \
-		       delay - 1 slot to align critical sampling \
-		       exactly (w additional time domain delay)*/
+	               4 slots to compensate for critical sampling \
+	               delay - 1 slot to align critical sampling \
+	               exactly (w additional time domain delay)*/
 
 #ifndef PI
 #define PI 3.14159265358979323846
@@ -1638,18 +1638,18 @@ QmfTransposerCreate( HANDLE_HBE_TRANSPOSER * hQmfTransposer,
 		{
 			hQmfTran->noCols = ( 8 * frameSize / 3 ) /
 				QMF_SYNTH_CHANNELS; /* 32 for 24:64
-						     */
+			                             */
 		}
 		else
 		{
 			hQmfTran->noCols = ( bSbr41 + 1 ) * 2 *
 				frameSize /
 				QMF_SYNTH_CHANNELS; /* 32 for 32:64
-						       and 64 for
-						       16:64 ->
-						       identical to
-						       sbrdec->no_cols
-						     */
+			                               and 64 for
+			                               16:64 ->
+			                               identical to
+			                               sbrdec->no_cols
+			                             */
 		}
 
 		hQmfTran->noChannels = frameSize / hQmfTran->noCols;
@@ -1789,8 +1789,8 @@ SBR_ERROR QmfTransposerReInit( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 			( hQmfTransposer->bSbr41 &&
 				hQmfTransposer->startBand <=
 					16 ) ); /* is checked by
-						   resetFreqBandTables()
-						 */
+		                                   resetFreqBandTables()
+		                                 */
 		hQmfTransposer->stopBand = FreqBandTable[0][NSfb[0]];
 
 		hQmfTransposer->synthSize = 4 *
@@ -1825,7 +1825,7 @@ SBR_ERROR QmfTransposerReInit( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 			&preModSin[hQmfTransposer->kstart];
 
 		L = 2 * hQmfTransposer->synthSize; /* 8, 16, 24, 32, 40
-						    */
+		                                    */
 		/* Change analysis post twiddles */
 
 		switch( L )
@@ -2028,9 +2028,9 @@ inline void scaleUp( FIXP_DBL * real_m, FIXP_DBL * imag_m, INT * _e )
 		1;
 	reserve =
 		fMax( reserve - 1, 0 ); /* Leave one bit headroom such
-					   that (real_m^2 + imag_m^2)
-					   does not overflow later if
-					   both are 0x80000000. */
+	                                   that (real_m^2 + imag_m^2)
+	                                   does not overflow later if
+	                                   both are 0x80000000. */
 	reserve = fMin( reserve, *_e );
 	FDK_ASSERT( reserve >= 0 );
 	*real_m <<= reserve;
@@ -2074,12 +2074,12 @@ static void calculateCenterFIXP( FIXP_DBL gammaVecReal,
 
 		gc_r_m = fMultDiv2( gammaVecReal,
 			factor_m ); /* exponent = HBE_SCALE + factor_e
-				       +
-				       1 */
+		                       +
+		                       1 */
 		gc_i_m = fMultDiv2( gammaVecImag,
 			factor_m ); /* exponent = HBE_SCALE + factor_e
-				       +
-				       1*/
+		                       +
+		                       1*/
 		gc_e = *exponent + factor_e + 1;
 
 		scaleUp( &gc_r_m, &gc_i_m, &gc_e );
@@ -2358,8 +2358,8 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 				: scale_hbe;
 			codecTemp_e =
 				scale_factor - 1; /* -2 for Div2 and
-						   * cos/sin scale of 1
-						   */
+			                           * cos/sin scale of 1
+			                           */
 
 			for( k = 0; k < hQmfTransposer->synthSize;
 				k++ )
@@ -2624,15 +2624,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 							gammaVecImag_m[0] =
 								( fMult( tmpRealF,
 									  hintReal_F
@@ -2647,15 +2647,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 
 							tmpRealF =
 								hQmfTransposer
@@ -2682,15 +2682,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 							gammaVecImag_m
 								[0] +=
 								( fMult( tmpRealF,
@@ -2705,15 +2705,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 							gammaVec_e
 								[0]++;
 
@@ -2872,15 +2872,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 							gammaVecImag_m[0] =
 								( fMult( tmpRealF,
 									  hintReal_F
@@ -2895,15 +2895,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 
 							tmpRealF =
 								hQmfTransposer
@@ -2930,15 +2930,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 							gammaVecImag_m
 								[0] +=
 								( fMult( tmpRealF,
@@ -2953,15 +2953,15 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 												4]
 											[1] ) ) >>
 								1; /* sum
-								      should
-								      be
-								      <=
-								      1
-								      because
-								      of
-								      sin/cos
-								      multiplication
-								    */
+							              should
+							              be
+							              <=
+							              1
+							              because
+							              of
+							              sin/cos
+							              multiplication
+							            */
 							gammaVec_e
 								[0]++;
 						}
@@ -3010,20 +3010,20 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 					mVal_F = FL2FXCONST_DBL( 0.f ),
 					sqmag0_F, sqmag1_F, sqmag2_F,
 					temp_F, f1_F; /* all equal
-							 exponent */
+					                 exponent */
 					sign = -1;
 
 					sourceband =
 						2 * band / stretch -
 						qmfOffset; /* consistent
-							      with
-							      the
-							      already
-							      computed
-							      for
-							      stretch
-							      = 3,4.
-							    */
+					                      with
+					                      the
+					                      already
+					                      computed
+					                      for
+					                      stretch
+					                      = 3,4.
+					                    */
 					FDK_ASSERT( sourceband >= 0 );
 
 					FIXP_DBL sqmag0R_F =
@@ -3063,14 +3063,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 								bSbr41,
 							tr_str[tr -
 								1] ); /* scale
-									 7
-								       */
+						                         7
+						                       */
 						f1_F = fMult(
 							tmp_band -
 								tr_p,
 							stretchfac[stretch -
 								2] ); /* scale
-									 7 */
+						                         7 */
 						ti1 = (INT)( f1_F >>
 							      ( DFRACT_BITS -
 								      1 -
@@ -3088,12 +3088,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 						if( ti1 >= 0 &&
 							ti2 < 2 * hQmfTransposer->synthSize )
 						{
-							FIXP_DBL sqmag1R_F =
+							FIXP_DBL
+							sqmag1R_F =
 								hQmfTransposer
 									->qmfInBufReal_F
 										[slotOffset]
 										[ti1];
-							FIXP_DBL sqmag1I_F =
+							FIXP_DBL
+							sqmag1I_F =
 								hQmfTransposer
 									->qmfInBufImag_F
 										[slotOffset]
@@ -3110,12 +3112,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 								2 * sqmag1_e +
 								1;
 
-							FIXP_DBL sqmag2R_F =
+							FIXP_DBL
+							sqmag2R_F =
 								hQmfTransposer
 									->qmfInBufReal_F
 										[slotOffset]
 										[ti2];
-							FIXP_DBL sqmag2I_F =
+							FIXP_DBL
+							sqmag2I_F =
 								hQmfTransposer
 									->qmfInBufImag_F
 										[slotOffset]
@@ -3211,32 +3215,32 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 
 						Tcenter = stretch -
 							mTr; /* default
-								phase
-								power
-								parameters
-							      */
+						                phase
+						                power
+						                parameters
+						              */
 						Tvec = mTr;
 						switch( stretch ) /* 2
-								     tap
-								     block
-								     creation
-								     design
-								     depends
-								     on
-								     stretch
-								     order
-								   */
+						                     tap
+						                     block
+						                     creation
+						                     design
+						                     depends
+						                     on
+						                     stretch
+						                     order
+						                   */
 						{
 						case 2:
 							wingain = FL2FXCONST_DBL(
 								5.f /
 								12.f ); /* sum
-									   of
-									   taps
-									   divided
-									   by
-									   two
-									 */
+							                   of
+							                   taps
+							                   divided
+							                   by
+							                   two
+							                 */
 
 							if( hQmfTransposer
 									->bXProducts
@@ -3286,12 +3290,12 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 							wingain = FL2FXCONST_DBL(
 								6.f /
 								12.f ); /* sum
-									   of
-									   taps
-									   divided
-									   by
-									   two
-									 */
+							                   of
+							                   taps
+							                   divided
+							                   by
+							                   two
+							                 */
 							if( hQmfTransposer
 									->bXProducts
 										[2] )
@@ -3362,12 +3366,12 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 									}
 								}
 								else /* (mTr ==
-									3) */
+								        3) */
 								{
 									sign = 1;
 									Tcenter =
 										mTr; /* opposite phase power parameters as ts2 is
-											center */
+									                center */
 									Tvec = stretch -
 										mTr;
 
@@ -3416,12 +3420,12 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 							wingain = FL2FXCONST_DBL(
 								5.6568f /
 								12.f ); /* sum
-									   of
-									   taps
-									   divided
-									   by
-									   two
-									 */
+							                   of
+							                   taps
+							                   divided
+							                   by
+							                   two
+							                 */
 
 							if( hQmfTransposer
 									->bXProducts
@@ -3521,12 +3525,12 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 										1;
 								}
 								else /* (mTr ==
-									2) */
+								        2) */
 								{
 									sign = 1;
 									Tcenter =
 										mTr; /* opposite phase power parameters as ts2 is
-											center */
+									                center */
 									Tvec = stretch -
 										mTr;
 
@@ -3766,25 +3770,27 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 								cos_twid ) -
 							fMult( tmpImag_m,
 								sin_twid ); /* sum
-									       should be
-									       <= 1
-									       because
-									       of
-									       sin/cos
-									       multiplication
-									     */
+						                               should
+						                               be
+						                               <= 1
+						                               because
+						                               of
+						                               sin/cos
+						                               multiplication
+						                             */
 						gammaOutImag_m[0] =
 							fMult( tmpImag_m,
 								cos_twid ) +
 							fMult( tmpReal_m,
 								sin_twid ); /* sum
-									       should be
-									       <= 1
-									       because
-									       of
-									       sin/cos
-									       multiplication
-									     */
+						                               should
+						                               be
+						                               <= 1
+						                               because
+						                               of
+						                               sin/cos
+						                               multiplication
+						                             */
 
 						/* wingain */
 						for( k = 0; k < 2;
@@ -3814,14 +3820,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 						 */
 						for( k = 0; k < 2;
 							k++ ) /* need
-								 k=1 to
-								 correspond
-								 to
-								 grainModImag[slotOffset]
-								 -> out
-								 to
-								 j*2+(slotOffset-offset)
-							       */
+						                 k=1 to
+						                 correspond
+						                 to
+						                 grainModImag[slotOffset]
+						                 -> out
+						                 to
+						                 j*2+(slotOffset-offset)
+						               */
 						{
 							hQmfTransposer->qmfHBEBufReal_F
 								[( k + slotOffset -
@@ -4022,14 +4028,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 							( -cos_F[64 -
 								band -
 								1] ) ); /* sum
-									   should
-									   be
-									   <= 1
-									   because
-									   of
-									   sin/cos
-									   multiplication
-									 */
+					                                   should
+					                                   be
+					                                   <= 1
+					                                   because
+					                                   of
+					                                   sin/cos
+					                                   multiplication
+					                                 */
 					ppQmfBufferOutImag_F[i][band] =
 						fMult( tmpR,
 							( -cos_F[64 -
@@ -4037,14 +4043,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 								1] ) ) +
 						fMult( tmpI,
 							cos_F[band] ); /* sum
-									  should
-									  by <=
-									  1
-									  because
-									  of
-									  sin/cos
-									  multiplication
-									*/
+					                                  should
+					                                  by <=
+					                                  1
+					                                  because
+					                                  of
+					                                  sin/cos
+					                                  multiplication
+					                                */
 				}
 			}
 		}
@@ -4075,14 +4081,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 							( -cos_F[64 -
 								band -
 								1] ) ); /* sum
-									   should
-									   be
-									   <= 1
-									   because
-									   of
-									   sin/cos
-									   multiplication
-									 */
+					                                   should
+					                                   be
+					                                   <= 1
+					                                   because
+					                                   of
+					                                   sin/cos
+					                                   multiplication
+					                                 */
 					ppQmfBufferOutImag_F[i +
 						ov_len][band] =
 						fMult( tmpR,
@@ -4091,14 +4097,14 @@ void QmfTransposerApply( HANDLE_HBE_TRANSPOSER hQmfTransposer,
 								1] ) ) +
 						fMult( tmpI,
 							cos_F[band] ); /* sum
-									  should
-									  by <=
-									  1
-									  because
-									  of
-									  sin/cos
-									  multiplication
-									*/
+					                                  should
+					                                  by <=
+					                                  1
+					                                  because
+					                                  of
+					                                  sin/cos
+					                                  multiplication
+					                                */
 				}
 			}
 		}

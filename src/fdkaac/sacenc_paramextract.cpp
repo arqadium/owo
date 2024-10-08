@@ -1202,9 +1202,9 @@ static void CalculateCldFDK( FIXP_DBL * const pCld,
 	FIXP_DBL maxPwr = FL2FXCONST_DBL( 30.0f /
 		( 1 << ( LD_DATA_SHIFT +
 			  1 ) ) ); /* consider
-				      SACENC_FLOAT_EPSILON
-				      in power
-				      calculation */
+	                              SACENC_FLOAT_EPSILON
+	                              in power
+	                              calculation */
 
 	for( i = 0; i < nParamBand; i++ )
 	{

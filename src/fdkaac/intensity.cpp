@@ -166,39 +166,39 @@ amm-info@iis.fraunhofer.de
 typedef struct
 {
 	FIXP_DBL corr_thresh; /*!< Only set an IS seed it left/right
-				 channel correlation is above
-				 corr_thresh */
+	                         channel correlation is above
+	                         corr_thresh */
 
 	FIXP_DBL total_error_thresh; /*!< When expanding the IS region
-					to more SFBs only accept an
-					error that is not more than
-					'total_error_thresh' overall.
-				      */
+	                                to more SFBs only accept an
+	                                error that is not more than
+	                                'total_error_thresh' overall.
+	                              */
 
 	FIXP_DBL local_error_thresh; /*!< When expanding the IS region
-					to more SFBs only accept an
-					error that is not more than
-					'local_error_thresh' for the
-					current SFB. */
+	                                to more SFBs only accept an
+	                                error that is not more than
+	                                'local_error_thresh' for the
+	                                current SFB. */
 
 	FIXP_DBL direction_deviation_thresh; /*!< The maximum allowed
-						change of the intensity
-						direction (unit: IS
-						scale)
-					      */
+	                                        change of the intensity
+	                                        direction (unit: IS
+	                                        scale)
+	                                      */
 
 	FIXP_DBL is_region_min_loudness; /*!< IS regions need to have a
-					    minimal percentage of the
-					    overall loudness, e.g. 0.06
-					    == 6% */
+	                                    minimal percentage of the
+	                                    overall loudness, e.g. 0.06
+	                                    == 6% */
 
 	INT min_is_sfbs; /*!< Only perform IS if 'min_is_sfbs'
-			    neighboring SFBs can be processed */
+	                    neighboring SFBs can be processed */
 
 	FIXP_DBL left_right_ratio_threshold; /*!< No IS if the panning
-						angle is not far from
-						the middle, MS will do
-					      */
+	                                        angle is not far from
+	                                        the middle, MS will do
+	                                      */
 
 } INTENSITY_PARAMETERS;
 
@@ -209,8 +209,8 @@ typedef struct
     description:  Calc max value in scalefactor band
 
     input:        *mdctSpectrum
-		   l1
-		   l2
+                   l1
+                   l2
 
     output:       none
 
@@ -270,16 +270,16 @@ static void FDKaacEnc_initIsParams( INTENSITY_PARAMETERS * isParams )
     description:  Prepares intensity decision
 
     input:        sfbEnergyLeft
-		  sfbEnergyRight
-		  sfbEnergyLdDataLeft
-		  sfbEnergyLdDataRight
-		  mdctSpectrumLeft
-		  sfbEnergyLdDataRight
-		  isParams
+                  sfbEnergyRight
+                  sfbEnergyLdDataLeft
+                  sfbEnergyLdDataRight
+                  mdctSpectrumLeft
+                  sfbEnergyLdDataRight
+                  isParams
 
     output:       hrrErr            scale: none
-		  isMask            scale: none
-		  realScale         scale: LD_DATA_SHIFT +
+                  isMask            scale: none
+                  realScale         scale: LD_DATA_SHIFT +
 REAL_SCALE_SF normSfbLoudness   scale: none
 
     returns:      none
@@ -416,7 +416,7 @@ static void FDKaacEnc_prepareIntensityDecision(
 			invOverallLoudnessSF = invOverallLoudnessSF -
 				OVERALL_LOUDNESS_SF +
 				1; /* +1: compensate fMultDiv2() in
-				      subsequent loop */
+			              subsequent loop */
 		}
 		invOverallLoudnessSF =
 			fixMin( fixMax( invOverallLoudnessSF,
@@ -479,23 +479,23 @@ static void FDKaacEnc_prepareIntensityDecision(
 						( mdctSpectrumLeft[j]
 							<< s ),
 						inv_n ); // scaled with
-							 // mdctScale -
-							 // s + inv_n
+					                 // mdctScale -
+					                 // s + inv_n
 					mr += fMultDiv2(
 						( mdctSpectrumRight[j]
 							<< s ),
 						inv_n ); // scaled with
-							 // mdctScale -
-							 // s + inv_n
+					                 // mdctScale -
+					                 // s + inv_n
 				}
 				ml = fMultDiv2(
 					ml, inv_n ); // scaled with
-						     // mdctScale - s +
-						     // inv_n
+				                     // mdctScale -
+				                     // s + inv_n
 				mr = fMultDiv2(
 					mr, inv_n ); // scaled with
-						     // mdctScale - s +
-						     // inv_n
+				                     // mdctScale -
+				                     // s + inv_n
 
 				for( j = sfbOffset[sfb + sfboffs]; j <
 					sfbOffset[sfb + sfboffs + 1];
@@ -507,47 +507,47 @@ static void FDKaacEnc_prepareIntensityDecision(
 								<< s ),
 							inv_n ) -
 						ml; // scaled with
-						    // mdctScale - s +
-						    // inv_n
+					            // mdctScale - s +
+					            // inv_n
 					tmp_r = fMultDiv2(
 							( mdctSpectrumRight
 									[j]
 								<< s ),
 							inv_n ) -
 						mr; // scaled with
-						    // mdctScale - s +
-						    // inv_n
+					            // mdctScale - s +
+					            // inv_n
 
 					prod_lr += fMultDiv2( tmp_l,
 						tmp_r ); // scaled with
-							 // 2*(mdctScale
-							 // - s +
-							 // inv_n)
-							 // + 1
+					                 // 2*(mdctScale
+					                 // - s +
+					                 // inv_n)
+					                 // + 1
 					square_l += fPow2Div2(
 						tmp_l ); // scaled with
-							 // 2*(mdctScale
-							 // - s +
-							 // inv_n)
-							 // + 1
+					                 // 2*(mdctScale
+					                 // - s +
+					                 // inv_n)
+					                 // + 1
 					square_r += fPow2Div2(
 						tmp_r ); // scaled with
-							 // 2*(mdctScale
-							 // - s +
-							 // inv_n)
-							 // + 1
+					                 // 2*(mdctScale
+					                 // - s +
+					                 // inv_n)
+					                 // + 1
 				}
 				prod_lr = prod_lr << 1; // scaled with
-							// 2*(mdctScale
-							// - s + inv_n)
+				                        // 2*(mdctScale
+				                        // - s + inv_n)
 				square_l = square_l
 					<< 1; // scaled with
-					      // 2*(mdctScale - s +
-					      // inv_n)
+				              // 2*(mdctScale - s +
+				              // inv_n)
 				square_r = square_r
 					<< 1; // scaled with
-					      // 2*(mdctScale - s +
-					      // inv_n)
+				              // 2*(mdctScale - s +
+				              // inv_n)
 
 				if( square_l > FL2FXCONST_DBL(
 						       0.0f ) &&
@@ -686,8 +686,8 @@ static void FDKaacEnc_prepareIntensityDecision(
     description:  Finalizes intensity decision
 
     input:        isParams          scale: none
-		  hrrErr            scale: none
-		  realIsScale       scale: LD_DATA_SHIFT +
+                  hrrErr            scale: none
+                  realIsScale       scale: LD_DATA_SHIFT +
 REAL_SCALE_SF normSfbLoudness   scale: none
 
     output:       isMask            scale: none
@@ -857,26 +857,26 @@ static void FDKaacEnc_finalizeIntensityDecision(
     description:  Intensity stereo processing tool
 
     input:        sfbEnergyLeft
-		  sfbEnergyRight
-		  mdctSpectrumLeft
-		  mdctSpectrumRight
-		  sfbThresholdLeft
-		  sfbThresholdRight
-		  sfbSpreadEnLeft
-		  sfbSpreadEnRight
-		  sfbEnergyLdDataLeft
-		  sfbEnergyLdDataRight
+                  sfbEnergyRight
+                  mdctSpectrumLeft
+                  mdctSpectrumRight
+                  sfbThresholdLeft
+                  sfbThresholdRight
+                  sfbSpreadEnLeft
+                  sfbSpreadEnRight
+                  sfbEnergyLdDataLeft
+                  sfbEnergyLdDataRight
 
     output:       isBook
-		  isScale
-		  pnsData->pnsFlag
-		  msDigest                 zeroed from start to sfbCnt
-		  msMask                   zeroed from start to sfbCnt
-		  mdctSpectrumRight        zeroed where isBook!=0
-		  sfbEnergyRight           zeroed where isBook!=0
-		  sfbSpreadEnRight       zeroed where isBook!=0
-		  sfbThresholdRight        zeroed where isBook!=0
-		  sfbEnergyLdDataRight     FL2FXCONST_DBL(-1.0) where
+                  isScale
+                  pnsData->pnsFlag
+                  msDigest                 zeroed from start to sfbCnt
+                  msMask                   zeroed from start to sfbCnt
+                  mdctSpectrumRight        zeroed where isBook!=0
+                  sfbEnergyRight           zeroed where isBook!=0
+                  sfbSpreadEnRight       zeroed where isBook!=0
+                  sfbThresholdRight        zeroed where isBook!=0
+                  sfbEnergyLdDataRight     FL2FXCONST_DBL(-1.0) where
 isBook!=0 sfbThresholdLdDataRight  FL2FXCONST_DBL(-0.515625f) where
 isBook!=0
 
@@ -1006,17 +1006,17 @@ void FDKaacEnc_IntensityStereoProcessing( FIXP_DBL * sfbEnergyLeft,
 				1 << mdct_spec_sf )
 			{
 				mdct_spec_sf++; /* This is for rare
-						   cases where the
-						   number of bins in a
-						   scale factor band is
-						   > 64 */
+				                   cases where the
+				                   number of bins in a
+				                   scale factor band is
+				                   > 64 */
 			}
 
 			inv_n = GetInvInt(
 				( sfbOffset[sfb + sfboffs + 1] -
 					sfbOffset[sfb + sfboffs] ) >>
 				1 ); // scaled with 2 to compensate
-				     // fMultDiv2() in subsequent loop
+			             // fMultDiv2() in subsequent loop
 			sL = calcSfbMaxScale( mdctSpectrumLeft,
 				sfbOffset[sfb + sfboffs],
 				sfbOffset[sfb + sfboffs + 1] );
@@ -1073,7 +1073,7 @@ void FDKaacEnc_IntensityStereoProcessing( FIXP_DBL * sfbEnergyLeft,
 				}
 				s2 = ( s2 >> 1 ) +
 					1; // +1 compensate fMultDiv2()
-					   // in subsequent loop
+				           // in subsequent loop
 				s2 = fixMin(
 					fixMax( s2,
 						-( DFRACT_BITS - 1 ) ),
@@ -1152,10 +1152,10 @@ void FDKaacEnc_IntensityStereoProcessing( FIXP_DBL * sfbEnergyLeft,
 					es += fMultDiv2( s, s ) >>
 						( mdct_spec_sf -
 							1 ); // scaled
-							     // 2*(mdctScale
-							     // - s0 +
-							     // 1) +
-							     // mdct_spec_sf
+					                     // 2*(mdctScale
+					                     // - s0 +
+					                     // 1) +
+					                     // mdct_spec_sf
 				}
 				msMask[sfb + sfboffs] = 0;
 				tmp                   = fDivNorm(
@@ -1171,7 +1171,7 @@ void FDKaacEnc_IntensityStereoProcessing( FIXP_DBL * sfbEnergyLeft,
 				}
 				s2 = ( s2 >> 1 ) +
 					1; // +1 compensate fMultDiv2()
-					   // in subsequent loop
+				           // in subsequent loop
 				s2 = fixMin(
 					fixMax( s2,
 						-( DFRACT_BITS - 1 ) ),

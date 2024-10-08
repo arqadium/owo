@@ -144,8 +144,8 @@ static void FDKaacEnc_CalcNoiseNrgs( const INT sfbActive,
     description:  fill pnsConf with pns parameters
     returns:      error status
     input:        PNS Config struct (modified)
-		  bitrate, samplerate, usePns,
-		  number of sfb's, pointer to sfb offset
+                  bitrate, samplerate, usePns,
+                  number of sfb's, pointer to sfb offset
     output:       error code
 
 *****************************************************************************/
@@ -187,15 +187,15 @@ AAC_ENCODER_ERROR FDKaacEnc_InitPnsConfiguration( PNS_CONFIG * pnsConf,
     description:  do decision, if PNS shall used or not
     returns:
     input:        pns config structure
-		  pns data structure (modified),
-		  lastWindowSequence (long or short blocks)
-		  sfbActive
-		  pointer to Sfb Energy, Threshold, Offset
-		  pointer to mdct Spectrum
-		  length of each group
-		  pointer to tonality calculated in chaosmeasure
-		  tns order and prediction gain
-		  calculated noiseNrg at active PNS
+                  pns data structure (modified),
+                  lastWindowSequence (long or short blocks)
+                  sfbActive
+                  pointer to Sfb Energy, Threshold, Offset
+                  pointer to mdct Spectrum
+                  length of each group
+                  pointer to tonality calculated in chaosmeasure
+                  tns order and prediction gain
+                  calculated noiseNrg at active PNS
     output:       pnsFlag in pns data structure
 
 *****************************************************************************/
@@ -290,8 +290,9 @@ void FDKaacEnc_PnsDetect( PNS_CONFIG * pnsConf,
 			( ( sfbThresholdLdData[sfb] +
 				  FL2FXCONST_DBL( 0.5849625f /
 					  64.0f ) ) /* thr * 1.5 =
-						       thrLd
-						       +ld(1.5)/64 */
+		                                       thrLd
+		                                       +ld(1.5)/64
+		                                     */
 				< sfbEnergyLdData[sfb] ) )
 		{
 			/*
@@ -373,13 +374,13 @@ void FDKaacEnc_PnsDetect( PNS_CONFIG * pnsConf,
     description: wrapper for noisedet.c
     returns:
     input:       pns config structure
-		 pns data structure (modified),
-		 sfbActive
-		 tns order and prediction gain
-		 pointer to mdct Spectrumand Sfb Energy
-		 pointer to Sfb tonality
+                 pns data structure (modified),
+                 sfbActive
+                 tns order and prediction gain
+                 pointer to mdct Spectrumand Sfb Energy
+                 pointer to Sfb tonality
     output:      noiseFuzzyMeasure in structure pnsData
-		 flags tonal / nontonal
+                 flags tonal / nontonal
 
 *****************************************************************************/
 static void FDKaacEnc_FDKaacEnc_noiseDetection( PNS_CONFIG * pnsConf,
@@ -440,9 +441,9 @@ static void FDKaacEnc_FDKaacEnc_noiseDetection( PNS_CONFIG * pnsConf,
     description: Calculate the NoiseNrg's
     returns:
     input:       sfbActive
-		 if pnsFlag calculate NoiseNrg
-		 pointer to sfbEnergy and groupLen
-		 pointer to noiseNrg (modified)
+                 if pnsFlag calculate NoiseNrg
+                 pointer to sfbEnergy and groupLen
+                 pointer to noiseNrg (modified)
     output:      noiseNrg's in pnsFlaged sfb's
 
 *****************************************************************************/
@@ -474,11 +475,11 @@ static void FDKaacEnc_CalcNoiseNrgs( const INT sfbActive,
     description: Execute pns decission
     returns:
     input:       sfbActive
-		 pns config structure
-		 use PNS if pnsFlag
-		 pointer to Sfb Energy, noiseNrg, Threshold
+                 pns config structure
+                 use PNS if pnsFlag
+                 pointer to Sfb Energy, noiseNrg, Threshold
     output:      set sfbThreshold high to code pe with 0,
-		 noiseNrg marks flag for pns coding
+                 noiseNrg marks flag for pns coding
 
 *****************************************************************************/
 
@@ -554,9 +555,9 @@ void FDKaacEnc_CodePnsChannel( const INT sfbActive,
 
     returns:
     input:       sfbActive
-		 pointer to sfb energies left, right and mid channel
-		 pns config structure
-		 pns data structure left and right (modified)
+                 pointer to sfb energies left, right and mid channel
+                 pns config structure
+                 pns data structure left and right (modified)
 
     output:      noiseEnergyCorrelation in pns data structure
 
@@ -622,12 +623,12 @@ void FDKaacEnc_PreProcessPnsChannelPair( const INT sfbActive,
 
     functionname:FDKaacEnc_PostProcessPnsChannelPair
     description: if PNS used at left and right channel,
-		 use msMask to flag correlation
+                 use msMask to flag correlation
     returns:
     input:       sfbActive
-		 pns config structure
-		 pns data structure left and right (modified)
-		 pointer to msMask, flags correlation by pns coding
+                 pns config structure
+                 pns data structure left and right (modified)
+                 pointer to msMask, flags correlation by pns coding
 (modified) Digest of MS coding output:      pnsFlag in pns data
 structure, msFlag in msMask (flags correlation)
 

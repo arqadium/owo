@@ -5154,8 +5154,8 @@ const FIXP_SGL lsp_interpol_factor[2][NB_SUBFR] = {
 		FL2FXCONST_SGL( 0.375f ),
 		FL2FXCONST_SGL( 0.625f ),
 		FL2FXCONST_SGL( 0.875f ) }, /* for coreCoderFrameLength
-					     * = 1024
-					     */
+                                             * = 1024
+                                             */
 	{ FL2FXCONST_SGL( 0.166667f ),
 		FL2FXCONST_SGL( 0.5f ),
 		FL2FXCONST_SGL( 0.833333f ),

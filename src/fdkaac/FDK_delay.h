@@ -119,8 +119,8 @@ amm-info@iis.fraunhofer.de
 typedef struct
 {
 	PCM_DEC * delay_line; /*!< Pointer which stores allocated delay
-			       * line.
-			       */
+	                       * line.
+	                       */
 	USHORT delay; /*!< Delay required in samples (per channel). */
 	UCHAR num_channels; /*!< Number of channels to delay. */
 } FDK_SignalDelay;

@@ -157,14 +157,14 @@ typedef struct
 
 	UCHAR
 	latmFrameCounter; /* Current frame number. Counts modulo
-			   * muxConfigPeriod
-			   */
+	                   * muxConfigPeriod
+	                   */
 	UCHAR muxConfigPeriod; /* Distance in frames between MuxConfig
-				*/
+	                        */
 
 	UCHAR
 	audioMuxVersion; /* AMV1 supports transmission of
-			    taraBufferFullness and ASC lengths */
+	                    taraBufferFullness and ASC lengths */
 	UCHAR audioMuxVersionA; /* for future extensions */
 
 	UCHAR noProgram;
@@ -175,7 +175,7 @@ typedef struct
 	UCHAR subFrameCnt; /* Current Subframe frame */
 	UCHAR noSubframes; /* Number of subframes    */
 	UINT latmSubframeStart; /* Position of current subframe start
-				 */
+	                         */
 	UCHAR noSubframes_next;
 
 	UCHAR otherDataLenBits; /* AudioMuxElement other data bits */

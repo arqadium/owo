@@ -166,7 +166,7 @@ static SCHAR limitMinMax( SCHAR i, SCHAR min, SCHAR max )
 /***************************************************************************/
 /*!
   \brief  Decodes delta values in-place and updates
-	  data buffers according to quantization classes.
+          data buffers according to quantization classes.
 
   When delta coded in frequency the first element is deltacode from
 zero. aIndex buffer is decoded from delta values to actual values.
@@ -177,7 +177,7 @@ zero. aIndex buffer is decoded from delta values to actual values.
 static void deltaDecodeArray( SCHAR enable,
 	SCHAR * aIndex, /*!< ICC/IID parameters */
 	SCHAR * aPrevFrameIndex, /*!< ICC/IID parameters  of previous
-				    frame */
+                                    frame */
 	SCHAR DtDf,
 	UCHAR nrElements, /*!< as conveyed in bitstream */
 	/*!< output array size: nrElements*stride */
@@ -279,7 +279,7 @@ static void map34IndexTo20(
 ****************************************************************************/
 int DecodePs( struct PS_DEC * h_ps_d, /*!< PS handle */
 	const UCHAR frameError, /*!< Flag telling that frame had errors
-				 */
+                                 */
 	PS_DEC_COEFFICIENTS * pScratch )
 {
 	MPEG_PS_BS_DATA * pBsData;

@@ -171,13 +171,13 @@ struct DRC_COMP
 	FIXP_DBL maxCutThr[2]; /*!< Max cut threshold. */
 
 	FIXP_DBL boostFac[2]; /*!< Precalculated factor for boost
-			       * compression.
-			       */
+	                       * compression.
+	                       */
 	FIXP_DBL
 	earlyCutFac[2]; /*!< Precalculated factor for early cut
-			   compression. */
+	                   compression. */
 	FIXP_DBL cutFac[2]; /*!< Precalculated factor for cut
-			       compression. */
+	                       compression. */
 
 	FIXP_DBL maxBoost[2]; /*!< Maximum boost. */
 	FIXP_DBL maxCut[2]; /*!< Maximum cut. */
@@ -202,7 +202,7 @@ struct DRC_COMP
 	UINT channels; /*!< Number of channels. */
 	UINT fullChannels; /*!< Number of full range channels. */
 	INT channelIdx[9]; /*!< Offsets of interleaved channel samples
-			      (L, R, C, LFE, Ls, Rs, S, Ls2, Rs2). */
+	                      (L, R, C, LFE, Ls, Rs, S, Ls2, Rs2). */
 
 	FIXP_DBL smoothLevel[2]; /*!< level smoothing states */
 	FIXP_DBL smoothGain[2]; /*!< gain smoothing states */
@@ -211,11 +211,11 @@ struct DRC_COMP
 	FIXP_DBL limGain[2]; /*!< limiter gain */
 	FIXP_DBL limDecay; /*!< limiter decay (linear) */
 	FIXP_DBL prevPeak[2]; /*!< max peak of previous block
-				 (stereo/mono)*/
+	                         (stereo/mono)*/
 
 	WEIGHTING_STATES
 	filter[MAX_DRC_CHANNELS]; /*!< array holds weighting filter
-				     states */
+	                             states */
 };
 
 /*---------------- constants -----------------------*/
@@ -425,20 +425,20 @@ static FIXP_DBL tc2Coeff(
 	f = fDivNorm( sampleRateFract, blockLengthFract, &e_res );
 	f = scaleValue(
 		f, e_res - METADATA_INT_BITS ); /* convert to
-						   METADATA_FRACT
-						 */
+	                                           METADATA_FRACT
+	                                         */
 
 	/* product = t*f */
 	product = fMultNorm( t, f, &e_res );
 	product = scaleValue( product,
 		e_res + METADATA_INT_BITS ); /* convert to
-						METADATA_FRACT */
+	                                        METADATA_FRACT */
 
 	/* exponent = (-1.0/((t) * (f))) */
 	exponent = fDivNorm( METADATA_FRACT_SCALE, product, &e_res );
 	exponent = scaleValue( exponent,
 		e_res - METADATA_INT_BITS ); /* convert to
-						METADATA_FRACT */
+	                                        METADATA_FRACT */
 
 	/* exponent * ld(e) */
 	exponent = fMult( exponent, FIXP_ILOG2_DIV2 )
@@ -844,7 +844,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_7_1_BACK:
 			case MODE_7_1_REAR_SURROUND:
@@ -877,7 +877,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_1_2_2_2_1:
 			case MODE_7_1_FRONT_CENTER:
@@ -898,7 +898,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [7]] ) >>
 					( DOWNMIX_SHIFT -
 						1 ); /* Lc - second
-							path*/
+				                        path*/
 				tmp += fMultDiv2( clev,
 					       (FIXP_PCM)pSamples
 						       [drcComp->channelIdx
@@ -915,7 +915,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_7_1_TOP_FRONT:
 				tmp += fMultDiv2( ext_leva,
@@ -945,7 +945,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			default:
 				if( drcComp->channelIdx[LS] >= 0 )
@@ -991,7 +991,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 									       [3]] ) >>
 						( DOWNMIX_SHIFT - 1 -
 							LFE_LEV_SCALE ); /* LFE
-									  */
+					                                  */
 				tmp += ( FX_PCM2FX_DBL(
 						 (FIXP_PCM)pSamples
 							 [drcComp->channelIdx
@@ -1050,7 +1050,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_7_1_BACK:
 			case MODE_7_1_REAR_SURROUND:
@@ -1083,7 +1083,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_1_2_2_2_1:
 			case MODE_7_1_FRONT_CENTER:
@@ -1104,7 +1104,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [8]] ) >>
 					( DOWNMIX_SHIFT -
 						1 ); /* Rc - second
-							path*/
+				                        path*/
 				tmp += fMultDiv2( clev,
 					       (FIXP_PCM)pSamples
 						       [drcComp->channelIdx
@@ -1121,7 +1121,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_7_1_TOP_FRONT:
 				tmp += fMultDiv2( ext_leva,
@@ -1151,7 +1151,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			default:
 				if( drcComp->channelIdx[RS] >= 0 )
@@ -1197,7 +1197,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 									       [3]] ) >>
 						( DOWNMIX_SHIFT - 1 -
 							LFE_LEV_SCALE ); /* LFE
-									  */
+					                                  */
 				tmp += ( FX_PCM2FX_DBL(
 						 (FIXP_PCM)pSamples
 							 [drcComp->channelIdx
@@ -1276,7 +1276,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_7_1_BACK:
 			case MODE_7_1_REAR_SURROUND:
@@ -1327,7 +1327,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_1_2_2_2_1:
 			case MODE_7_1_FRONT_CENTER:
@@ -1358,7 +1358,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [7]] ) >>
 					( DOWNMIX_SHIFT -
 						1 ); /* Lc - second
-							path*/
+				                        path*/
 				tmp += fMultDiv2(
 					       fMult( ext_leva, clev ),
 					       (FIXP_PCM)pSamples
@@ -1366,7 +1366,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [8]] ) >>
 					( DOWNMIX_SHIFT -
 						1 ); /* Rc - second
-							path*/
+				                        path*/
 				tmp += fMult( clev,
 					       (FIXP_PCM)pSamples
 						       [drcComp->channelIdx
@@ -1388,7 +1388,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			case MODE_7_1_TOP_FRONT:
 				tmp += fMultDiv2( ext_leva,
@@ -1434,7 +1434,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 								       [3]] ) >>
 					( DOWNMIX_SHIFT - 1 -
 						LFE_LEV_SCALE ); /* LFE
-								  */
+				                                  */
 				break;
 			default:
 				if( drcComp->channelIdx[LS] >= 0 )
@@ -1490,8 +1490,8 @@ static void findPeakLevels( HDRC_COMP drcComp,
 									       [C]] ) >>
 						( DOWNMIX_SHIFT -
 							1 ); /* C
-								(2*clev)
-							      */
+					                        (2*clev)
+					                      */
 				if( drcComp->channelIdx[3] >= 0 )
 					tmp += fMult( lfe_lev,
 						       (FIXP_PCM)pSamples
@@ -1499,7 +1499,7 @@ static void findPeakLevels( HDRC_COMP drcComp,
 									       [3]] ) >>
 						( DOWNMIX_SHIFT - 1 -
 							LFE_LEV_SCALE ); /* LFE
-									  */
+					                                  */
 				tmp += ( FX_PCM2FX_DBL(
 						 (FIXP_PCM)pSamples
 							 [drcComp->channelIdx
@@ -1675,112 +1675,112 @@ INT FDK_DRC_Generator_Initialize( HDRC_COMP drcComp,
 	case MODE_7_1_FRONT_CENTER:
 		drcComp->channelIdx[L] =
 			channelMapping.elInfo[2].ChannelIndex[0]; /* l
-								   */
+		                                                   */
 		drcComp->channelIdx[R] =
 			channelMapping.elInfo[2].ChannelIndex[1]; /* r
-								   */
+		                                                   */
 		drcComp->channelIdx[C] =
 			channelMapping.elInfo[0].ChannelIndex[0]; /* c
-								   */
+		                                                   */
 		drcComp->channelIdx[LFE] =
 			channelMapping.elInfo[4]
 				.ChannelIndex[0]; /* lfe
-						   */
+		                                   */
 		drcComp->channelIdx[LS] =
 			channelMapping.elInfo[3].ChannelIndex[0]; /* ls
-								   */
+		                                                   */
 		drcComp->channelIdx[RS] =
 			channelMapping.elInfo[3].ChannelIndex[1]; /* rs
-								   */
+		                                                   */
 		drcComp->channelIdx[LS2] =
 			channelMapping.elInfo[1].ChannelIndex[0]; /* lc
-								   */
+		                                                   */
 		drcComp->channelIdx[RS2] =
 			channelMapping.elInfo[1].ChannelIndex[1]; /* rc
-								   */
+		                                                   */
 		break;
 	case MODE_7_1_BACK:
 	case MODE_7_1_REAR_SURROUND:
 		drcComp->channelIdx[L] =
 			channelMapping.elInfo[1].ChannelIndex[0]; /* l
-								   */
+		                                                   */
 		drcComp->channelIdx[R] =
 			channelMapping.elInfo[1].ChannelIndex[1]; /* r
-								   */
+		                                                   */
 		drcComp->channelIdx[C] =
 			channelMapping.elInfo[0].ChannelIndex[0]; /* c
-								   */
+		                                                   */
 		drcComp->channelIdx[LFE] =
 			channelMapping.elInfo[4]
 				.ChannelIndex[0]; /* lfe
-						   */
+		                                   */
 		drcComp->channelIdx[LS] =
 			channelMapping.elInfo[3]
 				.ChannelIndex[0]; /* lrear
-						   */
+		                                   */
 		drcComp->channelIdx[RS] =
 			channelMapping.elInfo[3]
 				.ChannelIndex[1]; /* rrear
-						   */
+		                                   */
 		drcComp->channelIdx[LS2] =
 			channelMapping.elInfo[2].ChannelIndex[0]; /* ls
-								   */
+		                                                   */
 		drcComp->channelIdx[RS2] =
 			channelMapping.elInfo[2].ChannelIndex[1]; /* rs
-								   */
+		                                                   */
 		break;
 	case MODE_6_1:
 		drcComp->channelIdx[L] =
 			channelMapping.elInfo[1].ChannelIndex[0]; /* l
-								   */
+		                                                   */
 		drcComp->channelIdx[R] =
 			channelMapping.elInfo[1].ChannelIndex[1]; /* r
-								   */
+		                                                   */
 		drcComp->channelIdx[C] =
 			channelMapping.elInfo[0].ChannelIndex[0]; /* c
-								   */
+		                                                   */
 		drcComp->channelIdx[LFE] =
 			channelMapping.elInfo[4]
 				.ChannelIndex[0]; /* lfe
-						   */
+		                                   */
 		drcComp->channelIdx[LS] =
 			channelMapping.elInfo[2].ChannelIndex[0]; /* ls
-								   */
+		                                                   */
 		drcComp->channelIdx[RS] =
 			channelMapping.elInfo[2].ChannelIndex[1]; /* rs
-								   */
+		                                                   */
 		drcComp->channelIdx[S] =
 			channelMapping.elInfo[3].ChannelIndex[0]; /* s
-								   */
+		                                                   */
 		break;
 	case MODE_7_1_TOP_FRONT:
 		drcComp->channelIdx[L] =
 			channelMapping.elInfo[1].ChannelIndex[0]; /* l
-								   */
+		                                                   */
 		drcComp->channelIdx[R] =
 			channelMapping.elInfo[1].ChannelIndex[1]; /* r
-								   */
+		                                                   */
 		drcComp->channelIdx[C] =
 			channelMapping.elInfo[0].ChannelIndex[0]; /* c
-								   */
+		                                                   */
 		drcComp->channelIdx[LFE] =
 			channelMapping.elInfo[3]
 				.ChannelIndex[0]; /* lfe
-						   */
+		                                   */
 		drcComp->channelIdx[LS] =
 			channelMapping.elInfo[2].ChannelIndex[0]; /* ls
-								   */
+		                                                   */
 		drcComp->channelIdx[RS] =
 			channelMapping.elInfo[2].ChannelIndex[1]; /* rs
-								   */
+		                                                   */
 		drcComp->channelIdx[LS2] =
 			channelMapping.elInfo[4]
 				.ChannelIndex[0]; /* lvh2
-						   */
+		                                   */
 		drcComp->channelIdx[RS2] =
 			channelMapping.elInfo[4]
 				.ChannelIndex[1]; /* rvh2
-						   */
+		                                   */
 		break;
 	default:
 		return ( -1 );
@@ -1866,12 +1866,12 @@ INT FDK_DRC_Generator_setDrcProfile( HDRC_COMP drcComp,
 					drcComp->earlyCutThr[i] ),
 				drcComp->earlyCutFac
 					[i] ); /* no scaling
-						  after mult
-						  needed,
-						  earlyCutFac
-						  is in
-						  FIXP_DBL
-						*/
+			                          after mult
+			                          needed,
+			                          earlyCutFac
+			                          is in
+			                          FIXP_DBL
+			                        */
 
 			drcComp->fastAttack[i] =
 				tc2Coeff( tabFastAttack[profileIdx],
@@ -2004,8 +2004,8 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 								y ) >>
 							( granuleShift -
 								1 ); /* partial
-									energy
-								      */
+						                        energy
+						                      */
 					} /* i */
 
 					fixpAdd( accu,
@@ -2013,9 +2013,9 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 							2 * WEIGHTING_FILTER_SHIFT,
 						&level_b,
 						&level_e ); /* sup up
-							       partial
-							       energies
-							     */
+					                       partial
+					                       energies
+					                     */
 				} while( i < drcComp->blockLength );
 
 				/* save filter states */
@@ -2067,9 +2067,9 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 						granuleShift,
 						&level_b,
 						&level_e ); /* sup up
-							       partial
-							       energies
-							     */
+					                       partial
+					                       energies
+					                     */
 				} while( i < drcComp->blockLength );
 			}
 		} /* weighting */
@@ -2122,11 +2122,11 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 					LD_DATA_SHIFT ) );
 
 		/* level -= dialnorm + 31 */ /* this is fixed to
-						Dolby-ReferenceLevel as
-						compressor profiles are
-						defined relative to
-						this
-					      */
+		                                Dolby-ReferenceLevel as
+		                                compressor profiles are
+		                                defined relative to
+		                                this
+		                              */
 		level -= ( (FIXP_DBL)( dialnorm
 				   << ( METADATA_FRACT_BITS - 16 ) ) +
 			(FIXP_DBL)( 31 << METADATA_FRACT_BITS ) );
@@ -2347,8 +2347,8 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 				       0.30102999566398119521373889472449f ),
 				ld_peak ) );
 		peak[i] += ( FL2FX_DBL( 0.5f ) >>
-			METADATA_INT_BITS ); /* add a little bit
-						headroom */
+			METADATA_INT_BITS ); /* add a little
+		                                bit headroom */
 		peak[i] += drcComp->smoothGain[i];
 	}
 
@@ -2356,16 +2356,16 @@ INT FDK_DRC_Generator_Calc( HDRC_COMP drcComp,
 	peak[0] -= (FIXP_DBL)( ( dialnorm - drc_TargetRefLevel )
 		<< ( METADATA_FRACT_BITS -
 			   16 ) ); /* peak[0] -= dialnorm -
-				      drc_TargetRefLevel */
+	                              drc_TargetRefLevel */
 
 	/* peak += 11; */
 	/* this is Dolby style only */ /* RF mode output is 11dB higher
-					*/
+	                                */
 	/*peak += comp_TargetRefLevel - drc_TargetRefLevel;*/
 	peak[1] -= (FIXP_DBL)( ( dialnorm - comp_TargetRefLevel )
 		<< ( METADATA_FRACT_BITS -
 			   16 ) ); /* peak[1] -= dialnorm -
-				      comp_TargetRefLevel */
+	                              comp_TargetRefLevel */
 
 	/* limiter gain */
 	drcComp->limGain[0] +=

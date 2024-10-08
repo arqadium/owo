@@ -132,11 +132,11 @@ amm-info@iis.fraunhofer.de
 struct FILTER_PARAM
 {
 	const FIXP_SGL * coeffa; /*! SOS matrix One row/section. Scaled
-				    using BQC(). Order of coefficients:
-				    B1,B2,A1,A2. B0=A0=1.0 */
+	                            using BQC(). Order of coefficients:
+	                            B1,B2,A1,A2. B0=A0=1.0 */
 	FIXP_DBL g; /*! overall gain */
 	int Wc; /*! normalized passband bandwidth at input samplerate *
-		   1000 */
+	           1000 */
 	int noCoeffs; /*! number of filter coeffs */
 	int delay; /*! delay in samples at input samplerate */
 };
@@ -410,7 +410,7 @@ static const struct FILTER_PARAM * const filter_paramSet[] = {
 
 INT FDKaacEnc_InitDownsampler(
 	DOWNSAMPLER * DownSampler, /*!< pointer to downsampler instance
-				    */
+                                    */
 	int Wc, /*!< normalized cutoff freq * 1000*  */
 	int ratio ) /*!< downsampler ratio */
 
@@ -453,10 +453,10 @@ INT FDKaacEnc_InitDownsampler(
 
 /*!
   \brief   faster simple folding operation
-	   Filter:
-	   H(z) = A(z)/B(z)
-	   with
-	   A(z) = a[0]*z^0 + a[1]*z^1 + a[2]*z^2 ... a[n]*z^n
+           Filter:
+           H(z) = A(z)/B(z)
+           with
+           A(z) = a[0]*z^0 + a[1]*z^1 + a[2]*z^2 ... a[n]*z^n
 
   \return  filtered value
 */
@@ -549,14 +549,14 @@ static inline INT_PCM AdvanceFilter(
 
 /*!
   \brief   FDKaacEnc_Downsample numInSamples of type INT_PCM
-	   Returns number of output samples in numOutSamples
+           Returns number of output samples in numOutSamples
 
   \return  success of operation
 */
 
 INT FDKaacEnc_Downsample(
 	DOWNSAMPLER * DownSampler, /*!< pointer to downsampler instance
-				    */
+                                    */
 	INT_PCM * inSamples, /*!< pointer to input samples */
 	INT numInSamples, /*!< number  of input samples  */
 	INT_PCM * outSamples, /*!< pointer to output samples */

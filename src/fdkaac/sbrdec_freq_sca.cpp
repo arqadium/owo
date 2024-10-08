@@ -307,7 +307,7 @@ static UCHAR getStopBand( UINT fs, /*!< Output sampling frequency */
 	if( headerDataFlags & SBRDEC_QUAD_RATE )
 	{
 		return k2; /* skip other checks: (k2 - k0) must be <=
-			      MAX_FREQ_COEFFS_QUAD_RATE for all fs */
+		              MAX_FREQ_COEFFS_QUAD_RATE for all fs */
 	}
 	if( headerDataFlags &
 		( SBRDEC_SYNTAX_USAC | SBRDEC_SYNTAX_RSVD50 ) )
@@ -359,7 +359,7 @@ sbrdecUpdateFreqScale(
 	UCHAR * numMaster, /*!< Number of entries in master table */
 	UINT fs, /*!< SBR working sampling rate */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Control data from
-					       bitstream */
+                                               bitstream */
 	UINT flags )
 {
 	FIXP_SGL bpo_div16; /* bands_per_octave divided by 16 */
@@ -430,8 +430,8 @@ sbrdecUpdateFreqScale(
 					(FIXP_SGL)( k0 & (UCHAR)0xfe )
 					<< ( ( FRACT_BITS - 1 ) -
 						   4 ); /* bpo_div16 =
-							   floor(k0/2)*2
-							 */
+				                           floor(k0/2)*2
+				                         */
 			}
 		}
 
@@ -564,7 +564,7 @@ sbrdecUpdateFreqScale(
 			diff_tot,
 			num_bands0,
 			v_k_master ); /* cumsum
-				       */
+		                       */
 		*numMaster = num_bands0; /* Output nr of bands */
 	}
 
@@ -677,7 +677,7 @@ static FIXP_SGL calcFactorPerBand(
 */
 static int numberOfBands(
 	FIXP_SGL bpo_div16, /*!< Input: number of bands per
-			       octave divided by 16 */
+                               octave divided by 16 */
 	int start, /*!< First QMF band of SBR frequency range */
 	int stop, /*!< Last QMF band of SBR frequency range + 1 */
 	int warpFlag ) /*!< Stretching flag */
@@ -732,7 +732,7 @@ static void CalcBands(
 	previous = stop; /* Start with highest QMF channel */
 	exact    = (FIXP_SGL)( stop
                 << ( FRACT_BITS - 8 ) ); /* Shift left to gain
-					    some accuracy */
+	                                    some accuracy */
 
 	for( i = num_bands - 1; i >= 0; i-- )
 	{

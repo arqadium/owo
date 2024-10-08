@@ -149,8 +149,8 @@ static void FDKaacEnc_quantizeLines( INT gain,
 			/* normalize */
 			INT accuShift = CntLeadingZeros( accu ) -
 				1; /* CountLeadingBits() is not
-				      necessary here since test
-				      value is always > 0 */
+			              necessary here since test
+			              value is always > 0 */
 			accu <<= accuShift;
 			INT tabIndex =
 				(INT)( accu >>
@@ -166,7 +166,7 @@ static void FDKaacEnc_quantizeLines( INT gain,
 				( 3 * ( totalShift >> 2 ) );
 			FDK_ASSERT( totalShift >=
 				0 ); /* MAX_QUANT_VIOLATION
-				      */
+			              */
 			accu >>= fixMin( totalShift, DFRACT_BITS - 1 );
 			quaSpectrum[line] =
 				(SHORT)( -( (LONG)( k + accu ) >>
@@ -177,8 +177,8 @@ static void FDKaacEnc_quantizeLines( INT gain,
 			/* normalize */
 			INT accuShift = CntLeadingZeros( accu ) -
 				1; /* CountLeadingBits() is not
-				      necessary here since test
-				      value is always > 0 */
+			              necessary here since test
+			              value is always > 0 */
 			accu <<= accuShift;
 			INT tabIndex =
 				(INT)( accu >>
@@ -194,7 +194,7 @@ static void FDKaacEnc_quantizeLines( INT gain,
 				( 3 * ( totalShift >> 2 ) );
 			FDK_ASSERT( totalShift >=
 				0 ); /* MAX_QUANT_VIOLATION
-				      */
+			              */
 			accu >>= fixMin( totalShift, DFRACT_BITS - 1 );
 			quaSpectrum[line] =
 				(SHORT)( (LONG)( k + accu ) >>
@@ -211,7 +211,7 @@ static void FDKaacEnc_quantizeLines( INT gain,
 
     functionname:iFDKaacEnc_quantizeLines
     description: iquantizes spectrum lines
-		 mdctSpectrum = iquaSpectrum^4/3 *2^(0.25*gain)
+                 mdctSpectrum = iquaSpectrum^4/3 *2^(0.25*gain)
     input: global gain, number of lines to process,quantized spectrum
     output: spectral data
 
@@ -244,9 +244,9 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			specExp = ( DFRACT_BITS - 1 ) - ex;
 
 			FDK_ASSERT( specExp < 14 ); /* this fails if
-						       abs(value) >
-						       8191
-						     */
+			                               abs(value) >
+			                               8191
+			                             */
 
 			tabIndex = (INT)( accu >>
 					   ( DFRACT_BITS - 2 -
@@ -269,7 +269,7 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			specExp = FDKaacEnc_specExpTableComb
 					  [iquantizermod][specExp] -
 				1; /* -1 to avoid overflows in accu
-				    */
+			            */
 
 			if( ( -iquantizershift - specExp ) < 0 )
 				accu <<= -(
@@ -292,9 +292,9 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			specExp = ( DFRACT_BITS - 1 ) - ex;
 
 			FDK_ASSERT( specExp < 14 ); /* this fails if
-						       abs(value) >
-						       8191
-						     */
+			                               abs(value) >
+			                               8191
+			                             */
 
 			tabIndex = (INT)( accu >>
 					   ( DFRACT_BITS - 2 -
@@ -317,7 +317,7 @@ static void FDKaacEnc_invQuantizeLines( INT gain,
 			specExp = FDKaacEnc_specExpTableComb
 					  [iquantizermod][specExp] -
 				1; /* -1 to avoid overflows in accu
-				    */
+			            */
 
 			if( ( -iquantizershift - specExp ) < 0 )
 				accu <<= -(
@@ -441,7 +441,7 @@ FIXP_DBL FDKaacEnc_calcSfbDist( const FIXP_DBL * mdctSpectrum,
     description: calculates energy and distortion of quantized values
     returns:
     input: gain, number of lines to process, quantized spectral data,
-	   spectral data
+           spectral data
     output: energy, distortion
 
 *****************************************************************************/

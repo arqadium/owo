@@ -124,10 +124,11 @@ static const INT MAX_SCF_DELTA = 60;
 
 static const FIXP_DBL PE_C1 =
 	FL2FXCONST_DBL( 3.0f / AS_PE_FAC_FLOAT ); /* (log(8.0)/log(2))
-						     >> AS_PE_FAC_SHIFT
-						   */
-static const FIXP_DBL PE_C2 = FL2FXCONST_DBL( 1.3219281f /
-	AS_PE_FAC_FLOAT ); /* (log(2.5)/log(2)) >> AS_PE_FAC_SHIFT */
+                                                     >> AS_PE_FAC_SHIFT
+                                                   */
+static const FIXP_DBL PE_C2 = FL2FXCONST_DBL(
+	1.3219281f / AS_PE_FAC_FLOAT ); /* (log(2.5)/log(2)) >>
+                                           AS_PE_FAC_SHIFT */
 static const FIXP_DBL PE_C3 =
 	FL2FXCONST_DBL( 0.5593573f ); /* 1-C2/C1 */
 
@@ -1357,10 +1358,10 @@ static void FDKaacEnc_FDKaacEnc_assimilateMultipleScf2(
 						}
 						if( bCheckScf ==
 							0 ) /* further
-							       calculations
-							       useless
-							       ?
-							     */
+						               calculations
+						               useless
+						               ?
+						             */
 							break;
 						/* distortion small
 						 * enough ? -> use new
@@ -1806,14 +1807,14 @@ static void FDKaacEnc_EstimateScaleFactorsChannel(
 				scfInt = (INT)( scfFract >>
 					( ( DFRACT_BITS - 1 ) - 3 -
 						LD_DATA_SHIFT ) ); /* 3
-								      bits
-								      =>
-								      scfFract/8.0;
-								      6
-								      bits
-								      =>
-								      ld64
-								    */
+				                                      bits
+				                                      =>
+				                                      scfFract/8.0;
+				                                      6
+				                                      bits
+				                                      =>
+				                                      ld64
+				                                    */
 
 				/* maximum of spectrum */
 				maxSpec = FL2FXCONST_DBL( 0.0f );

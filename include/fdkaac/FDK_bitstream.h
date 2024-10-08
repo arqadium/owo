@@ -273,7 +273,7 @@ FDK_INLINE UINT FDKreadBit( HANDLE_FDK_BITSTREAM hBitStream )
  * \brief Read2Bits Function (forward). This function reads 2
  sequential
  *        bits from the input bitstream. It is the optimized version
-	  of FDKreadBits() for reading 2 bits.
+          of FDKreadBits() for reading 2 bits.
  *
  * \param hBitStream HANDLE_FDK_BITSTREAM handle
  * \return the requested bits, right aligned
@@ -640,7 +640,7 @@ FDK_INLINE void FDKpushBack(
 	{
 		hBitStream->BitsInCache += numberOfBits;
 		FDKsyncCache( hBitStream ); /* sync cache to avoid
-					       invalid cache */
+		                               invalid cache */
 	}
 	else
 	{

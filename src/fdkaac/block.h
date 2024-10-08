@@ -167,7 +167,7 @@ AAC_DECODER_ERROR CTns_Read( HANDLE_FDK_BITSTREAM bs,
 	const UINT flags );
 
 void CTns_Apply( CTnsData * RESTRICT pTnsData, /*!< pointer to aac
-						  decoder info */
+                                                  decoder info */
 	const CIcsInfo * pIcsInfo,
 	SPECTRAL_PTR pSpectralCoefficient,
 	const SamplingRateInfo * pSamplingRateInfo,
@@ -335,8 +335,8 @@ FDK_INLINE int GetScaleFromValue( FIXP_DBL value, unsigned int lsb )
 	}
 	else
 		return 0; /* Return zero, because its useless to scale
-			     a zero value, saves workload and avoids
-			     scaling overshifts. */
+		             a zero value, saves workload and avoids
+		             scaling overshifts. */
 }
 
 /*!
@@ -350,8 +350,8 @@ FDK_INLINE int GetScaleFromValue( FIXP_DBL value, unsigned int lsb )
 inline int CBlock_DecodeHuffmanWord(
 	HANDLE_FDK_BITSTREAM bs, /*!< pointer to bitstream */
 	const CodeBookDescription * hcb ) /*!< pointer to codebook
-					   * description
-					   */
+                                           * description
+                                           */
 {
 	UINT val;
 	UINT index                                = 0;
@@ -361,9 +361,9 @@ inline int CBlock_DecodeHuffmanWord(
 	{
 		val = CodeBook[index][FDKreadBits(
 			bs, HuffmanBits )]; /* Expensive
-					       memory
-					       access
-					     */
+		                               memory
+		                               access
+		                             */
 
 		if( ( val & 1 ) == 0 )
 		{
@@ -387,8 +387,8 @@ inline int CBlock_DecodeHuffmanWord(
 inline int CBlock_DecodeHuffmanWordCB(
 	HANDLE_FDK_BITSTREAM bs, /*!< pointer to bitstream */
 	const USHORT ( *CodeBook )[HuffmanEntries] ) /*!< pointer to
-							codebook
-							description */
+                                                        codebook
+                                                        description */
 {
 	UINT index = 0;
 
@@ -396,9 +396,9 @@ inline int CBlock_DecodeHuffmanWordCB(
 	{
 		index = CodeBook[index]
 				[FDKread2Bits( bs )]; /* Expensive
-							 memory
-							 access
-						       */
+		                                         memory
+		                                         access
+		                                       */
 		if( index & 1 )
 			break;
 		index >>= 2;

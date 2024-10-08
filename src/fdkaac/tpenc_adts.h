@@ -135,11 +135,11 @@ typedef struct
 	UCHAR BufferFullnesStartFlag;
 	UCHAR channel_config_zero;
 	int headerBits; /*!< Header bit demand for the current raw data
-			 * block
-			 */
+	                 * block
+	                 */
 	int currentBlock; /*!< Index of current raw data block */
 	int subFrameStartBit; /*!< Bit position where the current raw
-				 data block begins */
+	                         data block begins */
 	FDK_CRCINFO crcInfo;
 } STRUCT_ADTS;
 

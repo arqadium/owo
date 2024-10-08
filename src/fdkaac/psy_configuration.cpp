@@ -946,7 +946,7 @@ AAC_ENCODER_ERROR FDKaacEnc_InitPsyConfiguration( INT bitrate,
 
 	psyConf->clipEnergy =
 		(FIXP_DBL)0x773593ff; /* FL2FXCONST_DBL(1.0e9*NORM_PCM_ENERGY);
-				       */
+	                               */
 
 	if( blocktype != SHORT_WINDOW )
 	{

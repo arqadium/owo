@@ -133,8 +133,8 @@ static const UCHAR winBorderToColMappingTab[2][16] = {
 		32,
 		32,
 		32 }, /* 1024
-			 framing
-		       */
+                         framing
+                       */
 	{ 0,
 		0,
 		4,
@@ -151,8 +151,8 @@ static const UCHAR winBorderToColMappingTab[2][16] = {
 		30,
 		30,
 		30 } /*  960
-			framing
-		      */
+                        framing
+                      */
 };
 
 /*!
@@ -565,7 +565,7 @@ void sbrDecoder_drcApplySlot( HANDLE_SBR_DRC_CHANNEL hDrcData,
 					fMultIfloor( invFrameSizeDiv8,
 						bottomMdct ) +
 					1; /* winBorderToColMap table
-					      has offset of 1 */
+				              has offset of 1 */
 				stopWinIdx =
 					fMultIceil( invFrameSizeDiv8 -
 							(FIXP_DBL)1,
@@ -643,8 +643,8 @@ void sbrDecoder_drcApplySlot( HANDLE_SBR_DRC_CHANNEL hDrcData,
 				{
 					tmpBottom =
 						0; /* band starts in
-						      previous short
-						      window */
+					              previous short
+					              window */
 				}
 
 				for( bin = tmpBottom; bin < topQmf;
@@ -663,16 +663,16 @@ void sbrDecoder_drcApplySlot( HANDLE_SBR_DRC_CHANNEL hDrcData,
 				{
 					bottomQmf =
 						0; /* band starts in
-						      previous short
-						      window */
+					              previous short
+					              window */
 				}
 				if( col < (int)winBorderToColMap
 						  [stopWinIdx - 1] )
 				{
 					topQmf =
 						( 64 ); /* band ends in
-							   next short
-							   window */
+					                   next short
+					                   window */
 				}
 
 				drcFact_mag = fact_mag[band];
@@ -738,7 +738,7 @@ void sbrDecoder_drcApply( HANDLE_SBR_DRC_CHANNEL hDrcData,
 	if( hDrcData->enable == 0 )
 	{
 		return; /* Avoid changing the scaleFactor even though
-			   the processing is disabled. */
+		           the processing is disabled. */
 	}
 
 	/* get max scale factor */

@@ -49,7 +49,9 @@ struct owo_state * owo_init( const struct owo_init_opts opts )
 
 		memcpy( &( ret->win_title ),
 			opts.win_title,
-			win_title_sz >= 256 ? 255 : win_title_sz );
+			win_title_sz >= MAX_WIN_TITLE
+				? MAX_WIN_TITLE - 1
+				: win_title_sz );
 	}
 	else
 	{

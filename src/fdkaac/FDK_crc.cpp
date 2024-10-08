@@ -942,7 +942,7 @@ void FDKcrcInit( HANDLE_FDK_CRCINFO hCrcInfo,
 
 	hCrcInfo->pCrcLookup =
 		0; /* Preset 0 for "crcLen" != 16 or unknown
-		      16-bit polynoms "crcPoly" */
+	              16-bit polynoms "crcPoly" */
 
 	if( hCrcInfo->crcLen == 16 )
 	{

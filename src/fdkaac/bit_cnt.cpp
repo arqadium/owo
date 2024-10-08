@@ -921,10 +921,10 @@ INT FDKaacEnc_codeValues( SHORT * RESTRICT values,
 			codeLength = HI_LTAB(
 				FDKaacEnc_huff_ltab5_6[t2]
 						      [t3] ); /* length
-								 of
-								 2nd
-								 cw
-							       */
+			                                         of
+			                                         2nd
+			                                         cw
+			                                       */
 			codeWord = ( codeWord << codeLength ) +
 				FDKaacEnc_huff_ctab5[t2][t3];
 			codeLength += HI_LTAB(
@@ -945,10 +945,10 @@ INT FDKaacEnc_codeValues( SHORT * RESTRICT values,
 			codeLength = LO_LTAB(
 				FDKaacEnc_huff_ltab5_6[t2]
 						      [t3] ); /* length
-								 of
-								 2nd
-								 cw
-							       */
+			                                         of
+			                                         2nd
+			                                         cw
+			                                       */
 			codeWord = ( codeWord << codeLength ) +
 				FDKaacEnc_huff_ctab6[t2][t3];
 			codeLength += LO_LTAB(

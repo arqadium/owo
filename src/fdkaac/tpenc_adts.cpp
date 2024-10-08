@@ -116,8 +116,8 @@ amm-info@iis.fraunhofer.de
 int adtsWrite_CrcStartReg(
 	HANDLE_ADTS pAdts, /*!< pointer to adts stucture */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to current bit buffer
-				   * structure
-				   */
+                                   * structure
+                                   */
 	int mBits /*!< number of bits in crc region */
 )
 {
@@ -131,8 +131,8 @@ int adtsWrite_CrcStartReg(
 void adtsWrite_CrcEndReg(
 	HANDLE_ADTS pAdts, /*!< pointer to adts crc info stucture */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to current bit buffer
-				   * structure
-				   */
+                                   * structure
+                                   */
 	int reg /*!< crc region */
 )
 {

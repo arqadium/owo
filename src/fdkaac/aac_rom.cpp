@@ -892,8 +892,8 @@ static const SHORT sfb_96_960[42] = { 0,
 
 static const SHORT sfb_96_120[13] = {
 	0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 92, 120 }; /* 12
-							       scfbands
-							     */
+                                                               scfbands
+                                                             */
 
 static const SHORT sfb_64_960[47] = { 0,
 	4,
@@ -945,8 +945,8 @@ static const SHORT sfb_64_960[47] = { 0,
 
 static const SHORT sfb_64_120[13] = {
 	0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 92, 120 }; /* 12
-							       scfbands
-							     */
+                                                               scfbands
+                                                             */
 
 static const SHORT sfb_48_960[50] = { 0,
 	4,
@@ -1013,8 +1013,8 @@ static const SHORT sfb_48_120[15] = { 0,
 	96,
 	112,
 	120 }; /* 14
-		  scfbands
-		*/
+                  scfbands
+                */
 
 static const SHORT sfb_32_960[50] = { 0,
 	4,
@@ -1131,8 +1131,8 @@ static const SHORT sfb_24_120[16] = { 0,
 	92,
 	108,
 	120 }; /* 15
-		  scfbands
-		*/
+                  scfbands
+                */
 
 static const SHORT sfb_16_960[43] = { 0,
 	8,
@@ -1194,8 +1194,8 @@ static const SHORT sfb_16_120[16] = { 0,
 	88,
 	108,
 	120 }; /* 15
-		  scfbands
-		*/
+                  scfbands
+                */
 
 static const SHORT sfb_8_960[41] = { 0,
 	12,
@@ -1255,8 +1255,8 @@ static const SHORT sfb_8_120[16] = { 0,
 	88,
 	108,
 	120 }; /* 15
-		  scfbands
-		*/
+                  scfbands
+                */
 
 static const SHORT sfb_96_768[] = { 0,
 	4,
@@ -1298,8 +1298,8 @@ static const SHORT sfb_96_768[] = { 0,
 	768 }; /* 37 scfbands */
 static const SHORT sfb_96_96[]  = {
         0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 92, 96 }; /* 12
-							      scfbands
-							    */
+                                                              scfbands
+                                                            */
 
 static const SHORT sfb_64_768[] = { 0,
 	4,
@@ -1346,8 +1346,8 @@ static const SHORT sfb_64_768[] = { 0,
 
 static const SHORT sfb_64_96[] = {
 	0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 92, 96 }; /* 12
-							      scfbands
-							    */
+                                                              scfbands
+                                                            */
 
 static const SHORT sfb_48_768[] = { 0,
 	4,
@@ -1396,8 +1396,8 @@ static const SHORT sfb_48_768[] = { 0,
 
 static const SHORT sfb_48_96[] = {
 	0, 4, 8, 12, 16, 20, 28, 36, 44, 56, 68, 80, 96 }; /* 12
-							      scfbands
-							    */
+                                                              scfbands
+                                                            */
 
 static const SHORT sfb_32_768[] = { 0,
 	4,
@@ -1504,8 +1504,8 @@ static const SHORT sfb_24_96[] = { 0,
 	76,
 	92,
 	96 }; /* 14
-		 scfbands
-	       */
+                 scfbands
+               */
 
 static const SHORT sfb_16_768[] = { 0,
 	8,
@@ -1563,8 +1563,8 @@ static const SHORT sfb_16_96[] = { 0,
 	72,
 	88,
 	96 }; /* 14
-		 scfbands
-	       */
+                 scfbands
+               */
 
 static const SHORT sfb_8_768[] = { 0,
 	12,
@@ -1620,8 +1620,8 @@ static const SHORT sfb_8_96[] = { 0,
 	72,
 	88,
 	96 }; /* 14
-		 scfbands
-	       */
+                 scfbands
+               */
 
 static const SHORT sfb_48_512[37] = { 0,
 	4,
@@ -6078,8 +6078,8 @@ const SCHAR aValTab24[578] = { 0,
 /* cb    quant. val table */
 const SCHAR * aQuantTable[] = { aValTab41,
 	/* 0             -        */ /* use quant. val talble 1 as
-				      * dummy here
-				      */
+                                      * dummy here
+                                      */
 	aValTab41, /* 1             1        */
 	aValTab41, /* 2             1        */
 	aValTab42, /* 3             2        */
@@ -6093,20 +6093,20 @@ const SCHAR * aQuantTable[] = { aValTab41,
 	aValTab24, /* 11            6        */
 	aValTab41,
 	/* 12            -        */ /* use quant. val talble 1 as
-				      * dummy here
-				      */
+                                      * dummy here
+                                      */
 	aValTab41,
 	/* 13            -        */ /* use quant. val talble 1 as
-				      * dummy here
-				      */
+                                      * dummy here
+                                      */
 	aValTab41,
 	/* 14            -        */ /* use quant. val talble 1 as
-				      * dummy here
-				      */
+                                      * dummy here
+                                      */
 	aValTab41,
 	/* 15            -        */ /* use quant. val talble 1 as
-				      * dummy here
-				      */
+                                      * dummy here
+                                      */
 	aValTab24, /* 16            6        */
 	aValTab24, /* 17            6        */
 	aValTab24, /* 18            6        */
@@ -6197,8 +6197,8 @@ const UCHAR aDimCb[MAX_CB] = { 2,
 	2,
 	2,
 	2 }; /* codebook dimension -
-		     zero cb got a
-		     dimension of 2 */
+                     zero cb got a
+                     dimension of 2 */
 
 /*                                                           11  13  15
  * 17  19 21  23  25  27  39  31 */
@@ -6398,11 +6398,11 @@ const STATEFUNC aStateConstant2State[] = {
 	Hcr_State_BODY_SIGN_ESC__BODY, /*  4 = BODY_SIGN_ESC__BODY */
 	Hcr_State_BODY_SIGN_ESC__SIGN, /*  5 = BODY_SIGN_ESC__SIGN */
 	Hcr_State_BODY_SIGN_ESC__ESC_PREFIX, /*  6 =
-					      * BODY_SIGN_ESC__ESC_PREFIX
-					      */
+                                              * BODY_SIGN_ESC__ESC_PREFIX
+                                              */
 	Hcr_State_BODY_SIGN_ESC__ESC_WORD }; /*  7 =
-						BODY_SIGN_ESC__ESC_WORD
-					      */
+                                                BODY_SIGN_ESC__ESC_WORD
+                                              */
 
 /*                                     CB:  0 1 2 3 4 5 6 7 8  9 10 12
  * 14    16    18    20      22      24      26      28       30 */
@@ -6513,7 +6513,7 @@ allowed, symmetric codewords and 8 forbidden codewords, which are used
 for error detection.
 
    usage of bits:  bit 23 and 11 not used
-		   bit 22 and 10 determine end value  -->  if set
+                   bit 22 and 10 determine end value  -->  if set
 codeword is decoded bit 21-12 and 9-0 (offset to next node within the
 table) or (index+7). The decoded (index+7) is in the range from
 0,1,..,22. If the (index+7) is in the range 15,16,..,22, then a
@@ -12380,7 +12380,9 @@ const MP4_ELEMENT_ID
 				ID_NONE,
 				ID_NONE,
 				ID_NONE,
-				ID_NONE }, /* 1 channel  */
+				ID_NONE }, /* 1
+                                              channel
+                                            */
 			/*  2 */
 			{ ID_CPE,
 				ID_EXT,
@@ -12388,7 +12390,9 @@ const MP4_ELEMENT_ID
 				ID_NONE,
 				ID_NONE,
 				ID_NONE,
-				ID_NONE } /* 2 channels */
+				ID_NONE } /* 2
+                                             channels
+                                           */
 #if( AACDEC_MAX_CH_CONF > 2 )
 			/*  3 */,
 			{ ID_SCE,
@@ -12397,7 +12401,9 @@ const MP4_ELEMENT_ID
 				ID_END,
 				ID_NONE,
 				ID_NONE,
-				ID_NONE }, /* 3 channels */
+				ID_NONE }, /* 3
+                                              channels
+                                            */
 			/*  4 */
 			{ ID_SCE,
 				ID_CPE,
@@ -12405,7 +12411,9 @@ const MP4_ELEMENT_ID
 				ID_EXT,
 				ID_END,
 				ID_NONE,
-				ID_NONE }, /* 4 channels */
+				ID_NONE }, /* 4
+                                              channels
+                                            */
 			/*  5 */
 			{ ID_SCE,
 				ID_CPE,
@@ -12413,7 +12421,9 @@ const MP4_ELEMENT_ID
 				ID_EXT,
 				ID_END,
 				ID_NONE,
-				ID_NONE }, /* 5 channels */
+				ID_NONE }, /* 5
+                                              channels
+                                            */
 			/*  6 */
 			{ ID_SCE,
 				ID_CPE,
@@ -12421,7 +12431,9 @@ const MP4_ELEMENT_ID
 				ID_LFE,
 				ID_EXT,
 				ID_END,
-				ID_NONE } /* 6 channels */
+				ID_NONE } /* 6
+                                             channels
+                                           */
 #endif
 #if( AACDEC_MAX_CH_CONF > 6 )
 			/*  7 */,
@@ -12431,7 +12443,9 @@ const MP4_ELEMENT_ID
 				ID_CPE,
 				ID_LFE,
 				ID_EXT,
-				ID_END }, /* 8 channels */
+				ID_END }, /* 8
+                                             channels
+                                           */
 			/*  8 */
 			{ ID_NONE,
 				ID_NONE,
@@ -12439,7 +12453,8 @@ const MP4_ELEMENT_ID
 				ID_NONE,
 				ID_NONE,
 				ID_NONE,
-				ID_NONE }, /* reserved   */
+				ID_NONE }, /* reserved
+                                            */
 			/*  9 */
 			{ ID_NONE,
 				ID_NONE,
@@ -12447,7 +12462,8 @@ const MP4_ELEMENT_ID
 				ID_NONE,
 				ID_NONE,
 				ID_NONE,
-				ID_NONE }, /* reserved   */
+				ID_NONE }, /* reserved
+                                            */
 			/* 10 */
 			{ ID_NONE,
 				ID_NONE,
@@ -12455,7 +12471,8 @@ const MP4_ELEMENT_ID
 				ID_NONE,
 				ID_NONE,
 				ID_NONE,
-				ID_NONE }, /* reserved   */
+				ID_NONE }, /* reserved
+                                            */
 			/* 11 */
 			{ ID_SCE,
 				ID_CPE,
@@ -12463,7 +12480,9 @@ const MP4_ELEMENT_ID
 				ID_SCE,
 				ID_LFE,
 				ID_EXT,
-				ID_END }, /* 7 channels */
+				ID_END }, /* 7
+                                             channels
+                                           */
 			/* 12 */
 			{ ID_SCE,
 				ID_CPE,
@@ -12471,7 +12490,9 @@ const MP4_ELEMENT_ID
 				ID_CPE,
 				ID_LFE,
 				ID_EXT,
-				ID_END }, /* 8 channels */
+				ID_END }, /* 8
+                                             channels
+                                           */
 			/* 13 */
 			{ ID_NONE,
 				ID_NONE,
@@ -12479,7 +12500,9 @@ const MP4_ELEMENT_ID
 				ID_NONE,
 				ID_NONE,
 				ID_NONE,
-				ID_NONE }, /* see elementsChCfg13 */
+				ID_NONE }, /* see
+                                              elementsChCfg13
+                                            */
 			/* 14 */
 			{ ID_SCE,
 				ID_CPE,
@@ -12487,7 +12510,9 @@ const MP4_ELEMENT_ID
 				ID_LFE,
 				ID_CPE,
 				ID_EXT,
-				ID_END } /* 8 channels */
+				ID_END } /* 8
+                                            channels
+                                          */
 #endif
 };
 
@@ -12495,9 +12520,9 @@ const MP4_ELEMENT_ID
  */
 const USHORT AacDec_randomSign[AAC_NF_NO_RANDOM_VAL / 16] = {
 	/*
-	   sign bits of FDK_sbrDecoder_sbr_randomPhase[] entries:
-	   LSB ........... MSB  ->    MSB ... LSB
-	*/
+           sign bits of FDK_sbrDecoder_sbr_randomPhase[] entries:
+           LSB ........... MSB  ->    MSB ... LSB
+        */
 	/* 1001 0111 0011 1100  -> */ 0x3ce9,
 	/* 0100 0111 0111 1011  -> */ 0xdee2,
 	/* 0001 1100 1110 1011  -> */ 0xd738,
@@ -12602,52 +12627,52 @@ const FIXP_FILT mdst_filt_coef_prev[6][4] = {
 		FILT( 0.250000f ),
 		FILT( 0.318310f ) },
 	/*, FILT( 0.250000f), FILT( 0.106103f), FILT( 0.000000f) }, */ /* only
-									  long
-									  /
-									  long
-									  start
-									  /
-									  eight
-									  short
-									  l:sine
-									*/
+                                                                          long
+                                                                          /
+                                                                          long
+                                                                          start
+                                                                          /
+                                                                          eight
+                                                                          short
+                                                                          l:sine
+                                                                        */
 	{ FILT( 0.059509f ),
 		FILT( 0.123714f ),
 		FILT( 0.186579f ),
 		FILT( 0.213077f ) },
 	/*, FILT( 0.186579f), FILT( 0.123714f), FILT( 0.059509f) }, */ /*                                       l:kbd
-									*/
+                                                                        */
 
 	{ FILT( 0.038498f ),
 		FILT( 0.039212f ),
 		FILT( 0.039645f ),
 		FILT( 0.039790f ) },
 	/*, FILT( 0.039645f), FILT( 0.039212f), FILT( 0.038498f) }, */ /* long
-									  stop
-									  /
-									  stop
-									  start
-									  l:sine
-									*/
+                                                                          stop
+                                                                          /
+                                                                          stop
+                                                                          start
+                                                                          l:sine
+                                                                        */
 	{ FILT( 0.026142f ),
 		FILT( 0.026413f ),
 		FILT( 0.026577f ),
 		FILT( 0.026631f ) },
 	/*, FILT( 0.026577f), FILT( 0.026413f), FILT( 0.026142f) }  */ /*                         l:kbd
-									*/
+                                                                        */
 
 	{ FILT( 0.069608f ),
 		FILT( 0.075028f ),
 		FILT( 0.078423f ),
 		FILT( 0.079580f ) },
 	/*, FILT( 0.039645f), FILT( 0.039212f), FILT( 0.038498f) }, */ /* Transform
-									  splitting
-									  l:sine
-									*/
+                                                                          splitting
+                                                                          l:sine
+                                                                        */
 	{ FILT( 0.042172f ),
 		FILT( 0.043458f ),
 		FILT( 0.044248f ),
 		FILT( 0.044514f ) },
 	/*, FILT( 0.026577f), FILT( 0.026413f), FILT( 0.026142f) }  */ /*                         l:kbd
-									*/
+                                                                        */
 };

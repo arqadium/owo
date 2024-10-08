@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Christian Goettlinger
 
    Description: Encoder Library Interface
-		gain management of the encoder
+                gain management of the encoder
 
 *******************************************************************************/
 
@@ -365,10 +365,10 @@ FDK_SACENC_ERROR fdk_sacenc_staticGain_Init(
 		FDKmemclear( hStaticGain->pPreGain__FDK,
 			sizeof( hStaticGain
 					->pPreGain__FDK ) ); /* zero
-								all
-								input
-								channels
-							      */
+		                                                all
+		                                                input
+		                                                channels
+		                                              */
 
 		/* Configure PreGain-Vector */
 		if( hStaticGain->encMode == SACENC_212 )

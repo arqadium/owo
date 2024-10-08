@@ -207,8 +207,8 @@ static UINT transportEnc_LatmWriteValue(
 	}
 
 	FDKwriteBits( hBs, valueBytes - 1, 2 ); /* size of value in
-						 * Bytes
-						 */
+	                                         * Bytes
+	                                         */
 	for( i = 0; i < valueBytes; i++ )
 	{
 		/* write most significant Byte first */
@@ -363,7 +363,7 @@ static UINT transportEnc_LatmCountVarBitDemandHeader(
 					{
 						bitDemand +=
 							4; /* streamID
-							    */
+						            */
 						switch( p_linfo->frameLengthType )
 						{
 						case 0:
@@ -433,7 +433,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 
 	FDKwriteBits(
 		hBs, hAss->audioMuxVersion, 1 ); /* audioMuxVersion
-						  */
+	                                          */
 	hAss->streamMuxConfigBits += 1;
 
 	if( hAss->audioMuxVersion == 1 )
@@ -441,7 +441,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 		FDKwriteBits( hBs,
 			hAss->audioMuxVersionA,
 			1 ); /* audioMuxVersionA
-			      */
+		              */
 		hAss->streamMuxConfigBits += 1;
 	}
 
@@ -452,7 +452,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 			hAss->streamMuxConfigBits +=
 				transportEnc_LatmWriteValue( hBs,
 					hAss->taraBufferFullness ); /* taraBufferFullness
-								     */
+			                                             */
 		}
 		FDKwriteBits( hBs,
 			hAss->allStreamsSameTimeFraming ? 1 : 0,
@@ -460,7 +460,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 		FDKwriteBits( hBs,
 			hAss->noSubframes - 1,
 			6 ); /* Number of
-				Subframes */
+		                Subframes */
 		FDKwriteBits( hBs,
 			hAss->noProgram - 1,
 			4 ); /* Number of Programs */
@@ -556,20 +556,21 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 							FDKbyteAlign(
 								hBs,
 								alignAnchor ); /* asc
-										  length
-										  fillbits
-										*/
+							                          length
+							                          fillbits
+							                        */
 						}
 
 						hAss->streamMuxConfigBits +=
 							FDKgetValidBits(
 								hBs ) -
 							alignAnchor; /* add
-									asc
-									length
-									to smc
-									summary
-								      */
+						                        asc
+						                        length
+						                        to
+						                        smc
+						                        summary
+						                      */
 					}
 					transLayer++;
 
@@ -598,11 +599,11 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 						FDKwriteBits( hBs,
 							p_linfo->frameLengthType,
 							3 ); /* frameLengthType
-							      */
+						              */
 						FDKwriteBits( hBs,
 							bufferFullness,
 							8 ); /* bufferFullness
-							      */
+						              */
 						hAss->streamMuxConfigBits +=
 							11;
 
@@ -626,7 +627,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 									hBs,
 									coreFrameOffset,
 									6 ); /* coreFrameOffset
-									      */
+								              */
 								hAss->streamMuxConfigBits +=
 									6;
 							}
@@ -640,10 +641,10 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 								7 ) >>
 							      3 ) -
 							20; /* transmission
-							       frame
-							       length
-							       in bytes
-							     */
+						               frame
+						               length
+						               in bytes
+						             */
 						if( ( tmp < 0 ) )
 						{
 							return TRANSPORTENC_INVALID_TRANSMISSION_FRAME_LENGTH;
@@ -651,7 +652,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 						FDKwriteBits( hBs,
 							p_linfo->frameLengthType,
 							3 ); /* frameLengthType
-							      */
+						              */
 						FDKwriteBits(
 							hBs, tmp, 9 );
 						hAss->streamMuxConfigBits +=
@@ -668,7 +669,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 						FDKwriteBits( hBs,
 							p_linfo->frameLengthType,
 							3 ); /* frameLengthType
-							      */
+						              */
 						hAss->streamMuxConfigBits +=
 							3;
 						{
@@ -691,7 +692,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 								hBs,
 								i,
 								6 ); /* CELPframeLengthTabelIndex
-								      */
+							              */
 							hAss->streamMuxConfigBits +=
 								6;
 						}
@@ -705,7 +706,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 						FDKwriteBits( hBs,
 							p_linfo->frameLengthType,
 							3 ); /* frameLengthType
-							      */
+						              */
 						hAss->streamMuxConfigBits +=
 							3;
 						{
@@ -730,7 +731,7 @@ CreateStreamMuxConfig( HANDLE_LATM_STREAM hAss,
 								hBs,
 								i,
 								1 ); /* HVXCframeLengthTableIndex
-								      */
+							              */
 							hAss->streamMuxConfigBits +=
 								1;
 						}
@@ -781,7 +782,7 @@ static TRANSPORTENC_ERROR WriteAuPayloadLengthInfo(
 	while( AuLengthBits >= 255 * 8 )
 	{
 		FDKwriteBits( hBitStream, 255, 8 ); /* 255 shows
-						       incomplete AU */
+		                                       incomplete AU */
 		AuLengthBits -= ( 255 * 8 );
 	}
 
@@ -794,8 +795,8 @@ static TRANSPORTENC_ERROR WriteAuPayloadLengthInfo(
 static TRANSPORTENC_ERROR transportEnc_LatmSetNrOfSubframes(
 	HANDLE_LATM_STREAM hAss,
 	INT noSubframes_next ) /* nr of access units /
-				  payloads within a
-				  latm frame */
+                                  payloads within a
+                                  latm frame */
 {
 	/* sanity chk */
 	if( noSubframes_next < 1 ||
@@ -892,7 +893,7 @@ static TRANSPORTENC_ERROR transportEnc_InitLatmStream(
 	HANDLE_LATM_STREAM hAss,
 	int fractDelayPresent,
 	signed int muxConfigPeriod, /* insert setup data every
-				       muxConfigPeriod frames */
+                                       muxConfigPeriod frames */
 	UINT audioMuxVersion,
 	TRANSPORT_TYPE tt )
 {
@@ -992,7 +993,7 @@ static TRANSPORTENC_ERROR AdvanceAudioMuxElement(
 				FDKwriteBits( hBs,
 					0,
 					1 ); /* useSameStreamMux
-						useNewStreamMux */
+				                useNewStreamMux */
 				if( TRANSPORTENC_OK !=
 					( ErrorStatus = CreateStreamMuxConfig(
 						  hAss,
@@ -1008,7 +1009,7 @@ static TRANSPORTENC_ERROR AdvanceAudioMuxElement(
 				FDKwriteBits( hBs,
 					1,
 					1 ); /* useSameStreamMux
-					      */
+				              */
 			}
 		}
 	}

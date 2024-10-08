@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Christian Goettlinger
 
    Description: Encoder Library Interface
-		delay management of the encoder
+                delay management of the encoder
 
 *******************************************************************************/
 

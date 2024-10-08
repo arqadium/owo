@@ -152,15 +152,15 @@ static const CHANNEL_MODE_CONFIG_TAB channelModeConfig[] = {
 	{ MODE_1_2_2, 5, 5, 3 }, /* chCfg  5, SCE,CPE,CPE         */
 	{ MODE_1_2_2_1, 6, 5, 4 }, /* chCfg  6, SCE,CPE,CPE,LFE     */
 	{ MODE_1_2_2_2_1, 8, 7, 5 }, /* chCfg  7, SCE,CPE,CPE,CPE,LFE
-				      */
+                                      */
 	{ MODE_6_1, 7, 6, 5 }, /* chCfg 11, SCE,CPE,CPE,SCE,LFE */
 	{ MODE_7_1_BACK, 8, 7, 5 }, /* chCfg 12, SCE,CPE,CPE,CPE,LFE */
 	{ MODE_7_1_TOP_FRONT, 8, 7, 5 }, /* chCfg 14,
-					    SCE,CPE,CPE,LFE,CPE */
+                                            SCE,CPE,CPE,LFE,CPE */
 	{ MODE_7_1_REAR_SURROUND, 8, 7, 5 }, /* same as MODE_7_1_BACK,
-						SCE,CPE,CPE,CPE,LFE */
+                                                SCE,CPE,CPE,CPE,LFE */
 	{ MODE_7_1_FRONT_CENTER, 8, 7, 5 }, /* same as MODE_1_2_2_2_1,
-					       SCE,CPE,CPE,CPE,LFE */
+                                               SCE,CPE,CPE,CPE,LFE */
 
 };
 
@@ -285,18 +285,18 @@ AAC_ENCODER_ERROR FDKaacEnc_InitChannelMapping(
 	switch( mode )
 	{
 	case MODE_7_1_REAR_SURROUND: /* MODE_7_1_REAR_SURROUND is
-					equivalent to MODE_7_1_BACK */
+	                                equivalent to MODE_7_1_BACK */
 		mapIdx = (INT)MODE_7_1_BACK;
 		break;
 	case MODE_7_1_FRONT_CENTER: /* MODE_7_1_FRONT_CENTER is
-				       equivalent to MODE_1_2_2_2_1 */
+	                               equivalent to MODE_1_2_2_2_1 */
 		mapIdx = (INT)MODE_1_2_2_2_1;
 		break;
 	default:
 		mapIdx = (INT)mode > 14
 			? 0
 			: (INT)mode; /* if channel config > 14 MPEG
-					mapping will be used */
+		                        mapping will be used */
 	}
 
 	/* init element info struct */

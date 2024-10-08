@@ -122,42 +122,42 @@ amm-info@iis.fraunhofer.de
 typedef struct
 {
 	FIXP_DBL thresHoldDiff; /*!< threshold for tonality difference
-				 */
+	                         */
 	FIXP_DBL thresHoldDiffGuide; /*!< threshold for tonality
-					difference for the guide */
+	                                difference for the guide */
 	FIXP_DBL thresHoldTone; /*!< threshold for tonality for a sine
-				 */
+	                         */
 	FIXP_DBL invThresHoldTone;
 	FIXP_DBL thresHoldToneGuide; /*!< threshold for tonality for a
-					sine for the guide */
+	                                sine for the guide */
 	FIXP_DBL sfmThresSbr; /*!< tonality flatness measure threshold
-				 for the SBR signal.*/
+	                         for the SBR signal.*/
 	FIXP_DBL sfmThresOrig; /*!< tonality flatness measure threshold
-				  for the original signal.*/
+	                          for the original signal.*/
 	FIXP_DBL decayGuideOrig; /*!< decay value of the tonality value
-				    of the guide for the tone. */
+	                            of the guide for the tone. */
 	FIXP_DBL decayGuideDiff; /*!< decay value of the tonality value
-				    of the guide for the tonality
-				    difference. */
+	                            of the guide for the tonality
+	                            difference. */
 	FIXP_DBL derivThresMaxLD64; /*!< threshold for detecting LP
-				       character in a signal. */
+	                               character in a signal. */
 	FIXP_DBL derivThresBelowLD64; /*!< threshold for detecting LP
-					 character in a signal. */
+	                                 character in a signal. */
 	FIXP_DBL derivThresAboveLD64; /*!< threshold for detecting LP
-					 character in a signal. */
+	                                 character in a signal. */
 } THRES_HOLDS;
 
 typedef struct
 {
 	INT deltaTime; /*!< maximum allowed transient distance (from
-			  frame border in number of qmf subband sample)
-			  for a frame to be considered a transient
-			  frame.*/
+	                  frame border in number of qmf subband sample)
+	                  for a frame to be considered a transient
+	                  frame.*/
 	THRES_HOLDS thresHolds; /*!< the thresholds used for detection.
-				 */
+	                         */
 	INT maxComp; /*!< maximum alllowed compensation factor for the
-		      * envelope data.
-		      */
+	              * envelope data.
+	              */
 } DETECTOR_PARAMETERS_MH;
 
 typedef struct

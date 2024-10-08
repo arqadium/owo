@@ -125,15 +125,15 @@ struct COMMON_DATA
 	INT sbrFillBits; /**< number of SBR fill bits */
 	FDK_BITSTREAM sbrBitbuf; /**< the SBR data bitbuffer */
 	FDK_BITSTREAM tmpWriteBitbuf; /**< helper var for writing
-					 header*/
+	                                 header*/
 	INT xOverFreq; /**< the SBR crossover frequency */
 	INT dynBwEnabled; /**< indicates if dynamic bandwidth is
-			   * enabled
-			   */
+	                   * enabled
+	                   */
 	INT sbrNumChannels; /**< number of channels (meaning mono or
-			       stereo) */
+	                       stereo) */
 	INT dynXOverFreqEnc; /**< encoder dynamic crossover frequency
-			      */
+	                      */
 };
 
 typedef struct COMMON_DATA * HANDLE_COMMON_DATA;

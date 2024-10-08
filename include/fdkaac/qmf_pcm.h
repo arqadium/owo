@@ -140,9 +140,9 @@ void qmfSynPrototypeFirSlot_fallback(
 #endif
 	HANDLE_QMF_FILTER_BANK qmf,
 	FIXP_DBL * RESTRICT realSlot, /*!< Input: Pointer to real Slot
-				       */
+                                       */
 	FIXP_DBL * RESTRICT imagSlot, /*!< Input: Pointer to imag Slot
-				       */
+                                       */
 	INT_PCM_QMFOUT * RESTRICT timeOut, /*!< Time domain data */
 	int stride )
 {
@@ -158,10 +158,10 @@ void qmfSynPrototypeFirSlot_fallback(
 
 	p_flt = p_Filter +
 		p_stride * QMF_NO_POLY; /*                     5th
-					   of 330 */
+	                                   of 330 */
 	p_fltm = p_Filter + ( qmf->FilterSize / 2 ) -
 		p_stride * QMF_NO_POLY; /* 5 + (320 - 2*5) = 315th of
-					   330 */
+	                                   330 */
 
 	FIXP_SGL gain = FX_DBL2FX_SGL( qmf->outGain_m );
 
@@ -207,15 +207,15 @@ void qmfSynPrototypeFirSlot_fallback(
 			{
 				FDK_ASSERT( Are <=
 					( Are + rnd_val ) ); /* Round-addition
-								must
-								not
-								overflow,
-								might
-								be
-								equal
-								for
-								rnd_val=0
-							      */
+				                                must
+				                                not
+				                                overflow,
+				                                might
+				                                be
+				                                equal
+				                                for
+				                                rnd_val=0
+				                              */
 				tmp = (INT_PCM_QMFOUT)( SATURATE_RIGHT_SHIFT(
 					Are + rnd_val,
 					scale,
@@ -268,9 +268,9 @@ void qmfSynPrototypeFirSlot_fallback(
 static void qmfSynPrototypeFirSlot_NonSymmetric(
 	HANDLE_QMF_FILTER_BANK qmf,
 	FIXP_DBL * RESTRICT realSlot, /*!< Input: Pointer to real Slot
-				       */
+                                       */
 	FIXP_DBL * RESTRICT imagSlot, /*!< Input: Pointer to imag Slot
-				       */
+                                       */
 	INT_PCM_QMFOUT * RESTRICT timeOut, /*!< Time domain data */
 	int stride )
 {
@@ -285,9 +285,9 @@ static void qmfSynPrototypeFirSlot_NonSymmetric(
 		qmf->outScalefactor - qmf->outGain_e;
 
 	p_flt = p_Filter; /*!< Pointer to first half of filter
-			     coefficients */
+	                     coefficients */
 	p_fltm = &p_flt[qmf->FilterSize / 2]; /* at index 320, overall
-						 640 coefficients */
+	                                         640 coefficients */
 
 	FIXP_SGL gain = FX_DBL2FX_SGL( qmf->outGain_m );
 
@@ -332,10 +332,10 @@ static void qmfSynPrototypeFirSlot_NonSymmetric(
 			{
 				FDK_ASSERT( Are <
 					( Are + rnd_val ) ); /* Round-addition
-								must
-								not
-								overflow
-							      */
+				                                must
+				                                not
+				                                overflow
+				                              */
 				tmp = (INT_PCM_QMFOUT)( SATURATE_RIGHT_SHIFT(
 					Are + rnd_val,
 					scale,
@@ -465,17 +465,17 @@ void qmfSynthesisFilteringSlot( HANDLE_QMF_FILTER_BANK synQmf,
  */
 void qmfSynthesisFiltering(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL ** QmfBufferReal, /*!< Low and High band, real */
 	FIXP_DBL ** QmfBufferImag, /*!< Low and High band, imag */
 	const QMF_SCALE_FACTOR * scaleFactor,
 	const INT ov_len, /*!< split Slot of overlap and actual slots
-			   */
+                           */
 	INT_PCM_QMFOUT * timeOut, /*!< Pointer to output */
 	const INT stride, /*!< stride factor of output */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporal working buffer
-				*/
+                                */
 )
 {
 	int i;
@@ -662,14 +662,14 @@ static void qmfAnaPrototypeFirSlot_NonSymmetric(
  */
 void qmfAnalysisFilteringSlot(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL * qmfReal, /*!< Low and High band, real */
 	FIXP_DBL * qmfImag, /*!< Low and High band, imag */
 	const INT_PCM_QMFIN * RESTRICT timeIn, /*!< Pointer to input */
 	const int stride, /*!< stride factor of input */
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporal working buffer
-				*/
+                                */
 )
 {
 	int offset = anaQmf->no_channels * ( QMF_NO_POLY * 2 - 1 );
@@ -748,7 +748,7 @@ void qmfAnalysisFilteringSlot(
  */
 void qmfAnalysisFiltering(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Analysis Bank
-					*/
+                                        */
 	FIXP_DBL ** qmfReal, /*!< Pointer to real subband slots */
 	FIXP_DBL ** qmfImag, /*!< Pointer to imag subband slots */
 	QMF_SCALE_FACTOR * scaleFactor,
@@ -756,7 +756,7 @@ void qmfAnalysisFiltering(
 	const int timeIn_e,
 	const int stride,
 	FIXP_DBL * pWorkBuffer /*!< pointer to temporal working buffer
-				*/
+                                */
 )
 {
 	int i;

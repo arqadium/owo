@@ -185,7 +185,7 @@ bail:
 	{
 		*phParametricStereo =
 			hParametricStereo; /* return allocated handle
-					    */
+		                            */
 	}
 
 	if( error != PSENC_OK )
@@ -414,7 +414,7 @@ static FDK_PSENC_ERROR DownmixPSQmfData(
 		int dynQmfScale = fixMax( 0,
 			hParametricStereo->dmxScale -
 				1 ); /* scale one bit more for addition
-					of left and right */
+		                        of left and right */
 		int downmixScale = psQmfScale[0] - dynQmfScale;
 		const FIXP_DBL maxStereoScaleFactor =
 			MAXVAL_DBL; /* 2.f/2.f */
@@ -692,7 +692,7 @@ FDK_PSENC_ERROR FDKsbrEnc_PSEnc_ParametricStereoProcessing(
 							->no_channels,
 				1,
 				&pWorkBuffer[0 * 64] /* qmf workbuffer
-							2*64 */
+			                                2*64 */
 			);
 
 			FDKhybridAnalysisApply(

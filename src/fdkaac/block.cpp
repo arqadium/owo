@@ -180,7 +180,7 @@ AAC_DECODER_ERROR CBlock_ReadScaleFactorData(
 	int position = 0; /* accu for intensity delta coding */
 	int factor   = pAacDecoderChannelInfo->pDynData->RawDataInfo
 			     .GlobalGain; /* accu for scale factor
-					     delta coding */
+	                                     delta coding */
 	UCHAR * pCodeBook =
 		pAacDecoderChannelInfo->pDynData->aCodeBook;
 	SHORT * pScaleFactor =
@@ -216,7 +216,7 @@ AAC_DECODER_ERROR CBlock_ReadScaleFactorData(
 						bs, CodeBook );
 					factor += temp -
 						60; /* MIDFAC 1.5
-						       dB */
+					               dB */
 				}
 				pScaleFactor[band] = factor - 100;
 				break;
@@ -623,7 +623,7 @@ static inline void InverseQuantizeBand( FIXP_DBL * RESTRICT spectrum,
 
 			UINT x = (UINT)(LONG)value << (INT)freeBits;
 			x <<= 1; /* shift out sign bit to avoid masking
-				    later on */
+			            later on */
 			UINT tableIndex = x >> 24;
 			x               = ( x >> 20 ) & 0x0F;
 
@@ -979,9 +979,9 @@ AAC_DECODER_ERROR CBlock_ReadSpectralData( HANDLE_FDK_BITSTREAM bs,
 								     idx >>=
 									bits )
 								{
-									FIXP_DBL tmp =
-										(FIXP_DBL)( ( idx & mask ) -
-											offset );
+									FIXP_DBL
+									tmp = (FIXP_DBL)( ( idx & mask ) -
+										offset );
 									if( tmp !=
 										FIXP_DBL(
 											0 ) )
@@ -1128,9 +1128,9 @@ AAC_DECODER_ERROR CBlock_ReadSpectralData( HANDLE_FDK_BITSTREAM bs,
 
 static const FIXP_SGL noise_level_tab[8] = {
 	/* FDKpow(2, (float)(noise_level-14)/3.0f) * 2; (*2 to
-	   compensate for fMultDiv2) noise_level_tab(noise_level==0) ==
-	   0 by definition
-	*/
+           compensate for fMultDiv2) noise_level_tab(noise_level==0) ==
+           0 by definition
+        */
 	FX_DBL2FXCONST_SGL( 0x00000000 /*0x0a145173*/ ),
 	FX_DBL2FXCONST_SGL( 0x0cb2ff5e ),
 	FX_DBL2FXCONST_SGL( 0x10000000 ),
@@ -1179,7 +1179,7 @@ void CBlock_ApplyNoise(
 		noiseFillingStartOffset =
 			( 3 * noiseFillingStartOffset ) /
 			4; /* scale offset with 3/4 for
-			      coreCoderFrameLength == 768 */
+		              coreCoderFrameLength == 768 */
 	}
 
 	/* determine sfb from where on noise filling is applied */
@@ -1293,12 +1293,12 @@ void CBlock_ApplyNoise(
 							seed = (ULONG)( (UINT64)seed *
 									69069 +
 								5 ); /* Inlined:
-									UsacRandomSign
-									-
-									origin
-									in
-									usacdec_lpd.h
-								      */
+							                UsacRandomSign
+							                -
+							                origin
+							                in
+							                usacdec_lpd.h
+							              */
 							pSpec[bin] =
 								( seed &
 									0x10000 )
@@ -1320,7 +1320,7 @@ void CBlock_ApplyNoise(
 								seed = (ULONG)( (UINT64)seed *
 										69069 +
 									5 ); /* Inlined:
-										UsacRandomSign - origin in usacdec_lpd.h */
+								                UsacRandomSign - origin in usacdec_lpd.h */
 								pSpec[bin] =
 									( seed &
 										0x10000 )
@@ -1600,15 +1600,15 @@ void CBlock_FrequencyToTime(
 				 : frameLen;
 			int nbSubfr = lFrame /
 				( nbDiv * L_SUBFR ); /* number of
-							subframes per
-							division */
+			                                subframes per
+			                                division */
 			int LpdSfd = ( nbDiv * nbSubfr ) >> 1;
 			int SynSfd = LpdSfd - BPF_SFD;
 
 			FDKmemclear( pitch,
 				sizeof( pitch ) ); // added to prevent
-						   // ferret errors in
-						   // bass_pf_1sf_delay
+			                           // ferret errors in
+			                           // bass_pf_1sf_delay
 			FDKmemclear( pit_gain, sizeof( pit_gain ) );
 
 			/* FAC case */
@@ -1641,7 +1641,7 @@ void CBlock_FrequencyToTime(
 				}
 
 				INT A_exp; /* linear prediction
-					      coefficients exponent */
+				              coefficients exponent */
 				{
 					for( int i = 0;
 						i < M_LP_FILTER_ORDER;
@@ -1695,12 +1695,12 @@ void CBlock_FrequencyToTime(
 						&pAacDecoderStaticChannelInfo
 							 ->acelp,
 						(FIXP_DBL)0, /* FAC
-								gain
-								has
-								already
-								been
-								applied.
-							      */
+				                                gain
+				                                has
+				                                already
+				                                been
+				                                applied.
+				                              */
 						( last_frame_lost ||
 							!frameOk ),
 						1,

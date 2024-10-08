@@ -448,10 +448,10 @@ INT FDKaacEnc_FreqToBandWidthRounding( const INT freq,
     description:  fill TNS_CONFIG structure with sensible content
     returns:
     input:        bitrate, samplerate, number of channels,
-		  blocktype (long or short),
-		  TNS Config struct (modified),
-		  psy config struct,
-		  tns active flag
+                  blocktype (long or short),
+                  TNS Config struct (modified),
+                  psy config struct,
+                  tns active flag
     output:
 
 *****************************************************************************/
@@ -544,10 +544,10 @@ AAC_ENCODER_ERROR FDKaacEnc_InitTnsConfiguration( INT bitRate,
 
 		tC->confTab.acfSplit[HIFILT] =
 			-1; /* signal Merged4to2QuartersAutoCorrelation
-			       in FDKaacEnc_MergedAutoCorrelation*/
+		               in FDKaacEnc_MergedAutoCorrelation*/
 		tC->confTab.acfSplit[LOFILT] =
 			-1; /* signal Merged4to2QuartersAutoCorrelation
-			       in FDKaacEnc_MergedAutoCorrelation */
+		               in FDKaacEnc_MergedAutoCorrelation */
 
 		tC->confTab.filterEnabled[HIFILT]  = 1;
 		tC->confTab.filterEnabled[LOFILT]  = 1;
@@ -641,13 +641,13 @@ AAC_ENCODER_ERROR FDKaacEnc_InitTnsConfiguration( INT bitRate,
 		{
 			tC->tnsActive =
 				FALSE; /* no configuration available,
-					  disable tns tool */
+			                  disable tns tool */
 		}
 	}
 	break;
 	default:
 		tC->tnsActive = FALSE; /* no configuration available,
-					  disable tns tool */
+		                          disable tns tool */
 	}
 
 	return AAC_ENC_OK;
@@ -1008,11 +1008,11 @@ static void FDKaacEnc_MergedAutoCorrelation( const FIXP_DBL * spectrum,
     description:  do decision, if TNS shall be used or not
     returns:
     input:        tns data structure (modified),
-		  tns config structure,
-		  scalefactor size and table,
-		  spectrum,
-		  subblock num, blocktype,
-		  sfb-wise energy.
+                  tns config structure,
+                  scalefactor size and table,
+                  spectrum,
+                  subblock num, blocktype,
+                  sfb-wise energy.
 
 *****************************************************************************/
 INT FDKaacEnc_TnsDetect( TNS_DATA * tnsData,
@@ -1673,7 +1673,7 @@ static void FDKaacEnc_Parcor2Index( const FIXP_LPC * parcor,
     description:  inverse quantization for reflection coefficients
     returns:      -
     input:        quantized values, ptr. to reflection coefficients,
-		  no. of coefficients, resolution
+                  no. of coefficients, resolution
     output:       reflection coefficients
 
 *****************************************************************************/

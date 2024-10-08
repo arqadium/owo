@@ -176,7 +176,7 @@ amm-info@iis.fraunhofer.de
 
 #define CONCEAL_DFLT_FADE_FACTOR \
 	( 0.707106781186548f ) /* 1/sqrt(2) \
-				*/
+	                        */
 
 /* some often used constants: */
 #define FIXP_ZERO FL2FXCONST_DBL( 0.0f )
@@ -205,16 +205,16 @@ typedef enum
 
 static const FIXP_SGL facMod4Table[4] = {
 	FL2FXCONST_SGL( 0.500000000f ), /* FIXP_SGL(0x4000),
-					 * 2^-(1-0,00)
-					 */
+                                         * 2^-(1-0,00)
+                                         */
 	FL2FXCONST_SGL( 0.594603558f ), /* FIXP_SGL(0x4c1b),
-					 * 2^-(1-0,25)
-					 */
+                                         * 2^-(1-0,25)
+                                         */
 	FL2FXCONST_SGL( 0.707106781f ), /* FIXP_SGL(0x5a82),
-					 * 2^-(1-0,50)
-					 */
+                                         * 2^-(1-0,50)
+                                         */
 	FL2FXCONST_SGL( 0.840896415f ) /* FIXP_SGL(0x6ba2) 2^-(1-0,75)
-					*/
+                                        */
 };
 
 static void CConcealment_CalcBandEnergy( FIXP_DBL * spectrum,
@@ -972,7 +972,7 @@ int CConcealment_Apply( CConcealmentInfo * hConcealmentInfo,
 						pSamplingRateInfo,
 						samplesPerFrame,
 						0, /* don't use tonal
-						      improvement */
+				                      improvement */
 						frameOk,
 						mute_release_active );
 				break;
@@ -1090,20 +1090,20 @@ static int CConcealment_ApplyNoise(
 	case ConcealState_Mute: {
 		/* set dummy window parameters */
 		pIcsInfo->Valid = 0; /* Trigger the generation of a
-					consitent IcsInfo */
+		                        consitent IcsInfo */
 		pIcsInfo->WindowShape =
 			pConcealmentInfo
 				->windowShape; /* Prevent an invalid
-						  WindowShape (required
-						  for F/T transform) */
+		                                  WindowShape (required
+		                                  for F/T transform) */
 		pIcsInfo->WindowSequence = CConcealment_GetWinSeq(
 			pConcealmentInfo->windowSequence );
 		pConcealmentInfo->windowSequence =
 			pIcsInfo->WindowSequence; /* Store for next
-						     frame (spectrum in
-						     concealment buffer
-						     can't be used at
-						     all) */
+		                                     frame (spectrum in
+		                                     concealment buffer
+		                                     can't be used at
+		                                     all) */
 
 		/* mute spectral data */
 		FDKmemclear( pSpectralCoefficient,
@@ -1242,7 +1242,7 @@ static int CConcealment_ApplyInter(
 							&pSpectralCoefficient[wnd *
 								( samplesPerFrame /
 									8 )], /* spec_(n-2)
-									       */
+						                               */
 							pSamplingRateInfo,
 							BLOCK_SHORT,
 							CConcealment_NoExpand,
@@ -1253,7 +1253,7 @@ static int CConcealment_ApplyInter(
 								 ->spectralCoefficient[wnd *
 									 ( samplesPerFrame /
 										 8 )], /* spec_n
-											*/
+						                                        */
 							pSamplingRateInfo,
 							BLOCK_SHORT,
 							CConcealment_NoExpand,
@@ -1263,7 +1263,7 @@ static int CConcealment_ApplyInter(
 							&pSpectralCoefficient[wnd *
 								( samplesPerFrame /
 									8 )], /* spec_(n-1)
-									       */
+						                               */
 							&pSpecScale
 								[wnd],
 							&pConcealmentInfo
@@ -1294,8 +1294,8 @@ static int CConcealment_ApplyInter(
 						&pSpectralCoefficient[samplesPerFrame -
 							( samplesPerFrame /
 								8 )], /* [wnd]
-									 spec_(n-2)
-								       */
+					                                 spec_(n-2)
+					                               */
 						pSamplingRateInfo,
 						BLOCK_SHORT,
 						CConcealment_Expand,
@@ -1303,7 +1303,8 @@ static int CConcealment_ApplyInter(
 
 					CConcealment_CalcBandEnergy(
 						pConcealmentInfo
-							->spectralCoefficient, /* spec_n */
+							->spectralCoefficient, /* spec_n
+					                                        */
 						pSamplingRateInfo,
 						BLOCK_LONG,
 						CConcealment_NoExpand,
@@ -1321,7 +1322,7 @@ static int CConcealment_ApplyInter(
 							pConcealmentInfo
 								->spectralCoefficient
 									[i]; /* spec_n
-									      */
+						                              */
 					}
 
 					for( i = 0; i < 8; i++ )
@@ -1337,7 +1338,7 @@ static int CConcealment_ApplyInter(
 
 					CConcealment_InterpolateBuffer(
 						pSpectralCoefficient, /* spec_(n-1)
-								       */
+					                               */
 						&pConcealmentInfo
 							 ->specScale
 								 [0],
@@ -1369,7 +1370,7 @@ static int CConcealment_ApplyInter(
 
 				CConcealment_CalcBandEnergy(
 					pSpectralCoefficient, /* spec_(n-2)
-							       */
+				                               */
 					pSamplingRateInfo,
 					BLOCK_LONG,
 					CConcealment_NoExpand,
@@ -1407,11 +1408,12 @@ static int CConcealment_ApplyInter(
 					 */
 					CConcealment_CalcBandEnergy(
 						pConcealmentInfo
-							->spectralCoefficient, /* spec_n */
+							->spectralCoefficient, /* spec_n
+					                                        */
 						pSamplingRateInfo,
 						BLOCK_SHORT,
 						CConcealment_Expand, /* !!!
-								      */
+					                              */
 						sfbEnergyAct );
 				}
 				else
@@ -1425,7 +1427,8 @@ static int CConcealment_ApplyInter(
 
 					CConcealment_CalcBandEnergy(
 						pConcealmentInfo
-							->spectralCoefficient, /* spec_n */
+							->spectralCoefficient, /* spec_n
+					                                        */
 						pSamplingRateInfo,
 						BLOCK_LONG,
 						CConcealment_NoExpand,
@@ -1434,7 +1437,7 @@ static int CConcealment_ApplyInter(
 
 				CConcealment_InterpolateBuffer(
 					pSpectralCoefficient, /* spec_(n-1)
-							       */
+				                               */
 					&pSpecScale[0],
 					&specScaleAct,
 					&pSpecScale[0],
@@ -1499,20 +1502,20 @@ static int CConcealment_ApplyInter(
 	case ConcealState_Mute: {
 		/* set dummy window parameters */
 		pIcsInfo->Valid = 0; /* Trigger the generation of a
-					consitent IcsInfo */
+		                        consitent IcsInfo */
 		pIcsInfo->WindowShape =
 			pConcealmentInfo
 				->windowShape; /* Prevent an invalid
-						  WindowShape (required
-						  for F/T transform) */
+		                                  WindowShape (required
+		                                  for F/T transform) */
 		pIcsInfo->WindowSequence = CConcealment_GetWinSeq(
 			pConcealmentInfo->windowSequence );
 		pConcealmentInfo->windowSequence =
 			pIcsInfo->WindowSequence; /* Store for next
-						     frame (spectrum in
-						     concealment buffer
-						     can't be used at
-						     all) */
+		                                     frame (spectrum in
+		                                     concealment buffer
+		                                     can't be used at
+		                                     all) */
 
 		/* mute spectral data */
 		FDKmemclear( pSpectralCoefficient,
@@ -1912,9 +1915,9 @@ static void CConcealment_UpdateState(
 			break;
 
 		case ConcealState_Single: /* Just a pre-stage before
-					     fade-out begins. Stay here
-					     only one frame!
-					   */
+		                             fade-out begins. Stay here
+		                             only one frame!
+		                           */
 			if( frameOk )
 			{
 				/* change to state OK */
@@ -1969,8 +1972,8 @@ static void CConcealment_UpdateState(
 							pConcealmentInfo
 								->cntFadeFrames,
 							0 /* FadeOut ->
-							   * FadeIn
-							   */
+					                   * FadeIn
+					                   */
 						);
 				}
 				else
@@ -2096,8 +2099,8 @@ static void CConcealment_UpdateState(
 						pConcealmentInfo->cntFadeFrames +
 							1,
 						1 /* FadeIn ->
-						   * FadeOut
-						   */
+					           * FadeOut
+					           */
 					);
 					pConcealmentInfo
 						->winGrpOffset[0] = 0;
@@ -2110,12 +2113,12 @@ static void CConcealment_UpdateState(
 
 					pConcealmentInfo
 						->cntFadeFrames--; /* decrease
-								      because
-								      CConcealment_ApplyFadeOut()
-								      will
-								      increase,
-								      accordingly
-								    */
+					                              because
+					                              CConcealment_ApplyFadeOut()
+					                              will
+					                              increase,
+					                              accordingly
+					                            */
 					/* mode 0 just updates the
 					 * Fading counter */
 					CConcealment_ApplyFadeOut(
@@ -2225,8 +2228,8 @@ static void CConcealment_UpdateState(
 						pConcealmentInfo->cntFadeFrames -
 							1,
 						0 /* FadeOut ->
-						   * FadeIn
-						   */
+					           * FadeIn
+					           */
 					);
 				}
 				else
@@ -2282,7 +2285,7 @@ static void CConcealment_UpdateState(
 		case ConcealState_FadeIn:
 			pConcealmentInfo->cntFadeFrames -=
 				1; /* used to address the fade-in
-				      factors */
+			              factors */
 
 			if( frameOk ||
 				pConcealmentInfo->prevFrameOk[1] )
@@ -2312,8 +2315,8 @@ static void CConcealment_UpdateState(
 						pConcealmentInfo->cntFadeFrames +
 							1,
 						1 /* FadeIn ->
-						   * FadeOut
-						   */
+					           * FadeOut
+					           */
 					);
 				}
 				else
@@ -2613,30 +2616,30 @@ slopes within a frame, each maybe with its own gradient.
   1.) Determine Fading behavior and end-of-frame target fading level,
 based on concealmentState (determined by CConcealment_UpdateState())
 and the core mode.
-	- By _DEFAULT_,
-	  The target fading level is determined by
+        - By _DEFAULT_,
+          The target fading level is determined by
 fadeOutFactor[cntFadeFrames] in case of fadeOut, or
 fadeInFactor[cntFadeFrames] in case of fadeIn.
-	  --> fading type is FADE_TIMEDOMAIN in this case. Target
+          --> fading type is FADE_TIMEDOMAIN in this case. Target
 fading level is determined by fading index cntFadeFrames.
 
-	- If concealmentState is signalling a _MUTED SIGNAL_,
-	  TDFading decays to 0 within 1/8th of a frame if
+        - If concealmentState is signalling a _MUTED SIGNAL_,
+          TDFading decays to 0 within 1/8th of a frame if
 numFadeOutFrames == 0.
-	  --> fading type is FADE_TIMEDOMAIN_TOSPECTRALMUTE in this
+          --> fading type is FADE_TIMEDOMAIN_TOSPECTRALMUTE in this
 case.
 
-	- If concealmentState is signalling the _END OF MUTING_,
-	  TDFading fades to target fading level within 1/8th of a frame
+        - If concealmentState is signalling the _END OF MUTING_,
+          TDFading fades to target fading level within 1/8th of a frame
 if numFadeInFrames == 0.
-	  --> fading type is FADE_TIMEDOMAIN_FROMSPECTRALMUTE in this
+          --> fading type is FADE_TIMEDOMAIN_FROMSPECTRALMUTE in this
 case. Target fading level is determined by fading index cntFadeFrames.
 
 #ifndef CONCEAL_CORE_IGNORANT_FADE
-	- In case of an _ACELP FADEOUT_,
-	  TDFading leaves fading control to ACELP decoder for 1/2
+        - In case of an _ACELP FADEOUT_,
+          TDFading leaves fading control to ACELP decoder for 1/2
 frame.
-	  --> fading type is FADE_ACELPDOMAIN in this case.
+          --> fading type is FADE_ACELPDOMAIN in this case.
 #endif
 
   2.) Render fading levels within current frame and do the final
@@ -2671,8 +2674,8 @@ INT CConcealment_TDFading( int len,
 	int fadingSteps[8]         = { 0 };
 	const FIXP_DBL fadeStart =
 		pConcealmentInfo->fade_old; /* start fading at last
-					       end-of-frame attenuation
-					     */
+	                                       end-of-frame attenuation
+	                                     */
 	FIXP_SGL * fadeFactor       = pConcealParams->fadeOutFactor;
 	const INT cntFadeFrames     = pConcealmentInfo->cntFadeFrames;
 	int TDFadeOutStopBeforeMute = 1;
@@ -2781,8 +2784,8 @@ INT CConcealment_TDFading( int len,
 		( fadingStations[1] != (FIXP_DBL)MAXVAL_DBL ) ||
 		( fadingStations[0] !=
 			(FIXP_DBL)MAXVAL_DBL ) ) /* if there's
-						    something to
-						    fade */
+	                                            something to
+	                                            fade */
 	{
 		int start = 0;
 		for( ii = 0; ii < 8; ii++ )
@@ -2849,14 +2852,14 @@ slope within its dedicated portion of pcm data.
 
 *Fadingsteps  :      0  0  0  1  0  1  2  0
 
-		  |<-  1 Frame pcm data ->|
+                  |<-  1 Frame pcm data ->|
       fadeStart-->|__________             |
-		  ^  ^  ^  ^ \____        |
+                  ^  ^  ^  ^ \____        |
  Attenuation  :   |  |  |  |  ^  ^\__     |
-		  |  |  |  |  |  |  ^\    |
-		  |  |  |  |  |  |  | \___|<-- fadeStop
-		  |  |  |  |  |  |  |  ^  ^
-		  |  |  |  |  |  |  |  |  |
+                  |  |  |  |  |  |  ^\    |
+                  |  |  |  |  |  |  | \___|<-- fadeStop
+                  |  |  |  |  |  |  |  ^  ^
+                  |  |  |  |  |  |  |  |  |
 Fadingstations:  [0][1][2][3][4][5][6][7][8]
 
 (Fadingstations "[0]" is "[8] from previous frame", therefore its not

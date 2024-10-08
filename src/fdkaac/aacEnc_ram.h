@@ -129,8 +129,8 @@ amm-info@iis.fraunhofer.de
 
 #define OUTPUTBUFFER_SIZE \
 	( 8192 ) /*!< Output buffer size has to be at least 6144 bits \
-		    per channel (768 bytes). FDK bitbuffer \
-		    implementation expects buffer of size 2^n. */
+	            per channel (768 bytes). FDK bitbuffer \
+	            implementation expects buffer of size 2^n. */
 
 /*
   Moved AAC_ENC struct definition from aac_enc.cpp into aacEnc_ram.h to
@@ -148,7 +148,7 @@ struct AAC_ENC
 	AACENC_CONFIG * config;
 
 	INT ancillaryBitsPerFrame; /* ancillary bits per frame
-				      calculated from ancillary rate */
+	                              calculated from ancillary rate */
 
 	CHANNEL_MAPPING channelMapping;
 
@@ -165,7 +165,7 @@ struct AAC_ENC
 	AACENC_BITRATE_MODE bitrateMode;
 
 	INT dontWriteAdif; /* use: write ADIF header only before 1st
-			      frame */
+	                      frame */
 
 	FIXP_DBL * dynamic_RAM;
 

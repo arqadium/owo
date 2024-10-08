@@ -140,8 +140,8 @@ struct TRANSPORTENC
 	INT bsBufferSize;
 
 	INT pceFrameCounter; /*!< Indicates frame period when PCE must
-				be written in raw_data_block. -1 means
-				not to write a PCE in raw_dat_block. */
+	                        be written in raw_data_block. -1 means
+	                        not to write a PCE in raw_dat_block. */
 	union
 	{
 		STRUCT_ADTS adts;
@@ -228,32 +228,32 @@ static INT getPceRepetitionRate( const CHANNEL_MODE channelMode,
 				pceFrameCounter = headerPeriod;
 				break;
 			case TT_MP4_ADIF: /* ADIF header comprises PCE
-					   */
+			                   */
 				if( ( channelMode == MODE_1_2_2 ) ||
 					( channelMode ==
 						MODE_1_2_2_1 ) )
 				{
 					pceFrameCounter =
 						headerPeriod; /* repeating
-								 pce
-								 only
-								 meaningful
-								 for
-								 potential
-								 matrix
-								 mixdown
-							       */
+					                         pce
+					                         only
+					                         meaningful
+					                         for
+					                         potential
+					                         matrix
+					                         mixdown
+					                       */
 					break;
 				}
 				FDK_FALLTHROUGH;
 			case TT_MP4_LOAS: /* PCE in ASC if chChonfig==0
-					   */
+			                   */
 			case TT_MP4_LATM_MCP1: /* PCE in ASC if
-						  chChonfig==0 */
+			                          chChonfig==0 */
 			default:
 				pceFrameCounter =
 					-1; /* no PCE in raw_data_block
-					     */
+				             */
 			}
 			break;
 		case 5: /* MODE_1_2_2 */
@@ -265,17 +265,17 @@ static INT getPceRepetitionRate( const CHANNEL_MODE channelMode,
 				switch( transportFmt )
 				{
 				case TT_MP4_ADIF: /* ADIF header
-						   * comprises PCE
-						   */
+				                   * comprises PCE
+				                   */
 				case TT_MP4_ADTS:
 				case TT_MP4_LOAS: /* no PCE in ASC
-						     because
-						     chConfig!=0
-						   */
+				                     because
+				                     chConfig!=0
+				                   */
 				case TT_MP4_LATM_MCP1: /* no PCE in ASC
-							  because
-							  chConfig!=0
-							*/
+				                          because
+				                          chConfig!=0
+				                        */
 				case TT_MP4_LATM_MCP0:
 				case TT_MP4_RAW:
 					pceFrameCounter = headerPeriod;
@@ -283,8 +283,8 @@ static INT getPceRepetitionRate( const CHANNEL_MODE channelMode,
 				default:
 					pceFrameCounter =
 						-1; /* no PCE in
-						     * raw_data_block
-						     */
+					             * raw_data_block
+					             */
 				} /* switch transportFmt */
 			} /* if matrixMixdownA!=0 */
 			break;
@@ -493,7 +493,7 @@ TRANSPORTENC_ERROR transportEnc_WriteAccessUnit(
 			hTp->config.channelMode,
 			hTp->config.matrixMixdownA,
 			3 ); /* Consider 3 bits ID signalling in
-				alignment */
+		                alignment */
 	}
 
 	switch( hTp->transportFmt )
@@ -599,7 +599,7 @@ TRANSPORTENC_ERROR transportEnc_WriteAccessUnit(
 	if( hTp->pceFrameCounter != -1 )
 	{
 		hTp->pceFrameCounter++; /* Update pceFrameCounter only
-					   if PCE writing is active. */
+		                           if PCE writing is active. */
 	}
 
 	return err;
@@ -693,12 +693,12 @@ INT transportEnc_GetStaticBits( HANDLE_TRANSPORTENC hTp, int auBits )
 			hTp->config.channelMode,
 			hTp->config.matrixMixdownA,
 			3 ); /* Consider 3 bits ID signalling in
-				alignment */
+		                alignment */
 		auBits += nPceBits; /* Adapt required raw_data_block
-				       bit consumtpion for AU length
-				       information e.g. in LATM/LOAS
-				       configuration.
-				     */
+		                       bit consumtpion for AU length
+		                       information e.g. in LATM/LOAS
+		                       configuration.
+		                     */
 	}
 
 	switch( hTp->transportFmt )
@@ -706,7 +706,7 @@ INT transportEnc_GetStaticBits( HANDLE_TRANSPORTENC hTp, int auBits )
 	case TT_MP4_ADIF:
 	case TT_MP4_RAW:
 		nbits = 0; /* Do not consider the ADIF header into the
-			      total bitrate */
+		              total bitrate */
 		break;
 	case TT_MP4_ADTS:
 		nbits = adtsWrite_GetHeaderBits( &hTp->writer.adts );

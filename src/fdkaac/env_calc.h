@@ -121,24 +121,24 @@ amm-info@iis.fraunhofer.de
 typedef struct
 {
 	FIXP_DBL filtBuffer[MAX_FREQ_COEFFS]; /*!< previous gains
-						 (required for
-						 smoothing) */
+	                                         (required for
+	                                         smoothing) */
 	FIXP_DBL filtBufferNoise[MAX_FREQ_COEFFS]; /*!< previous noise
-						      levels (required
-						      for smoothing)
-						    */
+	                                              levels (required
+	                                              for smoothing)
+	                                            */
 	SCHAR filtBuffer_e[MAX_FREQ_COEFFS]; /*!< Exponents of previous
-					      * gains
-					      */
+	                                      * gains
+	                                      */
 	SCHAR filtBufferNoise_e; /*!< Common exponent of previous noise
-				  * levels
-				  */
+	                          * levels
+	                          */
 
 	int startUp; /*!< flag to signal initial conditions in buffers
-		      */
+	              */
 	int phaseIndex; /*!< Index for randomPase array */
 	int prevTranEnv; /*!< The transient envelope of the previous
-			    frame. */
+	                    frame. */
 
 	ULONG harmFlagsPrev[ADD_HARMONICS_FLAGS_SIZE];
 	/*!< Words with 16 flags each indicating where a sine was added
@@ -169,10 +169,10 @@ void calculateSbrEnvelope( QMF_SCALE_FACTOR * sbrScaleFactor,
 	PVC_DYNAMIC_DATA * pPvcDynamicData,
 	FIXP_DBL ** analysBufferReal,
 	FIXP_DBL ** analysBufferImag, /*!< Imag part of subband samples
-					 to be processed */
+                                         to be processed */
 	const int useLP,
 	FIXP_DBL * degreeAlias, /*!< Estimated aliasing
-				   for each QMF channel */
+                                   for each QMF channel */
 	const UINT flags,
 	const int frameErrorFlag );
 

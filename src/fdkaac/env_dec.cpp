@@ -156,7 +156,7 @@ static int checkEnvelopeData( HANDLE_SBR_HEADER_DATA hHeaderData,
 #if ENV_EXP_FRACT
 #define DECAY_COUPLING \
 	( 1 << ( ENV_EXP_FRACT - 1 ) ) /*!< corresponds to a value of \
-					  0.5 */
+	                                  0.5 */
 #else
 #define DECAY_COUPLING \
 	1 /*!< If the energy data is not shifted, use 1 instead of \
@@ -259,17 +259,17 @@ static void mapLowResEnergyVal(
 void decodeSbrData(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_data_left, /*!< pointer to left channel
-					      frame data */
+                                              frame data */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data_left, /*!< pointer to
-							left channel
-							previous frame
-							data */
+                                                        left channel
+                                                        previous frame
+                                                        data */
 	HANDLE_SBR_FRAME_DATA h_data_right, /*!< pointer to right
-					       channel frame data */
+                                               channel frame data */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data_right ) /*!< pointer to
-							  right channel
-							  previous
-							  frame data */
+                                                          right channel
+                                                          previous
+                                                          frame data */
 {
 	FIXP_SGL tempSfbNrgPrev[MAX_FREQ_COEFFS];
 	int errLeft;
@@ -351,9 +351,9 @@ void decodeSbrData(
 static void sbr_envelope_unmapping(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_data_left, /*!< pointer to left channel
-					    */
+                                            */
 	HANDLE_SBR_FRAME_DATA h_data_right ) /*!< pointer to right
-						channel */
+                                                channel */
 {
 	int i;
 	FIXP_SGL tempL_m, tempR_m, tempRplus1_m, newL_m, newR_m;
@@ -371,8 +371,8 @@ static void sbr_envelope_unmapping(
 
 		tempR_e -= ( 18 +
 			NRG_EXP_OFFSET ); /* -18 = ld(UNMAPPING_SCALE /
-					     h_data_right->nChannels)
-					   */
+		                             h_data_right->nChannels)
+		                           */
 		tempL_m = (FIXP_SGL)( (LONG)h_data_left->iEnvelope[i] &
 			MASK_M );
 		tempL_e = (SCHAR)( (LONG)h_data_left->iEnvelope[i] &
@@ -485,13 +485,13 @@ static void sbr_envelope_unmapping(
 static void leanSbrConcealment(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_sbr_data, /*!< pointer to current data
-					   */
+                                           */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data /*!< pointer to data of
-						  last frame */
+                                                  last frame */
 )
 {
 	FIXP_SGL target; /* targeted level for sfb_nrg_prev during
-			    fade-down */
+	                    fade-down */
 	FIXP_SGL step; /* speed of fade */
 	int i;
 
@@ -565,11 +565,11 @@ static void leanSbrConcealment(
 static void decodeEnvelope(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_sbr_data, /*!< pointer to current data
-					   */
+                                           */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data, /*!< pointer to data of
-						   last frame */
+                                                   last frame */
 	HANDLE_SBR_PREV_FRAME_DATA otherChannel /*!< other channel's
-						   last frame data */
+                                                   last frame data */
 )
 {
 	int i;
@@ -632,7 +632,7 @@ static void decodeEnvelope(
 			hHeaderData, h_sbr_data, h_prev_data );
 	}
 	else /*Do a temporary dummy decoding and check that the
-		envelope values are within limits */
+	        envelope values are within limits */
 	{
 		if( h_prev_data->frameErrorFlag )
 		{
@@ -731,9 +731,9 @@ static void decodeEnvelope(
 static int checkEnvelopeData(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_sbr_data, /*!< pointer to current data
-					   */
+                                           */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data /*!< pointer to data of
-						  last frame */
+                                                  last frame */
 )
 {
 	FIXP_SGL * iEnvelope    = h_sbr_data->iEnvelope;
@@ -784,7 +784,7 @@ static int checkEnvelopeData(
 static void limitNoiseLevels(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_sbr_data ) /*!< pointer to current data
-					    */
+                                            */
 {
 	int i;
 	int nNfb = hHeaderData->freqBandData.nNfb;
@@ -796,10 +796,10 @@ static void limitNoiseLevels(
 */
 #define lowerLimit \
 	( (FIXP_SGL)0 ) /* lowerLimit actually refers to the \
-			   _highest_ noise energy */
+	                   _highest_ noise energy */
 #define upperLimit \
 	( (FIXP_SGL)35 ) /* upperLimit actually refers to the \
-			    _lowest_ noise energy */
+	                    _lowest_ noise energy */
 
 	/*
 	  Range check for current noise levels
@@ -823,9 +823,9 @@ static void limitNoiseLevels(
 static void timeCompensateFirstEnvelope(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_sbr_data, /*!< pointer to actual data
-					   */
+                                           */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data ) /*!< pointer to data
-						    of last frame */
+                                                    of last frame */
 {
 	int i, nScalefactors;
 	FRAME_INFO * pFrameInfo = &h_sbr_data->frameInfo;
@@ -908,10 +908,10 @@ static void requantizeEnvelopeData(
 	static const FIXP_SGL pow2[ENV_EXP_FRACT] = {
 		FL2FXCONST_SGL(
 			0.5f * pow( 2.0f, pow( 0.5f, 1 ) ) ), /* 0.7071
-							       */
+	                                                       */
 		FL2FXCONST_SGL(
 			0.5f * pow( 2.0f, pow( 0.5f, 2 ) ) ), /* 0.5946
-							       */
+	                                                       */
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 3 ) ) ),
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 4 ) ) ),
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 5 ) ) ),
@@ -919,7 +919,7 @@ static void requantizeEnvelopeData(
 		FL2FXCONST_SGL( 0.5f * pow( 2.0f, pow( 0.5f, 7 ) ) ),
 		FL2FXCONST_SGL(
 			0.5f * pow( 2.0f, pow( 0.5f, 8 ) ) ) /* 0.5013
-							      */
+	                                                      */
 	};
 
 	int bit, mask;
@@ -996,10 +996,10 @@ static void requantizeEnvelopeData(
 static void deltaToLinearPcmEnvelopeDecoding(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_sbr_data, /*!< pointer to current data
-					   */
+                                           */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data ) /*!< pointer to
-						  * previous data
-						  */
+                                                  * previous data
+                                                  */
 {
 	int i, domain, no_of_bands, band, freqRes;
 
@@ -1065,10 +1065,10 @@ static void deltaToLinearPcmEnvelopeDecoding(
 static void decodeNoiseFloorlevels(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_sbr_data, /*!< pointer to current data
-					   */
+                                           */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data ) /*!< pointer to
-						  * previous data
-						  */
+                                                  * previous data
+                                                  */
 {
 	int i;
 	int nNfb = hHeaderData->freqBandData.nNfb;
@@ -1152,10 +1152,10 @@ static void decodeNoiseFloorlevels(
 			h_sbr_data->sbrNoiseFloorLevel[i] =
 				(FIXP_SGL)( ( (LONG)FL2FXCONST_SGL(
 						    0.5f ) ) + /* mantissa
-								*/
+			                                        */
 					( nf_e &
 						MASK_E ) ); /* exponent
-							     */
+			                                     */
 		}
 	}
 }

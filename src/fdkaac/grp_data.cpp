@@ -172,11 +172,11 @@ void FDKaacEnc_groupShortData( FIXP_DBL * mdctSpectrum, /* in-out */
 					    line] !=
 					FL2FXCONST_SPC( 0.0 ) )
 					break; /* this band is not
-						  completely zero */
+					          completely zero */
 			}
 			if( line >= sfbOffset[sfb] )
 				break; /* this band was not completely
-					  zero */
+				          zero */
 		}
 		highestSfb = fixMax( highestSfb, sfb );
 	}

@@ -158,11 +158,11 @@ typedef struct
 
 	mdct_t mdctPers; /* MDCT persistent data */
 	BLOCK_SWITCHING_CONTROL blockSwitchingControl; /* block
-							  switching */
+	                                                  switching */
 	FIXP_DBL sfbThresholdnm1[MAX_SFB]; /* FDKaacEnc_PreEchoControl
-					    */
+	                                    */
 	INT mdctScalenm1; /* scale of last block's mdct
-			     (FDKaacEnc_PreEchoControl) */
+	                     (FDKaacEnc_PreEchoControl) */
 	INT calcPreEcho;
 	INT isLFE;
 } PSY_STATIC;
@@ -173,13 +173,13 @@ typedef struct
 	SFB_THRESHOLD sfbThreshold; /* adapt */
 	SFB_ENERGY sfbEnergy; /* sfb energies */
 	SFB_LD_ENERGY sfbEnergyLdData; /* sfb energies in ldData format
-					*/
+	                                */
 	SFB_MAX_SCALE sfbMaxScaleSpec;
 	SFB_ENERGY sfbEnergyMS; /* mid/side sfb energies */
 	FIXP_DBL sfbEnergyMSLdData[MAX_GROUPED_SFB]; /* mid/side sfb
-							energies in
-							ldData format
-						      */
+	                                                energies in
+	                                                ldData format
+	                                              */
 	SFB_ENERGY sfbSpreadEnergy;
 	INT mdctScale; /* exponent of data in mdctSpectrum       */
 	INT groupedSfbOffset[MAX_GROUPED_SFB + 1];

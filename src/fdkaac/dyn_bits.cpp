@@ -248,9 +248,9 @@ static inline INT FDKaacEnc_CalcMergeGain(
 			bitLookUp[ndx1], bitLookUp[ndx2], useVCB11 );
 	SplitBits = huffsection[ndx1].sectionBits +
 		huffsection[ndx2].sectionBits; /* Bit amount for
-						  splitted
-						  huffsections
-						*/
+	                                          splitted
+	                                          huffsections
+	                                        */
 	MergeGain = SplitBits - MergeBits;
 
 	if( ( huffsection[ndx1].codeBook == CODE_BOOK_PNS_NO ) ||
@@ -306,8 +306,8 @@ static void FDKaacEnc_gmStage0(
 						&( huffsection[i]
 								.codeBook ),
 						0 ); /* useVCB11 must
-						      * be 0!!!
-						      */
+				                      * be 0!!!
+				                      */
 			}
 		}
 	}
@@ -355,9 +355,9 @@ static void FDKaacEnc_gmStage1(
 				useVCB11 );
 		huffsection[mergeEnd - 1].sfbStart =
 			huffsection[mergeStart].sfbStart; /* speed up
-							     prev
-							     search
-							   */
+		                                             prev
+		                                             search
+		                                           */
 
 		mergeStart = mergeEnd;
 	} while( mergeStart < maxSfb );
@@ -584,33 +584,33 @@ static void FDKaacEnc_noiselessCounter(
      returns     : ---
      description : count bits used by scalefactors.
 
-		   not in all cases if maxValueInSfb[] == 0 we set
+                   not in all cases if maxValueInSfb[] == 0 we set
 deltaScf to zero. only if the difference of the last and future
-		   scalefacGain is not greater then CODE_BOOK_SCF_LAV
+                   scalefacGain is not greater then CODE_BOOK_SCF_LAV
 (60).
 
      example:
-		  ^
+                  ^
      scalefacGain |
-		  |
-		  |       last 75
-		  |          |
-		  |          |
-		  |          |
-		  |          |      current 50
-		  |          |          |
-		  |          |          |
-		  |          |          |
-		  |          |          |
-		  |          |          |      future 5
-		  |          |          |          |
-		  --- ... ---------------------------- ... --------->
-								sfb
+                  |
+                  |       last 75
+                  |          |
+                  |          |
+                  |          |
+                  |          |      current 50
+                  |          |          |
+                  |          |          |
+                  |          |          |
+                  |          |          |
+                  |          |          |      future 5
+                  |          |          |          |
+                  --- ... ---------------------------- ... --------->
+                                                                sfb
 
 
-		  if maxValueInSfb[] of current is zero because of a
-		  notfallstrategie, we do not save bits and transmit a
-		  deltaScf of 25. otherwise the deltaScf between the
+                  if maxValueInSfb[] of current is zero because of a
+                  notfallstrategie, we do not save bits and transmit a
+                  deltaScf of 25. otherwise the deltaScf between the
 last scalfacGain (75) and the future scalefacGain (5) is 70.
 
 ********************************************************************************/
@@ -691,14 +691,14 @@ static void FDKaacEnc_scfCount( const INT * const scalefacGain,
 						/* end of section */
 						if( j == ( tmp - 1 ) )
 							found = 0; /* search
-								      in
-								      other
-								      sections
-								      for
-								      maxValueInSfb
-								      !=
-								      0
-								    */
+							              in
+							              other
+							              sections
+							              for
+							              maxValueInSfb
+							              !=
+							              0
+							            */
 						else
 						{
 							/* search in

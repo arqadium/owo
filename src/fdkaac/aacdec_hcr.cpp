@@ -246,12 +246,12 @@ void CHcr_Read( HANDLE_FDK_BITSTREAM bs,
 			pAacDecoderChannelInfo->pDynData->specificTo
 				.aac.lenOfReorderedSpectralData =
 				lengOfReorderedSpectralData; /* the
-								decoded
-								value
-								is
-								within
-								range
-							      */
+			                                        decoded
+			                                        value
+			                                        is
+			                                        within
+			                                        range
+			                                      */
 		}
 		else
 		{
@@ -262,7 +262,7 @@ void CHcr_Read( HANDLE_FDK_BITSTREAM bs,
 					->specificTo.aac
 					.lenOfReorderedSpectralData =
 					CPE_TOP_LENGTH; /* use valid
-							   maximum */
+				                           maximum */
 			}
 		}
 	}
@@ -276,12 +276,12 @@ void CHcr_Read( HANDLE_FDK_BITSTREAM bs,
 			pAacDecoderChannelInfo->pDynData->specificTo
 				.aac.lenOfReorderedSpectralData =
 				lengOfReorderedSpectralData; /* the
-								decoded
-								value
-								is
-								within
-								range
-							      */
+			                                        decoded
+			                                        value
+			                                        is
+			                                        within
+			                                        range
+			                                      */
 		}
 		else
 		{
@@ -292,7 +292,7 @@ void CHcr_Read( HANDLE_FDK_BITSTREAM bs,
 					->specificTo.aac
 					.lenOfReorderedSpectralData =
 					SCE_TOP_LENGTH; /* use valid
-							   maximum */
+				                           maximum */
 			}
 		}
 	}
@@ -306,7 +306,7 @@ void CHcr_Read( HANDLE_FDK_BITSTREAM bs,
 		pAacDecoderChannelInfo->pDynData->specificTo.aac
 			.lenOfLongestCodeword =
 			lengOfLongestCodeword; /* the decoded value is
-						  within range */
+		                                  within range */
 	}
 	else
 	{
@@ -316,9 +316,9 @@ void CHcr_Read( HANDLE_FDK_BITSTREAM bs,
 			pAacDecoderChannelInfo->pDynData->specificTo
 				.aac.lenOfLongestCodeword =
 				LEN_OF_LONGEST_CW_TOP_LENGTH; /* use
-								 valid
-								 maximum
-							       */
+			                                         valid
+			                                         maximum
+			                                       */
 		}
 	}
 }
@@ -329,7 +329,7 @@ HcrDecoder(). For short block a sorting algorithm is applied to get the
 SI in the order that HCR could assemble the qsc's as if it is a long
 block.
 -----------------------------------------------------------------------------------------------
-	return:     error log
+        return:     error log
 --------------------------------------------------------------------------------------------
 */
 
@@ -372,8 +372,8 @@ UINT HcrInit( H_HCR_INFO pHcr,
 	pHcr->decInOut.bitstreamAnchor = (INT)FDKgetValidBits( bs );
 
 	if( !IsLongBlock( &pAacDecoderChannelInfo->icsInfo ) ) /* short
-								  block
-								*/
+	                                                          block
+	                                                        */
 	{
 		SHORT band;
 		SHORT maxBand;
@@ -417,14 +417,14 @@ UINT HcrInit( H_HCR_INFO pHcr,
 						  BandOffsets
 							  [band] ) >>
 				FOUR_LOG_DIV_TWO_LOG ); /* get
-							   the
-							   number
-							   of
-							   units
-							   in
-							   current
-							   sfb
-							 */
+			                                   the
+			                                   number
+			                                   of
+			                                   units
+			                                   in
+			                                   current
+			                                   sfb
+			                                 */
 			for( cntUnitInBand = numUnitInBand;
 				cntUnitInBand != 0;
 				cntUnitInBand-- )
@@ -593,11 +593,11 @@ UINT HcrDecoder( H_HCR_INFO pHcr,
 		0 )
 	{
 		return ( pHcr->decInOut.errorLog ); /* sideinfo is
-						       massively
-						       corrupt, return
-						       from HCR without
-						       having decoded
-						       anything */
+		                                       massively
+		                                       corrupt, return
+		                                       from HCR without
+		                                       having decoded
+		                                       anything */
 	}
 
 	DeriveNumberOfExtendedSortedSectionsInSets(
@@ -703,8 +703,8 @@ static void HcrReorderQuantizedSpectralCoefficients( H_HCR_INFO pHcr,
 			{
 				*pTeVa++ =
 					(FIXP_DBL)qsc; /* the qsc value
-							  is within
-							  range */
+				                          is within
+				                          range */
 			}
 			else
 			{ /* line is too high .. */
@@ -769,10 +769,10 @@ static void HcrReorderQuantizedSpectralCoefficients( H_HCR_INFO pHcr,
 					( window
 						<< FOUR_LOG_DIV_TWO_LOG ) +
 					i * 32; /* distance of lines
-						   between unit groups
-						   has to be constant
-						   for every
-						   framelength (32)! */
+				                   between unit groups
+				                   has to be constant
+				                   for every
+				                   framelength (32)! */
 				for( j = ( LINES_PER_UNIT ); j != 0;
 					j-- )
 				{
@@ -848,13 +848,13 @@ static void HcrReorderQuantizedSpectralCoefficients( H_HCR_INFO pHcr,
 						GetScaleFromValue(
 							locMax,
 							lsb ); /* save
-								  global
-								  scale
-								  maxima
-								  in
-								  this
-								  sfb
-								*/
+					                          global
+					                          scale
+					                          maxima
+					                          in
+					                          this
+					                          sfb
+					                        */
 				}
 			}
 			groupoffset += GetWindowGroupLength(
@@ -881,7 +881,7 @@ static void HcrReorderQuantizedSpectralCoefficients( H_HCR_INFO pHcr,
 
 /*---------------------------------------------------------------------------------------------
      description:   This function calculates the number of codewords
-		    for each section (numCodewordInSection) and the
+                    for each section (numCodewordInSection) and the
 number of codewords for all sections (numCodeword). For zero and
 intensity codebooks a entry is also done in the variable
 numCodewordInSection. It is assumed that the codebook is a two tuples
@@ -891,7 +891,7 @@ the end of the hcr tool. The variable numCodeword contain the number of
 codewords which are really in the bitstream. Zero or intensity
 codebooks does not increase the variable numCodewords.
 -----------------------------------------------------------------------------------------------
-	return:   -
+        return:   -
 --------------------------------------------------------------------------------------------
 */
 
@@ -925,7 +925,7 @@ static void HcrCalcNumCodeword( H_HCR_INFO pHcr )
 
 /*---------------------------------------------------------------------------------------------
      description:   This function calculates the number
-		    of sorted codebooks and sorts the codebooks and the
+                    of sorted codebooks and sorts the codebooks and the
 numCodewordInSection according to the priority.
 --------------------------------------------------------------------------------------------
 */
@@ -970,7 +970,7 @@ static void HcrSortCodebookAndNumCodewordInSection( H_HCR_INFO pHcr )
 	}
 	pHcr->sectionInfo.numSortedSection = numSection -
 		numZeroSection; /* numSortedSection contains no
-				   zero or intensity section */
+	                           zero or intensity section */
 	pCodebook = pHcr->decInOut.pCodebook;
 
 	/* sort priorities of the codebooks in array pSortedCdebook[]
@@ -1020,12 +1020,12 @@ static void HcrSortCodebookAndNumCodewordInSection( H_HCR_INFO pHcr )
 				pCodebookSwitch[i] = 1;
 				pSortedCodebook[j] =
 					pCodebook[i]; /* sort codebook
-						       */
+				                       */
 				pNumSortedCodewordInSection[j] =
 					pNumCodewordInSection
 						[i]; /* sort
-							NumCodewordInSection
-						      */
+				                        NumCodewordInSection
+				                      */
 
 				startOffset = 0;
 				for( k = 0; k < i; k++ )
@@ -1038,8 +1038,8 @@ static void HcrSortCodebookAndNumCodewordInSection( H_HCR_INFO pHcr )
 				}
 				pReorderOffset[j] =
 					startOffset; /* offset for
-							reordering the
-							codewords */
+				                        reordering the
+				                        codewords */
 
 				if( i == searchStart )
 				{
@@ -1247,7 +1247,7 @@ sorted sections which belong to the sets. Each set from set 0 (one and
 only set for the PCWs) till to the last set gets a entry in the array
 to which 'pNumExtendedSortedSectinsInSets' points to.
 
-		    Calculation: The entrys in
+                    Calculation: The entrys in
 pNumExtendedSortedCodewordInSectin are added untill the value
 numSegment is reached. Then the sum_variable is cleared and the
 calculation starts from the beginning. As much extended sorted Sections
@@ -1306,7 +1306,7 @@ static void DeriveNumberOfExtendedSortedSectionsInSets(
 	}
 	pNumExSortSecInSets[numExtendedSortedSectionsInSetsIdx] =
 		counter; /* save last entry for the last - probably
-			    shorter - set */
+	                    shorter - set */
 }
 
 /*---------------------------------------------------------------------------------------------
@@ -1316,7 +1316,7 @@ two loops. The loopcounter of the outer loop is set to the first value
 pointer pNumExtendedSortedSectionsInSets points to. This value
 represents the number of extended sorted sections within set 0. The
 loopcounter of the inner loop is set to the first value pointer
-		    pNumExtendedSortedCodewordInSectin points to. The
+                    pNumExtendedSortedCodewordInSectin points to. The
 value represents the number of extended sorted codewords in sections
 (the original sections have been splitted to go along with the borders
 of the sets). Each time the number of the extended sorted codewords in
@@ -1380,13 +1380,13 @@ static void DecodePCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 	{
 		codebook = pExtendedSortedCodebook
 			[extendedSortedCodebookIdx]; /* get codebook
-							for this
-							extended sorted
-							section and
-							increment ptr
-							to cb of next
-							ext. sort sec
-						      */
+		                                        for this
+		                                        extended sorted
+		                                        section and
+		                                        increment ptr
+		                                        to cb of next
+		                                        ext. sort sec
+		                                      */
 		extendedSortedCodebookIdx++;
 		if( extendedSortedCodebookIdx >=
 			( MAX_SFB_HCR + MAX_HCR_SETS ) )
@@ -1394,17 +1394,17 @@ static void DecodePCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 			return;
 		}
 		dimension = pCbDimension[codebook]; /* get dimension of
-						       codebook of this
-						       extended sort.
-						       sec. */
+		                                       codebook of this
+		                                       extended sort.
+		                                       sec. */
 		pCurrentTree =
 			aHuffTable[codebook]; /* convert codebook to
-						 pointer to QSCs */
+		                                 pointer to QSCs */
 		pQuantValBase =
 			aQuantTable[codebook]; /* convert codebook to
-						  index to table of
-						  QSCs
-						*/
+		                                  index to table of
+		                                  QSCs
+		                                */
 		maxAllowedCwLen = pMaxLenOfCbInExtSrtSec
 			[maxLenOfCbInExtSrtSecIdx];
 		maxLenOfCbInExtSrtSecIdx++;
@@ -1442,16 +1442,16 @@ static void DecodePCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 				{
 					pQuantizedSpectralCoefficients[quantizedSpectralCoefficientsIdx] =
 						(FIXP_DBL)*pQuantVal++; /* write
-									   quant.
-									   spec.
-									   coef.
-									   into
-									   spectrum;
-									   sign
-									   is
-									   already
-									   valid
-									 */
+					                                   quant.
+					                                   spec.
+					                                   coef.
+					                                   into
+					                                   spectrum;
+					                                   sign
+					                                   is
+					                                   already
+					                                   valid
+					                                 */
 					quantizedSpectralCoefficientsIdx++;
 					if( quantizedSpectralCoefficientsIdx >=
 						1024 )
@@ -1484,17 +1484,17 @@ static void DecodePCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 					return;
 				}
 				pLeftStartOfSegment++; /* update
-							  pointer for
-							  decoding the
-							  next PCW
-							*/
+				                          pointer for
+				                          decoding the
+				                          next PCW
+				                        */
 				pRemainingBitsInSegment++; /* update
-							    * pointer
-							    * for
-							    * decoding
-							    * the next
-							    * PCW
-							    */
+				                            * pointer
+				                            * for
+				                            * decoding
+				                            * the next
+				                            * PCW
+				                            */
 			}
 		}
 		else if( ( codebook < 11 ) &&
@@ -1812,7 +1812,7 @@ void CarryBitToBranchValue( UCHAR carryBit,
 /*---------------------------------------------------------------------------------------------
      description:   Decodes the body of a priority codeword (PCW)
 -----------------------------------------------------------------------------------------------
-	return:   - return value is pointer to first of two or four
+        return:   - return value is pointer to first of two or four
 quantized spectral coefficients
 --------------------------------------------------------------------------------------------
 */
@@ -1832,7 +1832,7 @@ static const SCHAR * DecodePCW_Body( HANDLE_FDK_BITSTREAM bs,
 
 	/* decode PCW_BODY */
 	treeNode = *pCurrentTree; /* get first node of current tree
-				     belonging to current codebook */
+	                             belonging to current codebook */
 
 	/* decode whole PCW-codeword-body */
 	while( 1 )
@@ -1854,21 +1854,21 @@ static const SCHAR * DecodePCW_Body( HANDLE_FDK_BITSTREAM bs,
 		{ /* test bit 10 ; if set --> codeword-body is complete
 		   */
 			break; /* end of branch in tree reached  i.e. a
-				* whole PCW-Body is decoded
-				*/
+			        * whole PCW-Body is decoded
+			        */
 		}
 		else
 		{
 			treeNode = *( pCurrentTree +
 				branchValue ); /* update treeNode for
-						  further step in
-						  decoding tree */
+			                          further step in
+			                          decoding tree */
 		}
 	}
 
 	pQuantVal = pQuantValBase +
 		branchValue; /* update pointer to valid first
-				of 2 or 4 quantized values */
+	                        of 2 or 4 quantized values */
 
 	return pQuantVal;
 }
@@ -1877,8 +1877,8 @@ static const SCHAR * DecodePCW_Body( HANDLE_FDK_BITSTREAM bs,
      description:   This function decodes one escape sequence. In case
 of a escape codebook and in case of the absolute value of the quantized
 spectral value == 16, a escapeSequence is decoded in two steps:
-		      1. escape prefix
-		      2. escape word
+                      1. escape prefix
+                      2. escape word
 --------------------------------------------------------------------------------------------
 */
 
@@ -1962,11 +1962,11 @@ static INT DecodeEscapeSequence( HANDLE_FDK_BITSTREAM bs,
 and writes out the resulting quantized spectral values into unsorted
 sections
 -----------------------------------------------------------------------------------------------
-	output:   - two or four lines at position in corresponding
+        output:   - two or four lines at position in corresponding
 section (which are not located at the desired position, i.e. they must
 be reordered in the last of eight function of HCR)
 -----------------------------------------------------------------------------------------------
-	return:   - updated pQuantSpecCoef pointer (to next empty
+        return:   - updated pQuantSpecCoef pointer (to next empty
 storage for a line)
 --------------------------------------------------------------------------------------------
 */

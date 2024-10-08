@@ -368,7 +368,7 @@ static SBR_ERROR sbrDecoder_ResetElement( HANDLE_SBRDECODER self,
 		/* no single rate mode */
 		sampleRateOut = sampleRateIn
 			<< 1; /* In case of implicit signalling,
-				 assume dual rate SBR */
+		                 assume dual rate SBR */
 	}
 
 	if( sampleRateIn == sampleRateOut )
@@ -716,16 +716,16 @@ SBR_ERROR sbrDecoder_InitElement( HANDLE_SBRDECODER self,
 				? 1
 				: ( self->harmonicSBR ==
 					  harmonicSBR ) ) /* The value
-							     2
-							     signalizes
-							     that
-							     harmonicSBR
-							     shall be
-							     ignored in
-							     the config
-							     change
-							     detection
-							   */
+	                                                     2
+	                                                     signalizes
+	                                                     that
+	                                                     harmonicSBR
+	                                                     shall be
+	                                                     ignored in
+	                                                     the config
+	                                                     change
+	                                                     detection
+	                                                   */
 	)
 	{
 		/* Nothing to do */
@@ -744,7 +744,7 @@ SBR_ERROR sbrDecoder_InitElement( HANDLE_SBRDECODER self,
 	/* The flags field is used for all elements! */
 	self->flags &= ( SBRDEC_FORCE_RESET |
 		SBRDEC_FLUSH ); /* Keep the global flags. They will
-				   be reset after decoding. */
+	                           be reset after decoding. */
 	self->flags |=
 		( downscaleFactor > 1 ) ? SBRDEC_ELD_DOWNSCALE : 0;
 	self->flags |=
@@ -1057,7 +1057,7 @@ INT sbrDecoder_Header( HANDLE_SBRDECODER self,
 	int headerIndex;
 	UINT flagsSaved =
 		0; /* flags should not be changed in
-		      AC_CM_DET_CFG_CHANGE - mode after parsing */
+	              AC_CM_DET_CFG_CHANGE - mode after parsing */
 
 	if( self == NULL || elementIndex >= ( 8 ) )
 	{
@@ -1623,8 +1623,8 @@ SBR_ERROR sbrDecoder_Parse( HANDLE_SBRDECODER self,
 	lastHdrSlot = hSbrElement->useHeaderSlot[lastSlot];
 	thisHdrSlot = getHeaderSlot( hSbrElement->useFrameSlot,
 		hSbrElement->useHeaderSlot ); /* Get a free header slot
-						 not used by frames not
-						 processed yet. */
+	                                         not used by frames not
+	                                         processed yet. */
 
 	/* Assign the free slot to store a new header if there is one.
 	 */
@@ -2030,8 +2030,8 @@ SBR_ERROR sbrDecoder_Parse( HANDLE_SBRDECODER self,
 	{
 		FDKpushFor( hBs, alignBits );
 		FDKcrcEndReg( &crcInfo, hBs, crcReg ); /* End CRC
-							* region
-							*/
+		                                        * region
+		                                        */
 		FDKpushBack( hBs, alignBits );
 		/* Check CRC */
 		if( ( FDKcrcGetCRC( &crcInfo ) ^ crcStartValue ) !=
@@ -2200,7 +2200,7 @@ static SBR_ERROR sbrDecoder_DecodeElement( HANDLE_SBRDECODER self,
 	int stereo = ( hSbrElement->elementID == ID_CPE ) ? 1 : 0;
 	int numElementChannels =
 		hSbrElement->nChannels; /* Number of channels of the
-					   current SBR element */
+	                                   current SBR element */
 
 	hFrameDataLeft =
 		&hSbrElement->pSbrChannel[0]
@@ -2481,9 +2481,9 @@ static SBR_ERROR sbrDecoder_DecodeElement( HANDLE_SBRDECODER self,
 			for( i = copyFrameSize >> 1; i--; )
 			{
 				LONG tmp; /* This temporal variable is
-					     required because some
-					     compilers can't do *ptr++
-					     = *ptr++ correctly. */
+				             required because some
+				             compilers can't do *ptr++
+				             = *ptr++ correctly. */
 				tmp    = *ptr++;
 				*ptr++ = tmp;
 				tmp    = *ptr++;
@@ -2491,7 +2491,7 @@ static SBR_ERROR sbrDecoder_DecodeElement( HANDLE_SBRDECODER self,
 			}
 		}
 		*numOutChannels = 2; /* Output minimum two channels
-					when PS is enabled. */
+		                        when PS is enabled. */
 	}
 
 	return errorStatus;
@@ -2646,8 +2646,8 @@ SBR_ERROR sbrDecoder_Apply( HANDLE_SBRDECODER self,
 			numSbrChannels,
 			sbrElementNum,
 			numCoreChannels, /* is correct even for USC
-					  * SCI==2 case
-					  */
+		                          * SCI==2 case
+		                          */
 			&numElementChan,
 			psPossible );
 
@@ -2772,8 +2772,8 @@ UINT sbrDecoder_GetDelay( const HANDLE_SBRDECODER self )
 							SBRDEC_DOWNSAMPLE )
 						? 32
 						: 64; /* QMF
-						       * synthesis
-						       */
+					               * synthesis
+					               */
 					if( flags & SBRDEC_LD_MPS_QMF )
 					{
 						outputDelay += 32;
@@ -2793,7 +2793,7 @@ UINT sbrDecoder_GetDelay( const HANDLE_SBRDECODER self )
 				{
 					outputDelay -=
 						257; /* QMF synthesis
-						      */
+					              */
 				}
 			}
 		}

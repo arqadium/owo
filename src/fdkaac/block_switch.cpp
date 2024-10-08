@@ -151,8 +151,8 @@ static const FIXP_DBL accWindowNrgFac = FL2FXCONST_DBL(
 	0.3f ); /* factor for accumulating filtered window energies */
 static const FIXP_DBL oneMinusAccWindowNrgFac = FL2FXCONST_DBL( 0.7f );
 /* static const float attackRatio = 10.0; */ /* lower ratio limit for
-					      * attacks
-					      */
+                                              * attacks
+                                              */
 static const FIXP_DBL invAttackRatio = FL2FXCONST_DBL(
 	0.1f ); /* inverted lower ratio limit for attacks */
 
@@ -172,8 +172,8 @@ static const FIXP_DBL accWindowNrgFac = FL2FXCONST_DBL(
 	0.3f ); /* factor for accumulating filtered window energies */
 static const FIXP_SGL oneMinusAccWindowNrgFac = FL2FXCONST_SGL( 0.7f );
 /* static const float attackRatio = 10.0; */ /* lower ratio limit for
-					      * attacks
-					      */
+                                              * attacks
+                                              */
 static const FIXP_SGL invAttackRatio = FL2FXCONST_SGL(
 	0.1f ); /* inverted lower ratio limit for attacks */
 /* minimum energy for attacks */
@@ -231,7 +231,7 @@ static const INT suggestedGroupingTable[TRANS_FAC][MAX_NO_OF_GROUPS] =
 /* assume no look-ahead */
 static const INT chgWndSq[2][N_BLOCKTYPES] = {
 	/*             LONG WINDOW   START_WINDOW  SHORT_WINDOW
-	   STOP_WINDOW, LOWOV_WINDOW, WRONG_WINDOW */
+           STOP_WINDOW, LOWOV_WINDOW, WRONG_WINDOW */
 	/*no attack*/ { LONG_WINDOW,
 		STOP_WINDOW,
 		WRONG_WINDOW,
@@ -492,7 +492,7 @@ static void FDKaacEnc_CalcWindowEnergy(
 
 static const UCHAR synchronizedBlockTypeTable[5][5] = {
 	/*                  LONG_WINDOW   START_WINDOW  SHORT_WINDOW
-	   STOP_WINDOW LOWOV_WINDOW*/
+           STOP_WINDOW LOWOV_WINDOW*/
 	/* LONG_WINDOW  */ { LONG_WINDOW,
 		START_WINDOW,
 		SHORT_WINDOW,

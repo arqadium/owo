@@ -139,7 +139,7 @@ void CTns_Reset( CTnsData * pTnsData )
 void CTns_ReadDataPresentFlag(
 	HANDLE_FDK_BITSTREAM bs, /*!< pointer to bitstream */
 	CTnsData * pTnsData ) /*!< pointer to aac decoder channel info
-			       */
+                               */
 {
 	pTnsData->DataPresent = (UCHAR)FDKreadBits( bs, 1 );
 }
@@ -243,10 +243,10 @@ AAC_DECODER_ERROR CTns_Read( HANDLE_FDK_BITSTREAM bs,
 
 				FDK_ASSERT( order <=
 					TNS_MAXIMUM_ORDER ); /* avoid
-								illegal
-								memory
-								access
-							      */
+				                                illegal
+				                                memory
+				                                access
+				                              */
 				if( order )
 				{
 					UCHAR coef, s_mask;
@@ -353,7 +353,7 @@ void CTns_ReadDataPresentUsac( HANDLE_FDK_BITSTREAM hBs,
   \return  none
 */
 void CTns_Apply( CTnsData * RESTRICT pTnsData, /*!< pointer to aac
-						  decoder info */
+                                                  decoder info */
 	const CIcsInfo * pIcsInfo,
 	SPECTRAL_PTR pSpectralCoefficient,
 	const SamplingRateInfo * pSamplingRateInfo,

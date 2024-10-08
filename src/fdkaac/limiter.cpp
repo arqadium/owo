@@ -337,7 +337,7 @@ TDLIMITER_ERROR pcmLimiter_Apply( TDLimiterPtr limiter,
 					cor; /* attack */
 				smoothState0 = fMax( smoothState0,
 					gain ); /* avoid overshooting
-						   target */
+				                   target */
 			}
 			else
 			{

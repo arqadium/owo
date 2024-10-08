@@ -42,13 +42,13 @@ use it for C.
 
 #if defined( _MSC_VER ) && \
 	( _MSC_VER >= 1310 ) /*Visual Studio: A few warning types \
-				are not desired here.*/
+                                are not desired here.*/
 #pragma warning( disable : 4244 ) /*implicit conversions: not warned \
-				     by gcc -Wall -Wextra and \
-				     requires too much casts*/
+                                     by gcc -Wall -Wextra and \
+                                     requires too much casts*/
 #pragma warning( \
 	disable : 4996 ) /*VS does not like fopen, but fopen_s is \
-			    not standard C so unusable here*/
+                            not standard C so unusable here*/
 #endif /*_MSC_VER */
 
 const char * LODEPNG_VERSION_STRING = "20230410";
@@ -181,11 +181,11 @@ behavior, compiler removing the code, etc...) and output result. */
 static int lodepng_addofl( size_t a, size_t b, size_t * result )
 {
 	*result = a + b; /* Unsigned addition is well defined and safe
-			    in C90 */
+	                    in C90 */
 	return *result < a;
 }
 #endif /*defined(LODEPNG_COMPILE_PNG) || \
-	  defined(LODEPNG_COMPILE_DECODER)*/
+          defined(LODEPNG_COMPILE_DECODER)*/
 
 #ifdef LODEPNG_COMPILE_DECODER
 /* Safely check if multiplying two integers will overflow (no undefined
@@ -193,7 +193,7 @@ behavior, compiler removing the code, etc...) and output result. */
 static int lodepng_mulofl( size_t a, size_t b, size_t * result )
 {
 	*result = a * b; /* Unsigned multiplication is well defined and
-			    safe in C90 */
+	                    safe in C90 */
 	return ( a != 0 && *result / a != b );
 }
 
@@ -404,7 +404,7 @@ static unsigned lodepng_read32bitInt( const unsigned char * buffer )
 		( (unsigned)buffer[2] << 8u ) | (unsigned)buffer[3] );
 }
 #endif /*defined(LODEPNG_COMPILE_DECODER) || \
-	  defined(LODEPNG_COMPILE_PNG)*/
+          defined(LODEPNG_COMPILE_PNG)*/
 
 #if defined( LODEPNG_COMPILE_PNG ) || \
 	defined( LODEPNG_COMPILE_ENCODER )
@@ -418,7 +418,7 @@ static void lodepng_set32bitInt(
 	buffer[3] = (unsigned char)( ( value ) & 0xff );
 }
 #endif /*defined(LODEPNG_COMPILE_PNG) || \
-	  defined(LODEPNG_COMPILE_ENCODER)*/
+          defined(LODEPNG_COMPILE_ENCODER)*/
 
 /* //////////////////////////////////////////////////////////////////////////
  */
@@ -524,7 +524,7 @@ typedef struct
 {
 	ucvector * data;
 	unsigned char bp; /*ok to overflow, indicates bit pos inside
-			     byte*/
+	                     byte*/
 } LodePNGBitWriter;
 
 static void LodePNGBitWriter_init(
@@ -599,10 +599,10 @@ typedef struct
 	const unsigned char * data;
 	size_t size; /*size of data in bytes*/
 	size_t bitsize; /*size of data in bits, end of valid bp values,
-			   should be 8*size*/
+	                   should be 8*size*/
 	size_t bp;
 	unsigned buffer; /*buffer for reading bits. NOTE: 'unsigned'
-			    must support at least 32 bits*/
+	                    must support at least 32 bits*/
 } LodePNGBitReader;
 
 /* data size argument is in bytes. Returns error if size too large
@@ -969,19 +969,19 @@ Huffman tree struct, containing multiple representations of the tree
 typedef struct HuffmanTree
 {
 	unsigned * codes; /*the huffman codes (bit patterns
-			     representing the symbols)*/
+	                     representing the symbols)*/
 	unsigned * lengths; /*the lengths of the huffman codes*/
 	unsigned maxbitlen; /*maximum number of bits a single code can
-			       get*/
+	                       get*/
 	unsigned numcodes; /*number of symbols in the alphabet = number
-			      of codes*/
+	                      of codes*/
 	/* for reading only */
 	unsigned char * table_len; /*length of symbol from lookup
-				      table, or max length if secondary
-				      lookup needed*/
+	                              table, or max length if secondary
+	                              lookup needed*/
 	unsigned short * table_value; /*value of symbol from lookup
-					 table, or pointer to secondary
-					 table if needed*/
+	                                 table, or pointer to secondary
+	                                 table if needed*/
 } HuffmanTree;
 
 static void HuffmanTree_init( HuffmanTree * tree )
@@ -1033,8 +1033,8 @@ static unsigned HuffmanTree_makeTable( HuffmanTree * tree )
 		unsigned index;
 		if( l <= FIRSTBITS )
 			continue; /*symbols that fit in first table
-				     don't increase secondary table
-				     size*/
+			             don't increase secondary table
+			             size*/
 		/*get the FIRSTBITS MSBs, the MSBs of the symbol are
 		 * encoded first. See later comment about the
 		 * reversing*/
@@ -1091,7 +1091,7 @@ static unsigned HuffmanTree_makeTable( HuffmanTree * tree )
 		if( l == 0 )
 			continue;
 		symbol = tree->codes[i]; /*the huffman bit pattern. i
-					    itself is the value.*/
+		                            itself is the value.*/
 		/*reverse bits, because the huffman bits are given in
 		 * MSB first order but the bit reader reads LSB first*/
 		reverse = reverseBits( symbol, l );
@@ -1112,9 +1112,9 @@ static unsigned HuffmanTree_makeTable( HuffmanTree * tree )
 				unsigned index = reverse | ( j << l );
 				if( tree->table_len[index] != 16 )
 					return 55; /*invalid tree: long
-						      symbol shares
-						      prefix with short
-						      symbol*/
+					              symbol shares
+					              prefix with short
+					              symbol*/
 				tree->table_len[index] = l;
 				tree->table_value[index] =
 					(unsigned short)i;
@@ -1135,30 +1135,30 @@ static unsigned HuffmanTree_makeTable( HuffmanTree * tree )
 			unsigned tablelen = maxlen - FIRSTBITS;
 			unsigned start =
 				tree->table_value[index]; /*starting
-							     index in
-							     secondary
-							     table*/
+			                                     index in
+			                                     secondary
+			                                     table*/
 			unsigned num =
 				1u << ( tablelen -
 					( l - FIRSTBITS ) ); /*amount
-								of
-								entries
-								of this
-								symbol
-								in
-								secondary
-								table*/
+			                                        of
+			                                        entries
+			                                        of this
+			                                        symbol
+			                                        in
+			                                        secondary
+			                                        table*/
 			unsigned j;
 			if( maxlen < l )
 				return 55; /*invalid tree: long symbol
-					      shares prefix with short
-					      symbol*/
+				              shares prefix with short
+				              symbol*/
 			for( j = 0; j < num; ++j )
 			{
 				unsigned reverse2 = reverse >>
 					FIRSTBITS; /* l - FIRSTBITS
-						    * bits
-						    */
+				                    * bits
+				                    */
 				unsigned index2 = start +
 					( reverse2 |
 						( j << ( l -
@@ -1308,9 +1308,9 @@ typedef struct BPMNode
 {
 	int weight; /*the sum of all weights in this chain*/
 	unsigned index; /*index of this leaf node (called "count" in
-			   the paper)*/
+	                   the paper)*/
 	struct BPMNode * tail; /*the next nodes in this chain (null if
-				  last)*/
+	                          last)*/
 	int in_use;
 } BPMNode;
 
@@ -1475,11 +1475,11 @@ unsigned lodepng_huffman_code_lengths( unsigned * lengths,
 	size_t numpresent =
 		0; /*number of symbols with non-zero frequency*/
 	BPMNode * leaves; /*the symbols, only those with > 0
-			     frequency*/
+	                     frequency*/
 
 	if( numcodes == 0 )
 		return 80; /*error: a tree of 0 symbols is not supposed
-			      to be made*/
+		              to be made*/
 	if( ( 1u << maxbitlen ) < (unsigned)numcodes )
 		return 80; /*error: represent all symbols*/
 
@@ -1512,7 +1512,7 @@ unsigned lodepng_huffman_code_lengths( unsigned * lengths,
 	{
 		lengths[0] = lengths[1] =
 			1; /*note that for RFC 1951 section 3.2.7, only
-			      lengths[0] = 1 is needed*/
+		              lengths[0] = 1 is needed*/
 	}
 	else if( numpresent == 1 )
 	{
@@ -1726,12 +1726,12 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 	 * huffman tree used to compress bitlen_ll and bitlen_d*/
 	unsigned * bitlen_cl = 0;
 	HuffmanTree tree_cl; /*the code tree for code length codes (the
-				huffman tree for compressed huffman
-				trees)*/
+	                        huffman tree for compressed huffman
+	                        trees)*/
 
 	if( reader->bitsize - reader->bp < 14 )
 		return 49; /*error: the bit pointer is or will go past
-			      the memory*/
+		              the memory*/
 	ensureBits17( reader, 14 );
 
 	/*number of literal/length codes + 257. Unlike the spec, the
@@ -1760,13 +1760,13 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 		{
 			ERROR_BREAK(
 				50 ); /*error: the bit pointer is or
-					 will go past the memory*/
+			                 will go past the memory*/
 		}
 		for( i = 0; i != HCLEN; ++i )
 		{
 			ensureBits9( reader, 3 ); /*out of bounds
-						     already checked
-						     above */
+			                             already checked
+			                             above */
 			bitlen_cl[CLCL_ORDER[i]] =
 				readBits( reader, 3 );
 		}
@@ -1807,10 +1807,10 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 		{
 			unsigned code;
 			ensureBits25( reader, 22 ); /* up to 15 bits
-						       for huffman
-						       code, up to 7
-						       extra bits
-						       below*/
+			                               for huffman
+			                               code, up to 7
+			                               extra bits
+			                               below*/
 			code = huffmanDecodeSymbol( reader, &tree_cl );
 			if( code <= 15 ) /*a length code*/
 			{
@@ -1824,16 +1824,16 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 			{
 				unsigned replength =
 					3; /*read in the 2 bits that
-					      indicate repeat length
-					      (3-6)*/
+				              indicate repeat length
+				              (3-6)*/
 				unsigned value; /*set value to the
-						   previous code*/
+				                   previous code*/
 
 				if( i == 0 )
 					ERROR_BREAK(
 						54 ); /*can't repeat
-							 previous if
-							 i is 0*/
+					                 previous if
+					                 i is 0*/
 
 				replength += readBits( reader, 2 );
 
@@ -1848,13 +1848,13 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 					if( i >= HLIT + HDIST )
 						ERROR_BREAK(
 							13 ); /*error:
-								 i is
-								 larger
-								 than
-								 the
-								 amount
-								 of
-								 codes*/
+						                 i is
+						                 larger
+						                 than
+						                 the
+						                 amount
+						                 of
+						                 codes*/
 					if( i < HLIT )
 						bitlen_ll[i] = value;
 					else
@@ -1867,7 +1867,7 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 			{
 				unsigned replength =
 					3; /*read in the bits that
-					      indicate repeat length*/
+				              indicate repeat length*/
 				replength += readBits( reader, 3 );
 
 				/*repeat this value in the next
@@ -1877,13 +1877,13 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 					if( i >= HLIT + HDIST )
 						ERROR_BREAK(
 							14 ); /*error:
-								 i is
-								 larger
-								 than
-								 the
-								 amount
-								 of
-								 codes*/
+						                 i is
+						                 larger
+						                 than
+						                 the
+						                 amount
+						                 of
+						                 codes*/
 
 					if( i < HLIT )
 						bitlen_ll[i] = 0;
@@ -1897,7 +1897,7 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 			{
 				unsigned replength =
 					11; /*read in the bits that
-					       indicate repeat length*/
+				               indicate repeat length*/
 				replength += readBits( reader, 7 );
 
 				/*repeat this value in the next
@@ -1907,13 +1907,13 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 					if( i >= HLIT + HDIST )
 						ERROR_BREAK(
 							15 ); /*error:
-								 i is
-								 larger
-								 than
-								 the
-								 amount
-								 of
-								 codes*/
+						                 i is
+						                 larger
+						                 than
+						                 the
+						                 amount
+						                 of
+						                 codes*/
 
 					if( i < HLIT )
 						bitlen_ll[i] = 0;
@@ -1925,8 +1925,8 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 			else /*if(code == INVALIDSYMBOL)*/
 			{
 				ERROR_BREAK( 16 ); /*error: tried to
-						      read disallowed
-						      huffman symbol*/
+				                      read disallowed
+				                      huffman symbol*/
 			}
 			/*check if any of the ensureBits above went out
 			 * of bounds*/
@@ -1941,7 +1941,7 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 				 */
 				ERROR_BREAK(
 					50 ); /*error, bit pointer
-						 jumps past memory*/
+				                 jumps past memory*/
 			}
 		}
 		if( error )
@@ -1950,7 +1950,7 @@ static unsigned getTreeInflateDynamic( HuffmanTree * tree_ll,
 		if( bitlen_ll[256] == 0 )
 			ERROR_BREAK(
 				64 ); /*the length of the end code
-					 256 must be larger than 0*/
+			                 256 must be larger than 0*/
 
 		/*now we've finally got HLIT and HDIST, so generate the
 		 * code trees, and the function is done*/
@@ -1983,11 +1983,11 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 {
 	unsigned error = 0;
 	HuffmanTree tree_ll; /*the huffman tree for literal and length
-				codes*/
+	                        codes*/
 	HuffmanTree tree_d; /*the huffman tree for distance codes*/
 	const size_t reserved_size =
 		260; /* must be at least 258 for max length, and a few
-			extra for adding a few extra literals */
+	                extra for adding a few extra literals */
 	int done = 0;
 
 	if( !ucvector_reserve( out, out->size + reserved_size ) )
@@ -2003,7 +2003,7 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 			&tree_ll, &tree_d, reader );
 
 	while( !error && !done ) /*decode all symbols until end
-				    reached, breaks at end code*/
+	                            reached, breaks at end code*/
 	{
 		/*code_ll is literal, length or end code*/
 		unsigned code_ll;
@@ -2030,12 +2030,12 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 		}
 		else if( code_ll >= FIRST_LENGTH_CODE_INDEX &&
 			code_ll <= LAST_LENGTH_CODE_INDEX ) /*length
-							       code*/
+		                                               code*/
 		{
 			unsigned code_d, distance;
 			unsigned numextrabits_l,
 				numextrabits_d; /*extra bits for length
-						   and distance*/
+			                           and distance*/
 			size_t start, backward, length;
 
 			/*part 1: get length base*/
@@ -2056,9 +2056,9 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 
 			/*part 3: get distance code*/
 			ensureBits32( reader, 28 ); /* up to 15 for the
-						       huffman symbol,
-						       up to 13 for the
-						       extra bits */
+			                               huffman symbol,
+			                               up to 13 for the
+			                               extra bits */
 			code_d =
 				huffmanDecodeSymbol( reader, &tree_d );
 			if( code_d > 29 )
@@ -2067,18 +2067,18 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 				{
 					ERROR_BREAK(
 						18 ); /*error: invalid
-							 distance code
-							 (30-31 are
-							 never used)*/
+					                 distance code
+					                 (30-31 are
+					                 never used)*/
 				}
 				else /* if(code_d == INVALIDSYMBOL) */
 				{
 					ERROR_BREAK(
 						16 ); /*error: tried
-							 to read
-							 disallowed
-							 huffman
-							 symbol*/
+					                 to read
+					                 disallowed
+					                 huffman
+					                 symbol*/
 				}
 			}
 			distance = DISTANCEBASE[code_d];
@@ -2097,7 +2097,7 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 			start = out->size;
 			if( distance > start )
 				ERROR_BREAK( 52 ); /*too long backward
-						      distance*/
+				                      distance*/
 			backward = start - distance;
 
 			out->size += length;
@@ -2131,7 +2131,7 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 		{
 			ERROR_BREAK(
 				16 ); /*error: tried to read
-					 disallowed huffman symbol*/
+			                 disallowed huffman symbol*/
 		}
 		if( out->allocsize - out->size < reserved_size )
 		{
@@ -2150,7 +2150,7 @@ static unsigned inflateHuffmanBlock( ucvector * out,
 			/* TODO: revise error codes 10,11,50: the above
 			 * comment is no longer valid */
 			ERROR_BREAK( 51 ); /*error, bit pointer jumps
-					      past memory*/
+			                      past memory*/
 		}
 		if( max_output_size && out->size > max_output_size )
 		{
@@ -2190,7 +2190,7 @@ static unsigned inflateNoCompression( ucvector * out,
 	if( !settings->ignore_nlen && LEN + NLEN != 65535 )
 	{
 		return 21; /*error: NLEN is not one's complement of
-			      LEN*/
+		              LEN*/
 	}
 
 	if( !ucvector_resize( out, out->size + LEN ) )
@@ -2233,7 +2233,7 @@ static unsigned lodepng_inflatev( ucvector * out,
 		unsigned BTYPE;
 		if( reader.bitsize - reader.bp < 3 )
 			return 52; /*error, bit pointer will jump past
-				      memory*/
+			              memory*/
 		ensureBits9( &reader, 3 );
 		BFINAL = readBits( &reader, 1 );
 		BTYPE  = readBits( &reader, 2 );
@@ -2249,9 +2249,9 @@ static unsigned lodepng_inflatev( ucvector * out,
 				&reader,
 				BTYPE,
 				settings->max_output_size ); /*compression,
-								BTYPE
-								01 or
-								10*/
+			                                        BTYPE
+			                                        01 or
+			                                        10*/
 		if( !error && settings->max_output_size &&
 			out->size > settings->max_output_size )
 			error = 109;
@@ -2381,12 +2381,12 @@ deflate*/
 static const unsigned HASH_NUM_VALUES = 65536;
 static const unsigned HASH_BIT_MASK =
 	65535; /*HASH_NUM_VALUES - 1, but C90 does not like that as
-		  initializer*/
+                  initializer*/
 
 typedef struct Hash
 {
 	int * head; /*hash value to head circular pos - can be outdated
-		       if went around window*/
+	               if went around window*/
 	/*circular pos to prev circular pos*/
 	unsigned short * chain;
 	int * val; /*circular pos to hash value*/
@@ -2397,7 +2397,7 @@ typedef struct Hash
 	int * headz; /*similar to head, but for chainz*/
 	unsigned short * chainz; /*those with same amount of zeros*/
 	unsigned short * zeros; /*length of zeros streak, used as a
-				   second hash chain*/
+	                           second hash chain*/
 } Hash;
 
 static unsigned hash_init( Hash * hash, unsigned windowsize )
@@ -2430,13 +2430,13 @@ static unsigned hash_init( Hash * hash, unsigned windowsize )
 		hash->val[i] = -1;
 	for( i = 0; i != windowsize; ++i )
 		hash->chain[i] = i; /*same value as index indicates
-				       uninitialized*/
+		                       uninitialized*/
 
 	for( i = 0; i <= MAX_SUPPORTED_DEFLATE_LENGTH; ++i )
 		hash->headz[i] = -1;
 	for( i = 0; i != windowsize; ++i )
 		hash->chainz[i] = i; /*same value as index indicates
-					uninitialized*/
+		                        uninitialized*/
 
 	return 0;
 }
@@ -2545,11 +2545,11 @@ static unsigned encodeLZ77( uivector * out,
 
 	unsigned usezeros =
 		1; /*not sure if setting it to false for
-		      windowsize < 8192 is better or worse*/
+	              windowsize < 8192 is better or worse*/
 	unsigned numzeros = 0;
 
 	unsigned offset; /*the offset represents the distance in LZ77
-			    terminology*/
+	                    terminology*/
 	unsigned length;
 	unsigned lazy       = 0;
 	unsigned lazylength = 0, lazyoffset = 0;
@@ -2561,7 +2561,7 @@ static unsigned encodeLZ77( uivector * out,
 
 	if( windowsize == 0 || windowsize > 32768 )
 		return 60; /*error: windowsize smaller/larger than
-			      allowed*/
+		              allowed*/
 	if( ( windowsize & ( windowsize - 1 ) ) != 0 )
 		return 90; /*error: must be power of two*/
 
@@ -2572,8 +2572,8 @@ static unsigned encodeLZ77( uivector * out,
 	{
 		size_t wpos =
 			pos & ( windowsize - 1 ); /*position for in
-						     'circular'
-						     hash buffers*/
+		                                     'circular'
+		                                     hash buffers*/
 		unsigned chainlength = 0;
 
 		hashval = getHash( in, insize, pos );
@@ -2618,7 +2618,7 @@ static unsigned encodeLZ77( uivector * out,
 
 			if( current_offset < prev_offset )
 				break; /*stop when went completely
-					  around the circular buffer*/
+				          around the circular buffer*/
 			prev_offset = current_offset;
 			if( current_offset > 0 )
 			{
@@ -2642,11 +2642,11 @@ static unsigned encodeLZ77( uivector * out,
 				while( foreptr != lastptr &&
 					*backptr ==
 						*foreptr ) /*maximum
-							      supported
-							      length by
-							      deflate
-							      is max
-							      length*/
+				                              supported
+				                              length by
+				                              deflate
+				                              is max
+				                              length*/
 				{
 					++backptr;
 					++foreptr;
@@ -2658,18 +2658,18 @@ static unsigned encodeLZ77( uivector * out,
 				{
 					length =
 						current_length; /*the
-								   longest
-								   length*/
+					                           longest
+					                           length*/
 					offset =
 						current_offset; /*the
-								   offset
-								   that
-								   is
-								   related
-								   to
-								   this
-								   longest
-								   length*/
+					                           offset
+					                           that
+					                           is
+					                           related
+					                           to
+					                           this
+					                           longest
+					                           length*/
 					/*jump out once a length of max
 					length is found (speed gain).
 					This also jumps out if length
@@ -2726,7 +2726,7 @@ static unsigned encodeLZ77( uivector * out,
 						    in[pos - 1] ) )
 						ERROR_BREAK(
 							83 /*alloc
-							      fail*/
+						              fail*/
 						);
 				}
 				else
@@ -2735,11 +2735,11 @@ static unsigned encodeLZ77( uivector * out,
 					offset = lazyoffset;
 					hash->head[hashval] =
 						-1; /*the same
-						       hashchain update
-						       will be done,
-						       this ensures no
-						       wrong
-						       alteration*/
+					               hashchain update
+					               will be done,
+					               this ensures no
+					               wrong
+					               alteration*/
 					hash->headz[numzeros] =
 						-1; /*idem*/
 					--pos;
@@ -2748,12 +2748,12 @@ static unsigned encodeLZ77( uivector * out,
 		}
 		if( length >= 3 && offset > windowsize )
 			ERROR_BREAK( 86 /*too big (or overflown
-					   negative) offset*/
+			                   negative) offset*/
 			);
 
 		/*encode it as length/distance pair or literal value*/
 		if( length < 3 ) /*only lengths of 3 or higher are
-				    supported as length/distance pair*/
+		                    supported as length/distance pair*/
 		{
 			if( !uivector_push_back( out, in[pos] ) )
 				ERROR_BREAK( 83 /*alloc fail*/ );
@@ -2866,7 +2866,7 @@ static void writeLZ77data( LodePNGBitWriter * writer,
 			tree_ll->codes[val],
 			tree_ll->lengths[val] );
 		if( val > 256 ) /*for a length code, 3 more things have
-				   to be added*/
+		                   to be added*/
 		{
 			unsigned length_index =
 				val - FIRST_LENGTH_CODE_INDEX;
@@ -2929,17 +2929,17 @@ static unsigned deflateDynamic( LodePNGBitWriter * writer,
 	HuffmanTree tree_ll; /*tree for lit,len values*/
 	HuffmanTree tree_d; /*tree for distance codes*/
 	HuffmanTree tree_cl; /*tree for encoding the code lengths
-				representing tree_ll and tree_d*/
+	                        representing tree_ll and tree_d*/
 	unsigned * frequencies_ll = 0; /*frequency of lit,len codes*/
 	unsigned * frequencies_d  = 0; /*frequency of dist codes*/
 	unsigned * frequencies_cl =
 		0; /*frequency of code length codes*/
 	unsigned * bitlen_lld =
 		0; /*lit,len,dist code lengths (int bits),
-		  literally (without repeat codes).*/
+	          literally (without repeat codes).*/
 	unsigned * bitlen_lld_e =
 		0; /*bitlen_lld encoded with repeat codes (this is a
-		      rudimentary run length compression)*/
+	              rudimentary run length compression)*/
 	size_t datasize = dataend - datapos;
 
 	/*
@@ -3013,8 +3013,8 @@ static unsigned deflateDynamic( LodePNGBitWriter * writer,
 			for( i = datapos; i < dataend; ++i )
 				lz77_encoded.data[i - datapos] =
 					data[i]; /*no LZ77, but still
-						    will be Huffman
-						    compressed*/
+				                    will be Huffman
+				                    compressed*/
 		}
 
 		/*Count the frequencies of lit, len and dist codes*/
@@ -3032,7 +3032,7 @@ static unsigned deflateDynamic( LodePNGBitWriter * writer,
 		}
 		frequencies_ll[256] =
 			1; /*there will be exactly 1 end code, at
-			      the end of the block*/
+		              the end of the block*/
 
 		/*Make both huffman trees, one for the lit and len
 		 * codes, one for the dist codes*/
@@ -3085,7 +3085,7 @@ static unsigned deflateDynamic( LodePNGBitWriter * writer,
 			{
 				++j; /*include the first zero*/
 				if( j <= 10 ) /*repeat code 17 supports
-						 max 10 zeroes*/
+				                 max 10 zeroes*/
 				{
 					bitlen_lld_e
 						[numcodes_lld_e++] =
@@ -3095,7 +3095,7 @@ static unsigned deflateDynamic( LodePNGBitWriter * writer,
 							j - 3;
 				}
 				else /*repeat code 18 supports max 138
-					zeroes*/
+				        zeroes*/
 				{
 					if( j > 138 )
 						j = 138;
@@ -3109,7 +3109,7 @@ static unsigned deflateDynamic( LodePNGBitWriter * writer,
 				i += ( j - 1 );
 			}
 			else if( j >= 3 ) /*repeat code for value other
-					     than zero*/
+			                     than zero*/
 			{
 				size_t k;
 				unsigned num = j / 6u, rest = j % 6u;
@@ -3195,9 +3195,9 @@ static unsigned deflateDynamic( LodePNGBitWriter * writer,
 		/*Write block type*/
 		writeBits( writer, BFINAL, 1 );
 		writeBits( writer, 0, 1 ); /*first bit of BTYPE
-					      "dynamic"*/
+		                              "dynamic"*/
 		writeBits( writer, 1, 1 ); /*second bit of BTYPE
-					      "dynamic"*/
+		                              "dynamic"*/
 
 		/*write the HLIT, HDIST and HCLEN values*/
 		/*all three sizes take trimmed ending zeroes into
@@ -3277,7 +3277,7 @@ static unsigned deflateFixed( LodePNGBitWriter * writer,
 	unsigned final )
 {
 	HuffmanTree tree_ll; /*tree for literal values and length
-				codes*/
+	                        codes*/
 	HuffmanTree tree_d; /*tree for distance codes*/
 
 	unsigned BFINAL = final;
@@ -3542,7 +3542,7 @@ static unsigned lodepng_zlib_decompressv( ucvector * out,
 			adler32( out->data, (unsigned)( out->size ) );
 		if( checksum != ADLER32 )
 			return 58; /*error, adler checksum not correct,
-				      data must be corrupted*/
+			              data must be corrupted*/
 	}
 
 	return 0; /*no error*/
@@ -3644,8 +3644,8 @@ unsigned lodepng_zlib_compress( unsigned char ** out,
 		 * data, 4 byte ADLER32 checksum of the Decompressed
 		 * data*/
 		unsigned CMF = 120; /*0b01111000: CM 8, CINFO 7. With
-				       CINFO 7, any window size up to
-				       32768 can be used.*/
+		                       CINFO 7, any window size up to
+		                       32768 can be used.*/
 		unsigned FLEVEL = 0;
 		unsigned FDICT  = 0;
 		unsigned CMFFLG = 256 * CMF + FDICT * 32 + FLEVEL * 64;
@@ -6515,7 +6515,7 @@ static int lodepng_pixel_overflow( unsigned w,
 		return 1;
 	if( lodepng_mulofl( numpixels, 8, &total ) )
 		return 1; /* bit pointer with 8-bit color, or 8 bytes
-			     per channel color */
+		             per channel color */
 
 	/* Bytes per scanline with the expression "(w / 8u) * bpp) +
 	 * ((w & 7u)
@@ -6528,7 +6528,7 @@ static int lodepng_pixel_overflow( unsigned w,
 
 	if( lodepng_addofl( line, 5, &line ) )
 		return 1; /* 5 bytes overhead per line: 1 filterbyte, 4
-			     for Adam7 worst case */
+		             for Adam7 worst case */
 	if( lodepng_mulofl( line, h, &total ) )
 		return 1; /* Total bytes in worst case */
 
@@ -6923,9 +6923,9 @@ children.
 struct ColorTree
 {
 	ColorTree * children[16]; /*up to 16 pointers to ColorTree of
-				     next level*/
+	                             next level*/
 	int index; /*the payload. Only has a meaningful value if this
-		      is in the last level*/
+	              is in the last level*/
 };
 
 static void color_tree_init( ColorTree * tree )
@@ -7186,7 +7186,7 @@ static void getPixelColorRGBA8( unsigned char * r,
 		{
 			unsigned highest = ( ( 1U << mode->bitdepth ) -
 				1U ); /*highest possible value for this
-					 bit depth*/
+			                 bit depth*/
 			size_t j       = i * mode->bitdepth;
 			unsigned value = readBitsFromReversedStream(
 				&j, in, mode->bitdepth );
@@ -7332,7 +7332,7 @@ static void getPixelColorsRGBA8(
 		{
 			unsigned highest = ( ( 1U << mode->bitdepth ) -
 				1U ); /*highest possible value for this
-					 bit depth*/
+			                 bit depth*/
 			size_t j = 0;
 			for( i = 0; i != numpixels;
 				++i, buffer += num_channels )
@@ -7513,7 +7513,7 @@ static void getPixelColorsRGB8(
 		{
 			unsigned highest = ( ( 1U << mode->bitdepth ) -
 				1U ); /*highest possible value for this
-					 bit depth*/
+			                 bit depth*/
 			size_t j = 0;
 			for( i = 0; i != numpixels;
 				++i, buffer += num_channels )
@@ -7690,7 +7690,7 @@ unsigned lodepng_convert( unsigned char * out,
 	if( mode_in->colortype == LCT_PALETTE && !mode_in->palette )
 	{
 		return 107; /* error: must provide palette if input
-			       mode is palette */
+		               mode is palette */
 	}
 
 	if( lodepng_color_mode_equal( mode_out, mode_in ) )
@@ -7832,7 +7832,7 @@ unsigned lodepng_convert_rgb( unsigned * r_out,
 	unsigned r = 0, g = 0, b = 0;
 	unsigned mul = 65535 /
 		( ( 1u << mode_in->bitdepth ) - 1u ); /*65535, 21845,
-							 4369, 257, 1*/
+	                                                 4369, 257, 1*/
 	unsigned shift = 16 - mode_out->bitdepth;
 
 	if( mode_in->colortype == LCT_GREY ||
@@ -8025,16 +8025,16 @@ unsigned lodepng_compute_color_stats( LodePNGColorStats * stats,
 				( a & 255 ) !=
 					( ( a >> 8 ) &
 						255 ) ) /*first and
-							   second byte
-							   differ*/
+			                                   second byte
+			                                   differ*/
 			{
 				stats->bits = 16;
 				sixteen     = 1;
 				bits_done   = 1;
 				numcolors_done =
 					1; /*counting colors no longer
-					      useful, palette doesn't
-					      support 16-bit*/
+				              useful, palette doesn't
+				              support 16-bit*/
 				break;
 			}
 		}
@@ -8145,9 +8145,9 @@ unsigned lodepng_compute_color_stats( LodePNGColorStats * stats,
 				if( stats->bits < 8 )
 					stats->bits =
 						8; /*PNG has no colored
-						      modes with less
-						      than 8-bit per
-						      channel*/
+					              modes with less
+					              than 8-bit per
+					              channel*/
 			}
 
 			if( !alpha_done )
@@ -8167,12 +8167,12 @@ unsigned lodepng_compute_color_stats( LodePNGColorStats * stats,
 					if( stats->bits < 8 )
 						stats->bits =
 							8; /*PNG has no
-							      alphachannel
-							      modes
-							      with less
-							      than
-							      8-bit per
-							      channel*/
+						              alphachannel
+						              modes
+						              with less
+						              than
+						              8-bit per
+						              channel*/
 				}
 				else if( a == 0 && !stats->alpha &&
 					!stats->key )
@@ -8194,12 +8194,12 @@ unsigned lodepng_compute_color_stats( LodePNGColorStats * stats,
 					if( stats->bits < 8 )
 						stats->bits =
 							8; /*PNG has no
-							      alphachannel
-							      modes
-							      with less
-							      than
-							      8-bit per
-							      channel*/
+						              alphachannel
+						              modes
+						              with less
+						              than
+						              8-bit per
+						              channel*/
 				}
 			}
 
@@ -8263,12 +8263,12 @@ unsigned lodepng_compute_color_stats( LodePNGColorStats * stats,
 					if( stats->bits < 8 )
 						stats->bits =
 							8; /*PNG has no
-							      alphachannel
-							      modes
-							      with less
-							      than
-							      8-bit per
-							      channel*/
+						              alphachannel
+						              modes
+						              with less
+						              than
+						              8-bit per
+						              channel*/
 				}
 			}
 		}
@@ -8347,11 +8347,11 @@ static unsigned auto_choose_color( LodePNGColorMode * mode_out,
 	if( key && numpixels <= 16 )
 	{
 		alpha = 1; /*too few pixels to justify tRNS chunk
-			      overhead*/
+		              overhead*/
 		key = 0;
 		if( bits < 8 )
 			bits = 8; /*PNG has no alphachannel modes with
-				     less than 8-bit per channel*/
+			             less than 8-bit per channel*/
 	}
 
 	gray_ok = !stats->colored;
@@ -8364,11 +8364,11 @@ static unsigned auto_choose_color( LodePNGColorMode * mode_out,
 	palettebits =
 		n <= 2 ? 1 : ( n <= 4 ? 2 : ( n <= 16 ? 4 : 8 ) );
 	palette_ok = n <= 256 && bits <= 8 &&
-		n != 0; /*n==0 means likely numcolors wasn't
-			   computed*/
+		n != 0; /*n==0 means likely numcolors
+	                   wasn't computed*/
 	if( numpixels < n * 2 )
 		palette_ok = 0; /*don't add palette overhead if image
-				   has only a few pixels*/
+		                   has only a few pixels*/
 	if( gray_ok && !alpha && bits <= palettebits )
 		palette_ok = 0; /*gray is less overhead*/
 	if( !stats->allow_palette )
@@ -8378,7 +8378,7 @@ static unsigned auto_choose_color( LodePNGColorMode * mode_out,
 	{
 		const unsigned char * p = stats->palette;
 		lodepng_palette_clear( mode_out ); /*remove potential
-						      earlier palette*/
+		                                      earlier palette*/
 		for( i = 0; i != stats->numcolors; ++i )
 		{
 			error = lodepng_palette_add( mode_out,
@@ -8403,8 +8403,8 @@ static unsigned auto_choose_color( LodePNGColorMode * mode_out,
 			 * prevent conversion*/
 			lodepng_color_mode_cleanup(
 				mode_out ); /*clears palette, keeps the
-					       above set colortype and
-					       bitdepth fields as-is*/
+			                       above set colortype and
+			                       bitdepth fields as-is*/
 			lodepng_color_mode_copy( mode_out, mode_in );
 		}
 	}
@@ -8418,7 +8418,7 @@ static unsigned auto_choose_color( LodePNGColorMode * mode_out,
 		{
 			unsigned mask = ( 1u << mode_out->bitdepth ) -
 				1u; /*stats always uses 16-bit,
-				       mask converts it*/
+			               mask converts it*/
 			mode_out->key_r       = stats->key_r & mask;
 			mode_out->key_g       = stats->key_g & mask;
 			mode_out->key_b       = stats->key_b & mask;
@@ -8458,16 +8458,16 @@ static unsigned char paethPredictor(
 
 static const unsigned ADAM7_IX[7] = {
 	0, 4, 0, 2, 0, 1, 0 }; /*x start
-				  values*/
+                                  values*/
 static const unsigned ADAM7_IY[7] = {
 	0, 0, 4, 0, 2, 0, 1 }; /*y start
-				  values*/
+                                  values*/
 static const unsigned ADAM7_DX[7] = {
 	8, 8, 4, 4, 2, 2, 1 }; /*x delta
-				  values*/
+                                  values*/
 static const unsigned ADAM7_DY[7] = {
 	8, 8, 8, 4, 4, 2, 2 }; /*y delta
-				  values*/
+                                  values*/
 
 /*
 Outputs various dimensions and positions in the image related to the
@@ -8559,7 +8559,7 @@ unsigned lodepng_inspect( unsigned * w,
 	{
 		CERROR_RETURN_ERROR( state->error,
 			27 ); /*error: the data length is smaller than
-				 the length of a PNG header*/
+		                 the length of a PNG header*/
 	}
 
 	/*when decoding a new PNG image, make sure all parameters
@@ -8575,7 +8575,7 @@ unsigned lodepng_inspect( unsigned * w,
 	{
 		CERROR_RETURN_ERROR( state->error,
 			28 ); /*error: the first 8 bytes are not
-				 the correct PNG signature*/
+		                 the correct PNG signature*/
 	}
 	if( lodepng_chunk_length( in + 8 ) != 13 )
 	{
@@ -8586,7 +8586,7 @@ unsigned lodepng_inspect( unsigned * w,
 	{
 		CERROR_RETURN_ERROR(
 			state->error, 29 ); /*error: it doesn't start
-					       with a IHDR chunk!*/
+		                               with a IHDR chunk!*/
 	}
 
 	/*read the values given in the header*/
@@ -8635,7 +8635,7 @@ unsigned lodepng_inspect( unsigned * w,
 		{
 			CERROR_RETURN_ERROR(
 				state->error, 57 ); /*invalid
-						       CRC*/
+			                               CRC*/
 		}
 	}
 
@@ -9036,10 +9036,10 @@ static unsigned unfilterScanline( unsigned char * recon,
 				{
 					recon[i] = ( scanline[i] +
 						precon[i] ); /*paethPredictor(0,
-								precon[i],
-								0) is
-								always
-								precon[i]*/
+					                        precon[i],
+					                        0) is
+					                        always
+					                        precon[i]*/
 				}
 			}
 			/* finish any remaining bytes */
@@ -9186,7 +9186,7 @@ static void Adam7_deinterlace( unsigned char * out,
 		}
 	}
 	else /*bpp < 8: Adam7 with pixels < 8 bit is a bit trickier:
-		with bit pointers*/
+	        with bit pointers*/
 	{
 		for( i = 0; i != 7; ++i )
 		{
@@ -9194,7 +9194,7 @@ static void Adam7_deinterlace( unsigned char * out,
 			unsigned ilinebits = bpp * passw[i];
 			unsigned olinebits = bpp * w;
 			size_t obp, ibp; /*bit pointers (for out and in
-					    buffer)*/
+			                    buffer)*/
 			for( y = 0; y < passh[i]; ++y )
 				for( x = 0; x < passw[i]; ++x )
 				{
@@ -9417,7 +9417,7 @@ static unsigned readChunk_tRNS( LodePNGColorMode * color,
 	}
 	else
 		return 42; /*error: tRNS chunk not allowed for other
-			      color models*/
+		              color models*/
 
 	return 0; /* OK */
 }
@@ -9486,7 +9486,7 @@ static unsigned readChunk_tEXt( LodePNGInfo * info,
 	char *key = 0, *str = 0;
 
 	while( !error ) /*not really a while loop, only used to break
-			   on error*/
+	                   on error*/
 	{
 		unsigned length, string2_begin;
 
@@ -9498,7 +9498,7 @@ static unsigned readChunk_tEXt( LodePNGInfo * info,
 		the text is empty*/
 		if( length < 1 || length > 79 )
 			CERROR_BREAK( error, 89 ); /*keyword too short
-						      or long*/
+			                              or long*/
 
 		key = (char *)lodepng_malloc( length + 1 );
 		if( !key )
@@ -9548,7 +9548,7 @@ static unsigned readChunk_zTXt( LodePNGInfo * info,
 	size_t size         = 0;
 
 	while( !error ) /*not really a while loop, only used to break
-			   on error*/
+	                   on error*/
 	{
 		for( length = 0;
 			length < chunkLength && data[length] != 0;
@@ -9556,11 +9556,11 @@ static unsigned readChunk_zTXt( LodePNGInfo * info,
 			;
 		if( length + 2 >= chunkLength )
 			CERROR_BREAK( error, 75 ); /*no null
-						      termination,
-						      corrupt?*/
+			                              termination,
+			                              corrupt?*/
 		if( length < 1 || length > 79 )
 			CERROR_BREAK( error, 89 ); /*keyword too short
-						      or long*/
+			                              or long*/
 
 		key = (char *)lodepng_malloc( length + 1 );
 		if( !key )
@@ -9572,13 +9572,13 @@ static unsigned readChunk_zTXt( LodePNGInfo * info,
 		if( data[length + 1] != 0 )
 			CERROR_BREAK(
 				error, 72 ); /*the 0 byte indicating
-						compression must be 0*/
+			                        compression must be 0*/
 
 		string2_begin = length + 2;
 		if( string2_begin > chunkLength )
 			CERROR_BREAK( error, 75 ); /*no null
-						      termination,
-						      corrupt?*/
+			                              termination,
+			                              corrupt?*/
 
 		length = (unsigned)chunkLength - string2_begin;
 		zlibsettings.max_output_size = decoder->max_text_size;
@@ -9623,7 +9623,7 @@ static unsigned readChunk_iTXt( LodePNGInfo * info,
 	char *key = 0, *langtag = 0, *transkey = 0;
 
 	while( !error ) /*not really a while loop, only used to break
-			   on error*/
+	                   on error*/
 	{
 		/*Quick check if the chunk length isn't too small. Even
 		without check it'd still fail with other error checks
@@ -9631,7 +9631,7 @@ static unsigned readChunk_iTXt( LodePNGInfo * info,
 		error code.*/
 		if( chunkLength < 5 )
 			CERROR_BREAK( error, 30 ); /*iTXt chunk too
-						      short*/
+			                              short*/
 
 		/*read the key*/
 		for( length = 0;
@@ -9640,11 +9640,11 @@ static unsigned readChunk_iTXt( LodePNGInfo * info,
 			;
 		if( length + 3 >= chunkLength )
 			CERROR_BREAK( error, 75 ); /*no null
-						      termination char,
-						      corrupt?*/
+			                              termination char,
+			                              corrupt?*/
 		if( length < 1 || length > 79 )
 			CERROR_BREAK( error, 89 ); /*keyword too short
-						      or long*/
+			                              or long*/
 
 		key = (char *)lodepng_malloc( length + 1 );
 		if( !key )
@@ -9658,7 +9658,7 @@ static unsigned readChunk_iTXt( LodePNGInfo * info,
 		if( data[length + 2] != 0 )
 			CERROR_BREAK(
 				error, 72 ); /*the 0 byte indicating
-						compression must be 0*/
+			                        compression must be 0*/
 
 		/*even though it's not allowed by the standard, no
 		error is thrown if there's no null termination char, if
@@ -9828,7 +9828,7 @@ static unsigned readChunk_sRGB( LodePNGInfo * info,
 {
 	if( chunkLength != 1 )
 		return 98; /*invalid sRGB chunk size (this one is never
-			      ignored)*/
+		              ignored)*/
 
 	info->srgb_defined = 1;
 	info->srgb_intent  = data[0];
@@ -9871,7 +9871,7 @@ static unsigned readChunk_iCCP( LodePNGInfo * info,
 
 	if( data[length + 1] != 0 )
 		return 72; /*the 0 byte indicating compression must be
-			      0*/
+		              0*/
 
 	string2_begin = length + 2;
 	if( string2_begin > chunkLength )
@@ -9913,7 +9913,7 @@ static unsigned readChunk_sBIT( LodePNGInfo * info,
 		info->sbit_defined = 1;
 		info->sbit_r = info->sbit_g = info->sbit_b =
 			data[0]; /*setting g and b is not required, but
-				    sensible*/
+		                    sensible*/
 	}
 	else if( info->color.colortype == LCT_RGB ||
 		info->color.colortype == LCT_PALETTE )
@@ -9945,7 +9945,7 @@ static unsigned readChunk_sBIT( LodePNGInfo * info,
 		info->sbit_defined = 1;
 		info->sbit_r = info->sbit_g = info->sbit_b =
 			data[0]; /*setting g and b is not required, but
-				    sensible*/
+		                    sensible*/
 		info->sbit_a = data[1];
 	}
 	else if( info->color.colortype == LCT_RGBA )
@@ -10090,9 +10090,9 @@ static void decodeGeneric( unsigned char ** out,
 {
 	unsigned char IEND = 0;
 	const unsigned char * chunk; /*points to beginning of next
-					chunk*/
+	                                chunk*/
 	unsigned char * idat; /*the data from idat chunks, zlib
-				 compressed*/
+	                         compressed*/
 	size_t idatsize           = 0;
 	unsigned char * scanlines = 0;
 	size_t scanlines_size = 0, expected_size = 0;
@@ -10111,8 +10111,8 @@ static void decodeGeneric( unsigned char ** out,
 
 	state->error = lodepng_inspect(
 		w, h, state, in, insize ); /*reads header and resets
-					      other parameters in
-					      state->info_png*/
+	                                      other parameters in
+	                                      state->info_png*/
 	if( state->error )
 		return;
 
@@ -10122,8 +10122,8 @@ static void decodeGeneric( unsigned char ** out,
 		    &state->info_raw ) )
 	{
 		CERROR_RETURN( state->error, 92 ); /*overflow possible
-						      due to amount of
-						      pixels*/
+		                                      due to amount of
+		                                      pixels*/
 	}
 
 	/*the input filesize is a safe upper bound for the sum of idat
@@ -10133,7 +10133,7 @@ static void decodeGeneric( unsigned char ** out,
 		CERROR_RETURN( state->error, 83 ); /*alloc fail*/
 
 	chunk = &in[33]; /*first byte of the first chunk after the
-			    header*/
+	                    header*/
 
 	/*loop through the chunks, ignoring unknown chunks and stopping
 	at IEND chunk. IDAT data is put at the start of the in buffer*/
@@ -10148,7 +10148,7 @@ static void decodeGeneric( unsigned char ** out,
 		{
 			if( state->decoder.ignore_end )
 				break; /*other errors may still happen
-					  though*/
+				          though*/
 			CERROR_BREAK( state->error, 30 );
 		}
 
@@ -10161,7 +10161,7 @@ static void decodeGeneric( unsigned char ** out,
 		{
 			if( state->decoder.ignore_end )
 				break; /*other errors may still happen
-					  though*/
+				          though*/
 			CERROR_BREAK( state->error, 63 );
 		}
 
@@ -10170,8 +10170,8 @@ static void decodeGeneric( unsigned char ** out,
 		{
 			CERROR_BREAK( state->error,
 				64 ); /*error: size of the in buffer
-					 too small to contain next
-					 chunk (or int overflow)*/
+			                 too small to contain next
+			                 chunk (or int overflow)*/
 		}
 
 		data = lodepng_chunk_data_const( chunk );
@@ -10331,7 +10331,7 @@ static void decodeGeneric( unsigned char ** out,
 #endif /*LODEPNG_COMPILE_ANCILLARY_CHUNKS*/
 		}
 		else /*it's not an implemented chunk type, so ignore
-			it: skip over the data*/
+		        it: skip over the data*/
 		{
 			/*error: unknown critical chunk (5th bit of
 			 * first byte of chunk type is 0)*/
@@ -10363,7 +10363,7 @@ static void decodeGeneric( unsigned char ** out,
 
 		if( !state->decoder.ignore_crc &&
 			!unknown ) /*check CRC if wanted, only on known
-				      chunk types*/
+		                      chunk types*/
 		{
 			if( lodepng_chunk_check_crc( chunk ) )
 				CERROR_BREAK( state->error,
@@ -10381,7 +10381,7 @@ static void decodeGeneric( unsigned char ** out,
 	{
 		state->error =
 			106; /* error: PNG file must have PLTE
-				chunk if color type is palette */
+		                chunk if color type is palette */
 	}
 
 	if( !state->error )
@@ -10447,7 +10447,7 @@ static void decodeGeneric( unsigned char ** out,
 	}
 	if( !state->error && scanlines_size != expected_size )
 		state->error = 91; /*decompressed size doesn't match
-				      prediction*/
+		                      prediction*/
 	lodepng_free( idat );
 
 	if( !state->error )
@@ -10510,7 +10510,7 @@ unsigned lodepng_decode( unsigned char ** out,
 			!( state->info_raw.bitdepth == 8 ) )
 		{
 			return 56; /*unsupported color mode
-				      conversion*/
+			              conversion*/
 		}
 
 		outsize = lodepng_get_raw_size(
@@ -10628,7 +10628,7 @@ void lodepng_decoder_settings_init( LodePNGDecoderSettings * settings )
 	settings->max_text_size           = 16777216;
 	settings->max_icc_size =
 		16777216; /* 16MB is much more than enough for
-			     any reasonable ICC profile */
+	                     any reasonable ICC profile */
 #endif /*LODEPNG_COMPILE_ANCILLARY_CHUNKS*/
 	settings->ignore_crc      = 0;
 	settings->ignore_critical = 0;
@@ -10678,7 +10678,7 @@ void lodepng_state_copy(
 }
 
 #endif /* defined(LODEPNG_COMPILE_DECODER) || \
-	  defined(LODEPNG_COMPILE_ENCODER) */
+          defined(LODEPNG_COMPILE_ENCODER) */
 
 #ifdef LODEPNG_COMPILE_ENCODER
 
@@ -10736,7 +10736,7 @@ static unsigned addChunk_PLTE(
 	if( info->palettesize == 0 || info->palettesize > 256 )
 	{
 		return 68; /*invalid palette size, it is only allowed
-			      to be 1-256*/
+		              to be 1-256*/
 	}
 
 	CERROR_TRY_RETURN( lodepng_chunk_init(
@@ -11374,7 +11374,7 @@ static unsigned filter( unsigned char * out,
 		{
 			size_t outindex = ( 1 + linebytes ) *
 				y; /*the extra filterbyte
-				      added to each row*/
+			              added to each row*/
 			size_t inindex = linebytes * y;
 			out[outindex]  = type; /*filter type byte*/
 			filterScanline( &out[outindex + 1],
@@ -11390,8 +11390,8 @@ static unsigned filter( unsigned char * out,
 	{
 		/*adaptive filtering*/
 		unsigned char * attempt[5]; /*five filtering attempts,
-					       one for each filter
-					       type*/
+		                               one for each filter
+		                               type*/
 		size_t smallest = 0;
 		unsigned char type, bestType = 0;
 
@@ -11484,8 +11484,8 @@ static unsigned filter( unsigned char * out,
 				/*now fill the out values*/
 				out[y * ( linebytes + 1 )] =
 					bestType; /*the first byte of a
-						     scanline will be
-						     the filter type*/
+				                     scanline will be
+				                     the filter type*/
 				for( x = 0; x != linebytes; ++x )
 					out[y * ( linebytes + 1 ) + 1 +
 						x] =
@@ -11499,8 +11499,8 @@ static unsigned filter( unsigned char * out,
 	else if( strategy == LFS_ENTROPY )
 	{
 		unsigned char * attempt[5]; /*five filtering attempts,
-					       one for each filter
-					       type*/
+		                               one for each filter
+		                               type*/
 		size_t bestSum = 0;
 		unsigned type, bestType = 0;
 		unsigned count[256];
@@ -11536,10 +11536,10 @@ static unsigned filter( unsigned char * out,
 						++count[attempt[type]
 							       [x]];
 					++count[type]; /*the filter
-							  type itself
-							  is part of
-							  the
-							  scanline*/
+					                  type itself
+					                  is part of
+					                  the
+					                  scanline*/
 					for( x = 0; x != 256; ++x )
 					{
 						sum += ilog2i(
@@ -11562,8 +11562,8 @@ static unsigned filter( unsigned char * out,
 				/*now fill the out values*/
 				out[y * ( linebytes + 1 )] =
 					bestType; /*the first byte of a
-						     scanline will be
-						     the filter type*/
+				                     scanline will be
+				                     the filter type*/
 				for( x = 0; x != linebytes; ++x )
 					out[y * ( linebytes + 1 ) + 1 +
 						x] =
@@ -11580,7 +11580,7 @@ static unsigned filter( unsigned char * out,
 		{
 			size_t outindex = ( 1 + linebytes ) *
 				y; /*the extra filterbyte
-				      added to each row*/
+			              added to each row*/
 			size_t inindex = linebytes * y;
 			unsigned char type =
 				settings->predefined_filters[y];
@@ -11602,8 +11602,8 @@ static unsigned filter( unsigned char * out,
 		only slightly smaller, sometimes even larger, result*/
 		size_t size[5];
 		unsigned char * attempt[5]; /*five filtering attempts,
-					       one for each filter
-					       type*/
+		                               one for each filter
+		                               type*/
 		size_t smallest = 0;
 		unsigned type = 0, bestType = 0;
 		unsigned char * dummy;
@@ -11672,8 +11672,8 @@ static unsigned filter( unsigned char * out,
 				prevline = &in[y * linebytes];
 				out[y * ( linebytes + 1 )] =
 					bestType; /*the first byte of a
-						     scanline will be
-						     the filter type*/
+				                     scanline will be
+				                     the filter type*/
 				for( x = 0; x != linebytes; ++x )
 					out[y * ( linebytes + 1 ) + 1 +
 						x] =
@@ -11779,7 +11779,7 @@ static void Adam7_interlace( unsigned char * out,
 		}
 	}
 	else /*bpp < 8: Adam7 with pixels < 8 bit is a bit trickier:
-		with bit pointers*/
+	        with bit pointers*/
 	{
 		for( i = 0; i != 7; ++i )
 		{
@@ -11787,7 +11787,7 @@ static void Adam7_interlace( unsigned char * out,
 			unsigned ilinebits = bpp * passw[i];
 			unsigned olinebits = bpp * w;
 			size_t obp, ibp; /*bit pointers (for out and in
-					    buffer)*/
+			                    buffer)*/
 			for( y = 0; y < passh[i]; ++y )
 				for( x = 0; x < passw[i]; ++x )
 				{
@@ -11843,10 +11843,10 @@ static unsigned preProcessScanlines( unsigned char ** out,
 			( h *
 				( ( w * bpp + 7u ) /
 					8u ) ); /*image size plus
-						   an extra byte
-						   per scanline +
-						   possible
-						   padding bits*/
+		                                   an extra byte
+		                                   per scanline +
+		                                   possible
+		                                   padding bits*/
 		*out = (unsigned char *)lodepng_malloc( *outsize );
 		if( !( *out ) && ( *outsize ) )
 			error = 83; /*alloc fail*/
@@ -11916,8 +11916,8 @@ static unsigned preProcessScanlines( unsigned char ** out,
 
 		*outsize =
 			filter_passstart[7]; /*image size plus an extra
-						byte per scanline +
-						possible padding bits*/
+		                                byte per scanline +
+		                                possible padding bits*/
 		*out = (unsigned char *)lodepng_malloc( *outsize );
 		if( !( *out ) )
 			error = 83; /*alloc fail*/
@@ -11945,7 +11945,7 @@ static unsigned preProcessScanlines( unsigned char ** out,
 					if( !padded )
 						ERROR_BREAK(
 							83 ); /*alloc
-								 fail*/
+						                 fail*/
 					addPaddingBits( padded,
 						&adam7[passstart[i]],
 						( ( passw[i] * bpp +
@@ -12071,7 +12071,7 @@ unsigned lodepng_encode( unsigned char ** out,
 		always requiring to give a palette when setting this
 		color type is a simpler contract*/
 		state->error = 68; /*invalid palette size, it is only
-				      allowed to be 1-256*/
+		                      allowed to be 1-256*/
 		goto cleanup;
 	}
 	if( state->encoder.zlibsettings.btype > 2 )
@@ -12303,7 +12303,7 @@ unsigned lodepng_encode( unsigned char ** out,
 		if( !gray_icc && !rgb_icc )
 		{
 			state->error = 100; /* Disallowed profile color
-					       type for PNG */
+			                       type for PNG */
 			goto cleanup;
 		}
 		if( gray_icc != gray_png )
@@ -12552,13 +12552,13 @@ unsigned lodepng_encode( unsigned char ** out,
 				state->error = addChunk_tEXt( &outv,
 					"LodePNG",
 					LODEPNG_VERSION_STRING ); /*it's
-								     shorter
-								     as
-								     tEXt
-								     than
-								     as
-								     zTXt
-								     chunk*/
+				                                     shorter
+				                                     as
+				                                     tEXt
+				                                     than
+				                                     as
+				                                     zTXt
+				                                     chunk*/
 				if( state->error )
 					goto cleanup;
 			}
@@ -12730,9 +12730,9 @@ const char * lodepng_error_text( unsigned code )
 		return "no error, everything went ok";
 	case 1:
 		return "nothing done yet"; /*the Encoder/Decoder has
-					      done nothing yet, error
-					      checking makes no sense
-					      yet*/
+		                              done nothing yet, error
+		                              checking makes no sense
+		                              yet*/
 	case 10:
 		return "end of input memory reached without huffman end code"; /*while huffman decoding*/
 	case 11:
@@ -12799,10 +12799,10 @@ const char * lodepng_error_text( unsigned code )
 		return "illegal bit depth for this color type given";
 	case 38:
 		return "the palette is too small or too big"; /*0, or
-								 more
-								 than
-								 256
-								 colors*/
+		                                                 more
+		                                                 than
+		                                                 256
+		                                                 colors*/
 	case 39:
 		return "tRNS chunk before PLTE or has more entries than palette size";
 	case 40:
@@ -12885,12 +12885,12 @@ const char * lodepng_error_text( unsigned code )
 		return "integer overflow in buffer size";
 	case 78:
 		return "failed to open file for reading"; /*file
-							     doesn't
-							     exist or
-							     couldn't
-							     be opened
-							     for
-							     reading*/
+		                                             doesn't
+		                                             exist or
+		                                             couldn't
+		                                             be opened
+		                                             for
+		                                             reading*/
 	case 79:
 		return "failed to open file for writing";
 	case 80:

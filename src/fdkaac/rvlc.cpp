@@ -129,11 +129,11 @@ amm-info@iis.fraunhofer.de
      description:  init RVLC by data from channelinfo, which was
 decoded previously and set up pointers
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - pointer channel info structure
-		   - pointer bitstream structure
+        input:     - pointer rvlc structure
+                   - pointer channel info structure
+                   - pointer bitstream structure
 -----------------------------------------------------------------------------------------------
-	return:    -
+        return:    -
 --------------------------------------------------------------------------------------------
 */
 
@@ -189,10 +189,10 @@ static void rvlcInit( CErRvlcInfo * pRvlc,
 
 	pRvlc->bitstreamIndexRvlFwd =
 		0; /* first bit within RVL coded block as start address
-		      for forward decoding */
+	              for forward decoding */
 	pRvlc->bitstreamIndexRvlBwd = pRvlc->length_of_rvlc_sf -
 		1; /* last bit within RVL coded block as start
-		      address for backward decoding */
+	              address for backward decoding */
 
 	/* skip RVLC-bitstream-part -- pointing now to escapes (if
 	 * present) or to TNS data (if present) */
@@ -222,13 +222,13 @@ static void rvlcInit( CErRvlcInfo * pRvlc,
      description:  Check if a intensity codebook is used in the current
 channel.
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - pointer channel info structure
+        input:     - pointer rvlc structure
+                   - pointer channel info structure
 -----------------------------------------------------------------------------------------------
-	output:    - intensity_used: 0 no intensity codebook is used
-				     1 intensity codebook is used
+        output:    - intensity_used: 0 no intensity codebook is used
+                                     1 intensity codebook is used
 -----------------------------------------------------------------------------------------------
-	return:    -
+        return:    -
 --------------------------------------------------------------------------------------------
 */
 
@@ -265,9 +265,9 @@ static void rvlcCheckIntensityCb( CErRvlcInfo * pRvlc,
      description:  Decode a huffman coded RVLC Escape-word. This value
 is part of a DPCM coded scalefactor.
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
+        input:     - pointer rvlc structure
 -----------------------------------------------------------------------------------------------
-	return:    - a single RVLC-Escape value which had to be applied
+        return:    - a single RVLC-Escape value which had to be applied
 to a DPCM value (which has a absolute value of 7)
 --------------------------------------------------------------------------------------------
 */
@@ -299,7 +299,7 @@ static SCHAR rvlcDecodeEscapeWord(
 
 		CarryBitToBranchValue(
 			carryBit, /* huffman decoding, do a single step
-				     in huffman decoding tree */
+		                     in huffman decoding tree */
 			treeNode,
 			&branchValue,
 			&branchNode );
@@ -324,8 +324,8 @@ static SCHAR rvlcDecodeEscapeWord(
 		{
 			treeNode = *( pEscTree +
 				branchValue ); /* update treeNode for
-						  further step in
-						  decoding tree */
+			                          further step in
+			                          decoding tree */
 		}
 	}
 
@@ -338,28 +338,28 @@ static SCHAR rvlcDecodeEscapeWord(
      function:     rvlcDecodeEscapes
 
      description:  Decodes all huffman coded RVLC Escape Words.
-		   Here a difference to the pseudo-code-implementation
+                   Here a difference to the pseudo-code-implementation
 from standard can be found. A while loop (and not two nested for loops)
 is used for two reasons:
 
-		   1. The plain huffman encoded escapes are decoded
+                   1. The plain huffman encoded escapes are decoded
 before the RVL-coded scalefactors. Therefore the escapes are present in
 the second step when decoding the RVL-coded-scalefactor values in
 forward and backward direction.
 
-		      When the RVL-coded scalefactors are decoded and
+                      When the RVL-coded scalefactors are decoded and
 there a escape is needed, then it is just taken out of the array in
 ascending order.
 
-		   2. It's faster.
+                   2. It's faster.
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - handle to FDK bitstream
+        input:     - pointer rvlc structure
+                   - handle to FDK bitstream
 -----------------------------------------------------------------------------------------------
-	return:    - 0 ok     the decoded escapes seem to be valid
-		   - 1 error  there was a error detected during
+        return:    - 0 ok     the decoded escapes seem to be valid
+                   - 1 error  there was a error detected during
 decoding escapes
-			      --> all escapes are invalid
+                              --> all escapes are invalid
 --------------------------------------------------------------------------------------------
 */
 
@@ -400,10 +400,10 @@ static void rvlcDecodeEscapes(
 
      description:  Decodes a RVL-coded dpcm-word (-part).
 -----------------------------------------------------------------------------------------------
-	input:     - FDK bitstream handle
-		   - pointer rvlc structure
+        input:     - FDK bitstream handle
+                   - pointer rvlc structure
 -----------------------------------------------------------------------------------------------
-	return:    - a dpcm value which is within range [0,1,..,14] in
+        return:    - a dpcm value which is within range [0,1,..,14] in
 case of no errors. The offset of 7 must be subtracted to get a valid
 dpcm scalefactor value. In case of errors a forbidden codeword is
 detected --> returning -1
@@ -433,7 +433,7 @@ SCHAR decodeRVLCodeword( HANDLE_FDK_BITSTREAM bs, CErRvlcInfo * pRvlc )
 
 		CarryBitToBranchValue(
 			carryBit, /* huffman decoding, do a single step
-				     in huffman decoding tree */
+		                     in huffman decoding tree */
 			treeNode,
 			&branchValue,
 			&branchNode );
@@ -460,9 +460,9 @@ SCHAR decodeRVLCodeword( HANDLE_FDK_BITSTREAM bs, CErRvlcInfo * pRvlc )
 						RVLC_ERROR_RVL_SUM_BIT_COUNTER_BELOW_ZERO_BWD;
 				}
 				value = -1; /* signalize an error in
-					       return value, because
-					       too many bits was
-					       decoded */
+				               return value, because
+				               too many bits was
+				               decoded */
 			}
 
 			/* check max value of dpcm value */
@@ -479,21 +479,21 @@ SCHAR decodeRVLCodeword( HANDLE_FDK_BITSTREAM bs, CErRvlcInfo * pRvlc )
 						RVLC_ERROR_FORBIDDEN_CW_DETECTED_BWD;
 				}
 				value = -1; /* signalize an error in
-					       return value, because a
-					       forbidden cw was
-					       detected*/
+				               return value, because a
+				               forbidden cw was
+				               detected*/
 			}
 
 			return value; /* return a dpcm value with
-					 offset +7 or an error status
-				       */
+			                 offset +7 or an error status
+			               */
 		}
 		else
 		{
 			treeNode = *( pRvlCodeTree +
 				branchValue ); /* update treeNode for
-						  further step in
-						  decoding tree */
+			                          further step in
+			                          decoding tree */
 		}
 	}
 
@@ -505,11 +505,11 @@ SCHAR decodeRVLCodeword( HANDLE_FDK_BITSTREAM bs, CErRvlcInfo * pRvlc )
 
      description:  Decode RVL-coded codewords in forward direction.
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - pointer channel info structure
-		   - handle to FDK bitstream
+        input:     - pointer rvlc structure
+                   - pointer channel info structure
+                   - handle to FDK bitstream
 -----------------------------------------------------------------------------------------------
-	return:    -
+        return:    -
 --------------------------------------------------------------------------------------------
 */
 
@@ -716,7 +716,7 @@ static void rvlcDecodeForward( CErRvlcInfo * pRvlc,
 	{
 		dpcm = decodeRVLCodeword(
 			bs, pRvlc ); /* dpcm_is_last_position
-				      */
+		                      */
 		if( dpcm < 0 )
 		{
 			pRvlc->conceal_max = bnds;
@@ -757,11 +757,11 @@ static void rvlcDecodeForward( CErRvlcInfo * pRvlc,
 
      description:  Decode RVL-coded codewords in backward direction.
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - pointer channel info structure
-		   - handle FDK bitstream
+        input:     - pointer rvlc structure
+                   - pointer channel info structure
+                   - handle FDK bitstream
 -----------------------------------------------------------------------------------------------
-	return:    -
+        return:    -
 --------------------------------------------------------------------------------------------
 */
 
@@ -799,7 +799,7 @@ static void rvlcDecodeBackward( CErRvlcInfo * pRvlc,
 	{
 		dpcm = decodeRVLCodeword(
 			bs, pRvlc ); /* dpcm_is_last_position
-				      */
+		                      */
 		if( dpcm < 0 )
 		{
 			pRvlc->dpcm_is_last_position = 0;
@@ -1034,10 +1034,10 @@ static void rvlcDecodeBackward( CErRvlcInfo * pRvlc,
      description:  Call RVLC concealment if error was detected in
 decoding process
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - pointer channel info structure
+        input:     - pointer rvlc structure
+                   - pointer channel info structure
 -----------------------------------------------------------------------------------------------
-	return:    -
+        return:    -
 --------------------------------------------------------------------------------------------
 */
 
@@ -1402,11 +1402,11 @@ static void rvlcFinalErrorDetection(
 
      description:  Read RVLC ESC1 data (side info) from bitstream.
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - pointer channel info structure
-		   - pointer bitstream structure
+        input:     - pointer rvlc structure
+                   - pointer channel info structure
+                   - pointer bitstream structure
 -----------------------------------------------------------------------------------------------
-	return:    -
+        return:    -
 --------------------------------------------------------------------------------------------
 */
 
@@ -1428,7 +1428,7 @@ void CRvlc_Read( CAacDecoderChannelInfo * pAacDecoderChannelInfo,
 	pRvlc->dpcm_noise_last_position = 0; /* only for debugging */
 	pRvlc->length_of_rvlc_escapes =
 		-1; /* default value is used for error
-		       detection and concealment */
+	               detection and concealment */
 
 	/* read only error sensitivity class 1 data (ESC 1 - data) */
 	pRvlc->sf_concealment  = FDKreadBits( bs, 1 ); /* #1 */
@@ -1489,19 +1489,19 @@ void CRvlc_Read( CAacDecoderChannelInfo * pAacDecoderChannelInfo,
      function:     CRvlc_Decode
 
      description:  Decode rvlc data
-		   The function reads both the escape sequences and the
+                   The function reads both the escape sequences and the
 scalefactors in forward and backward direction. If an error occured
 during decoding process which can not be concealed with the rvlc
 concealment frame concealment will be initiated. Then the element
 "rvlcCurrentScaleFactorOK" in the decoder channel info is set to 0
 otherwise it is set to 1.
 -----------------------------------------------------------------------------------------------
-	input:     - pointer rvlc structure
-		   - pointer channel info structure
-		   - pointer to persistent channel info structure
-		   - pointer bitstream structure
+        input:     - pointer rvlc structure
+                   - pointer channel info structure
+                   - pointer to persistent channel info structure
+                   - pointer bitstream structure
 -----------------------------------------------------------------------------------------------
-	return:    ErrorStatus = AAC_DEC_OK
+        return:    ErrorStatus = AAC_DEC_OK
 --------------------------------------------------------------------------------------------
 */
 

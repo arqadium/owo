@@ -113,9 +113,9 @@ amm-info@iis.fraunhofer.de
 #define FUNCTION_CBlock_ScaleSpectralData_func1
 
 /* Note: This loop is only separated for ARM in order to save cycles
-	 by loop unrolling. The ARM core provides by default a 5-cycle
-	 loop overhead per sample, that goes down to 1-cycle per sample
-	 with an optimal 4x-loop construct (do - 4x - while).
+         by loop unrolling. The ARM core provides by default a 5-cycle
+         loop overhead per sample, that goes down to 1-cycle per sample
+         with an optimal 4x-loop construct (do - 4x - while).
 */
 static inline void CBlock_ScaleSpectralData_func1(
 	FIXP_DBL * pSpectrum,

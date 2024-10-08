@@ -213,13 +213,13 @@ const FIXP_CFG dequantCLD__FDK[31] = { SCALE_CLD2( -150.0f ),
 	( FL2FXCONST_CFG( a / (float)( 1 << IPD_SCALE ) ) )
 const FIXP_CFG dequantIPD__FDK[16] = {
 	/* SCALE_IPD(0.000000000f), SCALE_IPD(0.392699082f),
-	   SCALE_IPD(0.785398163f), SCALE_IPD(1.178097245f),
-	   SCALE_IPD(1.570796327f), SCALE_IPD(1.963495408f),
-	   SCALE_IPD(2.356194490f), SCALE_IPD(2.748893572f),
-	   SCALE_IPD(3.141592654f), SCALE_IPD(3.534291735f),
-	   SCALE_IPD(3.926990817f), SCALE_IPD(4.319689899f),
-	   SCALE_IPD(4.712388980f), SCALE_IPD(5.105088062f),
-	   SCALE_IPD(5.497787144f), SCALE_IPD(5.890486225f) */
+           SCALE_IPD(0.785398163f), SCALE_IPD(1.178097245f),
+           SCALE_IPD(1.570796327f), SCALE_IPD(1.963495408f),
+           SCALE_IPD(2.356194490f), SCALE_IPD(2.748893572f),
+           SCALE_IPD(3.141592654f), SCALE_IPD(3.534291735f),
+           SCALE_IPD(3.926990817f), SCALE_IPD(4.319689899f),
+           SCALE_IPD(4.712388980f), SCALE_IPD(5.105088062f),
+           SCALE_IPD(5.497787144f), SCALE_IPD(5.890486225f) */
 	SCALE_IPD( 0.00000000000000f ),
 	SCALE_IPD( 0.392699082f ),
 	SCALE_IPD( 0.78539816339745f ),
@@ -252,26 +252,26 @@ const FIXP_CFG dequantIPD__FDK[16] = {
   10.0, 13.0, 16.0, 19.0, 22.0, 25.0, 30.0, 35.0, 40.0, 45.0, 150.0 };
   float dequantIPD[] =
   {0.f,0.392699082f,0.785398163f,1.178097245f,1.570796327f,1.963495408f,
-			2.35619449f,2.748893572f,3.141592654f,3.534291735f,3.926990817f,
-			4.319689899f,4.71238898f,5.105088062f,5.497787144f,5.890486225f};
+                        2.35619449f,2.748893572f,3.141592654f,3.534291735f,3.926990817f,
+                        4.319689899f,4.71238898f,5.105088062f,5.497787144f,5.890486225f};
 
   for (ipdIdx=0; ipdIdx<16; ipdIdx++)
     for (cldIdx=0; cldIdx<31; cldIdx++)
       for (iccIdx=0; iccIdx<8; iccIdx++) {
-	ipd = dequantIPD[ipdIdx];
-	cld = dequantCLD[cldIdx];
-	icc = dequantICC[iccIdx];
-	iidLin = (float) pow(10.0f, cld / 20.0f);
-	iidLin2 = iidLin * iidLin;
-	iidLin21 = iidLin2 + 1.0f;
-	sinIpd = (float) sin(ipd);
-	cosIpd = (float) cos(ipd);
-	temp1 = 2.0f * icc * iidLin;
-	temp1c = temp1 * cosIpd;
-	ratio = (iidLin21 + temp1c) / (iidLin21 + temp1) + ABS_THR;
-	w2 = (float) pow(ratio, 0.25f);
-	w1 = 2.0f - w2;
-	dequantIPD_CLD_ICC_splitAngle__FDK[ipdIdx][cldIdx][iccIdx] =
+        ipd = dequantIPD[ipdIdx];
+        cld = dequantCLD[cldIdx];
+        icc = dequantICC[iccIdx];
+        iidLin = (float) pow(10.0f, cld / 20.0f);
+        iidLin2 = iidLin * iidLin;
+        iidLin21 = iidLin2 + 1.0f;
+        sinIpd = (float) sin(ipd);
+        cosIpd = (float) cos(ipd);
+        temp1 = 2.0f * icc * iidLin;
+        temp1c = temp1 * cosIpd;
+        ratio = (iidLin21 + temp1c) / (iidLin21 + temp1) + ABS_THR;
+        w2 = (float) pow(ratio, 0.25f);
+        w1 = 2.0f - w2;
+        dequantIPD_CLD_ICC_splitAngle__FDK[ipdIdx][cldIdx][iccIdx] =
   (float) atan2(w2 * sinIpd, w1 * iidLin + w2 * cosIpd);
       }
 */
@@ -4307,9 +4307,9 @@ const DATA_TYPE_H H11_nc[31][8] = { { SC_H( 0.0000000316f ),
 		SC_H( 0.9999738336f ),
 		SC_H( 0.9999839067f ) },
 	/* { SC_H( 1.0000000000f), SC_H( 1.0000000000f),
-	   SC_H( 1.0000000000f), SC_H( 1.0000000000f),
-	   SC_H( 1.0000000000f), SC_H( 1.0000000000f),
-	   SC_H( 1.0000000000f), SC_H( 1.0000000000f)} */
+           SC_H( 1.0000000000f), SC_H( 1.0000000000f),
+           SC_H( 1.0000000000f), SC_H( 1.0000000000f),
+           SC_H( 1.0000000000f), SC_H( 1.0000000000f)} */
 	{ FX_DBL2FX_CFG( MAXVAL_DBL ),
 		FX_DBL2FX_CFG( MAXVAL_DBL ),
 		FX_DBL2FX_CFG( MAXVAL_DBL ),

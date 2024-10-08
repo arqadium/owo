@@ -113,7 +113,7 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/psy_const.h"
 
 /* static const float scaleMinThres = 1.0f; */ /* 0.75f for 3db boost
-						*/
+                                                */
 
 void FDKaacEnc_MsStereoProcessing( PSY_DATA * RESTRICT psyData[( 2 )],
 	PSY_OUT_CHANNEL * psyOutChannel[2],
@@ -128,45 +128,45 @@ void FDKaacEnc_MsStereoProcessing( PSY_DATA * RESTRICT psyData[( 2 )],
 {
 	FIXP_DBL * sfbEnergyLeft =
 		psyData[0]->sfbEnergy.Long; /* modified where msMask==1
-					     */
+	                                     */
 	FIXP_DBL * sfbEnergyRight =
 		psyData[1]->sfbEnergy.Long; /* modified where msMask==1
-					     */
+	                                     */
 	const FIXP_DBL * sfbEnergyMid  = psyData[0]->sfbEnergyMS.Long;
 	const FIXP_DBL * sfbEnergySide = psyData[1]->sfbEnergyMS.Long;
 	FIXP_DBL * sfbThresholdLeft =
 		psyData[0]->sfbThreshold.Long; /* modified where
-						  msMask==1 */
+	                                          msMask==1 */
 	FIXP_DBL * sfbThresholdRight =
 		psyData[1]->sfbThreshold.Long; /* modified where
-						  msMask==1 */
+	                                          msMask==1 */
 
 	FIXP_DBL * sfbSpreadEnLeft  = psyData[0]->sfbSpreadEnergy.Long;
 	FIXP_DBL * sfbSpreadEnRight = psyData[1]->sfbSpreadEnergy.Long;
 
 	FIXP_DBL * sfbEnergyLeftLdData =
 		psyOutChannel[0]->sfbEnergyLdData; /* modified where
-						    * msMask==1
-						    */
+	                                            * msMask==1
+	                                            */
 	FIXP_DBL * sfbEnergyRightLdData =
 		psyOutChannel[1]->sfbEnergyLdData; /* modified where
-						    * msMask==1
-						    */
+	                                            * msMask==1
+	                                            */
 	FIXP_DBL * sfbEnergyMidLdData  = psyData[0]->sfbEnergyMSLdData;
 	FIXP_DBL * sfbEnergySideLdData = psyData[1]->sfbEnergyMSLdData;
 	FIXP_DBL * sfbThresholdLeftLdData =
 		psyOutChannel[0]->sfbThresholdLdData; /* modified where
-							 msMask==1 */
+	                                                 msMask==1 */
 	FIXP_DBL * sfbThresholdRightLdData =
 		psyOutChannel[1]->sfbThresholdLdData; /* modified where
-							 msMask==1 */
+	                                                 msMask==1 */
 
 	FIXP_DBL * mdctSpectrumLeft =
 		psyData[0]->mdctSpectrum; /* modified where msMask==1
-					   */
+	                                   */
 	FIXP_DBL * mdctSpectrumRight =
 		psyData[1]->mdctSpectrum; /* modified where msMask==1
-					   */
+	                                   */
 
 	INT sfb, sfboffs, j; /* loop counters         */
 	FIXP_DBL pnlrLdData, pnmsLdData;
@@ -176,7 +176,7 @@ void FDKaacEnc_MsStereoProcessing( PSY_DATA * RESTRICT psyData[( 2 )],
 
 	INT msMaskTrueSomewhere = 0; /* to determine msDigest */
 	INT numMsMaskFalse = 0; /* number of non-intensity bands where
-				   L/R coding is used */
+	                           L/R coding is used */
 
 	for( sfb = 0; sfb < sfbCnt; sfb += sfbPerGroup )
 	{
@@ -190,17 +190,17 @@ void FDKaacEnc_MsStereoProcessing( PSY_DATA * RESTRICT psyData[( 2 )],
 				FIXP_DBL tmp;
 
 				/*
-					  minThreshold=min(sfbThresholdLeft[sfb+sfboffs],
+				          minThreshold=min(sfbThresholdLeft[sfb+sfboffs],
 				   sfbThresholdRight[sfb+sfboffs])*scaleMinThres;
 				   pnlr =
 				   (sfbThresholdLeft[sfb+sfboffs]/
-						 max(sfbEnergyLeft[sfb+sfboffs],sfbThresholdLeft[sfb+sfboffs]))*
-						 (sfbThresholdRight[sfb+sfboffs]/
-						 max(sfbEnergyRight[sfb+sfboffs],sfbThresholdRight[sfb+sfboffs]));
-					  pnms =
+				                 max(sfbEnergyLeft[sfb+sfboffs],sfbThresholdLeft[sfb+sfboffs]))*
+				                 (sfbThresholdRight[sfb+sfboffs]/
+				                 max(sfbEnergyRight[sfb+sfboffs],sfbThresholdRight[sfb+sfboffs]));
+				          pnms =
 				   (minThreshold/max(sfbEnergyMid[sfb+sfboffs],minThreshold))*
-						 (minThreshold/max(sfbEnergySide[sfb+sfboffs],minThreshold));
-					  useMS = (pnms > pnlr);
+				                 (minThreshold/max(sfbEnergySide[sfb+sfboffs],minThreshold));
+				          useMS = (pnms > pnlr);
 				*/
 
 				/* we assume that scaleMinThres == 1.0f
@@ -214,10 +214,10 @@ void FDKaacEnc_MsStereoProcessing( PSY_DATA * RESTRICT psyData[( 2 )],
 				/* pnlrLdData =
 				   sfbThresholdLeftLdData[sfb+sfboffs]
 				   -
-					      max(sfbEnergyLeftLdData[sfb+sfboffs],
+				              max(sfbEnergyLeftLdData[sfb+sfboffs],
 				   sfbThresholdLeftLdData[sfb+sfboffs])
 				   +
-					      sfbThresholdRightLdData[sfb+sfboffs]
+				              sfbThresholdRightLdData[sfb+sfboffs]
 				   -
 				   max(sfbEnergyRightLdData[sfb+sfboffs],
 				   sfbThresholdRightLdData[sfb+sfboffs]);

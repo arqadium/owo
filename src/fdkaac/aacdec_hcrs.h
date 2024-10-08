@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Robert Weidner (DSP Solutions)
 
    Description: HCR Decoder: Defines of state-constants, masks and
-		state-prototypes
+                state-prototypes
 
 *******************************************************************************/
 
@@ -116,7 +116,7 @@ amm-info@iis.fraunhofer.de
 #include <fdkaac/FDK_bitstream.h>
 /* The four different kinds of types of states are: */
 /* different states are defined as constants */ /* start   middle=self
-						   next stop */
+                                                   next stop */
 #define STOP_THIS_STATE \
 	0 /*                                                                      */
 #define BODY_ONLY 1 /*   X          X                X */

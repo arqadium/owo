@@ -137,8 +137,8 @@ typedef struct
 	FIXP_DBL * bufferHFImag[13]; /*!< HF imag delay lines. */
 
 	INT bufferLFpos; /*!< Position to write incoming data into
-			  * ringbuffer.
-			  */
+	                  * ringbuffer.
+	                  */
 	INT bufferHFpos; /*!< Delay line positioning. */
 	INT nrBands; /*!< Number of QMF bands. */
 	INT cplxBands; /*!< Number of complex QMF bands.*/
@@ -151,7 +151,7 @@ typedef struct
 	UINT HFmemorySize; /*!< Size of HF states buffer. */
 
 	HANDLE_FDK_HYBRID_SETUP pSetup; /*!< Pointer to filter setup.
-					 */
+	                                 */
 
 } FDK_ANA_HYB_FILTER;
 
@@ -161,7 +161,7 @@ typedef struct
 	INT cplxBands; /*!< Number of complex QMF bands.*/
 
 	HANDLE_FDK_HYBRID_SETUP pSetup; /*!< Pointer to filter setup.
-					 */
+	                                 */
 
 } FDK_SYN_HYB_FILTER;
 

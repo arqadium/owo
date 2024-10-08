@@ -133,17 +133,17 @@ typedef struct
 INT autoCorr2nd_real(
 	ACORR_COEFS * ac, /*!< Pointer to autocorrelation coeffs */
 	const FIXP_DBL * reBuffer, /*!< Pointer to to real part of
-				      spectrum */
+                                      spectrum */
 	const int len /*!< Number of qmf slots */
 );
 
 INT autoCorr2nd_cplx(
 	ACORR_COEFS * ac, /*!< Pointer to autocorrelation coeffs */
 	const FIXP_DBL * reBuffer, /*!< Pointer to to real part of
-				      spectrum */
+                                      spectrum */
 	const FIXP_DBL * imBuffer, /*!< Pointer to imag part of
-				    * spectrum
-				    */
+                                    * spectrum
+                                    */
 	const int len /*!< Number of qmf slots */
 );
 

@@ -111,11 +111,11 @@ amm-info@iis.fraunhofer.de
 #include "fdkaac/aacdec_hcr_bit.h"
 
 /*---------------------------------------------------------------------------------------------
-	description:  This function toggles the read direction.
+        description:  This function toggles the read direction.
 -----------------------------------------------------------------------------------------------
-	input:        current read direction
+        input:        current read direction
 -----------------------------------------------------------------------------------------------
-	return:       new read direction
+        return:       new read direction
 --------------------------------------------------------------------------------------------
 */
 UCHAR ToggleReadDirection( UCHAR readDirection )
@@ -135,13 +135,13 @@ UCHAR ToggleReadDirection( UCHAR readDirection )
 according to read direction. It is called very often, therefore it
 makes sense to inline it (runtime).
 -----------------------------------------------------------------------------------------------
-	input:    - handle to FDK bitstream
-		  - reference value marking start of bitfield
-		  - pLeftStartOfSegment
-		  - pRightStartOfSegment
-		  - readDirection
+        input:    - handle to FDK bitstream
+                  - reference value marking start of bitfield
+                  - pLeftStartOfSegment
+                  - pRightStartOfSegment
+                  - readDirection
 -----------------------------------------------------------------------------------------------
-	return:   - bit from bitstream
+        return:   - bit from bitstream
 --------------------------------------------------------------------------------------------
 */
 UINT HcrGetABitFromBitstream( HANDLE_FDK_BITSTREAM bs,

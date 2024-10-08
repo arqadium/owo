@@ -202,8 +202,8 @@ static DRC_ERROR _interpolateDrcGain(
 	/* get start index offset and buffer index for downsampled
 	 * interpolation */
 	/* start_modulo = (start+timePrev)%stepsize; */ /* stepsize is
-							   a power of 2
-							 */
+	                                                   a power of 2
+	                                                 */
 	start_modulo = ( start + timePrev ) & ( stepsize - 1 );
 	start_offset = ( start_modulo ? stepsize - start_modulo : 0 );
 	/* n_buf = (start + timePrev + start_offset)/stepsize; */
@@ -253,7 +253,7 @@ static DRC_ERROR _processNodeSegments( const int frameSize,
 	const int offset,
 	const SHORT stepsize,
 	const NODE_LIN nodePrevious, /* the last node of the previous
-					frame */
+                                        frame */
 	const FIXP_DBL channelGain,
 	FIXP_DBL * buffer )
 {
@@ -347,8 +347,8 @@ processDrcTime( HANDLE_DRC_GAIN_DECODER hGainDec,
 
 	if( ( delaySamples + offset ) > ( NUM_LNB_FRAMES - 2 ) *
 			hGainDec->frameSize ) /* if delaySamples is too
-						 big, NUM_LNB_FRAMES
-						 should be increased */
+	                                         big, NUM_LNB_FRAMES
+	                                         should be increased */
 		return DE_NOT_OK;
 
 	err = _prepareLnbIndex( pActiveDrc,
@@ -449,10 +449,10 @@ processDrcTime( HANDLE_DRC_GAIN_DECODER hGainDec,
 									[lnbIx] +
 								b] );
 				else /* lnbIndexForChannel = -1 means
-					"no DRC processing", due to
-					drcInstructionsIndex < 0,
-					drcSetId < 0 or channel group <
-					0 */
+				        "no DRC processing", due to
+				        drcInstructionsIndex < 0,
+				        drcSetId < 0 or channel group <
+				        0 */
 					pLnb = pDummyLnb;
 
 				if( activeDrcIndex ==
@@ -485,8 +485,8 @@ processDrcTime( HANDLE_DRC_GAIN_DECODER hGainDec,
 			}
 			deinterleavedAudio +=
 				timeDataChannelOffset; /* proceed to
-							  next channel
-							*/
+			                                  next channel
+			                                */
 		}
 	}
 	return DE_OK;
@@ -536,8 +536,8 @@ processDrcSubband( HANDLE_DRC_GAIN_DECODER hGainDec,
 
 	if( ( delaySamples + offset ) > ( NUM_LNB_FRAMES - 2 ) *
 			hGainDec->frameSize ) /* if delaySamples is too
-						 big, NUM_LNB_FRAMES
-						 should be increased */
+	                                         big, NUM_LNB_FRAMES
+	                                         should be increased */
 		return DE_NOT_OK;
 
 	switch( subbandDomainMode )
@@ -569,7 +569,7 @@ processDrcSubband( HANDLE_DRC_GAIN_DECODER hGainDec,
 	}
 
 	/* frameSizeSb = hGainDec->frameSize/L; */ /* L is a power of 2
-						    */
+	                                            */
 	frameSizeSb = hGainDec->frameSize >>
 		( 15 - fixnormz_S( L ) ); /* timeslots per frame */
 
@@ -594,9 +594,9 @@ processDrcSubband( HANDLE_DRC_GAIN_DECODER hGainDec,
 		return err;
 
 	if( !pActiveDrc->subbandGainsReady ) /* only for the first time
-						per frame that
-						processDrcSubband is
-						called */
+	                                        per frame that
+	                                        processDrcSubband is
+	                                        called */
 	{
 		/* write subbandGains */
 		for( g = 0; g < pInst->nDrcChannelGroups; g++ )

@@ -206,7 +206,7 @@ typedef struct
 	UCHAR targetLayoutRequested;
 	UCHAR targetChannelCountRequested;
 	LONG audioSampleRate; /* needed for complexity estimation,
-				 currently not supported */
+	                         currently not supported */
 
 	/* loudness normalization parameters */
 	UCHAR loudnessNormalizationOn;
@@ -218,8 +218,8 @@ typedef struct
 	MEASUREMENT_SYSTEM_REQUEST loudnessMeasurementSystem;
 	LOUDNESS_PREPROCESSING_REQUEST
 	loudnessMeasurementPreProc; /* not
-				       supported
-				     */
+	                               supported
+	                             */
 	LONG deviceCutOffFrequency; /* not supported */
 	FIXP_DBL loudnessNormalizationGainDbMax; /* e = 7 */
 	FIXP_DBL loudnessNormalizationGainModificationDb; /* e = 7 */
@@ -534,7 +534,7 @@ struct s_drcdec_selection_process
 	SEL_PROC_INPUT selProcInput;
 	DRCDEC_SELECTION
 	selectionData[2]; /* 2 instances, one before and one after
-			     selection */
+	                     selection */
 };
 
 DRCDEC_SELECTION_PROCESS_RETURN
@@ -628,8 +628,8 @@ drcDec_SelectionProcess_SetParam(
 		if( requestValue >
 			FL2FXCONST_DBL( -10.0f /
 				(float)( 1 << 7 ) ) ) /* recommended
-							 maximum value
-						       */
+		                                         maximum value
+		                                       */
 			requestValue = FL2FXCONST_DBL(
 				-10.0f / (float)( 1 << 7 ) );
 		diff |= _compAssign(
@@ -795,8 +795,8 @@ drcDec_SelectionProcess_SetParam(
 			FX_DBL2FX_SGL( requestValue +
 				(FIXP_DBL)( 1
 					<< 15 ) ) ); /* convert to
-							FIXP_SGL with
-							rounding */
+		                                        FIXP_SGL with
+		                                        rounding */
 		break;
 	case SEL_PROC_COMPRESS:
 		if( ( requestValue < (FIXP_DBL)0 ) ||
@@ -808,8 +808,8 @@ drcDec_SelectionProcess_SetParam(
 			FX_DBL2FX_SGL( requestValue +
 				(FIXP_DBL)( 1
 					<< 15 ) ) ); /* convert to
-							FIXP_SGL with
-							rounding */
+		                                        FIXP_SGL with
+		                                        rounding */
 		break;
 	default:
 		return DRCDEC_SELECTION_PROCESS_INVALID_PARAM;
@@ -1288,9 +1288,9 @@ static DRCDEC_SELECTION_PROCESS_RETURN _preSelectionRequirement5(
 	if( pCoef->drcLocation !=
 		pDrcInstructionUniDrc
 			->drcLocation ) /* drcLocation must
-					   be
-					   LOCATION_SELECTED
-					 */
+	                                   be
+	                                   LOCATION_SELECTED
+	                                 */
 	{
 		*pMatchFound = 0;
 		return DRCDEC_SELECTION_PROCESS_NO_ERROR;
@@ -1557,8 +1557,8 @@ static DRCDEC_SELECTION_PROCESS_RETURN _preSelectionRequirement8(
 				pData->pInst = pDrcInstructionUniDrc;
 				pData->selectionFlag =
 					1; /* signal pre-selection step
-					      dealing with
-					      drcSetTargetLoudness */
+				              dealing with
+				              drcSetTargetLoudness */
 
 				if( hSelProcInput
 						->loudnessNormalizationOn )
@@ -2200,7 +2200,7 @@ static DRCDEC_SELECTION_PROCESS_RETURN _selectSingleDrcCharacteristic(
 
 			if( indexDrcCoeff > pCoef->gainSetCount -
 					1 ) /* check for parametricDRC
-					     */
+			                     */
 			{
 				return DRCDEC_SELECTION_PROCESS_NO_ERROR;
 			}
@@ -3024,9 +3024,9 @@ static DRCDEC_SELECTION_PROCESS_RETURN _generateOutputInfo(
 						->numSelectedDrcSets =
 						hasDependend +
 						1; /* ducking
-						    * overrides
-						    * fading
-						    */
+					            * overrides
+					            * fading
+					            */
 
 					hSelProcOutput->selectedDrcSetIds
 						[hSelProcOutput->numSelectedDrcSets] =
@@ -3177,7 +3177,8 @@ static DRCDEC_SELECTION_PROCESS_RETURN _selectDownmixMatrix(
 					FIXP_DBL downmixOffset = getDownmixOffset(
 						pDown,
 						hSelProcOutput
-							->baseChannelCount ); /* e = 1 */
+							->baseChannelCount ); /* e = 1
+					                                       */
 
 					for( j = 0; j <
 						hSelProcOutput
@@ -3752,12 +3753,12 @@ static DRCDEC_SELECTION_PROCESS_RETURN _getMethodValue(
 	const int columns                  = 12;
 	const int pOrdering[rows][columns] = {
 		{ 0, 0, 8, 0, 1, 3, 0, 5, 6, 7, 4, 2 }, /* default =
-							 * bonus1770
-							 */
+	                                                 * bonus1770
+	                                                 */
 		{ 0, 0, 8, 0, 1, 3, 0, 5, 6, 7, 4, 2 }, /* bonus1770 */
 		{ 0, 0, 1, 0, 8, 5, 0, 2, 3, 4, 6, 7 }, /* bonusUser */
 		{ 0, 0, 3, 0, 1, 8, 0, 4, 5, 6, 7, 2 }, /* bonusExpert
-							 */
+	                                                 */
 		{ 0, 0, 5, 0, 1, 3, 0, 8, 6, 7, 4, 2 }, /* ResA */
 		{ 0, 0, 5, 0, 1, 3, 0, 6, 8, 7, 4, 2 }, /* ResB */
 		{ 0, 0, 5, 0, 1, 3, 0, 6, 7, 8, 4, 2 }, /* ResC */
@@ -3775,9 +3776,9 @@ static DRCDEC_SELECTION_PROCESS_RETURN _getMethodValue(
 			4,
 			0,
 			0 }, /* ProgramLoudness
-			      */
+	                      */
 		{ 0, 7, 0, 0, 0, 0, 6, 5, 4, 3, 2, 1 } /* PeakLoudness
-							*/
+	                                                */
 	};
 
 	if( measurementSystemRequested < 0 ||
@@ -4274,8 +4275,8 @@ static DRCDEC_SELECTION_PROCESS_RETURN _getSignalPeakLevel(
 			FIXP_DBL coeff;
 			FIXP_DBL sum,
 				maxSum; /* e = 7, so it is possible to
-					   sum up up to 32 downmix
-					   coefficients (with e = 2) */
+			                   sum up up to 32 downmix
+			                   coefficients (with e = 2) */
 			int i, j;
 			DOWNMIX_INSTRUCTIONS * pDown = &(
 				hUniDrcConfig->downmixInstructions
@@ -4284,7 +4285,7 @@ static DRCDEC_SELECTION_PROCESS_RETURN _getSignalPeakLevel(
 				pDown,
 				hUniDrcConfig->channelLayout
 					.baseChannelCount ); /* e = 1
-							      */
+			                                      */
 			maxSum = (FIXP_DBL)0;
 
 			for( i = 0; i < pDown->targetChannelCount;
@@ -4323,7 +4324,7 @@ static DRCDEC_SELECTION_PROCESS_RETURN _getSignalPeakLevel(
                                         &dB_e ); /* e_maxSum = 7 */
 				downmixPeakLevelDB = scaleValue( dB_m,
 					dB_e - 7 ); /* e_downmixPeakLevelDB
-						       = 7 */
+				                       = 7 */
 			}
 		}
 

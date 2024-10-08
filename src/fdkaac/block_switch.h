@@ -135,15 +135,15 @@ typedef struct
 	INT windowShape;
 	INT lastWindowShape;
 	UINT nBlockSwitchWindows; /* number of windows for energy
-				   * calculation
-				   */
+	                           * calculation
+	                           */
 	INT attack;
 	INT lastattack;
 	INT attackIndex;
 	INT lastAttackIndex;
 	INT allowShortFrames; /* for Low Delay, don't allow short
-			       * frames
-			       */
+	                       * frames
+	                       */
 	INT allowLookAhead; /* for Low Delay, don't do look-ahead */
 	INT noOfGroups;
 	INT groupLen[MAX_NO_OF_GROUPS];
@@ -151,17 +151,17 @@ typedef struct
 
 	FIXP_DBL
 	windowNrg[2][BLOCK_SWITCH_WINDOWS]; /* time signal energy in
-					       Subwindows (last and
-					       current) */
+	                                       Subwindows (last and
+	                                       current) */
 	FIXP_DBL windowNrgF[2][BLOCK_SWITCH_WINDOWS]; /* filtered time
-							 signal energy
-							 in segments
-							 (last and
-							 current) */
+	                                                 signal energy
+	                                                 in segments
+	                                                 (last and
+	                                                 current) */
 	FIXP_DBL accWindowNrg; /* recursively accumulated windowNrgF */
 
 	FIXP_DBL iirStates[BLOCK_SWITCHING_IIR_LEN]; /* filter
-							delay-line */
+	                                                delay-line */
 
 } BLOCK_SWITCHING_CONTROL;
 

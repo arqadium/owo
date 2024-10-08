@@ -248,8 +248,8 @@ void CAacDecoder_SyncQmfMode( HANDLE_AACDECODER self )
 		case MPS_OK:
 			break;
 		case MPS_INVALID_PARAMETER: { /* Only one mode
-						 supported. Find out
-						 which one: */
+			                         supported. Find out
+			                         which one: */
 			LIB_INFO libInfo[FDK_MODULE_LAST];
 			UINT mpsCaps;
 
@@ -612,7 +612,7 @@ static INT findElementInstanceTag( INT elementTag,
 				( elementId == pElementIdTab[el] ) )
 			{
 				return 1; /* element instance tag found
-					   */
+				           */
 			}
 			chCnt += ( pElementIdTab[el] == ID_CPE ) ? 2
 								 : 1;
@@ -651,7 +651,7 @@ static INT validateElementInstanceTags( CProgramConfig * pce,
 				    nElements ) )
 			{
 				return 0; /* element instance tag not
-					     in raw_data_block() */
+				             in raw_data_block() */
 			}
 		}
 		for( int el = 0; el < pce->NumSideChannelElements;
@@ -667,7 +667,7 @@ static INT validateElementInstanceTags( CProgramConfig * pce,
 				    nElements ) )
 			{
 				return 0; /* element instance tag not
-					     in raw_data_block() */
+				             in raw_data_block() */
 			}
 		}
 		for( int el = 0; el < pce->NumBackChannelElements;
@@ -683,7 +683,7 @@ static INT validateElementInstanceTags( CProgramConfig * pce,
 				    nElements ) )
 			{
 				return 0; /* element instance tag not
-					     in raw_data_block() */
+				             in raw_data_block() */
 			}
 		}
 		for( int el = 0; el < pce->NumLfeChannelElements;
@@ -698,7 +698,7 @@ static INT validateElementInstanceTags( CProgramConfig * pce,
 				    nElements ) )
 			{
 				return 0; /* element instance tag not
-					     in raw_data_block() */
+				             in raw_data_block() */
 			}
 		}
 	}
@@ -708,8 +708,8 @@ static INT validateElementInstanceTags( CProgramConfig * pce,
 	}
 
 	return 1; /* all element instance tags found in
-		   * raw_data_block()
-		   */
+	           * raw_data_block()
+	           */
 }
 
 /*!
@@ -764,24 +764,24 @@ static int CProgramConfigElement_Read( HANDLE_FDK_BITSTREAM bs,
 			switch( CProgramConfig_Compare( pce, tmpPce ) )
 			{
 			case 1: /* Channel configuration not changed.
-				   Just new metadata. */
+			           Just new metadata. */
 				FDKmemcpy( pce,
 					tmpPce,
 					sizeof( CProgramConfig ) ); /* Store
-								       the
-								       complete
-								       PCE */
+				                                       the
+				                                       complete
+				                                       PCE */
 				pceStatus = 1; /* New PCE but no change
-						  of config */
+				                  of config */
 				break;
 			case 2: /* The number of channels are identical
-				   but not the config */
+			           but not the config */
 			case -1: /* The channel configuration is
-				    completely different */
+			            completely different */
 				pceStatus = -1; /* Not supported! */
 				break;
 			case 0: /* Nothing to do because PCE matches
-				   the old one exactly. */
+			           the old one exactly. */
 			default:
 				/* pceStatus = 0; */
 				break;
@@ -929,8 +929,8 @@ CAacDecoder_PreRollExtensionPayloadParse( HANDLE_AACDECODER self,
 	UCHAR
 	implicitExplicitCfgDiff =
 		0; /* in case implicit and explicit config is
-		      equal preroll AU's should be processed
-		      after decoder reset */
+	              equal preroll AU's should be processed
+	              after decoder reset */
 
 	ErrorStatus = AAC_DEC_OK;
 
@@ -1097,7 +1097,7 @@ CAacDecoder_PreRollExtensionPayloadParse( HANDLE_AACDECODER self,
 			*numPrerollAU = 0;
 			ErrorStatus =
 				AAC_DEC_PARSE_ERROR; /* Something is
-							wrong */
+			                                wrong */
 			goto bail;
 		}
 	}
@@ -1284,8 +1284,8 @@ static AAC_DECODER_ERROR CAacDecoder_ExtPayloadParse(
 				previous_element,
 				elIndex,
 				2, /* Signalize that harmonicSBR shall
-				      be ignored in the config change
-				      detection */
+			              be ignored in the config change
+			              detection */
 				0,
 				configMode,
 				&configChanged,
@@ -1405,13 +1405,13 @@ static AAC_DECODER_ERROR CAacDecoder_ExtPayloadParse(
 
 	case EXT_DATA_LENGTH:
 		if( !fIsFillElement /* Makes no sens to have an
-				       additional length in a fill ...
-				     */
+		                       additional length in a fill ...
+		                     */
 			&& ( self->flags[0] &
 				   AC_ER ) ) /* ... element because
-						this extension
-						payload type was ...
-					      */
+		                                this extension
+		                                payload type was ...
+		                              */
 		{ /* ... created to circumvent the missing length in
 		   * ER-Syntax.
 		   */
@@ -1455,7 +1455,7 @@ static AAC_DECODER_ERROR CAacDecoder_ExtPayloadParse(
 					previous_element,
 					elIndex,
 					1 ); /* Treat same as fill
-						element */
+				                element */
 
 				*count -= len - bitCnt;
 			}
@@ -1686,8 +1686,8 @@ static void CStreamInfoInit( CStreamInfo * pStreamInfo )
 */
 LINKSPEC_CPP HANDLE_AACDECODER CAacDecoder_Open(
 	TRANSPORT_TYPE bsFormat ) /*!< bitstream format
-				   * (adif,adts,loas,...).
-				   */
+                                   * (adif,adts,loas,...).
+                                   */
 {
 	HANDLE_AACDECODER self;
 
@@ -2144,7 +2144,7 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 		pceCmpResult =
 			CProgramConfig_Compare( &self->pce, tmpPce );
 		if( ( pceCmpResult < 0 ) /* Reset if PCEs are
-					    completely different ... */
+		                            completely different ... */
 			|| ( pceCmpResult > 1 ) )
 		{ /*            ... or have a different layout. */
 			CProgramConfig_Init( &self->pce );
@@ -2259,10 +2259,10 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 					.m_stereoConfigIndex == 1 )
 			{
 				ascChannels--; /* stereoConfigIndex ==
-						  1 stereo cases do
-						  actually contain only
-						  a mono core channel.
-						*/
+				                  1 stereo cases do
+				                  actually contain only
+				                  a mono core channel.
+				                */
 			}
 			else if( asc->m_sc.m_usacConfig.element[el]
 					 .m_stereoConfigIndex == 2 )
@@ -2288,11 +2288,11 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 					usacResidualDelayCompSamples +=
 						6 *
 						16; /* difference
-						       between 12 SBR
-						       overlap slots
-						       from SBR and 6
-						       slots delayed
-						       in MPS212 */
+					               between 12 SBR
+					               overlap slots
+					               from SBR and 6
+					               slots delayed
+					               in MPS212 */
 				}
 			}
 		}
@@ -2589,9 +2589,9 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 	if( (INT)asc->m_samplesPerFrame % downscaleFactor != 0 )
 	{
 		return AAC_DEC_UNSUPPORTED_SAMPLINGRATE; /* frameSize/dsf
-							    must be an
-							    integer
-							    number */
+		                                            must be an
+		                                            integer
+		                                            number */
 	}
 
 	self->streamInfo.bitRate = 0;
@@ -2644,12 +2644,12 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 		if( downscaleFactor != 1 && ( downscaleFactor ) & 1 )
 		{
 			return AAC_DEC_UNSUPPORTED_SAMPLINGRATE; /* SBR
-								    needs
-								    an
-								    even
-								    downscale
-								    factor
-								  */
+			                                            needs
+			                                            an
+			                                            even
+			                                            downscale
+			                                            factor
+			                                          */
 		}
 		if( configMode & AC_CM_ALLOC_MEM )
 		{
@@ -2664,14 +2664,14 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 			( 2 * asc->m_samplingFrequency ) ) )
 	{
 		return AAC_DEC_UNSUPPORTED_SAMPLINGRATE; /* Core
-							    decoder
-							    supports at
-							    most a 1:2
-							    upsampling
-							    for HE-AAC
-							    and
-							    HE-AACv2
-							  */
+		                                            decoder
+		                                            supports at
+		                                            most a 1:2
+		                                            upsampling
+		                                            for HE-AAC
+		                                            and
+		                                            HE-AACv2
+		                                          */
 	}
 
 	/* --------- vcb11 ------------ */
@@ -2690,8 +2690,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 		flags |= ( asc->m_sbrPresentFlag )
 			? AC_SBR_PRESENT
 			: 0; /* Need to set the SBR flag for
-				backward-compatibility reasons.
-				Even if SBR is not supported. */
+		                backward-compatibility reasons.
+		                Even if SBR is not supported. */
 		flags |= ( asc->m_sc.m_eldSpecificConfig.m_sbrCrcFlag )
 			? AC_SBRCRC
 			: 0;
@@ -2957,9 +2957,9 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 			self->qmfDomain.globalConf
 				.qmfDomainExplicitConfig =
 				0; /* qmfDomain is initialized by SBR
-				      and MPS init functions if
-				      required
-				    */
+			              and MPS init functions if
+			              required
+			            */
 			break;
 		}
 
@@ -3196,11 +3196,11 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_Init(
 							->pOverlapBuffer =
 						GetOverlapBuffer(
 							ch ); /* This
-								 area
-								 size
-								 depends
-								 on the
-								 AOT */
+					                         area
+					                         size
+					                         depends
+					                         on the
+					                         AOT */
 					if( self
 							->pAacDecoderStaticChannelInfo
 								[ch]
@@ -3629,12 +3629,12 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 
 	MP4_ELEMENT_ID type = ID_NONE; /* Current element type */
 	INT aacChannels = 0; /* Channel counter for channels found in
-				the bitstream */
+	                        the bitstream */
 	const int streamIndex = 0; /* index of the current substream */
 
 	INT auStartAnchor = (INT)FDKgetValidBits(
 		bs ); /* AU start bit buffer position
-			 for AU byte alignment */
+	                 for AU byte alignment */
 
 	INT checkSampleRate = self->streamInfo.aacSampleRate;
 
@@ -3775,21 +3775,21 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 	}
 
 	int pceRead = 0; /* Flag indicating a PCE in the current
-			    raw_data_block() */
+	                    raw_data_block() */
 
 	INT hdaacDecoded = 0;
 	MP4_ELEMENT_ID previous_element =
 		ID_END; /* Last element ID (required for extension
-			   payload mapping */
+	                   payload mapping */
 	UCHAR previous_element_index =
 		0; /* Canonical index of last element */
 	int element_count = 0; /* Element counter for elements found in
-				  the bitstream */
+	                          the bitstream */
 	int channel_element_count = 0; /* Channel element counter */
 	MP4_ELEMENT_ID
 	channel_elements[( 3 * ( ( 8 ) * 2 ) + ( ( ( 8 ) * 2 ) ) / 2 +
-		4 * ( 1 ) + 1 )]; /* Channel elements in bit stream
-				     order. */
+		4 * ( 1 ) + 1 )]; /* Channel elements in
+	                             bit stream order. */
 	int el_cnt[ID_LAST] = {
 		0 }; /* element counter ( robustness ) */
 	int element_count_prev_streams =
@@ -4008,10 +4008,10 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 							1 ) ) &&
 					!( self->flags[streamIndex] &
 						AC_USAC ) /* Is done
-							     during
-							     explicit
-							     config set
-							     up */
+				                             during
+				                             explicit
+				                             config set
+				                             up */
 				)
 				{
 					SBR_ERROR sbrError;
@@ -4031,10 +4031,10 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 						type,
 						previous_element_index,
 						2, /* Signalize that
-						      harmonicSBR shall
-						      be ignored in the
-						      config change
-						      detection */
+					              harmonicSBR shall
+					              be ignored in the
+					              config change
+					              detection */
 						0,
 						configMode,
 						&configChanged,
@@ -4271,7 +4271,7 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 			{
 				int esc_count = FDKreadBits(
 					bs, 8 ); /* bs_esc_count
-						  */
+				                  */
 				bitCnt = esc_count + 14;
 			}
 
@@ -4408,7 +4408,7 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 					switch( usacExtElementType )
 					{
 					case ID_EXT_ELE_UNI_DRC: /* uniDrcGain()
-								  */
+					                          */
 						if( streamIndex == 0 )
 						{
 							int drcErr;
@@ -4498,8 +4498,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 			    ( AC_RSVD50 | AC_USAC ) ) ||
 			( self->prerollAULength
 					[self->accessUnit] ) /* indicates
-								preroll
-							      */
+		                                                preroll
+		                                              */
 		)
 		{
 			FDKbyteAlign( bs, auStartAnchor );
@@ -4719,7 +4719,7 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 		FDKmemcpy( self->channelType,
 			self->channelTypePrev,
 			( 8 ) * sizeof( AUDIO_CHANNEL_TYPE ) ); /* restore
-								 */
+		                                                 */
 		FDKmemcpy( self->channelIndices,
 			self->channelIndicesPrev,
 			( 8 ) * sizeof( UCHAR ) ); /* restore */
@@ -4736,7 +4736,7 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 			FDKmemcpy( self->channelTypePrev,
 				self->channelType,
 				( 8 ) * sizeof( AUDIO_CHANNEL_TYPE ) ); /* store
-									 */
+			                                                 */
 			FDKmemcpy( self->channelIndicesPrev,
 				self->channelIndices,
 				( 8 ) * sizeof( UCHAR ) ); /* store */
@@ -4757,21 +4757,22 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 						self->aacChannels;
 					self->aacChannelsPrev =
 						aacChannels; /* store
-							      */
+					                      */
 				}
 				else
 				{
 					aacChannels =
 						self->aacChannelsPrev; /* restore
-									*/
+					                                */
 				}
 				FDKmemcpy( self->channelType,
 					self->channelTypePrev,
-					( 8 ) * sizeof( AUDIO_CHANNEL_TYPE ) ); /* restore */
+					( 8 ) * sizeof( AUDIO_CHANNEL_TYPE ) ); /* restore
+				                                                 */
 				FDKmemcpy( self->channelIndices,
 					self->channelIndicesPrev,
 					( 8 ) * sizeof( UCHAR ) ); /* restore
-								    */
+				                                    */
 				self->sbrEnabled =
 					self->sbrEnabledPrev;
 			}
@@ -4932,7 +4933,7 @@ LINKSPEC_CPP AAC_DECODER_ERROR CAacDecoder_DecodeFrame(
 		{
 			int frameOk_butConceal =
 				0; /* Force frame concealment during
-				      mute release active state. */
+			              mute release active state. */
 			int concealApplyReturnCode;
 
 			if( self->flags[streamIndex] &

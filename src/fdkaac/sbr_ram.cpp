@@ -170,24 +170,24 @@ C_ALLOC_MEM( Ram_ps_dec, struct PS_DEC, 1 )
       Low Power Mode (useLP=1 or LOW_POWER_SBR_ONLY), see
   assignLcTimeSlots()
 
-	SLOT_BASED_PROTOTYPE_SYN_FILTER
+        SLOT_BASED_PROTOTYPE_SYN_FILTER
 
-	WorkBuffer1 WorkBuffer2(=CoreWorkbuffer)
-	 ________________                           ________________
-	| RealLeft       |                         | RealRight      |
-	|________________|                         |________________|
+        WorkBuffer1 WorkBuffer2(=CoreWorkbuffer)
+         ________________                           ________________
+        | RealLeft       |                         | RealRight      |
+        |________________|                         |________________|
 
       ----------------------------------------------
       High Quality Mode (!LOW_POWER_SBR_ONLY and useLP=0), see
   assignHqTimeSlots()
 
-	 SLOTBASED_PS
+         SLOTBASED_PS
 
-	 WorkBuffer1 WorkBuffer2(=CoreWorkbuffer)
-	 ________________                           ________________
-	| Real/Imag      |  interleaved            | Real/Imag      |
+         WorkBuffer1 WorkBuffer2(=CoreWorkbuffer)
+         ________________                           ________________
+        | Real/Imag      |  interleaved            | Real/Imag      |
   interleaved
-	|________________|  first half actual ch   |________________|
+        |________________|  first half actual ch   |________________|
   second half actual ch
 
     -------------------------------------------------------------

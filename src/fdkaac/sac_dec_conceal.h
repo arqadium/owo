@@ -168,15 +168,15 @@ typedef struct
 typedef struct
 {
 	SpatialDecConcealmentParams concealParams; /* User set params
-						    */
+	                                            */
 	SpatialDecConcealmentState concealState; /* State of internal
-						    state machine
-						    (fade-in/out etc)
-						  */
+	                                            state machine
+	                                            (fade-in/out etc)
+	                                          */
 
 	UINT cntStateFrames; /* Counter for fade-in/out handling */
 	UINT cntValidFrames; /* Counter for the number of consecutive
-				good frames*/
+	                        good frames*/
 
 } SpatialDecConcealmentInfo;
 

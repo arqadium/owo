@@ -133,19 +133,19 @@ typedef struct
 {
 	UCHAR
 	num_front_height_channel_elements[2]; /*!< Number of front
-						 channel elements in
-						 top [0] and bottom [1]
-						 plane. */
+	                                         channel elements in
+	                                         top [0] and bottom [1]
+	                                         plane. */
 	UCHAR num_side_height_channel_elements[2]; /*!< Number of side
-						      channel elements
-						      in top [0] and
-						      bottom [1] plane.
-						    */
+	                                              channel elements
+	                                              in top [0] and
+	                                              bottom [1] plane.
+	                                            */
 	UCHAR num_back_height_channel_elements[2]; /*!< Number of back
-						      channel elements
-						      in top [0] and
-						      bottom [1] plane.
-						    */
+	                                              channel elements
+	                                              in top [0] and
+	                                              bottom [1] plane.
+	                                            */
 } PCE_HEIGHT_NUM;
 
 /**
@@ -155,19 +155,19 @@ typedef struct
 typedef struct
 {
 	UCHAR num_front_channel_elements; /*!< Number of front channel
-					     elements. */
+	                                     elements. */
 	UCHAR num_side_channel_elements; /*!< Number of side channel
-					  * elements.
-					  */
+	                                  * elements.
+	                                  */
 	UCHAR num_back_channel_elements; /*!< Number of back channel
-					  * elements.
-					  */
+	                                  * elements.
+	                                  */
 	UCHAR num_lfe_channel_elements; /*!< Number of lfe channel
-					   elements. */
+	                                   elements. */
 	const MP4_ELEMENT_ID * pEl_type; /*!< List contains sequence
-					    describing the elements in
-					    present channel mode. (MPEG
-					    order) */
+	                                    describing the elements in
+	                                    present channel mode. (MPEG
+	                                    order) */
 	const PCE_HEIGHT_NUM * pHeight_num;
 } PCE_CONFIGURATION;
 
@@ -247,44 +247,44 @@ static const PCE_HEIGHT_NUM heightNum_7_1_top_front = {
  * This leads to the following mapping for the cconsecutive elements in
  the MODE_7_1_TOP_FRONT bitstream:
  *                          - ID_SCE -> normal height front,
-			    - ID_CPE -> normal height front,
-			    - ID_CPE -> normal height back,
-			    - ID_LFE -> normal height LFE,
-			    - ID_CPE -> top height front.
+                            - ID_CPE -> normal height front,
+                            - ID_CPE -> normal height back,
+                            - ID_LFE -> normal height LFE,
+                            - ID_CPE -> top height front.
  */
 static const CHANNEL_CONFIGURATION pceConfigTab[] = {
 	{ MODE_1, { 1, 0, 0, 0, elType_1, NULL } }, /* don't transmit
-						       height
-						       information in
-						       this mode
-						     */
+                                                       height
+                                                       information in
+                                                       this mode
+                                                     */
 	{ MODE_2, { 1, 0, 0, 0, elType_2, NULL } }, /* don't transmit
-						       height
-						       information in
-						       this mode
-						     */
+                                                       height
+                                                       information in
+                                                       this mode
+                                                     */
 	{ MODE_1_2,
 		{ 2, 0, 0, 0, elType_1_2, NULL } }, /* don't transmit
-						       height
-						       information in
-						       this mode */
+                                                       height
+                                                       information in
+                                                       this mode */
 	{ MODE_1_2_1,
 		{ 2, 0, 1, 0, elType_1_2_1, NULL } }, /* don't transmit
-							 height
-							 information in
-							 this mode */
+                                                         height
+                                                         information in
+                                                         this mode */
 	{ MODE_1_2_2,
 		{ 2, 0, 1, 0, elType_1_2_2, NULL } }, /* don't transmit
-							 height
-							 information in
-							 this mode */
+                                                         height
+                                                         information in
+                                                         this mode */
 	{ MODE_1_2_2_1,
 		{ 2, 0, 1, 1, elType_1_2_2_1, NULL } }, /* don't
-							   transmit
-							   height
-							   information
-							   in this mode
-							 */
+                                                           transmit
+                                                           height
+                                                           information
+                                                           in this mode
+                                                         */
 	{ MODE_1_2_2_2_1,
 		{ 3,
 			0,
@@ -292,25 +292,25 @@ static const CHANNEL_CONFIGURATION pceConfigTab[] = {
 			1,
 			elType_1_2_2_2_1,
 			NULL } }, /* don't
-				     transmit
-				     height
-				     information
-				     in this
-				     mode */
+                                     transmit
+                                     height
+                                     information
+                                     in this
+                                     mode */
 
 	{ MODE_6_1,
 		{ 2, 0, 2, 1, elType_6_1, NULL } }, /* don't transmit
-						       height
-						       information in
-						       this mode */
+                                                       height
+                                                       information in
+                                                       this mode */
 	{ MODE_7_1_BACK,
 		{ 2, 0, 2, 1, elType_7_1_back, NULL } }, /* don't
-							    transmit
-							    height
-							    information
-							    in this
-							    mode
-							  */
+                                                            transmit
+                                                            height
+                                                            information
+                                                            in this
+                                                            mode
+                                                          */
 	{ MODE_7_1_TOP_FRONT,
 		{ 3,
 			0,
@@ -326,11 +326,11 @@ static const CHANNEL_CONFIGURATION pceConfigTab[] = {
 			1,
 			elType_7_1_rear_surround,
 			NULL } }, /* don't
-				     transmit
-				     height
-				     information
-				     in this
-				     mode */
+                                     transmit
+                                     height
+                                     information
+                                     in this
+                                     mode */
 	{ MODE_7_1_FRONT_CENTER,
 		{ 3,
 			0,
@@ -338,11 +338,11 @@ static const CHANNEL_CONFIGURATION pceConfigTab[] = {
 			1,
 			elType_7_1_front_center,
 			NULL } } /* don't
-				    transmit
-				    height
-				    information
-				    in this mode
-				  */
+                                    transmit
+                                    height
+                                    information
+                                    in this mode
+                                  */
 };
 
 /**
@@ -435,7 +435,7 @@ CHANNEL_MODE transportEnc_GetChannelMode( int noChannels )
 		chMode = (CHANNEL_MODE)( ( noChannels == 8 )
 				? 7
 				: noChannels ); /* see : iso/mpeg4 v1
-						   audio subpart1*/
+		                                   audio subpart1*/
 	else
 		chMode = MODE_UNKNOWN;
 
@@ -497,7 +497,7 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 	/* Write general information */
 
 	FDKwriteBits( hBs, instanceTagPCE, 4 ); /* Element instance tag
-						 */
+	                                         */
 	FDKwriteBits( hBs, profile, 2 ); /* Object type */
 	FDKwriteBits( hBs, sampleRateIndex, 4 ); /* Sample rate index*/
 
@@ -527,17 +527,17 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 		FDKwriteBits( hBs,
 			( matrixMixdownA - 1 ) & 0x3,
 			2 ); /* matrix_mixdown_idx
-			      */
+		              */
 		FDKwriteBits( hBs,
 			( pseudoSurroundEnable ) ? 1 : 0,
 			1 ); /* pseudo_surround_enable
-			      */
+		              */
 	}
 	else
 	{
 		FDKwriteBits( hBs, 0, 1 ); /* Matrix mixdown not
-					    * present
-					    */
+		                            * present
+		                            */
 	}
 
 	if( config->pHeight_num != NULL )
@@ -570,10 +570,10 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 			config->pHeight_num
 				->num_front_height_channel_elements
 					[0]; /* only
-						normal
-						height
-						LFEs
-						assumed */
+		                                normal
+		                                height
+		                                LFEs
+		                                assumed */
 		topSideEnd = topFrontEnd +
 			config->pHeight_num
 				->num_side_height_channel_elements[0];
@@ -644,9 +644,9 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 			elDepth = BACK;
 			FDK_ASSERT( i <
 				bottomBackEnd ); /* won't fail if
-						    implementation of
-						    pce configuration
-						    table is correct */
+			                            implementation of
+			                            pce configuration
+			                            table is correct */
 		}
 
 		switch( elDepth )
@@ -694,7 +694,7 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 	for( i = 0; i < config->num_lfe_channel_elements; i++ )
 	{
 		FDKwriteBits( hBs, lfeCnt++, 4 ); /* LFE channel
-						     Instance Tag. */
+		                                     Instance Tag. */
 	}
 
 	/* - num_valid_cc_elements always 0.
@@ -721,11 +721,11 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 				    << 1 ) +
 				  7 ) >>
 				3 ) /* 2 bit height info per element,
-				       round up to full bytes */
+		                       round up to full bytes */
 			+ 1; /* CRC */
 
 		FDKwriteBits( hBs, commentBytes, 8 ); /* comment size.
-						       */
+		                                       */
 
 		FDK_CRCINFO crcInfo; /* CRC state info */
 		INT crcReg;
@@ -736,7 +736,7 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 		FDKwriteBits( hBs,
 			PCE_HEIGHT_EXT_SYNC,
 			8 ); /* indicate height
-				extension */
+		                extension */
 
 		/* front channel height information */
 		for( i = 0; i < config->num_front_channel_elements -
@@ -809,7 +809,7 @@ int transportEnc_writePCE( HANDLE_FDK_BITSTREAM hBs,
 	else
 	{
 		FDKwriteBits( hBs, 0, 8 ); /* Do no write any comment
-					      or height information. */
+		                              or height information. */
 	}
 
 	return 0;
@@ -826,9 +826,9 @@ int transportEnc_GetPCEBits(
 	}
 
 	bits += 4 + 2 + 4; /* Element instance tag  + Object type +
-			      Sample rate index */
+	                      Sample rate index */
 	bits += 4 + 4 + 4 + 2; /* No (front + side + back + lfe
-				  channel) elements */
+	                          channel) elements */
 	bits += 3 + 4; /* No (assoc data + valid cc) elements */
 	bits += 1 + 1 + 1; /* Mono + Stereo + Matrix mixdown present */
 
@@ -837,7 +837,7 @@ int transportEnc_GetPCEBits(
 			( channelMode == MODE_1_2_2_1 ) ) )
 	{
 		bits += 3; /* matrix_mixdown_idx +
-			      pseudo_surround_enable */
+		              pseudo_surround_enable */
 	}
 
 	bits += ( 1 + 4 ) * (INT)config->num_front_channel_elements;
@@ -864,7 +864,7 @@ int transportEnc_GetPCEBits(
 				    config->num_side_channel_elements +
 				    config->num_back_channel_elements )
 				  << 1 ) /* 2 bit height info per
-					    element */
+		                            element */
 			+ 8; /* CRC */
 
 		if( ( bits % 8 ) != 0 )
@@ -887,7 +887,7 @@ static void writeAot(
 		FDKwriteBits( hBitstreamBuffer,
 			tmp - 32,
 			6 ); /* AudioObjectType
-			      */
+		              */
 	}
 	else
 	{
@@ -923,13 +923,13 @@ static int transportEnc_writeGASpecificConfig(
 				? 1
 				: 0 ),
 		1 ); /* frameLengthFlag: 1 for a 960/480 (I)MDCT, 0 for
-			a 1024/512 (I)MDCT*/
+	                a 1024/512 (I)MDCT*/
 	FDKwriteBits( asc, 0, 1 ); /* dependsOnCoreCoder: Sampling Rate
-				      Coder Specific, see in ISO/IEC
-				      14496-3 Subpart 4, 4.4.1 */
+	                              Coder Specific, see in ISO/IEC
+	                              14496-3 Subpart 4, 4.4.1 */
 	FDKwriteBits( asc, extFlg, 1 ); /* Extension Flag: Shall be 1
-					   for aot = 17,19,20,21,22,23
-					 */
+	                                   for aot = 17,19,20,21,22,23
+	                                 */
 
 	/* Write PCE if channel config is not 1-7 */
 	if( getChannelConfig( config->channelMode,
@@ -958,7 +958,7 @@ static int transportEnc_writeGASpecificConfig(
 			FDKwriteBits( asc,
 				config->BSAClayerLength,
 				11 ); /* layer_length
-				       */
+			               */
 		}
 		if( ( aot == AOT_ER_AAC_LC ) ||
 			( aot == AOT_ER_AAC_LTP ) ||
@@ -968,18 +968,18 @@ static int transportEnc_writeGASpecificConfig(
 			FDKwriteBits( asc,
 				( config->flags & CC_VCB11 ) ? 1 : 0,
 				1 ); /* aacSectionDataResillienceFlag
-				      */
+			              */
 			FDKwriteBits( asc,
 				( config->flags & CC_RVLC ) ? 1 : 0,
 				1 ); /* aacScaleFactorDataResillienceFlag
-				      */
+			              */
 			FDKwriteBits( asc,
 				( config->flags & CC_HCR ) ? 1 : 0,
 				1 ); /* aacSpectralDataResillienceFlag
-				      */
+			              */
 		}
 		FDKwriteBits( asc, 0, 1 ); /* extensionFlag3: reserved.
-					      Shall be '0' */
+		                              Shall be '0' */
 	}
 	return 0;
 }
@@ -1137,7 +1137,7 @@ static int transportEnc_writeELDSpecificConfig(
 		FDKwriteBits( hBs,
 			ELDEXT_DOWNSCALEINFO,
 			4 ); /* ELDEXT_DOWNSCALEINFO
-			      */
+		              */
 
 		if( ( downscaleSamplingRate != 96000 ) &&
 			( downscaleSamplingRate != 88200 ) &&
@@ -1155,8 +1155,8 @@ static int transportEnc_writeELDSpecificConfig(
 		{
 			eldExtLenDsc =
 				4; /* length extends to 4 if
-				      downscaleSamplingRate's value is
-				      not one of the listed values */
+			              downscaleSamplingRate's value is
+			              not one of the listed values */
 		}
 
 		FDKwriteBits( hBs, eldExtLenDsc, 4 );
@@ -1326,7 +1326,7 @@ int transportEnc_writeASC( HANDLE_FDK_BITSTREAM asc,
 			FDKwriteBits( asc, ascExtId, 11 );
 			writeAot( asc, config->extAOT );
 			FDKwriteBits( asc, 1, 1 ); /* sbrPresentFlag=1
-						    */
+			                            */
 			writeSampleRate(
 				asc, config->extSamplingRate, 4 );
 			if( config->psPresent )
@@ -1335,7 +1335,7 @@ int transportEnc_writeASC( HANDLE_FDK_BITSTREAM asc,
 				FDKwriteBits( asc, ascExtId, 11 );
 				FDKwriteBits(
 					asc, 1, 1 ); /* psPresentFlag=1
-						      */
+				                      */
 			}
 		}
 	}

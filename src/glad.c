@@ -14,9 +14,9 @@
     Reproducible: False
 
     Commandline:
-	--profile="core" --api="gl=1.4" --generator="c" --spec="gl"
+        --profile="core" --api="gl=1.4" --generator="c" --spec="gl"
    --local-files --extensions="" Online:
-	https://glad.dav1d.de/#profile=core&language=c&specification=gl&loader=on&api=gl%3D1.4
+        https://glad.dav1d.de/#profile=core&language=c&specification=gl&loader=on&api=gl%3D1.4
 */
 
 #include "glad.h"

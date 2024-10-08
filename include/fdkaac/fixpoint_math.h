@@ -378,7 +378,7 @@ static FDK_FORCEINLINE FIXP_DBL invSqrtNorm2(
 	{
 		*shift = 16;
 		return ( (LONG)MAXVAL_DBL ); /* maximum positive value
-					      */
+		                              */
 	}
 
 #define INVSQRTNORM2_LINEAR_INTERPOLATE
@@ -388,7 +388,7 @@ static FDK_FORCEINLINE FIXP_DBL invSqrtNorm2(
 	FDK_ASSERT( val > FL2FXCONST_DBL( 0.0 ) );
 	*shift = fNormz( val ) -
 		1; /* CountLeadingBits() is not necessary
-		      here since test value is always > 0 */
+	              here since test value is always > 0 */
 	val <<= *shift; /* normalized input V */
 	*shift += 2; /* bias for exponent */
 
@@ -403,7 +403,7 @@ static FDK_FORCEINLINE FIXP_DBL invSqrtNorm2(
 	reg1 = invSqrtTab[index] + ( fMultDiv2( diff, Fract ) << 1 );
 #if defined( INVSQRTNORM2_LINEAR_INTERPOLATE_HQ )
 	/* reg1 = t[i] + (t[i+1]-t[i])*fract ... already computed ...
-					     +
+	                                     +
 	   (1-fract)fract*(t[i+2]-t[i+1])/2
 	 */
 	if( Fract != (FIXP_DBL)0 )
@@ -429,7 +429,7 @@ static FDK_FORCEINLINE FIXP_DBL invSqrtNorm2(
 		 * overflow with shift-by-2 */
 		reg2 = (FIXP_DBL)0x5A827999;
 		/* FL2FXCONST_DBL(0.707106781186547524400844362104849f);*/ /* 1/sqrt(2);
-									    */
+		                                                            */
 		reg1 = fMultDiv2( reg1, reg2 ) << 2;
 	}
 

@@ -272,7 +272,7 @@ static FIXP_SGL _decodeGainInitial( HANDLE_FDK_BITSTREAM hBs,
 			gainInitial = -(FIXP_SGL)( ( magn + 1 )
 				<< ( FRACT_BITS - 1 - 3 -
 					   7 ) ); /* - (magn + 1) *
-						     0.125; */
+			                             0.125; */
 		}
 		break;
 	case GCP_CLIPPING_DUCKING:
@@ -285,7 +285,7 @@ static FIXP_SGL _decodeGainInitial( HANDLE_FDK_BITSTREAM hBs,
 			gainInitial = -(FIXP_SGL)( ( magn + 1 )
 				<< ( FRACT_BITS - 1 - 3 -
 					   7 ) ); /* - (magn + 1) *
-						     0.125; */
+			                             0.125; */
 		}
 		break;
 	case GCP_CONSTANT:
@@ -341,8 +341,8 @@ static void _decodeGains( HANDLE_FDK_BITSTREAM hBs,
 			(FIXP_SGL)( deltaGain
 				<< ( FRACT_BITS - 1 - 7 -
 					   3 ) ); /* pNodes[k-1].gainDb
-						     + 0.125*deltaGain
-						   */
+		                                     + 0.125*deltaGain
+		                                   */
 	}
 }
 
@@ -478,7 +478,7 @@ static void _readNodes( HANDLE_FDK_BITSTREAM hBs,
 		timeOffset = -timeDeltaMin +
 			( timeDeltaMin - 1 ) /
 				2; /* timeOffset = - deltaTmin +
-				      floor((deltaTmin-1)/2); */
+		                      floor((deltaTmin-1)/2); */
 	}
 
 	drcGainCodingMode = FDKreadBits( hBs, 1 );
@@ -720,14 +720,14 @@ static void _decodeDuckingModification( HANDLE_FDK_BITSTREAM hBs,
 			pDMod->duckingScaling = (FIXP_SGL)( ( 7 - mu )
 				<< ( FRACT_BITS - 1 - 3 -
 					   2 ) ); /* 1.0 - 0.125 * (1
-						     + mu); */
+			                             + mu); */
 		}
 		else
 		{
 			pDMod->duckingScaling = (FIXP_SGL)( ( 9 + mu )
 				<< ( FRACT_BITS - 1 - 3 -
 					   2 ) ); /* 1.0 + 0.125 * (1
-						     + mu); */
+			                             + mu); */
 		}
 	}
 	else
@@ -779,7 +779,7 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 				if( isBox )
 					FDKpushFor(
 						hBs, 4 ); /* reserved
-							   */
+					                   */
 				pGMod[b].targetCharacteristicLeftIndex =
 					FDKreadBits( hBs, 4 );
 			}
@@ -791,7 +791,7 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 				if( isBox )
 					FDKpushFor(
 						hBs, 4 ); /* reserved
-							   */
+					                   */
 				pGMod[b].targetCharacteristicRightIndex =
 					FDKreadBits( hBs, 4 );
 			}
@@ -807,8 +807,8 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 						<< ( FRACT_BITS - 1 -
 							   3 -
 							   2 ) ); /* bsAttenuationScaling
-								   * 0.125;
-								   */
+				                                   * 0.125;
+				                                   */
 				bsAmplificationScaling =
 					FDKreadBits( hBs, 4 );
 				pGMod[b].amplificationScaling =
@@ -816,8 +816,8 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 						<< ( FRACT_BITS - 1 -
 							   3 -
 							   2 ) ); /* bsAmplificationScaling
-								   * 0.125;
-								   */
+				                                   * 0.125;
+				                                   */
 			}
 			if( !isBox )
 				pGMod[b].gainOffsetPresent =
@@ -827,7 +827,7 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 				if( isBox )
 					FDKpushFor(
 						hBs, 2 ); /* reserved
-							   */
+					                   */
 				sign         = FDKreadBits( hBs, 1 );
 				bsGainOffset = FDKreadBits( hBs, 5 );
 				pGMod[b].gainOffset =
@@ -835,8 +835,8 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 						<< ( FRACT_BITS - 1 -
 							   2 -
 							   4 ) ); /* (1+bsGainOffset)
-								   * 0.25;
-								   */
+				                                   * 0.25;
+				                                   */
 				if( sign )
 				{
 					pGMod[b].gainOffset =
@@ -852,17 +852,17 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 				if( isBox )
 					FDKpushFor(
 						hBs, 3 ); /* reserved
-							   */
+					                   */
 				FDKpushFor( hBs,
 					4 ); /* pGMod->shapeFilterIndex
-					      */
+				              */
 			}
 			else
 			{
 				if( isBox )
 					FDKpushFor(
 						hBs, 7 ); /* reserved
-							   */
+					                   */
 			}
 		}
 	}
@@ -883,13 +883,13 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 			attenuationScaling = (FIXP_SGL)( bsAttenuationScaling
 				<< ( FRACT_BITS - 1 - 3 -
 					   2 ) ); /* bsAttenuationScaling
-						   * 0.125; */
+			                           * 0.125; */
 			bsAmplificationScaling = FDKreadBits( hBs, 4 );
 			amplificationScaling =
 				(FIXP_SGL)( bsAmplificationScaling
 					<< ( FRACT_BITS - 1 - 3 -
 						   2 ) ); /* bsAmplificationScaling
-							   * 0.125; */
+			                                   * 0.125; */
 		}
 		if( isBox )
 			FDKpushFor( hBs, 7 ); /* reserved */
@@ -903,7 +903,7 @@ static void _decodeGainModification( HANDLE_FDK_BITSTREAM hBs,
 			gainOffset   = (FIXP_SGL)( ( 1 + bsGainOffset )
                                 << ( FRACT_BITS - 1 - 2 -
                                            4 ) ); /* (1+bsGainOffset)
-						   * 0.25; */
+			                           * 0.25; */
 			if( sign )
 			{
 				gainOffset = -gainOffset;
@@ -959,7 +959,7 @@ static void _readDrcCharacteristic( HANDLE_FDK_BITSTREAM hBs,
 				if( isBox )
 					FDKpushFor(
 						hBs, 1 ); /* reserved
-							   */
+					                   */
 				pDChar->cicpIndex =
 					FDKreadBits( hBs, 7 );
 			}
@@ -1128,7 +1128,7 @@ static DRC_ERROR _readCustomDrcCharacteristic(
 		{
 			pCChar->sigmoid.exp =
 				(FIXP_SGL)MAXVAL_SGL; /* represents
-							 infinity */
+			                                 infinity */
 		}
 		pCChar->sigmoid.flipSign = FDKreadBits( hBs, 1 );
 	}
@@ -1173,9 +1173,9 @@ static DRC_ERROR _readCustomDrcCharacteristic(
 				(FIXP_SGL)( ( bsNodeGain - 128 )
 					<< ( FRACT_BITS - 1 - 1 -
 						   7 ) ); /* 0.5f *
-							     bsNodeGain
-							     - 64.0f;
-							   */
+			                                     bsNodeGain
+			                                     - 64.0f;
+			                                   */
 		}
 	}
 	return DE_OK;
@@ -1207,7 +1207,7 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 			{
 				FDKpushFor( hBs,
 					7 ); /* additionalDownmixId
-					      */
+				              */
 			}
 		}
 	}
@@ -1225,7 +1225,7 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 			{
 				FDKpushFor( hBs,
 					6 ); /* additionalDrcSetId;
-					      */
+				              */
 			}
 		}
 	}
@@ -1242,7 +1242,7 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 			{
 				FDKpushFor(
 					hBs, 6 ); /* additionalEqSetId;
-						   */
+				                   */
 			}
 		}
 	}
@@ -1262,10 +1262,10 @@ static void _skipLoudEqInstructions( HANDLE_FDK_BITSTREAM hBs )
 		{
 			FDKpushFor(
 				hBs, 4 ); /* drcCharacteristicLeftIndex
-					   */
+			                   */
 			FDKpushFor( hBs,
 				4 ); /* drcCharacteristicRightIndex
-				      */
+			              */
 		}
 		FDKpushFor( hBs, 6 ); /* frequencyRangeIndex */
 		FDKpushFor( hBs, 3 ); /* bsLoudEqScaling */
@@ -1337,7 +1337,7 @@ static void _skipEqCoefficients( HANDLE_FDK_BITSTREAM hBs )
 			{
 				FDKpushFor( hBs,
 					10 ); /* bsFilterElementGain
-					       */
+				               */
 			}
 		}
 	}
@@ -1429,7 +1429,7 @@ static void _skipTdFilterCascade(
 		filterBlockCount = FDKreadBits( hBs, 4 );
 		FDKpushFor( hBs,
 			filterBlockCount * 7 ); /* filterBlockIndex
-						 */
+		                                 */
 	}
 	eqPhaseAlignmentPresent = FDKreadBits( hBs, 1 );
 	{
@@ -1475,7 +1475,7 @@ static DRC_ERROR _skipEqInstructions(
 			FDKpushFor( hBs,
 				additionalDownmixIdCount *
 					7 ); /* additionalDownmixId
-					      */
+			                      */
 		}
 	}
 	else
@@ -1555,7 +1555,7 @@ static DRC_ERROR _skipEqInstructions(
 	{
 		FDKpushFor( hBs,
 			eqChannelGroupCount * 6 ); /* subbandGainsIndex
-						    */
+		                                    */
 	}
 	eqTransitionDurationPresent = FDKreadBits( hBs, 1 );
 	if( eqTransitionDurationPresent )
@@ -1748,7 +1748,7 @@ static void _skipDrcInstructionsBasic( HANDLE_FDK_BITSTREAM hBs )
 		additionalDownmixIdCount = FDKreadBits( hBs, 3 );
 		FDKpushFor( hBs,
 			7 * additionalDownmixIdCount ); /* additionalDownmixId
-							 */
+		                                         */
 	}
 
 	drcSetEffect = FDKreadBits( hBs, 16 );
@@ -1766,14 +1766,14 @@ static void _skipDrcInstructionsBasic( HANDLE_FDK_BITSTREAM hBs )
 	{
 		FDKpushFor(
 			hBs, 6 ); /* bsDrcSetTargetLoudnessValueUpper
-				   */
+		                   */
 		drcSetTargetLoudnessValueLowerPresent =
 			FDKreadBits( hBs, 1 );
 		if( drcSetTargetLoudnessValueLowerPresent )
 		{
 			FDKpushFor( hBs,
 				6 ); /* bsDrcSetTargetLoudnessValueLower
-				      */
+			              */
 		}
 	}
 }
@@ -1871,8 +1871,8 @@ static DRC_ERROR _readDrcInstructionsUniDrc( HANDLE_FDK_BITSTREAM hBs,
 				FIXP_SGL)( bsLimiterPeakTarget
 				<< ( FRACT_BITS - 1 - 3 -
 					   5 ) ); /* -
-						     bsLimiterPeakTarget
-						     * 0.125; */
+			                             bsLimiterPeakTarget
+			                             * 0.125; */
 		}
 	}
 
@@ -2583,7 +2583,7 @@ static DRC_ERROR _decodeMethodValue( HANDLE_FDK_BITSTREAM hBs,
 		val = FL2FXCONST_DBL( -57.75f / (float)( 1 << 7 ) ) +
 			(FIXP_DBL)( tmp << ( DFRACT_BITS - 1 - 2 -
 					    7 ) ); /* -57.75 + tmp *
-						      0.25; */
+		                                      0.25; */
 		break;
 	case MD_LOUDNESS_RANGE:
 		tmp = FDKreadBits( hBs, 8 );
@@ -2600,9 +2600,9 @@ static DRC_ERROR _decodeMethodValue( HANDLE_FDK_BITSTREAM hBs,
 				FL2FXCONST_DBL( 32.0f /
 					(float)( 1
 						<< 7 ) ); /* 0.5 *
-							     tmp
-							     - 32.0f;
-							   */
+			                                     tmp
+			                                     - 32.0f;
+			                                   */
 		}
 		else
 		{
@@ -2612,8 +2612,8 @@ static DRC_ERROR _decodeMethodValue( HANDLE_FDK_BITSTREAM hBs,
 				      << ( DFRACT_BITS - 1 - 8 ) ) -
 				FL2FXCONST_DBL( 134.0f /
 					(float)( 1 << 8 ) ); /* tmp -
-								134.0;
-							      */
+			                                        134.0;
+			                                      */
 			val <<= 1;
 		}
 		break;
@@ -2633,7 +2633,7 @@ static DRC_ERROR _decodeMethodValue( HANDLE_FDK_BITSTREAM hBs,
 		val = FL2FXCONST_DBL( -116.0f / (float)( 1 << 7 ) ) +
 			(FIXP_DBL)( tmp << ( DFRACT_BITS - 1 - 1 -
 					    7 ) ); /* -116.0 + tmp *
-						      0.5; */
+		                                      0.5; */
 		break;
 	default:
 		return DE_NOT_OK; /* invalid methodDefinition value */

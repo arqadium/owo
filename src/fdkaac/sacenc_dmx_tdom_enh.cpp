@@ -456,7 +456,7 @@ FDK_SACENC_ERROR fdk_sacenc_apply_enhancedTimeDomainDmx(
 		granuleShift     = fixMax( 3,
                         granuleShift +
                                 1 ); /* one bit more headroom for
-					worst case accumulation */
+		                        worst case accumulation */
 
 		smp = 0;
 
@@ -566,12 +566,12 @@ FDK_SACENC_ERROR fdk_sacenc_apply_enhancedTimeDomainDmx(
 		   bbCld    = 10.f*log10(lin_bbCld)
 
 		   lin_Cld  = pow(10,bbCld/20)
-			    = pow(10,10.f*log10(lin_bbCld)/20.f)
-			    = sqrt(lin_bbCld)
+		            = pow(10,10.f*log10(lin_bbCld)/20.f)
+		            = sqrt(lin_bbCld)
 
 		   lin_Cld2 = lin_Cld*lin_Cld
-			    = sqrt(lin_bbCld)*sqrt(lin_bbCld)
-			    = lin_bbCld
+		            = sqrt(lin_bbCld)*sqrt(lin_bbCld)
+		            = lin_bbCld
 		 */
 		lin_Cld_m = sqrtFixp(
 			lin_bbCld_m, lin_bbCld_e, &lin_Cld_e );

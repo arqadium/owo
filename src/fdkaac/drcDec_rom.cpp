@@ -346,21 +346,21 @@ const CUSTOM_DRC_CHAR_NODES cicpDrcCharNodesLeft[] = {
 			FL2FXCONST_SGL( 0.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				12.0f / (float)( 1 << 7 ) ) } }, /* 9
-								  */
+                                                                  */
 	{ 1,
 		{ FL2FXCONST_SGL( -31.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL( -55.0f / (float)( 1 << 7 ) ) },
 		{ FL2FXCONST_SGL( 0.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				12.0f / (float)( 1 << 7 ) ) } }, /* 10
-								  */
+                                                                  */
 	{ 1,
 		{ FL2FXCONST_SGL( -31.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL( -50.0f / (float)( 1 << 7 ) ) },
 		{ FL2FXCONST_SGL( 0.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				15.0f / (float)( 1 << 7 ) ) } } /* 11
-								 */
+                                                                 */
 };
 
 const CUSTOM_DRC_CHAR_NODES cicpDrcCharNodesRight[] = {
@@ -376,7 +376,7 @@ const CUSTOM_DRC_CHAR_NODES cicpDrcCharNodesRight[] = {
 			FL2FXCONST_SGL( -24.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				-34.0f / (float)( 1 << 7 ) ) } }, /* 7
-								   */
+                                                                   */
 	{ 4,
 		{ FL2FXCONST_SGL( -31.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL( -26.0f / (float)( 1 << 7 ) ),
@@ -389,7 +389,7 @@ const CUSTOM_DRC_CHAR_NODES cicpDrcCharNodesRight[] = {
 			FL2FXCONST_SGL( -24.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				-34.0f / (float)( 1 << 7 ) ) } }, /* 8
-								   */
+                                                                   */
 	{ 3,
 		{ FL2FXCONST_SGL( -31.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL( -21.0f / (float)( 1 << 7 ) ),
@@ -400,7 +400,7 @@ const CUSTOM_DRC_CHAR_NODES cicpDrcCharNodesRight[] = {
 			FL2FXCONST_SGL( -15.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				-35.0f / (float)( 1 << 7 ) ) } }, /* 9
-								   */
+                                                                   */
 	{ 4,
 		{ FL2FXCONST_SGL( -31.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL( -26.0f / (float)( 1 << 7 ) ),
@@ -413,7 +413,7 @@ const CUSTOM_DRC_CHAR_NODES cicpDrcCharNodesRight[] = {
 			FL2FXCONST_SGL( -24.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				-34.0f / (float)( 1 << 7 ) ) } }, /* 10
-								   */
+                                                                   */
 	{ 4,
 		{ FL2FXCONST_SGL( -31.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL( -26.0f / (float)( 1 << 7 ) ),
@@ -426,5 +426,5 @@ const CUSTOM_DRC_CHAR_NODES cicpDrcCharNodesRight[] = {
 			FL2FXCONST_SGL( -24.0f / (float)( 1 << 7 ) ),
 			FL2FXCONST_SGL(
 				-34.0f / (float)( 1 << 7 ) ) } } /* 11
-								  */
+                                                                  */
 };

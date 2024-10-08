@@ -145,26 +145,26 @@ amm-info@iis.fraunhofer.de
 
 #define SBL( fl ) \
 	( fl / 8 ) /*!< Short block length (hardcoded to 8 short \
-		      blocks per long block) */
+	              blocks per long block) */
 #define BSLA( fl ) \
 	( 4 * SBL( fl ) + SBL( fl ) / 2 ) /*!< AAC block switching \
-					     look-ahead */
+	                                     look-ahead */
 #define DELAY_AAC( fl ) \
 	( fl + BSLA( fl ) ) /*!< MDCT + blockswitching */
 #define DELAY_AACLD( fl ) \
 	( fl ) /*!< MDCT delay (no framing delay included) \
-		*/
+	        */
 #define DELAY_AACELD( fl ) \
 	( ( fl ) / 2 ) /*!< ELD FB delay (no framing delay included) \
-			*/
+	                */
 
 #define MAX_DS_DELAY \
 	( 100 ) /*!< Maximum downsampler delay in SBR. \
-		 */
+	         */
 #define INPUTBUFFER_SIZE \
 	( 2 * ( 1024 ) + MAX_DS_DELAY + \
 		1537 ) /*!< Audio input samples + downsampler \
-			  delay + sbr/aac delay compensation */
+	                  delay + sbr/aac delay compensation */
 
 #define DEFAULT_HEADER_PERIOD_REPETITION_RATE \
 	10 /*!< Default header repetition rate used in transport \
@@ -206,29 +206,29 @@ typedef struct
 	TRANSPORT_TYPE userTpType; /*!< Transport type */
 	UCHAR userTpSignaling; /*!< Extension AOT signaling mode. */
 	UCHAR userTpNsubFrames; /*!< Number of sub frames in a
-				   transport frame for LOAS/LATM or
-				   ADTS (default 1). */
+	                           transport frame for LOAS/LATM or
+	                           ADTS (default 1). */
 	UCHAR userTpAmxv; /*!< AudioMuxVersion to be used for LATM
-			   * (default 0).
-			   */
+	                   * (default 0).
+	                   */
 	UCHAR userTpProtection;
 	UCHAR userTpHeaderPeriod; /*!< Parameter used to configure
-				     LATM/LOAS SMC rate. Moreover this
-				     parameters is used to configure
-				     repetition rate of PCE in
-				     raw_data_block. */
+	                             LATM/LOAS SMC rate. Moreover this
+	                             parameters is used to configure
+	                             repetition rate of PCE in
+	                             raw_data_block. */
 
 	UCHAR userErTools; /*!< Use VCB11, HCR and/or RVLC ER tool. */
 	UINT userPceAdditions; /*!< Configure additional bits in PCE.
-				*/
+	                        */
 
 	UCHAR userMetaDataMode; /*!< Meta data library configuration.
-				 */
+	                         */
 
 	UCHAR userSbrEnabled; /*!< Enable SBR for ELD. */
 	UINT userSbrRatio; /*!< SBR sampling rate ratio. Dual- or
-			    * single-rate.
-			    */
+	                    * single-rate.
+	                    */
 
 	UINT userDownscaleFactor;
 
@@ -241,17 +241,17 @@ typedef struct
 typedef struct
 {
 	UCHAR data[( 1 )][( 8 )][MAX_PAYLOAD_SIZE]; /*!< extension
-						       payload data
-						       buffer */
+	                                               payload data
+	                                               buffer */
 	UINT dataSize[( 1 )][( 8 )]; /*!< extension payload data size
-				      * in bits
-				      */
+	                              * in bits
+	                              */
 } SBRENC_EXT_PAYLOAD;
 
 ////////////////////////////////////////////////////////////////////////////////////
 
 /****************************************************************************
-			   Structure Definitions
+                           Structure Definitions
 ****************************************************************************/
 
 typedef struct AACENC_CONFIG * HANDLE_AACENC_CONFIG;
@@ -272,9 +272,9 @@ struct AACENCODER
 	/* Meta Data */
 	HANDLE_FDK_METADATA_ENCODER hMetadataEnc;
 	INT metaDataAllowed; /* Signal whether chosen configuration
-				allows metadata. Necessary for delay
-				compensation. Metadata mode is a
-				separate parameter. */
+	                        allows metadata. Necessary for delay
+	                        compensation. Metadata mode is a
+	                        separate parameter. */
 
 	HANDLE_MPS_ENCODER hMpsEnc;
 
@@ -283,21 +283,21 @@ struct AACENCODER
 
 	INT_PCM
 	*inputBuffer; /* Internal input buffer. Input source for AAC
-			 encoder */
+	                 encoder */
 	UCHAR * outBuffer; /* Internal bitstream buffer */
 
 	INT inputBufferSize; /* Size of internal input buffer */
 	INT inputBufferSizePerChannel; /* Size of internal input buffer
-					  per channel */
+	                                  per channel */
 	INT outBufferInBytes; /* Size of internal bitstream buffer*/
 
 	INT inputBufferOffset; /* Where to write new input samples. */
 
 	INT nSamplesToRead; /* number of input samples neeeded for
-			     * encoding one frame
-			     */
+	                     * encoding one frame
+	                     */
 	INT nSamplesRead; /* number of input samples already in input
-			     buffer */
+	                     buffer */
 	INT nZerosAppended; /* appended zeros at end of file*/
 	INT nDelay; /* codec delay */
 	INT nDelayCore; /* codec delay, w/o the SBR decoder delay */
@@ -305,7 +305,7 @@ struct AACENCODER
 	AACENC_EXT_PAYLOAD extPayload[MAX_TOTAL_EXT_PAYLOADS];
 
 	ULONG InitFlags; /* internal status to treggier
-			    re-initialization */
+	                    re-initialization */
 
 	/* Memory allocation info. */
 	INT nMaxAacElements;
@@ -325,12 +325,12 @@ typedef struct
 	ULONG nChannels; /*!< Number of audio channels. */
 	ULONG samplingRate; /*!< Encoder output sampling rate. */
 	ULONG bitrateRange; /*!< Lower bitrate range for config entry.
-			     */
+	                     */
 
 	/* output*/
 	UCHAR sbrMode; /*!< 0: ELD sbr off,
-			    1: ELD with downsampled sbr,
-			    2: ELD with dualrate sbr. */
+	                    1: ELD with downsampled sbr,
+	                    2: ELD with dualrate sbr. */
 	CHANNEL_MODE chMode; /*!< Channel mode. */
 
 } ELD_SBR_CONFIGURATOR;
@@ -479,16 +479,16 @@ static SBR_PS_SIGNALING getSbrSignalingMode(
 	if( transportType == TT_UNKNOWN || sbrRatio == 0 )
 	{
 		sbrSignaling = SIG_UNKNOWN; /* Needed parameters have
-					       not been set */
+		                               not been set */
 		return sbrSignaling;
 	}
 	else
 	{
 		sbrSignaling =
 			SIG_EXPLICIT_HIERARCHICAL; /* default: explicit
-						    * hierarchical
-						    * signaling
-						    */
+		                                    * hierarchical
+		                                    * signaling
+		                                    */
 	}
 
 	if( ( audioObjectType == AOT_AAC_LC ) ||
@@ -503,9 +503,9 @@ static SBR_PS_SIGNALING getSbrSignalingMode(
 		case TT_MP4_ADTS:
 			sbrSignaling =
 				SIG_IMPLICIT; /* For MPEG-2 transport
-						 types, only implicit
-						 signaling is possible
-					       */
+			                         types, only implicit
+			                         signaling is possible
+			                       */
 			break;
 
 		case TT_MP4_RAW:
@@ -558,7 +558,7 @@ static inline INT getAssociatedChElement( SBR_ELEMENT_INFO * elInfoSbr,
 }
 
 /****************************************************************************
-			       Allocate Encoder
+                               Allocate Encoder
 ****************************************************************************/
 
 H_ALLOC_MEM( _AacEncoder, AACENCODER )
@@ -629,12 +629,12 @@ static void FDKaacEnc_MapConfig( CODER_CONFIG * const cc,
 				( transport_AOT == AOT_PS ) ) )
 		{
 			cc->extAOT = AOT_SBR; /* explicit backward
-						 compatible */
+			                         compatible */
 		}
 		else
 		{
 			cc->extAOT = transport_AOT; /* explicit
-						       hierarchical */
+			                               hierarchical */
 		}
 	}
 
@@ -802,7 +802,7 @@ static INT getBufDescIdx( const AACENC_BufDesc * pBufDesc,
 }
 
 /****************************************************************************
-			  Function Declarations
+                          Function Declarations
 ****************************************************************************/
 
 AAC_ENCODER_ERROR aacEncDefaultConfig(
@@ -1020,7 +1020,7 @@ static INT aacEncoder_LimitBitrate( const HANDLE_TRANSPORTENC hTpEnc,
 			} /* elements */
 
 			numIterations++; /* restrict iteration to worst
-					    case of num elements */
+			                    case of num elements */
 		} while( ( initialBitrate != adjustedBitrate ) &&
 			( numIterations <= cm.nElements ) );
 
@@ -1081,7 +1081,7 @@ static INT FDKaacEnc_GetCBRBitrate(
 		{
 			bitrate = ( bitrate +
 				( bitrate >> 3 ) ); /* 1.125 bits per
-						       sample */
+			                               sample */
 		}
 	}
 	else
@@ -1144,23 +1144,23 @@ static AACENC_ERROR FDKaacEnc_AdjustEncSettings(
 		config->userDownscaleFactor > 1 )
 	{
 		return AACENC_INVALID_CONFIG; /* downscaling only
-					       * allowed for
-					       * AOT_ER_AAC_ELD
-					       */
+		                               * allowed for
+		                               * AOT_ER_AAC_ELD
+		                               */
 	}
 	if( config->userDownscaleFactor > 1 &&
 		config->userSbrEnabled == 1 )
 	{
 		return AACENC_INVALID_CONFIG; /* downscaling only
-						 allowed for
-						 AOT_ER_AAC_ELD w/o SBR
-					       */
+		                                 allowed for
+		                                 AOT_ER_AAC_ELD w/o SBR
+		                               */
 	}
 	if( config->userDownscaleFactor > 1 &&
 		config->userChannelMode == 128 )
 	{
 		return AACENC_INVALID_CONFIG; /* disallow downscaling
-						 for AAC-ELDv2 */
+		                                 for AAC-ELDv2 */
 	}
 
 	if( config->userTpType == TT_MP4_LATM_MCP1 ||
@@ -1553,8 +1553,8 @@ static AACENC_ERROR FDKaacEnc_AdjustEncSettings(
 			( (INT)hAacConfig->channelMode > 14 ) )
 		{
 			return AACENC_INVALID_CONFIG; /* Channel config
-							 0 not
-							 supported. */
+			                                 0 not
+			                                 supported. */
 		}
 	}
 
@@ -1565,11 +1565,11 @@ static AACENC_ERROR FDKaacEnc_AdjustEncSettings(
 			    hAacConfig->nChannels ) != AAC_ENC_OK )
 		{
 			return AACENC_INVALID_CONFIG; /* nChannels
-							 doesn't match
-							 chMode, this
-							 is just a
-							 check-up
-						       */
+			                                 doesn't match
+			                                 chMode, this
+			                                 is just a
+			                                 check-up
+			                               */
 		}
 	}
 
@@ -1581,8 +1581,8 @@ static AACENC_ERROR FDKaacEnc_AdjustEncSettings(
 			isSbrActive( hAacConfig ) ) )
 	{
 		return AACENC_INVALID_CONFIG; /* not enough channels
-					       * allocated
-					       */
+		                               * allocated
+		                               */
 	}
 
 	/* Meta data restriction. */
@@ -1681,7 +1681,7 @@ static AACENC_ERROR aacEncInit( HANDLE_AACENCODER hAacEncoder,
 		}
 		frameLength =
 			hAacConfig->framelength; /* adapt temporal
-						    framelength */
+		                                    framelength */
 
 		/* Seamless channel reconfiguration in sbr not fully
 		 * implemented */
@@ -1716,9 +1716,9 @@ static AACENC_ERROR aacEncInit( HANDLE_AACENCODER hAacEncoder,
 		default:
 			hAacEncoder->nDelay = DELAY_AAC(
 				hAacConfig->framelength ); /* AAC
-							    * encoder
-							    * delay
-							    */
+			                                    * encoder
+			                                    * delay
+			                                    */
 		}
 
 		hAacConfig->ancDataBitRate = 0;
@@ -1835,8 +1835,8 @@ static AACENC_ERROR aacEncInit( HANDLE_AACENCODER hAacEncoder,
 					? hAacConfig->sbrRatio
 					: 0,
 				frameLength, /* for dual rate sbr this
-						value is already
-						multiplied by 2 */
+		                                value is already
+		                                multiplied by 2 */
 				hAacEncoder->inputBufferSizePerChannel,
 				coreCoderDelay ) )
 		{
@@ -2142,8 +2142,8 @@ AACENC_ERROR aacEncOpen( HANDLE_AACENCODER * phAacEncoder,
 					hAacEncoder->nMaxAacChannels *
 					6144 ) >>
 					3 ) ) ); /* buffer has to be
-						  * 2^n
-						  */
+	                                          * 2^n
+	                                          */
 	if( NULL ==
 		( hAacEncoder->outBuffer = (UCHAR *)FDKcalloc(
 			  hAacEncoder->outBufferInBytes,
@@ -2393,10 +2393,12 @@ AACENC_ERROR aacEncEncode( const HANDLE_AACENCODER hAacEncoder,
 			hAacEncoder->nSamplesRead /
 				hAacEncoder->extParam.nChannels;
 		newSamples -= ( newSamples %
-			hAacEncoder->extParam
-				.nChannels ); /* process multiple
-						 samples of input
-						 channels */
+			hAacEncoder->extParam.nChannels ); /* process
+		                                              multiple
+		                                              samples
+		                                              of input
+		                                              channels
+		                                            */
 
 		/* Copy new input samples to internal buffer */
 		if( inBufDesc->bufElSizes[idx] ==
@@ -2498,15 +2500,15 @@ AACENC_ERROR aacEncEncode( const HANDLE_AACENCODER hAacEncoder,
 			else
 			{ /* flushing completed */
 				err = AACENC_ENCODE_EOF; /* eof reached
-							  */
+				                          */
 				goto bail;
 			}
 		}
 		else
 		{ /* inargs->numInSamples!= -1 */
 			goto bail; /* not enough samples in input
-				    * buffer and no flushing enabled
-				    */
+			            * buffer and no flushing enabled
+			            */
 		}
 	}
 
@@ -2691,19 +2693,19 @@ AACENC_ERROR aacEncEncode( const HANDLE_AACENCODER hAacEncoder,
 							[nExtensions]
 						.dataType =
 						EXT_SBR_DATA; /* Once
-								 SBR
-								 Encoder
-								 supports
-								 SBR
-								 CRC
-								 set
-								 EXT_SBR_DATA_CRC
-							       */
+					                         SBR
+					                         Encoder
+					                         supports
+					                         SBR
+					                         CRC
+					                         set
+					                         EXT_SBR_DATA_CRC
+					                       */
 					nExtensions++; /* or
-							  EXT_SBR_DATA
-							  according to
-							  configuration.
-							*/
+					                  EXT_SBR_DATA
+					                  according to
+					                  configuration.
+					                */
 					FDK_ASSERT( nExtensions <=
 						MAX_TOTAL_EXT_PAYLOADS );
 				}
@@ -3412,7 +3414,7 @@ UINT aacEncoder_GetParam(
 		break;
 	case AACENC_PEAK_BITRATE:
 		value = (UINT)-1; /* peak bitrate parameter is
-				     meaningless */
+		                     meaningless */
 		if( ( (INT)hAacEncoder->extParam.userPeakBitrate !=
 			    -1 ) )
 		{
@@ -3420,9 +3422,11 @@ UINT aacEncoder_GetParam(
 				(INT)hAacEncoder->extParam
 					.userPeakBitrate,
 				hAacEncoder->aacConfig
-					.bitRate ) ); /* peak bitrate
-							 parameter is
-							 in use */
+					.bitRate ) ); /* peak
+			                                 bitrate
+			                                 parameter
+			                                 is in
+			                                 use */
 		}
 		break;
 

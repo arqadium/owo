@@ -123,7 +123,7 @@ typedef struct
 {
 	FIXP_DBL old_exc_mem[PIT_MAX_MAX + L_INTERPOL];
 	FIXP_DBL old_syn_mem[M_LP_FILTER_ORDER]; /* synthesis filter
-						    states */
+	                                            states */
 	FIXP_SGL A[M_LP_FILTER_ORDER];
 	INT A_exp;
 	FIXP_DBL gc_threshold;
@@ -144,19 +144,19 @@ typedef struct
 {
 	UCHAR
 	acelp_core_mode; /**< mean excitation energy index for whole
-			  * ACELP frame
-			  */
+	                  * ACELP frame
+	                  */
 	UCHAR mean_energy; /**< acelp core mode for whole ACELP frame
-			    */
+	                    */
 	USHORT T0[NB_SUBFR];
 	UCHAR T0_frac[NB_SUBFR];
 	UCHAR ltp_filtering_flag[NB_SUBFR]; /**< controlls whether LTP
-					       postfilter is active for
-					       each ACELP subframe */
+	                                       postfilter is active for
+	                                       each ACELP subframe */
 	SHORT icb_index[NB_SUBFR][8]; /**< innovative codebook index
-					 for each ACELP subframe */
+	                                 for each ACELP subframe */
 	UCHAR gains[NB_SUBFR]; /**< gain index for each ACELP subframe
-				*/
+	                        */
 } CAcelpChannelData;
 
 /**

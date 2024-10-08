@@ -330,12 +330,12 @@ AAC_DECODER_ERROR aacDecoder_drcSetParam(
 					(SCHAR)value;
 				self->progRefLevel = (SCHAR)
 					value; /* Always set the
-						  program reference
-						  level equal to the
-						  target level
-						  according
-						  to 4.5.2.7.3 of
-						  ISO/IEC 14496-3. */
+				                  program reference
+				                  level equal to the
+				                  target level
+				                  according
+				                  to 4.5.2.7.3 of
+				                  ISO/IEC 14496-3. */
 			}
 			self->update = 1;
 		}
@@ -477,8 +477,8 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 		if( FDKreadBits( bs, 1 ) )
 		{ /* pce_tag_present */
 			FDKreadBits( bs, 8 ); /* pce_instance_tag +
-						 drc_tag_reserved_bits
-					       */
+			                         drc_tag_reserved_bits
+			                       */
 			bitCnt += 8;
 		}
 
@@ -489,7 +489,7 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 			while( FDKreadBits( bs, 1 ) )
 			{ /* additional_excluded_chns */
 				FDKreadBits( bs, 7 ); /* exclude mask
-							 [x..y] */
+				                         [x..y] */
 				bitCnt += 8;
 			}
 		}
@@ -498,14 +498,14 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 		{ /* drc_bands_present */
 			numBands +=
 				FDKreadBits( bs, 4 ); /* drc_band_incr
-						       */
+			                               */
 			FDKreadBits( bs, 4 ); /* reserved */
 			bitCnt += 8;
 			for( i = 0; i < numBands; i++ )
 			{
 				FDKreadBits(
 					bs, 8 ); /* drc_band_top[i]
-						  */
+				                  */
 				bitCnt += 8;
 			}
 		}
@@ -514,15 +514,15 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 		{ /* prog_ref_level_present */
 			FDKreadBits( bs,
 				8 ); /* prog_ref_level +
-					prog_ref_level_reserved_bits
-				      */
+			                prog_ref_level_reserved_bits
+			              */
 			bitCnt += 8;
 		}
 
 		for( i = 0; i < numBands; i++ )
 		{
 			FDKreadBits( bs, 8 ); /* dyn_rng_sgn[i] +
-						 dyn_rng_ctl[i] */
+			                         dyn_rng_ctl[i] */
 			bitCnt += 8;
 		}
 
@@ -545,25 +545,25 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 
 			/* bs_info field */
 			FDKreadBits( bs, 8 ); /* mpeg_audio_type,
-						 dolby_surround_mode,
-						 presentation_mode */
+			                         dolby_surround_mode,
+			                         presentation_mode */
 			bitCnt += 8;
 
 			/* Evaluate ancillary_data_status */
 			FDKreadBits( bs, 3 ); /* reserved, set to 0 */
 			dmxLevelsPresent = FDKreadBits( bs,
 				1 ); /* downmixing_levels_MPEG4_status
-				      */
+			              */
 			FDKreadBits( bs, 1 ); /* reserved, set to 0 */
 			compressionPresent = FDKreadBits( bs,
 				1 ); /* audio_coding_mode_and_compression
-					status */
+			                status */
 			coarseGrainTcPresent = FDKreadBits( bs,
 				1 ); /* coarse_grain_timecode_status
-				      */
+			              */
 			fineGrainTcPresent = FDKreadBits(
 				bs, 1 ); /* fine_grain_timecode_status
-					  */
+			                  */
 			bitCnt += 8;
 
 			/* MPEG4 downmixing levels */
@@ -571,7 +571,7 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 			{
 				FDKreadBits( bs,
 					8 ); /* downmixing_levels_MPEG4
-					      */
+				              */
 				bitCnt += 8;
 			}
 			/* audio coding mode and compression status */
@@ -579,7 +579,7 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 			{
 				FDKreadBits( bs,
 					16 ); /* audio_coding_mode,
-						 Compression_value */
+				                 Compression_value */
 				bitCnt += 16;
 			}
 			/* coarse grain timecode */
@@ -587,7 +587,7 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 			{
 				FDKreadBits( bs,
 					16 ); /* coarse_grain_timecode
-					       */
+				               */
 				bitCnt += 16;
 			}
 			/* fine grain timecode */
@@ -595,7 +595,7 @@ int aacDecoder_drcMarkPayload( HANDLE_AAC_DRC self,
 			{
 				FDKreadBits( bs,
 					16 ); /* fine_grain_timecode
-					       */
+				               */
 				bitCnt += 16;
 			}
 			if( !self->dvbAncDataAvailable &&
@@ -664,13 +664,13 @@ static int aacDecoder_drcParse( HANDLE_FDK_BITSTREAM bs,
 		pDrcBs->channelData.drcInterpolationScheme =
 			FDKreadBits(
 				bs, 4 ); /* drc_interpolation_scheme
-					  */
+		                          */
 		/* band_top */
 		for( i = 0; i < numBands; i++ )
 		{
 			pDrcBs->channelData.bandTop[i] = FDKreadBits(
 				bs, 8 ); /* drc_band_top[i]
-					  */
+			                  */
 		}
 	}
 	else
@@ -688,7 +688,7 @@ static int aacDecoder_drcParse( HANDLE_FDK_BITSTREAM bs,
 		pDrcBs->progRefLevel =
 			FDKreadBits( bs, 7 ); /* prog_ref_level */
 		FDKreadBits( bs, 1 ); /* prog_ref_level_reserved_bits
-				       */
+		                       */
 	}
 	else
 	{
@@ -767,19 +767,19 @@ static int aacDecoder_drcReadCompression( HANDLE_FDK_BITSTREAM bs,
 	}
 	dmxLevelsPresent =
 		FDKreadBits( bs, 1 ); /* downmixing_levels_MPEG4_status
-				       */
+	                               */
 	/*extensionPresent =*/FDKreadBits(
 		bs, 1 ); /* ancillary_data_extension_status;
-			  */
+	                  */
 	compressionPresent = FDKreadBits(
 		bs, 1 ); /* audio_coding_mode_and_compression
-			    status */
+	                    status */
 	/*coarseGrainTcPresent =*/FDKreadBits(
 		bs, 1 ); /* coarse_grain_timecode_status
-			  */
+	                  */
 	/*fineGrainTcPresent   =*/FDKreadBits(
 		bs, 1 ); /* fine_grain_timecode_status
-			  */
+	                  */
 
 	if( dmxLevelsPresent )
 	{
@@ -809,18 +809,18 @@ static int aacDecoder_drcReadCompression( HANDLE_FDK_BITSTREAM bs,
 				1; /* One band ... */
 			pDrcBs->channelData.drcValue[0] =
 				compressionValue; /* ... with one value
-						     ... */
+			                             ... */
 			pDrcBs->channelData.bandTop[0] =
 				DRC_BLOCK_LEN_DIV_BAND_MULT -
 				1; /* ... comprising the whole
-				    * spectrum.
-				    */
+			            * spectrum.
+			            */
 			;
 			pDrcBs->pceInstanceTag = -1; /* Not present */
 			pDrcBs->progRefLevel   = -1; /* Not present */
 			pDrcBs->channelData.drcDataType =
 				DVB_DRC_ANC_DATA; /* Set DRC payload
-						     type to DVB. */
+			                             type to DVB. */
 			foundDrcData = 1;
 		}
 	}
@@ -840,8 +840,8 @@ static int aacDecoder_drcExtractAndMap( HANDLE_AAC_DRC self,
 	CAacDecoderStaticChannelInfo * pAacDecoderStaticChannelInfo[],
 	UCHAR pceInstanceTag,
 	UCHAR channelMapping[], /* Channel mapping translating
-				   drcChannel index to canonical
-				   channel index */
+                                   drcChannel index to canonical
+                                   channel index */
 	int validChannels )
 {
 	CDrcPayload threadBs[MAX_DRC_THREADS];
@@ -972,7 +972,7 @@ static int aacDecoder_drcExtractAndMap( HANDLE_AAC_DRC self,
 			self->progRefLevel = pThreadBs->progRefLevel;
 			self->progRefLevelPresent = 1;
 			self->prlExpiryCount = 0; /* Got a new value ->
-						     Reset counter */
+			                             Reset counter */
 		}
 
 		if( drcPayloadType == DVB_DRC_ANC_DATA )
@@ -1176,9 +1176,9 @@ void aacDecoder_drcApply( HANDLE_AAC_DRC self,
 				fact_mantissa[band] = fPowInt(
 					FL2FXCONST_DBL(
 						0.95483867181 ), /* -0.4014dB
-								    =
-								    0.95483867181
-								  */
+				                                    =
+				                                    0.95483867181
+				                                  */
 					0,
 					valY,
 					&compressionFactorVal_e );
@@ -1317,8 +1317,8 @@ void aacDecoder_drcApply( HANDLE_AAC_DRC self,
 						       1 )
 						<< 2 ),
 					aacFrameSize ); /* ... *
-							 * DRC_BAND_MULT;
-							 */
+				                         * DRC_BAND_MULT;
+				                         */
 
 				for( bin = bottom; bin < top; bin++ )
 				{
@@ -1450,8 +1450,8 @@ static void aacDecoder_drcParameterHandling( HANDLE_AAC_DRC self,
 			int e_log, e_mult;
 			dmxTmp = fDivNorm( self->numOutChannels,
 				aacNumChannels ); /* inverse division
-						     -> negative sign
-						     after logarithm */
+			                             -> negative sign
+			                             after logarithm */
 			dmxTmp = fLog2( dmxTmp, 0, &e_log );
 			dmxTmp = fMultNorm( dmxTmp,
 				FL2FXCONST_DBL( 4.0f * 20.0f *
@@ -1495,25 +1495,25 @@ static void aacDecoder_drcParameterHandling( HANDLE_AAC_DRC self,
 				/* derive scaling of light DRC */
 				FIXP_DBL calcFactor_norm;
 				INT calcFactor; /* fraction of DRC
-						   gains that is
-						   minimally needed for
-						   clipping prevention
-						 */
+				                   gains that is
+				                   minimally needed for
+				                   clipping prevention
+				                 */
 				calcFactor_norm = fDivNorm( -dHr,
 					-eHr ); /* 0.0 <
-						   calcFactor_norm
-						   < 1.0 */
+				                   calcFactor_norm
+				                   < 1.0 */
 				calcFactor_norm = calcFactor_norm >>
 					DRC_PARAM_SCALE;
 				/* quantize to 128 steps */
 				calcFactor = convert_drcParam(
 					calcFactor_norm ); /* convert
-							      to
-							      integer
-							      value
-							      between 0
-							      and 127
-							    */
+				                              to
+				                              integer
+				                              value
+				                              between 0
+				                              and 127
+				                            */
 				calcFactor_norm =
 					(FIXP_DBL)( (INT)( DRC_PARAM_QUANT_STEP >>
 							    DRC_PARAM_SCALE ) *
@@ -1521,9 +1521,9 @@ static void aacDecoder_drcParameterHandling( HANDLE_AAC_DRC self,
 				p->cut = ( calcFactor_norm > p->cut )
 					? calcFactor_norm
 					: p->cut; /* use
-						     calcFactor_norm
-						     as lower
-						     limit */
+				                     calcFactor_norm
+				                     as lower
+				                     limit */
 			}
 			else
 			{
@@ -1566,7 +1566,7 @@ static void aacDecoder_drcParameterHandling( HANDLE_AAC_DRC self,
 		   DRC_SCALING_MAX */
 
 	case DRC_PRESENTATION_MODE_1: /* presentation mode 1,
-					 Light:-31/Heavy:-23 */
+	                                 Light:-31/Heavy:-23 */
 		if( ( p->targetRefLevel >= 0 ) &&
 			( p->targetRefLevel < 124 ) )
 		{ /* if target level is provided and > -31 dB */
@@ -1584,7 +1584,7 @@ static void aacDecoder_drcParameterHandling( HANDLE_AAC_DRC self,
 		break;
 
 	case DRC_PRESENTATION_MODE_2: /* presentation mode 2,
-					 Light:-23/Heavy:-23 */
+	                                 Light:-23/Heavy:-23 */
 		if( ( p->targetRefLevel >= 0 ) &&
 			( p->targetRefLevel < 124 ) )
 		{ /* if target level is provided and > -31 dB */
@@ -1641,8 +1641,8 @@ int aacDecoder_drcProlog( HANDLE_AAC_DRC self,
 	CAacDecoderStaticChannelInfo * pAacDecoderStaticChannelInfo[],
 	UCHAR pceInstanceTag,
 	UCHAR channelMapping[], /* Channel mapping translating
-				   drcChannel index to canonical
-				   channel index */
+                                   drcChannel index to canonical
+                                   channel index */
 	int validChannels )
 {
 	int result = 0;
@@ -1692,8 +1692,8 @@ int aacDecoder_drcEpilog( HANDLE_AAC_DRC self,
 	CAacDecoderStaticChannelInfo * pAacDecoderStaticChannelInfo[],
 	UCHAR pceInstanceTag,
 	UCHAR channelMapping[], /* Channel mapping translating
-				   drcChannel index to canonical
-				   channel index */
+                                   drcChannel index to canonical
+                                   channel index */
 	int validChannels )
 {
 	int result = 0;

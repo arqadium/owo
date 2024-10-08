@@ -138,9 +138,9 @@ typedef struct
 typedef struct
 {
 	CCrcRegData crcRegData[MAX_CRC_REGS]; /*!< Multiple crc region
-						 description. */
+	                                         description. */
 	const USHORT * pCrcLookup; /*!< Pointer to lookup table filled
-				      in FDK_crcInit(). */
+	                              in FDK_crcInit(). */
 
 	USHORT crcPoly; /*!< CRC generator polynom. */
 	USHORT crcMask; /*!< CRC mask. */

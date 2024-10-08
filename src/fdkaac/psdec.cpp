@@ -347,7 +347,7 @@ void PreparePsProcessing( HANDLE_PS_DEC h_ps_d,
 {
 	if( h_ps_d->procFrameBased ==
 		1 ) /* If we have switched from frame to
-		       slot based processing  */
+	               slot based processing  */
 	{ /* fill hybrid delay buffer. */
 		int i, j;
 
@@ -401,13 +401,13 @@ void initSlotBasedRotation(
 	if( h_ps_d->bsData[h_ps_d->processSlot].mpeg.bFineIidQ )
 	{
 		PScaleFactors = ScaleFactorsFine; /* values are shiftet
-						     right by one */
+		                                     right by one */
 		noIidSteps = NO_IID_STEPS_FINE;
 	}
 	else
 	{
 		PScaleFactors = ScaleFactors; /* values are shiftet
-						 right by one */
+		                                 right by one */
 		noIidSteps = NO_IID_STEPS;
 	}
 
@@ -680,15 +680,15 @@ frame.
 ****************************************************************************/
 void ApplyPsSlot( HANDLE_PS_DEC h_ps_d, /*!< handle PS_DEC*/
 	FIXP_DBL ** rIntBufferLeft, /*!< real bands left qmf channel
-				       (38x64) */
+                                       (38x64) */
 	FIXP_DBL ** iIntBufferLeft, /*!< imag bands left qmf channel
-				       (38x64) */
+                                       (38x64) */
 	FIXP_DBL * rIntBufferRight, /*!< real bands right qmf channel
-				     * (38x64)
-				     */
+                                     * (38x64)
+                                     */
 	FIXP_DBL * iIntBufferRight, /*!< imag bands right qmf channel
-				     * (38x64)
-				     */
+                                     * (38x64)
+                                     */
 	const int scaleFactorLowBand_no_ov,
 	const int scaleFactorLowBand,
 	const int scaleFactorHighBand,
@@ -709,14 +709,14 @@ l[n] m[n] --->| analysis    |--------->|          |--------->|
 synthesis
 |----->
 	   -------------           | Stereo   |           -------------
-		 |                 | recon-   |
-		 |                 | stuction |
-		\|/                |          |
+	         |                 | recon-   |
+	         |                 | stuction |
+	        \|/                |          |
 	   -------------           |          |
 	  | De-         | D_n[k,m] |          |
 	  | correlation |--------->|          |
 	   -------------           |          |           -------------
-				   |          | R_n[k,m] | Hybrid |
+	                           |          | R_n[k,m] | Hybrid |
 r[n] |          |--------->| synthesis   |-----> IID, ICC
 ------------------------>|          |          | filter bank | (IPD,
 OPD)                          ----------            -------------
@@ -744,10 +744,10 @@ l[n],r[n]: left/right output signals
 		1 * NO_HYBRID_DATA_BANDS; /* left imag hybrid data */
 	hybridData[1][0] = pHybridData +
 		2 * NO_HYBRID_DATA_BANDS; /* right real
-					     hybrid data */
+	                                     hybrid data */
 	hybridData[1][1] = pHybridData +
 		3 * NO_HYBRID_DATA_BANDS; /* right imag
-					     hybrid data */
+	                                     hybrid data */
 
 	/*!
 	Hybrid analysis filterbank:
@@ -875,10 +875,10 @@ l[n],r[n]: left/right output signals
 			hybridData[i][1], /* imag hybrid data */
 			( i == 0 ) ? rIntBufferLeft[0]
 				   : rIntBufferRight, /* output real
-							 qmf buffer */
+		                                         qmf buffer */
 			( i == 0 ) ? iIntBufferLeft[0]
 				   : iIntBufferRight /* output imag qmf
-							buffer */
+		                                        buffer */
 		);
 	}
 

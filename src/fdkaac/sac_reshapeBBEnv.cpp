@@ -559,11 +559,11 @@ static void extractBBEnv( spatialDec * self,
 				clz,
 				fixMin( 42,
 					self->hybridBands ) ); /* scale
-								  slotNrg:
-								  2*(staticScale-clz)
-								  +
-								  SF_FACTOR_SLOT
-								*/
+			                                          slotNrg:
+			                                          2*(staticScale-clz)
+			                                          +
+			                                          SF_FACTOR_SLOT
+			                                        */
 		}
 
 		slotNrgSF = 2 *
@@ -954,12 +954,13 @@ void SpatialDecReshapeBBEnv(
 			scale = fixMax( 3,
 				fixMax( dryFacSF,
 					slotAmpSF ) ); /* scale is at
-							  least with 3
-							  bits to avoid
-							  overflows
-							  when
-							  calculating
-							  dryFac */
+			                                  least with
+			                                  3 bits to
+			                                  avoid
+			                                  overflows
+			                                  when
+			                                  calculating
+			                                  dryFac */
 			dryFac = dryFac >> fixMin( scale - dryFacSF,
 						   DFRACT_BITS - 1 );
 			slotAmp_ratio = slotAmp_ratio >>
@@ -983,8 +984,8 @@ void SpatialDecReshapeBBEnv(
 					(INT)fixMin( 2 * scale - 3,
 						DFRACT_BITS - 1 ),
 				dryFac ); /* reduce shift bits by 3,
-					     because upper limit 4.0 is
-					     scaled with 3 bits */
+			                     because upper limit 4.0 is
+			                     scaled with 3 bits */
 			scale = 2 * scale + 1;
 
 			/* improve precision for dryFac */

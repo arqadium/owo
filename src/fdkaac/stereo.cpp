@@ -637,8 +637,8 @@ static void CJointStereo_filterAndAdd( FIXP_DBL * in,
 	const FIXP_FILT * coeff,
 	FIXP_DBL * out,
 	UCHAR isCurrent /* output values with even index get a
-			   positve addon (=1) or a negative addon
-			   (=0) */
+                           positve addon (=1) or a negative addon
+                           (=0) */
 )
 {
 	int i, j;
@@ -1002,9 +1002,9 @@ void CJointStereo_ApplyMS(
 		windowLen =
 			pAacDecoderChannelInfo[L]
 				->granuleLength; /* framelength 768 =>
-						    96, framelength
-						    1024
-						    => 128 */
+		                                    96, framelength
+		                                    1024
+		                                    => 128 */
 
 		/* if this is no short-block set length for long-block
 		 */
@@ -1090,8 +1090,8 @@ void CJointStereo_ApplyMS(
 			coeffPointerOffset = 1;
 		}
 		else /* if ( (previousShape == SHAPE_KBD) &&
-			(currentShape == SHAPE_SINE)
-			) */
+		        (currentShape == SHAPE_SINE)
+		        ) */
 		{
 			coeffPointerOffset = 3;
 		}
@@ -1606,17 +1606,17 @@ void CJointStereo_ApplyMS(
 					rScale = fMin( DFRACT_BITS - 1,
 						specScaleL[window] -
 							rScale ); /* L
-								     or
-								     R
-								     doesn't
-								     matter,
-								     specScales
-								     are
-								     equal
-								     at
-								     this
-								     point
-								   */
+					                             or
+					                             R
+					                             doesn't
+					                             matter,
+					                             specScales
+					                             are
+					                             equal
+					                             at
+					                             this
+					                             point
+					                           */
 
 					/* Write back to sfb scale to
 					 * cover the case when
@@ -2155,7 +2155,8 @@ void CJointStereo_ApplyMS(
 									[band + 1];
 								index++ )
 							{
-								FIXP_DBL leftCoefficient = leftSpectrum
+								FIXP_DBL
+								leftCoefficient = leftSpectrum
 									[index];
 								/* FIXP_DBL
 								 * rightCoefficient
@@ -2195,7 +2196,8 @@ void CJointStereo_ApplyMS(
 								 * =
 								 * (FIXP_DBL)0;
 								 */
-								FIXP_DBL rightCoefficient = rightSpectrum
+								FIXP_DBL
+								rightCoefficient = rightSpectrum
 									[index];
 
 								leftSpectrum[index] =
@@ -2333,8 +2335,8 @@ void CJointStereo_ApplyIS(
 					{
 						if( CodeBook[band] ==
 							INTENSITY_HCB ) /* _NOT_
-									   in-phase
-									 */
+						                           in-phase
+						                         */
 						{
 							scale = -scale;
 						}
@@ -2343,7 +2345,7 @@ void CJointStereo_ApplyIS(
 					{
 						if( CodeBook[band] ==
 							INTENSITY_HCB2 ) /* out-of-phase
-									  */
+						                          */
 						{
 							scale = -scale;
 						}

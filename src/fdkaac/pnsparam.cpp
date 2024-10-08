@@ -119,9 +119,9 @@ typedef struct
 	FIXP_SGL refPower;
 	FIXP_SGL refTonality;
 	SHORT tnsGainThreshold; /* scaled by TNS_PREDGAIN_SCALE (=1000)
-				 */
+	                         */
 	SHORT tnsPNSGainThreshold; /* scaled by TNS_PREDGAIN_SCALE
-				      (=1000) */
+	                              (=1000) */
 	FIXP_SGL gapFillThr;
 	SHORT minSfbWidth;
 	USHORT detectionAlgorithmFlags;
@@ -508,7 +508,7 @@ static const PNS_INFO_TAB pnsInfoTab_lowComplexity[] = {
 			USE_TNS_GAIN_THR | USE_TNS_PNS |
 			JUST_LONG_WINDOW },
 	/* LOWSUBST -> PNS is used less often than with DEFAULT
-	   parameter set (for br: 48000 - 79999) */
+           parameter set (for br: 48000 - 79999) */
 	/*4*/
 	{ 4100,
 		FL2FXCONST_SGL( 0.20 ),
@@ -669,7 +669,7 @@ AAC_ENCODER_ERROR FDKaacEnc_GetPnsParam( NOISEPARAMS * np,
 	np->minSfbWidth         = pnsInfo->minSfbWidth;
 
 	np->gapFillThr = pnsInfo->gapFillThr; /* for LC it is always
-						 FL2FXCONST_SGL(0.5) */
+	                                         FL2FXCONST_SGL(0.5) */
 
 	/* assuming a constant dB/Hz slope in the signal's PSD curve,
 	  the detection threshold needs to be corrected for the width

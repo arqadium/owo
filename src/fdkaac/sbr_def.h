@@ -142,11 +142,11 @@ amm-info@iis.fraunhofer.de
 #define RELAXATION ( FL2FXCONST_DBL( RELAXATION_FLOAT ) )
 #define RELAXATION_FRACT \
 	( FL2FXCONST_DBL( 0.524288f ) ) /* 0.524288f is fractional \
-					   part of RELAXATION */
+	                                   part of RELAXATION */
 #define RELAXATION_SHIFT ( 19 )
 #define RELAXATION_LD64 \
 	( FL2FXCONST_DBL( 0.31143075889f ) ) /* (ld64(RELAXATION) \
-					      */
+	                                      */
 
 /************  Definitions ***************/
 #define SBR_COMP_MODE_DELTA 0
@@ -278,8 +278,8 @@ typedef enum
 	XPOS_LC,
 	XPOS_RESERVED,
 	XPOS_SWITCHED /* not a real choice but used here to control
-		       * behaviour
-		       */
+	               * behaviour
+	               */
 } XPOS_MODE;
 
 typedef enum
@@ -289,8 +289,8 @@ typedef enum
 	INVF_MID_LEVEL,
 	INVF_HIGH_LEVEL,
 	INVF_SWITCHED /* not a real choice but used here to control
-		       * behaviour
-		       */
+	               * behaviour
+	               */
 } INVF_MODE;
 
 #endif

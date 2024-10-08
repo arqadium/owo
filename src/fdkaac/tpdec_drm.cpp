@@ -123,8 +123,8 @@ void drmRead_CrcInit(
 int drmRead_CrcStartReg(
 	HANDLE_DRM pDrm, /*!< pointer to drm stucture */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to current bit buffer
-				   * structure
-				   */
+                                   * structure
+                                   */
 	int mBits /*!< number of bits in crc region */
 )
 {
@@ -140,8 +140,8 @@ int drmRead_CrcStartReg(
 void drmRead_CrcEndReg(
 	HANDLE_DRM pDrm, /*!< pointer to drm crc info stucture */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to current bit buffer
-				   * structure
-				   */
+                                   * structure
+                                   */
 	int reg /*!< crc region */
 )
 {

@@ -183,9 +183,9 @@ typedef struct
 	  window/subframe - [0] used by Update CntFadeFrames mode of
 	  CConcealment_ApplyFadeOut, [1] used by FadeOut mode */
 	int winGrpOffset[2]; /* State for signal fade-out of frames
-				with more than one window/subframe */
+	                        with more than one window/subframe */
 	int attGrpOffset[2]; /* State for faster signal fade-out of
-				frames with transient signal parts */
+	                        frames with transient signal parts */
 
 	SCHAR lastRenderMode;
 
@@ -199,10 +199,10 @@ typedef struct
 	TDfadingType lastFadingType; /* last fading type */
 
 	SHORT aRvlcPreviousScaleFactor[RVLC_MAX_SFB]; /* needed once
-							 per channel */
+	                                                 per channel */
 	UCHAR aRvlcPreviousCodebook[RVLC_MAX_SFB]; /* needed once per
-						    * channel
-						    */
+	                                            * channel
+	                                            */
 	SCHAR rvlcPreviousScaleFactorOK;
 	SCHAR rvlcPreviousBlockType;
 

@@ -493,7 +493,7 @@ void FDK_Feed( HANDLE_FDK_BITBUF hBitBuf,
 		3;
 	UINT noOfBytes = fMin( bToRead,
 		*bytesValid ); //(bToRead < *bytesValid) ? bToRead
-			       //: *bytesValid ;
+	                       //: *bytesValid ;
 
 	while( noOfBytes > 0 )
 	{
@@ -501,8 +501,8 @@ void FDK_Feed( HANDLE_FDK_BITBUF hBitBuf,
 		bToRead = hBitBuf->bufSize - hBitBuf->ReadOffset;
 		bToRead = fMin( bToRead,
 			noOfBytes ); //(bToRead < noOfBytes) ? bToRead
-				     //:
-				     // noOfBytes ;
+		                     //:
+		                     // noOfBytes ;
 
 		/* copy 'bToRead' bytes from 'ptr' to inputbuffer */
 		FDKmemcpy( &hBitBuf->Buffer[hBitBuf->ReadOffset],
@@ -555,12 +555,12 @@ void FDK_Copy( HANDLE_FDK_BITBUF h_BitBufDst,
 	UINT bToRead   = h_BitBufSrc->ValidBits >> 3;
 	UINT noOfBytes = fMin( bToRead,
 		*bytesValid ); //(*bytesValid < bToRead) ? *bytesValid
-			       //:
-			       // bToRead ;
+	                       //:
+	                       // bToRead ;
 	bToRead   = FDK_getFreeBits( h_BitBufDst );
 	noOfBytes = fMin( bToRead,
 		noOfBytes ); //(bToRead < noOfBytes) ? bToRead :
-			     // noOfBytes;
+	                     // noOfBytes;
 
 	while( noOfBytes > 0 )
 	{
@@ -569,8 +569,8 @@ void FDK_Copy( HANDLE_FDK_BITBUF h_BitBufDst,
 			h_BitBufDst->bufSize - h_BitBufDst->ReadOffset;
 		bToRead = fMin( noOfBytes,
 			bToRead ); //(noOfBytes < bToRead) ? noOfBytes
-				   //:
-				   // bToRead ;
+		                   //:
+		                   // bToRead ;
 
 		/* copy 'bToRead' bytes from buffer to buffer */
 		if( !( h_BitBufSrc->BitNdx & 0x07 ) )
@@ -613,7 +613,7 @@ void FDK_Fetch(
 	UINT bToWrite  = ( hBitBuf->ValidBits ) >> 3;
 	UINT noOfBytes = fMin( bToWrite,
 		*writeBytes ); //(bToWrite < *writeBytes) ?
-			       // bToWrite : *writeBytes ;
+	                       // bToWrite : *writeBytes ;
 
 	while( noOfBytes > 0 )
 	{
@@ -621,7 +621,7 @@ void FDK_Fetch(
 		bToWrite = hBitBuf->bufSize - hBitBuf->WriteOffset;
 		bToWrite = fMin( bToWrite,
 			noOfBytes ); //(bToWrite < noOfBytes) ?
-				     // bToWrite : noOfBytes ;
+		                     // bToWrite : noOfBytes ;
 
 		/* copy 'bToWrite' bytes from bitbuffer to outputbuffer
 		 */

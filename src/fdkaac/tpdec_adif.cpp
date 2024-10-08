@@ -162,7 +162,7 @@ TRANSPORTDEC_ERROR adifRead_DecodeHeader( CAdifHeader * pAdifHeader,
 	if( pAdifHeader->BitstreamType == 0 )
 	{
 		FDKpushBiDirectional( bs, 20 ); /* adif_buffer_fullness
-						 */
+		                                 */
 	}
 
 	/* Parse all PCEs but keep only one */

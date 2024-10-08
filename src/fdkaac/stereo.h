@@ -147,16 +147,16 @@ enum
 typedef struct
 {
 	UCHAR pred_dir; // 0 = prediction from mid to side channel, 1 =
-			// vice versa
+	                // vice versa
 	UCHAR
 	igf_pred_dir; // 0 = prediction from mid to side channel, 1 =
-		      // vice versa
+	              // vice versa
 	UCHAR complex_coef; // 0 = alpha_q_im[x] is 0 for all
-			    // prediction bands, 1 = alpha_q_im[x] is
-			    // transmitted via bitstream
+	                    // prediction bands, 1 = alpha_q_im[x] is
+	                    // transmitted via bitstream
 	UCHAR use_prev_frame; // 0 = use current frame for MDST
-			      // estimation, 1 = use current and
-			      // previous frame
+	                      // estimation, 1 = use current and
+	                      // previous frame
 
 	SHORT alpha_q_re[JointStereoMaximumGroups]
 			[JointStereoMaximumBands];
@@ -169,15 +169,15 @@ typedef struct
 {
 	UCHAR MsMaskPresent;
 	UCHAR MsUsed[JointStereoMaximumBands]; /*!< every arry element
-						  contains flags for up
-						  to 8 groups. this
-						  array is also
-						  utilized for complex
-						  stereo prediction. */
+	                                          contains flags for up
+	                                          to 8 groups. this
+	                                          array is also
+	                                          utilized for complex
+	                                          stereo prediction. */
 	UCHAR IGF_MsMaskPresent;
 
 	UCHAR cplx_pred_flag; /* stereo complex prediction was
-				 signalled for this frame */
+	                         signalled for this frame */
 	UCHAR igf_cplx_pred_flag;
 
 	/* The following array and variable are needed for the case
@@ -191,17 +191,17 @@ typedef struct
 typedef struct
 {
 	UCHAR clearSpectralCoeffs; /* indicates that the spectral
-				      coeffs must be cleared because
-				      the transform splitting active
-				      flag of the left and right
-				      channel was different
-				    */
+	                              coeffs must be cleared because
+	                              the transform splitting active
+	                              flag of the left and right
+	                              channel was different
+	                            */
 
 	FIXP_DBL * scratchBuffer; /* pointer to scratch buffer */
 
 	FIXP_DBL
 	*spectralCoeffs[2]; /* spectral coefficients of this channel
-			       utilized by complex stereo prediction */
+	                       utilized by complex stereo prediction */
 	SHORT * specScale[2];
 
 	SHORT alpha_q_re_prev[JointStereoMaximumGroups]

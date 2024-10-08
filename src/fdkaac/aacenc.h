@@ -132,24 +132,24 @@ typedef enum
 	AAC_ENC_OK = 0x0000, /*!< All fine. */
 
 	AAC_ENC_UNKNOWN = 0x0002, /*!< Error condition is of unknown
-				     reason, or from another module. */
+	                             reason, or from another module. */
 
 	/* initialization errors */
 	aac_enc_init_error_start = 0x2000,
 	AAC_ENC_INVALID_HANDLE =
 		0x2020, /*!< The handle passed to the function call
-			   was invalid (probably NULL).        */
+	                   was invalid (probably NULL).        */
 	AAC_ENC_INVALID_FRAME_LENGTH =
 		0x2080, /*!< Invalid frame length (must be 1024 or
-			 * 960).
-			 */
+	                 * 960).
+	                 */
 	AAC_ENC_INVALID_N_CHANNELS =
 		0x20e0, /*!< Invalid amount of audio input channels. */
 	AAC_ENC_INVALID_SFB_TABLE =
 		0x2140, /*!< Internal encoder error. */
 
 	AAC_ENC_UNSUPPORTED_AOT = 0x3000, /*!< The Audio Object Type
-					     (AOT) is not supported. */
+	                                     (AOT) is not supported. */
 	AAC_ENC_UNSUPPORTED_FILTERBANK =
 		0x3010, /*!< Filterbank type is not supported. */
 	AAC_ENC_UNSUPPORTED_BITRATE =
@@ -163,16 +163,16 @@ typedef enum
 		0x3080, /*!< The bitstream format is not supported. */
 	AAC_ENC_UNSUPPORTED_ER_FORMAT =
 		0x30a0, /*!< The error resilience tool
-			   format is not supported. */
+	                   format is not supported. */
 	AAC_ENC_UNSUPPORTED_EPCONFIG =
 		0x30c0, /*!< The error protection format is not
-			   supported. */
+	                   supported. */
 	AAC_ENC_UNSUPPORTED_CHANNELCONFIG =
 		0x30e0, /*!< The channel configuration (either number
-			   or arrangement) is not supported. */
+	                   or arrangement) is not supported. */
 	AAC_ENC_UNSUPPORTED_SAMPLINGRATE =
 		0x3100, /*!< Sample rate of audio input is not
-			   supported. */
+	                   supported. */
 	AAC_ENC_NO_MEMORY = 0x3120, /*!< Could not allocate memory. */
 	AAC_ENC_PE_INIT_TABLE_NOT_FOUND =
 		0x3140, /*!< Internal encoder error.    */
@@ -185,7 +185,7 @@ typedef enum
 		0x4020, /*!< Too many bits used in quantization. */
 	AAC_ENC_WRITTEN_BITS_ERROR =
 		0x4040, /*!< Unexpected number of written bits, differs
-			   to calculated number of bits. */
+	                   to calculated number of bits. */
 	AAC_ENC_PNS_TABLE_ERROR =
 		0x4060, /*!< PNS level out of range.      */
 	AAC_ENC_GLOBAL_GAIN_TOO_HIGH =
@@ -240,11 +240,11 @@ typedef enum
 {
 
 	CH_ORDER_MPEG = 0, /*!< MPEG channel ordering (e. g. 5.1: C, L,
-			      R, SL, SR, LFE)       */
+	                      R, SL, SR, LFE)       */
 	CH_ORDER_WAV, /*!< WAV fileformat channel ordering (e. g. 5.1:
-			 L, R, C, LFE, SL, SR) */
+	                 L, R, C, LFE, SL, SR) */
 	CH_ORDER_WG4 /*!< WG4 fileformat channel ordering (e. g. 5.1:
-			L, R, SL, SR, C, LFE) */
+	                L, R, SL, SR, C, LFE) */
 
 } CHANNEL_ORDER;
 
@@ -256,41 +256,41 @@ struct AACENC_CONFIG
 	INT sampleRate; /* encoder sample rate */
 	INT bitRate; /* encoder bit rate in bits/sec */
 	INT ancDataBitRate; /* additional bits consumed by anc data or
-			       sbr have to be consiedered while
-			       configuration */
+	                       sbr have to be consiedered while
+	                       configuration */
 
 	INT nSubFrames; /* number of frames in super frame (not
-			 * ADTS/LATM subframes !)
-			 */
+	                 * ADTS/LATM subframes !)
+	                 */
 	AUDIO_OBJECT_TYPE audioObjectType; /* Audio Object Type  */
 
 	INT averageBits; /* encoder bit rate in bits/superframe */
 	AACENC_BITRATE_MODE bitrateMode; /* encoder bitrate mode
-					    (CBR/VBR) */
+	                                    (CBR/VBR) */
 	INT nChannels; /* number of channels to process */
 	CHANNEL_ORDER channelOrder; /* input Channel ordering scheme.
-				     */
+	                             */
 	INT bandWidth; /* targeted audio bandwidth in Hz */
 	CHANNEL_MODE channelMode; /* encoder channel mode configuration
-				   */
+	                           */
 	INT framelength; /* used frame size */
 
 	UINT syntaxFlags; /* bitstreams syntax configuration */
 	SCHAR epConfig; /* error protection configuration */
 
 	INT anc_Rate; /* ancillary rate, 0 (disabled), -1 (default)
-		       * else desired rate
-		       */
+	               * else desired rate
+	               */
 	UINT maxAncBytesPerAU;
 	INT minBitsPerFrame; /* minimum number of bits in AU */
 	INT maxBitsPerFrame; /* maximum number of bits in AU */
 
 	INT audioMuxVersion; /* audio mux version in loas/latm
-			      * transport format
-			      */
+	                      * transport format
+	                      */
 
 	UINT sbrRatio; /* sbr sampling rate ratio: dual- or single-rate
-			*/
+	                */
 
 	UCHAR useTns; /* flag: use temporal noise shaping */
 	UCHAR usePns; /* flag: use perceptual noise substitution */
@@ -308,7 +308,7 @@ typedef struct
 	UINT dataSize; /* extension payload data size in bits */
 	EXT_PAYLOAD_TYPE dataType; /* extension payload data type */
 	INT associatedChElement; /* number of the channel element the
-				    data is assigned to */
+	                            data is assigned to */
 } AACENC_EXT_PAYLOAD;
 
 typedef struct AAC_ENC * HANDLE_AAC_ENC;
@@ -381,7 +381,7 @@ INT FDKaacEnc_GetBitReservoirState( const HANDLE_AAC_ENC hAacEncoder );
     functionname: FDKaacEnc_GetVBRBitrate
     description:  Get VBR bitrate from vbr quality
     input params: int vbrQuality (VBR0, VBR1, VBR2)
-		  channelMode
+                  channelMode
     returns:      vbr bitrate
 
 ------------------------------------------------------------------------------*/
@@ -393,8 +393,8 @@ INT FDKaacEnc_GetVBRBitrate(
     functionname: FDKaacEnc_AdjustVBRBitrateMode
     description:  Adjust bitrate mode to given bitrate parameter
     input params: int vbrQuality (VBR0, VBR1, VBR2)
-		  bitrate
-		  channelMode
+                  bitrate
+                  channelMode
     returns:      vbr bitrate mode
 
  ------------------------------------------------------------------------------*/
@@ -421,16 +421,16 @@ void FDKaacEnc_AacInitDefaultConfig( AACENC_CONFIG * config );
   ---------------------------------------------------------------------------*/
 AAC_ENCODER_ERROR FDKaacEnc_Open(
 	HANDLE_AAC_ENC * phAacEnc, /* pointer to an encoder handle,
-				      initialized on return */
+                                      initialized on return */
 	const INT nElements, /* number of maximal elements in instance
-				to support */
+                                to support */
 	const INT nChannels, /* number of maximal channels in instance
-				to support */
+                                to support */
 	const INT nSubFrames ); /* support superframing in instance */
 
 AAC_ENCODER_ERROR FDKaacEnc_Initialize(
 	HANDLE_AAC_ENC hAacEncoder, /* pointer to an encoder handle,
-				       initialized on return */
+                                       initialized on return */
 	AACENC_CONFIG * config, /* pre-initialized config struct */
 	HANDLE_TRANSPORTENC hTpEnc,
 	ULONG initFlags );

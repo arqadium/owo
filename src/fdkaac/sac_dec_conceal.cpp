@@ -144,8 +144,8 @@ int SpatialDecConcealment_Apply( SpatialDecConcealmentInfo * info,
 	const SCHAR ( *cmpIdxData )[MAX_PARAMETER_BANDS],
 	SCHAR ** diffIdxData,
 	SCHAR * idxPrev, /* char
-			    idxPrev[SPATIALDEC_MAX_NUM_OTT][SPATIALDEC_MAX_PARAMETER_BANDS],
-			  */
+                            idxPrev[SPATIALDEC_MAX_NUM_OTT][SPATIALDEC_MAX_PARAMETER_BANDS],
+                          */
 	SCHAR * bsXXXDataMode,
 	const int startBand,
 	const int stopBand,
@@ -227,7 +227,7 @@ int SpatialDecConcealment_Apply( SpatialDecConcealmentInfo * info,
 
 	default:
 		FDK_ASSERT( 0 ); /* All valid states shall be handled
-				    above. */
+		                    above. */
 		break;
 	}
 
@@ -381,7 +381,7 @@ void SpatialDecConcealment_UpdateState(
 
 	default:
 		FDK_ASSERT( 0 ); /* All valid states should be handled
-				    above! */
+		                    above! */
 		break;
 	}
 }

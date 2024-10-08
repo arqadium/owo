@@ -122,14 +122,14 @@ implementation.
 static const FIXP_DBL f_atan_expand_range[MAXSFTAB -
 	( MINSFTAB - 1 )] = {
 	/*****************************************************************************
-	 *
-	 *  Table holds fixp_atan() output values which are outside of
-	 *input range of fixp_atan() to improve SNR of fixp_atan2().
-	 *
-	 *  This Table might also be used in fixp_atan() so there a
-	 *wider input range can be covered, too.
-	 *
-	 *****************************************************************************/
+         *
+         *  Table holds fixp_atan() output values which are outside of
+         *input range of fixp_atan() to improve SNR of fixp_atan2().
+         *
+         *  This Table might also be used in fixp_atan() so there a
+         *wider input range can be covered, too.
+         *
+         *****************************************************************************/
 	FL2FXCONST_DBL( 7.775862990872099e-001 ),
 	FL2FXCONST_DBL( 7.814919928673978e-001 ),
 	FL2FXCONST_DBL( 7.834450483314648e-001 ),
@@ -168,12 +168,12 @@ FIXP_DBL fixp_atan2( FIXP_DBL y, FIXP_DBL x )
 		if( x > FL2FXCONST_DBL( 0.0f ) )
 		{
 			q = fDivNormHighPrec( y, x, &sf ); /* both pos.
-							    */
+			                                    */
 		}
 		else if( x < FL2FXCONST_DBL( 0.0f ) )
 		{
 			q = -fDivNormHighPrec( y, -x, &sf ); /* x neg.
-							      */
+			                                      */
 		}
 		else
 		{ /* (x == FL2FXCONST_DBL(0.0f)) */
@@ -187,13 +187,13 @@ FIXP_DBL fixp_atan2( FIXP_DBL y, FIXP_DBL x )
 		if( x > FL2FXCONST_DBL( 0.0f ) )
 		{
 			q = -fDivNormHighPrec( -y, x, &sf ); /* y neg.
-							      */
+			                                      */
 		}
 		else if( x < FL2FXCONST_DBL( 0.0f ) )
 		{
 			q = fDivNormHighPrec( -y, -x, &sf ); /* both
-							      * neg.
-							      */
+			                                      * neg.
+			                                      */
 		}
 		else
 		{ /* (x == FL2FXCONST_DBL(0.0f)) */
@@ -364,7 +364,7 @@ FIXP_DBL fixp_atan( FIXP_DBL x )
 		INT res_e;
 
 		temp = fPow2Div2( x ); /* q25 * q25 - (DFRACT_BITS-1) -
-					  1 = q18 */
+		                          1 = q18 */
 		temp   = temp + P281; /* q18 + q18 = q18 */
 		result = fDivNorm( x, temp, &res_e );
 		result = scaleValue( result,

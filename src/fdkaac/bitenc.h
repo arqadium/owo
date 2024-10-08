@@ -132,7 +132,7 @@ typedef enum
 
 #define BUFFER_MX_HUFFCB_SIZE \
 	( 32 * sizeof( INT ) ) /* our FDK_bitbuffer needs size of \
-				  power 2 */
+	                          power 2 */
 
 #define EL_ID_BITS ( 3 )
 

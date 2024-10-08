@@ -147,54 +147,54 @@ struct TRANSPORTDEC
 	TRANSPORT_TYPE transportFmt; /*!< MPEG4 transportDec type. */
 
 	CSTpCallBacks callbacks; /*!< Struct holding callback and its
-				    data */
+	                            data */
 
 	FDK_BITSTREAM bitStream[1]; /* Bitstream reader */
 	UCHAR * bsBuffer; /* Internal bitstreamd data buffer */
 
 	transportdec_parser_t parser; /* Format specific parser
-				       * structs.
-				       */
+	                               * structs.
+	                               */
 
 	CSAudioSpecificConfig
 		asc[( 1 * 1 ) + 1]; /* Audio specific
-				       config from the
-				       last config found.
-				       One additional
-				       CSAudioSpecificConfig
-				       is used temporarily
-				       for parsing. */
+	                               config from the
+	                               last config found.
+	                               One additional
+	                               CSAudioSpecificConfig
+	                               is used temporarily
+	                               for parsing. */
 	CCtrlCFGChange ctrlCFGChange[( 1 * 1 )]; /* Controls config
-						    change */
+	                                            change */
 
 	UINT globalFramePos; /* Global transport frame reference bit
-			      * position.
-			      */
+	                      * position.
+	                      */
 	UINT accessUnitAnchor[1]; /* Current access unit start bit
-				     position. */
+	                             position. */
 	INT auLength[1]; /* Length of current access unit. */
 	INT numberOfRawDataBlocks; /* Current number of raw data blocks
-				      contained remaining from the
-				      current transport frame. */
+	                              contained remaining from the
+	                              current transport frame. */
 	UINT avgBitRate; /* Average bit rate used for frame loss
-			    estimation. */
+	                    estimation. */
 	UINT lastValidBufferFullness; /* Last valid buffer fullness
-					 value for frame loss
-					 estimation
-				       */
+	                                 value for frame loss
+	                                 estimation
+	                               */
 	INT remainder; /* Reminder in division during lost access unit
-			  estimation. */
+	                  estimation. */
 	INT missingAccessUnits; /* Estimated missing access units. */
 	UINT burstPeriod; /* Data burst period in mili seconds. */
 	UINT holdOffFrames; /* Amount of frames that were already hold
-			       off due to buffer fullness condition not
-			       being met. */
+	                       off due to buffer fullness condition not
+	                       being met. */
 	UINT flags; /* Flags. */
 	INT targetLayout; /* CICP target layout. */
 	UINT * pLoudnessInfoSetPosition; /* Reference and start
-					    position (bits) and length
-					    (bytes) of loudnessInfoSet
-					    within rsv603daConfig.  */
+	                                    position (bits) and length
+	                                    (bytes) of loudnessInfoSet
+	                                    within rsv603daConfig.  */
 };
 
 /* Flag bitmasks for "flags" member of struct TRANSPORTDEC */
@@ -1508,7 +1508,7 @@ static TRANSPORTDEC_ERROR synchronization(
 	INT syncLength; /* Length of sync word in bits */
 	UINT syncWord; /* Sync word to be found */
 	UINT syncMask; /* Mask for sync word (for adding one bit, so
-			  comprising one bit less) */
+	                  comprising one bit less) */
 	C_ALLOC_SCRATCH_START(
 		contextFirstFrame, transportdec_parser_t, 1 );
 
@@ -1549,8 +1549,8 @@ static TRANSPORTDEC_ERROR synchronization(
 		INT bitsAvail =
 			0; /* Bits available in bitstream buffer    */
 		INT checkLengthBits; /* Helper to check remaining bits
-				      * and buffer boundaries
-				      */
+		                      * and buffer boundaries
+		                      */
 		UINT synch; /* Current sync word read from bitstream */
 
 		headerBitsPrevious = headerBits;

@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Max Neuendorf
 
    Description: Encoder Library Interface
-		Get windows for framing
+                Get windows for framing
 
 *******************************************************************************/
 

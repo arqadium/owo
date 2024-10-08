@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   M. Lohwasser
 
    Description: noisedet.c
-		Routines for Noise Detection
+                Routines for Noise Detection
 
 *******************************************************************************/
 
@@ -140,19 +140,19 @@ static FIXP_SGL FDKaacEnc_fuzzyIsSmaller( FIXP_DBL testVal,
 
     functionname: FDKaacEnc_noiseDetect
     description:  detect tonal sfb's; two tests
-		  Powerdistribution:
-		    sfb splittet in four regions,
-		    compare the energy in all sections
-		  PsychTonality:
-		    compare tonality from chaosmeasure with reftonality
+                  Powerdistribution:
+                    sfb splittet in four regions,
+                    compare the energy in all sections
+                  PsychTonality:
+                    compare tonality from chaosmeasure with reftonality
     returns:
     input:        spectrum of one large mdct
-		  number of sfb's
-		  pointer to offset of sfb's
-		  pointer to noiseFuzzyMeasure (modified)
-		  noiseparams struct
-		  pointer to sfb energies
-		  pointer to tonality calculated in chaosmeasure
+                  number of sfb's
+                  pointer to offset of sfb's
+                  pointer to noiseFuzzyMeasure (modified)
+                  noiseparams struct
+                  pointer to sfb energies
+                  pointer to tonality calculated in chaosmeasure
     output:       noiseFuzzy Measure
 
 *****************************************************************************/
@@ -195,9 +195,9 @@ void FDKaacEnc_noiseDetect( FIXP_DBL * RESTRICT mdctSpectrum,
 			INT leadingBits = fixMax( 0,
 				( sfbMaxScaleSpec[sfb] -
 					3 ) ); /* max sfbWidth = 96/4 ;
-						  2^5=32
-						  => 5/2 = 3 (spc*spc)
-						*/
+			                          2^5=32
+			                          => 5/2 = 3 (spc*spc)
+			                        */
 
 			/*  check power distribution in four regions */
 			fhelp1 = fhelp2 = fhelp3 = fhelp4 =
@@ -245,14 +245,14 @@ void FDKaacEnc_noiseDetect( FIXP_DBL * RESTRICT mdctSpectrum,
 
 			fuzzy = FDKaacEnc_fuzzyIsSmaller(
 				testVal, /* 1/2 * maxValue * PSDcurve
-					  */
+			                  */
 				refVal, /* 1   * minValue            */
 				FL2FXCONST_DBL( 0.495 ), /* 1/2 * loLim
-							    (0.99f/2)
-							  */
+			                                    (0.99f/2)
+			                                  */
 				FL2FXCONST_DBL(
 					0.505 ) ); /* 1/2 * hiLim
-						      (1.01f/2) */
+			                              (1.01f/2) */
 
 			fuzzyTotal = fixMin( fuzzyTotal, fuzzy );
 		}
@@ -271,10 +271,10 @@ void FDKaacEnc_noiseDetect( FIXP_DBL * RESTRICT mdctSpectrum,
 			fuzzy = FDKaacEnc_fuzzyIsSmaller( testVal,
 				refVal,
 				FL2FXCONST_DBL( 0.45f ), /* 1/2 * loLim
-							    (0.9f/2) */
+			                                    (0.9f/2) */
 				FL2FXCONST_DBL(
 					0.55f ) ); /* 1/2 * hiLim
-						      (1.1f/2) */
+			                              (1.1f/2) */
 
 			fuzzyTotal = fixMin( fuzzyTotal, fuzzy );
 		}

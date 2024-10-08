@@ -191,13 +191,13 @@ static FIXP_DBL mapInvfMode( INVF_MODE mode,
 
 static void inverseFilteringLevelEmphasis(
 	HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp transposer
-					 */
+                                         */
 	UCHAR nInvfBands, /*!< Number of bands for inverse filtering */
 	INVF_MODE * sbr_invf_mode, /*!< Current inverse filtering modes
-				    */
+                                    */
 	INVF_MODE * sbr_invf_mode_prev, /*!< Previous inverse filtering
-					 * modes
-					 */
+                                         * modes
+                                         */
 	FIXP_DBL * bwVector /*!< Resulting filtering levels */
 )
 {
@@ -296,31 +296,31 @@ static inline void calc_qmfBufferReal( FIXP_DBL ** qmfBufferReal,
  */
 
 void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
-						       transposer */
+                                                       transposer */
 	QMF_SCALE_FACTOR * sbrScaleFactor, /*!< Scaling factors */
 	FIXP_DBL ** qmfBufferReal, /*!< Pointer to pointer to real part
-				      of subband samples (source) */
+                                      of subband samples (source) */
 
 	FIXP_DBL * degreeAlias, /*!< Vector for results of aliasing
-				 * estimation
-				 */
+                                 * estimation
+                                 */
 	FIXP_DBL ** qmfBufferImag, /*!< Pointer to pointer to imaginary
-				      part of subband samples (source)
-				    */
+                                      part of subband samples (source)
+                                    */
 	const int useLP,
 	const int fPreWhitening,
 	const int v_k_master0,
 	const int timeStep, /*!< Time step of envelope */
 	const int firstSlotOffs, /*!< Start position in time */
 	const int lastSlotOffs, /*!< Number of overlap-slots into next
-				   frame */
+                                   frame */
 	const int nInvfBands, /*!< Number of bands for inverse
-			       * filtering
-			       */
+                               * filtering
+                               */
 	INVF_MODE * sbr_invf_mode, /*!< Current inverse filtering modes
-				    */
+                                    */
 	INVF_MODE * sbr_invf_mode_prev /*!< Previous inverse filtering
-					  modes */
+                                          modes */
 )
 {
 	INT bwIndex[MAX_NUM_PATCHES];
@@ -441,14 +441,14 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 			DFRACT_BITS - 1 - 16 -
 				sbrScaleFactor
 					->ov_lb_scale, /* convert
-							  scale to
-							  exponent
-							*/
+		                                          scale to
+		                                          exponent
+		                                        */
 			DFRACT_BITS - 1 - 16 -
 				sbrScaleFactor->lb_scale, /* convert
-							     scale to
-							     exponent
-							   */
+		                                             scale to
+		                                             exponent
+		                                           */
 			pSettings->overlap,
 			preWhiteningGains,
 			preWhiteningGains_exp,
@@ -473,18 +473,18 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 
 	for( loBand = start; loBand < stop; loBand++ )
 	{
-		FIXP_DBL lowBandReal[( ( ( 1024 ) / ( 32 ) * ( 4 ) /
-					       2 ) +
-					     ( 3 * ( 4 ) ) ) +
+		FIXP_DBL
+		lowBandReal[( ( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) +
+				    ( 3 * ( 4 ) ) ) +
 			LPC_ORDER];
 		FIXP_DBL * plowBandReal    = lowBandReal;
 		FIXP_DBL ** pqmfBufferReal = qmfBufferReal +
 			firstSlotOffs *
 				timeStep /* + pSettings->overlap */
 			;
-		FIXP_DBL lowBandImag[( ( ( 1024 ) / ( 32 ) * ( 4 ) /
-					       2 ) +
-					     ( 3 * ( 4 ) ) ) +
+		FIXP_DBL
+		lowBandImag[( ( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) +
+				    ( 3 * ( 4 ) ) ) +
 			LPC_ORDER];
 		FIXP_DBL * plowBandImag    = lowBandImag;
 		FIXP_DBL ** pqmfBufferImag = qmfBufferImag +
@@ -613,8 +613,8 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		{
 			dynamicScale = fixMax( 0,
 				dynamicScale - 1 ); /* one additional
-						       bit headroom to
-						       prevent -1.0 */
+			                               bit headroom to
+			                               prevent -1.0 */
 		}
 
 		/*
@@ -657,7 +657,7 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		 */
 		acDetScale += 2 * ( comLowBandScale + dynamicScale );
 		acDetScale *= 2; /* two times reflection coefficent
-				    scaling */
+		                    scaling */
 		acDetScale +=
 			ac.det_scale; /* ac scaling of determinant */
 
@@ -1062,7 +1062,7 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 				loBand >= patchParam[patch]
 						  .sourceStopBand
 				//|| hiBand >=
-				// hLppTrans->pSettings->noChannels
+			        // hLppTrans->pSettings->noChannels
 			)
 			{
 				/* Lowband not in current patch -
@@ -1092,8 +1092,8 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 
 			a0r = FX_DBL2FX_SGL( fMult( bw,
 				alphar[0] ) ); /* Apply current
-						  bandwidth expansion
-						  factor */
+			                          bandwidth expansion
+			                          factor */
 
 			if( !useLP )
 				a0i = FX_DBL2FX_SGL(
@@ -1336,9 +1336,9 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 							.sourceStopBand ||
 					hiBand >=
 						( 64 ) /* Highband out
-							  of range
-							  (biterror)
-							*/
+				                          of range
+				                          (biterror)
+				                        */
 				)
 				{
 					/* Lowband not in current patch
@@ -1374,31 +1374,31 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 
 void lppTransposerHBE(
 	HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp transposer
-					 */
+                                         */
 	HANDLE_HBE_TRANSPOSER hQmfTransposer,
 	QMF_SCALE_FACTOR * sbrScaleFactor, /*!< Scaling factors */
 	FIXP_DBL ** qmfBufferReal, /*!< Pointer to pointer to real part
-				      of subband samples (source) */
+                                      of subband samples (source) */
 	FIXP_DBL ** qmfBufferImag, /*!< Pointer to pointer to imaginary
-				      part of subband samples (source)
-				    */
+                                      part of subband samples (source)
+                                    */
 	const int timeStep, /*!< Time step of envelope */
 	const int firstSlotOffs, /*!< Start position in time */
 	const int lastSlotOffs, /*!< Number of overlap-slots into next
-				   frame */
+                                   frame */
 	const int nInvfBands, /*!< Number of bands for inverse
-			       * filtering
-			       */
+                               * filtering
+                               */
 	INVF_MODE * sbr_invf_mode, /*!< Current inverse filtering modes
-				    */
+                                    */
 	INVF_MODE * sbr_invf_mode_prev /*!< Previous inverse filtering
-					  modes */
+                                          modes */
 )
 {
 	INT bwIndex;
 	FIXP_DBL bwVector[MAX_NUM_PATCHES_HBE]; /*!< pole moving
-						 * factors
-						 */
+	                                         * factors
+	                                         */
 
 	int i;
 	int loBand, start, stop;
@@ -1488,13 +1488,13 @@ void lppTransposerHBE(
 	{
 		bwIndex = 0;
 
-		FIXP_DBL lowBandReal[( ( ( 1024 ) / ( 32 ) * ( 4 ) /
-					       2 ) +
-					     ( 3 * ( 4 ) ) ) +
+		FIXP_DBL
+		lowBandReal[( ( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) +
+				    ( 3 * ( 4 ) ) ) +
 			LPC_ORDER];
-		FIXP_DBL lowBandImag[( ( ( 1024 ) / ( 32 ) * ( 4 ) /
-					       2 ) +
-					     ( 3 * ( 4 ) ) ) +
+		FIXP_DBL
+		lowBandImag[( ( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) +
+				    ( 3 * ( 4 ) ) ) +
 			LPC_ORDER];
 
 		int resetLPCCoeffs = 0;
@@ -1571,7 +1571,7 @@ void lppTransposerHBE(
 
 		dynamicScale = dynamicScale -
 			1; /* one additional bit headroom
-			      to prevent -1.0 */
+		              to prevent -1.0 */
 
 		/*
 		Scale temporal QMF buffer.
@@ -1600,7 +1600,7 @@ void lppTransposerHBE(
 		 */
 		acDetScale += 2 * ( comBandScale + dynamicScale );
 		acDetScale *= 2; /* two times reflection coefficent
-				    scaling */
+		                    scaling */
 		acDetScale +=
 			ac.det_scale; /* ac scaling of determinant */
 
@@ -1813,7 +1813,7 @@ void lppTransposerHBE(
 
 		a0r = FX_DBL2FX_SGL( fMult(
 			bw, alphar[0] ) ); /* Apply current bandwidth
-					      expansion factor */
+		                              expansion factor */
 		a0i = FX_DBL2FX_SGL( fMult( bw, alphai[0] ) );
 		bw  = FX_DBL2FX_SGL( fPow2( bw ) );
 		a1r = FX_DBL2FX_SGL( fMult( bw, alphar[1] ) );
@@ -1844,8 +1844,8 @@ void lppTransposerHBE(
 				( LPC_SCALE_FACTOR + dynamicScale ) );
 			dynamicScale +=
 				1; /* prevent negativ scale factor due
-				      to 'one additional bit headroom'
-				    */
+			              to 'one additional bit headroom'
+			            */
 
 			for( i = startSample; i < stopSample; i++ )
 			{
@@ -1934,7 +1934,7 @@ createLppTransposer(
 	const int timeSlots, /*!< Number of time slots */
 	const int nCols, /*!< Number of colums (codec qmf bank) */
 	UCHAR * noiseBandTable, /*!< Mapping of SBR noise bands to QMF
-				   bands */
+                                   bands */
 	const int noNoiseBands, /*!< Number of noise bands */
 	UINT fs, /*!< Sample Frequency */
 	const int chan, /*!< Channel number */
@@ -2014,12 +2014,12 @@ static int findClosestEntry( UCHAR goalSb,
  */
 SBR_ERROR
 resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
-						       transposer */
+                                                       transposer */
 	UCHAR highBandStartSb, /*!< High band area: start subband */
 	UCHAR * v_k_master, /*!< Master table */
 	UCHAR numMaster, /*!< Valid entries in master table */
 	UCHAR * noiseBandTable, /*!< Mapping of SBR noise bands to QMF
-				   bands */
+                                   bands */
 	UCHAR noNoiseBands, /*!< Number of noise bands */
 	UCHAR usb, /*!< High band area: stop subband */
 	UINT fs /*!< SBR output sampling frequency */
@@ -2035,19 +2035,19 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 	int numBandsInPatch;
 
 	int lsb = v_k_master[0]; /* Start subband expressed in
-				    "non-critical" sampling terms*/
+	                            "non-critical" sampling terms*/
 	int xoverOffset =
 		highBandStartSb - lsb; /* Calculate distance in QMF
-					  bands between k0 and kx */
+	                                  bands between k0 and kx */
 	int startFreqHz;
 
 	int desiredBorder;
 
 	usb = fixMin( usb, v_k_master[numMaster] ); /* Avoid endless
-						       loops (compare
-						       with float
-						       code).
-						     */
+	                                               loops (compare
+	                                               with float
+	                                               code).
+	                                             */
 
 	/*
 	 * Plausibility check
@@ -2078,7 +2078,7 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		v_k_master,
 		numMaster,
 		1 ); /* Adapt region to
-			master-table */
+	                master-table */
 
 	/* First patch */
 	sourceStartBand = SHIFT_START_SB + xoverOffset;
@@ -2106,8 +2106,8 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 
 		numBandsInPatch = desiredBorder -
 			targetStopBand; /* Get the desired
-					 * range of the patch
-					 */
+		                         * range of the patch
+		                         */
 
 		if( numBandsInPatch >= lsb - sourceStartBand )
 		{
@@ -2115,18 +2115,18 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 			 * patch whole source range */
 			patchDistance = targetStopBand -
 				sourceStartBand; /* Get the
-						  * targetOffset
-						  */
+			                          * targetOffset
+			                          */
 			patchDistance = patchDistance &
 				~1; /* Rounding off odd numbers
-				       and make all even */
+			               and make all even */
 			numBandsInPatch = lsb -
 				( targetStopBand -
 					patchDistance ); /* Update
-							    number of
-							    bands to be
-							    patched
-							  */
+			                                    number of
+			                                    bands to be
+			                                    patched
+			                                  */
 			numBandsInPatch =
 				findClosestEntry( targetStopBand +
 						numBandsInPatch,
@@ -2134,8 +2134,8 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 					numMaster,
 					0 ) -
 				targetStopBand; /* Adapt region to
-						 * master-table
-						 */
+			                         * master-table
+			                         */
 		}
 
 		if( pSettings->nCols == 64 )
@@ -2152,9 +2152,9 @@ resetLppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp
 		patchDistance = numBandsInPatch + targetStopBand -
 			lsb; /* Get minimal distance */
 		patchDistance = ( patchDistance + 1 ) &
-			~1; /* Rounding up odd numbers and make
-			     * all even
-			     */
+			~1; /* Rounding up odd numbers
+		             * and make all even
+		             */
 
 		if( numBandsInPatch > 0 )
 		{

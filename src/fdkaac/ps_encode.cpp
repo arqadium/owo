@@ -138,8 +138,8 @@ static const INT iidGroupBordersLoRes[QMF_GROUPS_LO_RES +
 	3,
 	4,
 	5, /* 6 subqmf subbands - 0th qmf
-	    * subband
-	    */
+            * subband
+            */
 	6,
 	7, /* 2 subqmf subbands - 1st qmf subband */
 	8,
@@ -189,7 +189,7 @@ static const INT subband2parameter20[QMF_GROUPS_LO_RES +
 	1,
 	2,
 	3, /* 6 subqmf subbands - 0th qmf
-	      subband */
+              subband */
 	4,
 	5, /* 2 subqmf subbands - 1st qmf subband */
 	6,
@@ -344,8 +344,8 @@ static FIXP_DBL quantizeCoef( const FIXP_DBL * RESTRICT input,
 		quantErr += ( fixp_abs( input[band] -
 				      quantTable[idx] ) >>
 			PS_QUANT_SCALE ); /* don't scale before
-					     subtraction; diff
-					     smaller (64-25)/64 */
+		                             subtraction; diff
+		                             smaller (64-25)/64 */
 		quantOut[band] = idx - idxOffset;
 	}
 
@@ -446,14 +446,14 @@ static INT envelopeReducible(
 				dIid = ( iid[2 * e][b] >> 1 ) -
 					( iid[2 * e + 1][b] >>
 						1 ); /* scale 1 bit;
-							squared -> 2
-							bit
-						      */
+				                        squared -> 2
+				                        bit
+				                      */
 				dIcc = ( icc[2 * e][b] >> 1 ) -
 					( icc[2 * e + 1][b] >> 1 );
 				iidMeanError += fPow2Div2( dIid ) >>
 					( 5 - 1 ); /* + (bands=20)
-						      scale = 5 */
+				                      scale = 5 */
 				iccMeanError +=
 					fPow2Div2( dIcc ) >> ( 5 - 1 );
 			} /* --> scaling = 7 bit = THRESH_SCALE !! */
@@ -789,9 +789,9 @@ static INT similarIid(
 					psData->iidIdxLast[b] );
 				sumDiff += diff;
 				if( ( diff > diffThr ) /* more than x
-							  quantization
-							  steps in any
-							  band */
+				                          quantization
+				                          steps in any
+				                          band */
 					|| ( sumDiff > sumDiffThr ) )
 				{ /* more than x quantisations steps
 				     overall difference */
@@ -830,9 +830,9 @@ static INT similarIcc(
 					psData->iccIdxLast[b] );
 				sumDiff += diff;
 				if( ( diff > diffThr ) /* more than x
-							  quantisation
-							  step in any
-							  band */
+				                          quantisation
+				                          step in any
+				                          band */
 					|| ( sumDiff > sumDiffThr ) )
 				{ /* more than x quantisations steps
 				     overall difference */
@@ -848,13 +848,13 @@ static INT similarIcc(
 
 static void processIccData( PS_DATA * psData,
 	FIXP_DBL icc[PS_MAX_ENVELOPES][PS_MAX_BANDS], /* const input
-							 values: unable
-							 to declare as
-							 const, since
-							 it does not
-							 poINT to const
-							 memory
-						       */
+                                                         values: unable
+                                                         to declare as
+                                                         const, since
+                                                         it does not
+                                                         poINT to const
+                                                         memory
+                                                       */
 	const INT psBands,
 	const INT nEnvelopes )
 {

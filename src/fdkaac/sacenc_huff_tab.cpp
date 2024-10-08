@@ -237,7 +237,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -349,7 +349,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV7_2D */
@@ -545,7 +545,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV9_2D */
@@ -849,7 +849,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								3 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				} },
 			{ /* HUFF_CLD_TAB_2D[0][1] */
 				{
@@ -902,7 +902,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -1014,7 +1014,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV7_2D */
@@ -1210,7 +1210,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								3 ) } },
 					HUFF_PACK( 0x0017feff,
 						21 ) /* escape
-						      */
+                                                      */
 				},
 				{
 					/* LAV9_2D */
@@ -1514,7 +1514,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								3 ) } },
 					HUFF_PACK( 0x0017fef7,
 						21 ) /* escape
-						      */
+                                                      */
 				} } },
 		{ /* HUFF_CLD_TAB_2D[1][] */
 			{ /* HUFF_CLD_TAB_2D[1][0] */
@@ -1568,7 +1568,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -1680,7 +1680,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV7_2D */
@@ -1876,7 +1876,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV9_2D */
@@ -2180,7 +2180,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x000b7dff,
 						21 ) /* escape
-						      */
+                                                      */
 				} },
 			{ /* HUFF_CLD_TAB_2D[1][1] */
 				{
@@ -2233,7 +2233,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -2345,7 +2345,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV7_2D */
@@ -2541,7 +2541,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV9_2D */
@@ -2816,7 +2816,7 @@ const HUFF_CLD_TABLE fdk_sacenc_huffCLDTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				} } } } };
 
 const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
@@ -2854,7 +2854,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV3_2D */
@@ -2906,7 +2906,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -3018,7 +3018,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x0000ddff,
 						16 ) /* escape
-						      */
+                                                      */
 				},
 				{
 					/* LAV7_2D */
@@ -3214,7 +3214,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x0000087b,
 						12 ) /* escape
-						      */
+                                                      */
 				} },
 			{ /* HUFF_ICC_TAB_2D[0][1] */
 				{
@@ -3231,7 +3231,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV3_2D */
@@ -3283,7 +3283,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -3395,7 +3395,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV7_2D */
@@ -3591,7 +3591,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x0000ffff,
 						16 ) /* escape
-						      */
+                                                      */
 				} } },
 		{ /* HUFF_ICC_TAB_2D[1][] */
 			{ /* HUFF_ICC_TAB_2D[1][0] */
@@ -3609,7 +3609,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV3_2D */
@@ -3661,7 +3661,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								1 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -3773,7 +3773,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00036fff,
 						18 ) /* escape
-						      */
+                                                      */
 				},
 				{
 					/* LAV7_2D */
@@ -3969,7 +3969,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x000079ff,
 						15 ) /* escape
-						      */
+                                                      */
 				} },
 			{ /* HUFF_ICC_TAB_2D[1][1] */
 				{
@@ -3986,7 +3986,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV3_2D */
@@ -4038,7 +4038,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								1 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV5_2D */
@@ -4150,7 +4150,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00000000,
 						0 ) /* escape
-						     */
+                                                     */
 				},
 				{
 					/* LAV7_2D */
@@ -4346,7 +4346,7 @@ const HUFF_ICC_TABLE fdk_sacenc_huffICCTab = {
 								2 ) } },
 					HUFF_PACK( 0x00003dff,
 						16 ) /* escape
-						      */
+                                                      */
 				} } } } };
 
 const HUFF_PT0_TABLE fdk_sacenc_huffPart0Tab = {

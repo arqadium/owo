@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Oliver Moser, Manuel Jander, Matthias Hildenbrand
 
    Description: QMF frequency pre-whitening for SBR.
-		In the documentation the terms "scale factor" and
+                In the documentation the terms "scale factor" and
 "exponent" mean the same. Variables containing such information have
 the suffix "_sf".
 
@@ -127,17 +127,17 @@ typedef struct backsubst_data
 	FIXP_CHB Lnorm1d[3]; /*!< Normalized L matrix */
 	SCHAR Lnorm1d_sf[3];
 	FIXP_CHB Lnormii[3]; /*!< The diagonal data points [i][i] of
-				the normalized L matrix */
+	                        the normalized L matrix */
 	SCHAR Lnormii_sf[3];
 	FIXP_CHB Bmul0[4]; /*!< To normalize L*x=b, Bmul0 is what we
-			      need to multiply b with. */
+	                      need to multiply b with. */
 	SCHAR Bmul0_sf[4];
 	FIXP_CHB LnormInv1d[6]; /*!< Normalized inverted L matrix (L')
-				 */
+	                         */
 	SCHAR LnormInv1d_sf[6];
 	FIXP_CHB
 	Bmul1[4]; /*!< To normalize L'*x=b, Bmul1 is what we need to
-		     multiply b with. */
+	             multiply b with. */
 	SCHAR Bmul1_sf[4];
 } backsubst_data;
 
@@ -1003,8 +1003,8 @@ static void backsubst_fw( const int numBands,
 {
 	int i, k;
 	int m; /* the trip counter that indexes incrementally through
-		* Lnorm1d[]
-		*/
+	        * Lnorm1d[]
+	        */
 
 	const FIXP_CHB * RESTRICT pLnorm1d =
 		bsd[numBands - BSD_IDX_OFFSET].Lnorm1d;
@@ -1090,7 +1090,7 @@ static void backsubst_bw( const int numBands,
 {
 	int i, k;
 	int m; /* the trip counter that indexes incrementally through
-		  LnormInv1d[] */
+	          LnormInv1d[] */
 
 	const FIXP_CHB * RESTRICT pLnormInv1d =
 		bsd[numBands - BSD_IDX_OFFSET].LnormInv1d;
@@ -1314,11 +1314,11 @@ static FIXP_DBL polyval( const FIXP_DBL * const p,
 	int * out_sf )
 {
 	FDK_ASSERT( x_int <= 31 ); /* otherwise getLog2[] needs more
-				      elements */
+	                              elements */
 
 	int k, x_sf;
 	int result_sf; /* working space to compute return value *out_sf
-			*/
+	                */
 	FIXP_DBL x; /* fractional value of x_int */
 	FIXP_DBL result; /* return value */
 
@@ -1500,7 +1500,7 @@ void sbrDecoder_calculateGainVec( FIXP_DBL ** sourceBufferReal,
 
 		exp_new = exp - ( 2 * reserve ) +
 			2; /* +1 for addition directly above, +1 for
-			      fPow2Div2 in loops above */
+		              fPow2Div2 in loops above */
 
 		/* LowEnv = 10*log10(nrg) = log2(nrg) * 10/log2(10) */
 		/* exponent of logarithmic energy is 8 */
@@ -1555,7 +1555,7 @@ void sbrDecoder_calculateGainVec( FIXP_DBL ** sourceBufferReal,
 			GainVec[i] = f2Pow( tmp,
 				sf - 2,
 				&GainVec_exp[i] ); /* -2 is exponent of
-						      LOG10FAC_INV */
+			                              LOG10FAC_INV */
 		}
 	}
 	else
@@ -1574,7 +1574,7 @@ void sbrDecoder_calculateGainVec( FIXP_DBL ** sourceBufferReal,
 			GainVec[i] = f2Pow( tmp,
 				sf - 2,
 				&GainVec_exp[i] ); /* -2 is exponent of
-						      LOG10FAC_INV */
+			                              LOG10FAC_INV */
 		}
 	}
 }

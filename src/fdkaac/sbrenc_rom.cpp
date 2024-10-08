@@ -1550,10 +1550,10 @@ const UCHAR bookSbrNoiseBalanceL11T[25] = { 0x08,
 */
 const sbrTuningTable_t sbrTuningTable[] = {
 	/* Some of the low bitrates are commented out here, this is
-	   because the encoder could lose frames at those bitrates and
-	   throw an error because it has insufficient bits to encode
-	   for some test items.
-	*/
+           because the encoder could lose frames at those bitrates and
+           throw an error because it has insufficient bits to encode
+           for some test items.
+        */
 
 	/*** HE-AAC section ***/
 	/*                        sf,sfsp,sf,sfsp,nnb,nfo,saml,SM,FS*/
@@ -2004,7 +2004,7 @@ const sbrTuningTable_t sbrTuningTable[] = {
 
 	/* 22.05/44.1 kHz dual rate */
 	/* { CODEC_AAC,   8000, 11369,  22050, 1,  1, 1, 1, 1,  1, 0,
-	   6, SBR_MONO, 3 }, */
+           6, SBR_MONO, 3 }, */
 	{ CODEC_AAC,
 		11369,
 		16000,
@@ -2106,7 +2106,7 @@ const sbrTuningTable_t sbrTuningTable[] = {
 
 	/* 24/48 kHz dual rate */
 	/* { CODEC_AAC,   8000, 12000,  24000, 1,  1, 1, 1, 1,  1, 0,
-	   6, SBR_MONO, 3 }, */
+           6, SBR_MONO, 3 }, */
 	{ CODEC_AAC,
 		12000,
 		16000,
@@ -3340,7 +3340,7 @@ const sbrTuningTable_t sbrTuningTable[] = {
 	/** AAC LOW DELAY SECTION **/
 
 	/* 24 kHz dual rate - 12kHz singlerate is not allowed
-	   (deactivated in FDKsbrEnc_IsSbrSettingAvail()) */
+           (deactivated in FDKsbrEnc_IsSbrSettingAvail()) */
 	{ CODEC_AACLD,
 		8000,
 		32000,
@@ -3732,8 +3732,8 @@ const sbrTuningTable_t sbrTuningTable[] = {
 		1 },
 
 	/* 48/96 kHz dual rate */ /* 32 and 40kbps line tuned for
-				   * dual-rate SBR
-				   */
+                                   * dual-rate SBR
+                                   */
 	{ CODEC_AACLD,
 		36000,
 		60000,

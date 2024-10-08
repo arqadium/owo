@@ -215,7 +215,7 @@ inline FIXP_DBL scaleValueSaturate( const FIXP_DBL value,
 {
 	int headroom = fixnormz_D( (INT)value ^
 		(INT)( ( value >> 31 ) ) ); /* headroom in range 1...32
-					     */
+	                                     */
 	if( scalefactor >= 0 )
 	{
 		/* shift left: saturate in case of headroom less/equal
@@ -225,7 +225,7 @@ inline FIXP_DBL scaleValueSaturate( const FIXP_DBL value,
 			if( value > (FIXP_DBL)0 )
 				return (FIXP_DBL)
 					MAXVAL_DBL; /* 0x7FFF.FFFF
-						     */
+				                     */
 			else
 				return (FIXP_DBL)MINVAL_DBL +
 					(FIXP_DBL)1; /* 0x8000.0001 */

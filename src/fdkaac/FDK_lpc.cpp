@@ -115,8 +115,8 @@ amm-info@iis.fraunhofer.de
    amount of MAC operations. */
 static SCHAR order_ld[LPC_MAX_ORDER] = {
 	/* Assume that Synthesis filter output does not clip and filter
-	   accu does change no more than 1.0 for each iteration.
-	   ceil(0.5*log((1:24))/log(2)) */
+           accu does change no more than 1.0 for each iteration.
+           ceil(0.5*log((1:24))/log(2)) */
 	0,
 	1,
 	1,
@@ -168,8 +168,8 @@ void CLpc_SynthesisLattice( FIXP_DBL * signal,
 	/*
 	  tmp = x(k) - K(M)*g(M);
 	  for m=M-1:-1:1
-		  tmp = tmp - K(m) * g(m);
-		  g(m+1) = g(m) + K(m) * tmp;
+	          tmp = tmp - K(m) * g(m);
+	          g(m+1) = g(m) + K(m) * tmp;
 	  endfor
 	  g(1) = tmp;
 
@@ -416,7 +416,7 @@ void CLpc_Analysis( FIXP_DBL * RESTRICT signal,
 	/*
 	    # Analysis filter, obtain residual.
 	    for k = 0:BL-1
-		    err(i-BL+k) = a * inputSignal(i-BL+k:-1:i-BL-M+k);
+	            err(i-BL+k) = a * inputSignal(i-BL+k:-1:i-BL-M+k);
 	    endfor
 	 */
 
@@ -455,7 +455,7 @@ INT CLpc_ParcorToLpc( const FIXP_LPC_TNS reflCoeff[],
 {
 	INT i, j;
 	INT shiftval, par2LpcShiftVal = 6; /* 6 should be enough, bec.
-					      max(numOfCoeff) = 20 */
+	                                      max(numOfCoeff) = 20 */
 	FIXP_DBL maxVal = (FIXP_DBL)0;
 
 	workBuffer[0] =
@@ -506,7 +506,7 @@ INT CLpc_ParcorToLpc( const FIXP_LPC reflCoeff[],
 {
 	INT i, j;
 	INT shiftval, par2LpcShiftVal = 6; /* 6 should be enough, bec.
-					      max(numOfCoeff) = 20 */
+	                                      max(numOfCoeff) = 20 */
 	FIXP_DBL maxVal = (FIXP_DBL)0;
 
 	workBuffer[0] =

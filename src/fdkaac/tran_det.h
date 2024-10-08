@@ -124,7 +124,7 @@ typedef struct
 	FIXP_DBL thresholds[64];
 	FIXP_DBL tran_thr; /* Master threshold for transient signals */
 	FIXP_DBL split_thr_m; /* Threshold for splitting FIXFIX-frames
-				 into 2 env */
+	                         into 2 env */
 	INT split_thr_e; /* Scale for splitting threshold */
 	FIXP_DBL prevLowBandEnergy; /* Energy of low band */
 	FIXP_DBL prevHighBandEnergy; /* Energy of high band */

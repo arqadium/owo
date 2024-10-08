@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   M. Multrus
 
    Description: Encoder Library
-		Filter functions
+                Filter functions
 
 *******************************************************************************/
 

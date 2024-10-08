@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Josef Hoepfl
 
    Description: Encoder Library Interface
-		vector functions
+                vector functions
 
 *******************************************************************************/
 

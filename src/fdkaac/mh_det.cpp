@@ -120,96 +120,78 @@ amm-info@iis.fraunhofer.de
 
 /*!< Detector Parameters for AAC core codec. */
 static const DETECTOR_PARAMETERS_MH paramsAac = {
-	9, /*!< deltaTime */
-	{
-		FL2FXCONST_DBL(
-			20.0f * RELAXATION_FLOAT
-		), /*!< thresHoldDiff
-                    */
-		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT
-		), /*!<
-                      thresHoldDiffGuide
-                    */
-		FL2FXCONST_DBL(
-			15.0f * RELAXATION_FLOAT
-		), /*!< thresHoldTone
-                    */
-		FL2FXCONST_DBL(
-			( 1.0f / 15.0f ) * RELAXATION_FLOAT
-		), /*!< invThresHoldTone */
-		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT
-		), /*!<
-                      thresHoldToneGuide
-                    */
-		FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr
-                                                      */
-		FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig
-                                                      */
-		FL2FXCONST_DBL( 0.3f ), /*!< decayGuideOrig */
-		FL2FXCONST_DBL( 0.5f ), /*!< decayGuideDiff */
-		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
-                                                      derivThresMaxLD64
-                                                    */
-		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
-                                                      derivThresBelowLD64
-                                                    */
-		FL2FXCONST_DBL( -0.005030126483f
-                ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
-                                                      derivThresAboveLD64
-                                                    */
-	},
-	50 /*!< maxComp */
+9, /*!< deltaTime */
+{
+FL2FXCONST_DBL( 20.0f * RELAXATION_FLOAT ), /*!< thresHoldDiff
+                                             */
+FL2FXCONST_DBL( 1.26f * RELAXATION_FLOAT ), /*!<
+                                               thresHoldDiffGuide
+                                             */
+FL2FXCONST_DBL( 15.0f * RELAXATION_FLOAT ), /*!< thresHoldTone
+                                             */
+FL2FXCONST_DBL(
+( 1.0f / 15.0f ) * RELAXATION_FLOAT ), /*!< invThresHoldTone */
+FL2FXCONST_DBL( 1.26f * RELAXATION_FLOAT ), /*!<
+                                               thresHoldToneGuide
+                                             */
+FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr
+                                      */
+FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig
+                                      */
+FL2FXCONST_DBL( 0.3f ), /*!< decayGuideOrig */
+FL2FXCONST_DBL( 0.5f ), /*!< decayGuideDiff */
+FL2FXCONST_DBL( -0.000112993269 ),
+/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                      derivThresMaxLD64
+                                    */
+FL2FXCONST_DBL( -0.000112993269 ),
+/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                      derivThresBelowLD64
+                                    */
+FL2FXCONST_DBL(
+-0.005030126483f ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
+                                                       derivThresAboveLD64
+                                                     */
+},
+50 /*!< maxComp */
 };
 
 /*!< Detector Parameters for AAC LD core codec. */
 static const DETECTOR_PARAMETERS_MH paramsAacLd = {
-	16, /*!< Delta time. */
-	{
-		FL2FXCONST_DBL(
-			25.0f * RELAXATION_FLOAT
-		), /*!< thresHoldDiff
-                    */
-		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT
-		), /*!<
-                      tresHoldDiffGuide
-                    */
-		FL2FXCONST_DBL(
-			15.0f * RELAXATION_FLOAT
-		), /*!< thresHoldTone
-                    */
-		FL2FXCONST_DBL(
-			( 1.0f / 15.0f ) * RELAXATION_FLOAT
-		), /*!< invThresHoldTone */
-		FL2FXCONST_DBL(
-			1.26f * RELAXATION_FLOAT
-		), /*!<
-                      thresHoldToneGuide
-                    */
-		FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr
-                                                      */
-		FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig
-                                                      */
-		FL2FXCONST_DBL( 0.3f ), /*!< decayGuideOrig */
-		FL2FXCONST_DBL( 0.2f ), /*!< decayGuideDiff */
-		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
-                                                      derivThresMaxLD64
-                                                    */
-		FL2FXCONST_DBL( -0.000112993269 ),
-		/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
-                                                      derivThresBelowLD64
-                                                    */
-		FL2FXCONST_DBL( -0.005030126483f
-                ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
-                                                      derivThresAboveLD64
-                                                    */
-	},
-	50 /*!< maxComp */
+16, /*!< Delta time. */
+{
+FL2FXCONST_DBL( 25.0f * RELAXATION_FLOAT ), /*!< thresHoldDiff
+                                             */
+FL2FXCONST_DBL( 1.26f * RELAXATION_FLOAT ), /*!<
+                                               tresHoldDiffGuide
+                                             */
+FL2FXCONST_DBL( 15.0f * RELAXATION_FLOAT ), /*!< thresHoldTone
+                                             */
+FL2FXCONST_DBL(
+( 1.0f / 15.0f ) * RELAXATION_FLOAT ), /*!< invThresHoldTone */
+FL2FXCONST_DBL( 1.26f * RELAXATION_FLOAT ), /*!<
+                                               thresHoldToneGuide
+                                             */
+FL2FXCONST_DBL( 0.3f ) >> SFM_SHIFT, /*!< sfmThresSbr
+                                      */
+FL2FXCONST_DBL( 0.1f ) >> SFM_SHIFT, /*!< sfmThresOrig
+                                      */
+FL2FXCONST_DBL( 0.3f ), /*!< decayGuideOrig */
+FL2FXCONST_DBL( 0.2f ), /*!< decayGuideDiff */
+FL2FXCONST_DBL( -0.000112993269 ),
+/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                      derivThresMaxLD64
+                                    */
+FL2FXCONST_DBL( -0.000112993269 ),
+/* LD64(FL2FXCONST_DBL(0.995f)) */ /*!<
+                                      derivThresBelowLD64
+                                    */
+FL2FXCONST_DBL(
+-0.005030126483f ) /* LD64(FL2FXCONST_DBL(0.8f)) */ /*!<
+                                                       derivThresAboveLD64
+                                                     */
+},
+50 /*!< maxComp */
 };
 
 /**************************************************************************/
@@ -217,7 +199,7 @@ static const DETECTOR_PARAMETERS_MH paramsAacLd = {
   \brief     Calculates the difference in tonality between original and
   SBR for a given time and frequency region.
 
-	     The values for pDiffMapped2Scfb are scaled by RELAXATION
+             The values for pDiffMapped2Scfb are scaled by RELAXATION
 
   \return    none.
 
@@ -347,7 +329,7 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 					gmOrig ); /* CalcLd64(x)/64 */
 				tmp1 = fMult( invBands,
 					tmp1 ); /* y*CalcLd64(x)/64
-						 */
+				                 */
 
 				/* y*k/64 */
 				accu = (FIXP_DBL)-shiftFacSum0
@@ -356,7 +338,7 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 					<< ( 2 + 1 );
 
 				tmp2 = tmp1 + tmp2; /* y*CalcLd64(x)/64
-						       + y*k/64 */
+				                       + y*k/64 */
 				gmOrig = CalcInvLdData(
 					tmp2 ); /* CalcInvLd64(z'); */
 			}
@@ -369,10 +351,10 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 			{
 				tmp1 = CalcLdData(
 					gmTransp ); /* CalcLd64(x)/64
-						     */
+				                     */
 				tmp1 = fMult( invBands,
 					tmp1 ); /* y*CalcLd64(x)/64
-						 */
+				                 */
 
 				/* y*k/64 */
 				accu = (FIXP_DBL)-shiftFacSum1
@@ -381,7 +363,7 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 					<< ( 2 + 1 );
 
 				tmp2 = tmp1 + tmp2; /* y*CalcLd64(x)/64
-						       + y*k/64 */
+				                       + y*k/64 */
 				gmTransp = CalcInvLdData(
 					tmp2 ); /* CalcInvLd64(z'); */
 			}
@@ -417,7 +399,7 @@ static void calculateFlatnessMeasure( FIXP_DBL * pQuotaBuffer,
 /**************************************************************************/
 static void calculateDetectorInput(
 	FIXP_DBL ** RESTRICT pQuotaBuffer, /*!< Pointer to tonality
-					      matrix. */
+                                              matrix. */
 	SCHAR * RESTRICT indexVector,
 	FIXP_DBL ** RESTRICT tonalityDiff,
 	FIXP_DBL ** RESTRICT pSfmOrig,
@@ -1462,11 +1444,12 @@ static void calculateCompVector( UCHAR * pAddHarmSfb,
 								      LD_DATA_SHIFT -
 								      1 ) ) +
 							(FIXP_DBL)1; /* shift
-									one bit
-									less
-									for
-									rounding
-								      */
+						                        one
+						                        bit
+						                        less
+						                        for
+						                        rounding
+						                      */
 						compValue =
 							( (INT)(LONG)tmp ) >>
 							1;
@@ -1512,11 +1495,12 @@ static void calculateCompVector( UCHAR * pAddHarmSfb,
 								      LD_DATA_SHIFT -
 								      1 ) ) +
 							(FIXP_DBL)1; /* shift
-									one bit
-									less
-									for
-									rounding
-								      */
+						                        one
+						                        bit
+						                        less
+						                        for
+						                        rounding
+						                      */
 						compValue =
 							( (INT)(LONG)tmp ) >>
 							1;

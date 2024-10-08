@@ -106,7 +106,7 @@ amm-info@iis.fraunhofer.de
 
    Description: - Generic memory, stdio, string, etc. function wrappers
 or builtins.
-		- OS dependant function wrappers.
+                - OS dependant function wrappers.
 
 *******************************************************************************/
 
@@ -232,14 +232,14 @@ void * FDKaalloc( const UINT size, const UINT alignment )
 	addr = FDKcalloc( 1,
 		size + alignment +
 			(UINT)sizeof( void * ) ); /* Malloc and clear
-						     memory. */
+	                                             memory. */
 
 	if( addr != NULL )
 	{
 		result = ALIGN_PTR( (unsigned char *)addr +
-			sizeof( void * ) ); /* Get aligned memory base
-					     * address.
-					     */
+			sizeof( void * ) ); /* Get aligned memory
+		                             * base address.
+		                             */
 		*( ( (void **)result ) - 1 ) =
 			addr; /* Save malloc'ed memory pointer.   */
 		C_ALLOC_ALIGNED_REGISTER( result, size );
@@ -252,7 +252,7 @@ void FDKafree( void * ptr )
 {
 	void * addr;
 	addr = *( ( (void **)ptr ) - 1 ); /* Get pointer to malloc'ed
-					     memory. */
+	                                     memory. */
 
 	C_ALLOC_ALIGNED_UNREGISTER( ptr );
 
@@ -284,9 +284,9 @@ void * FDKaalloc_L(
 	if( addr != NULL )
 	{
 		result = ALIGN_PTR( (unsigned char *)addr +
-			sizeof( void * ) ); /* Get aligned memory base
-					     * address.
-					     */
+			sizeof( void * ) ); /* Get aligned memory
+		                             * base address.
+		                             */
 		*( ( (void **)result ) - 1 ) =
 			addr; /* Save malloc'ed memory pointer.   */
 		C_ALLOC_ALIGNED_REGISTER( result, size );
@@ -300,7 +300,7 @@ void FDKafree_L( void * ptr )
 	void * addr;
 
 	addr = *( ( (void **)ptr ) - 1 ); /* Get pointer to malloc'ed
-					     memory. */
+	                                     memory. */
 
 	C_ALLOC_ALIGNED_UNREGISTER( ptr );
 

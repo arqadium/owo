@@ -299,17 +299,17 @@ static void adjustTimeSlotHQ( FIXP_DBL * ptrReal,
 */
 static void mapSineFlags(
 	UCHAR * freqBandTable, /*!< Band borders (there's
-				  only 1 flag per band) */
+                                  only 1 flag per band) */
 	int nSfb, /*!< Number of bands in the table */
 	ULONG * addHarmonics, /*!< Packed addHarmonics of current frame
-				 (aligned to the MSB) */
+                                 (aligned to the MSB) */
 	ULONG * harmFlagsPrev, /*!< Packed addHarmonics of previous
-				  frame (aligned to the LSB) */
+                                  frame (aligned to the LSB) */
 	ULONG * harmFlagsPrevActive, /*!< Packed sineMapped of previous
-					frame (aligned to the LSB) */
+                                        frame (aligned to the LSB) */
 	int tranEnv, /*!< Transient position */
 	SCHAR * sineMapped ) /*!< Resulting vector of sine start
-				positions for each QMF band */
+                                positions for each QMF band */
 
 {
 	int i;
@@ -344,13 +344,13 @@ static void mapSineFlags(
 	{
 		ULONG maskSfb = 1
 			<< bitcount; /* mask to extract addHarmonics
-					flag of current Sfb */
+		                        flag of current Sfb */
 
 		if( *curFlags & maskSfb )
 		{ /* There is a sine in this band */
 			const int lsb =
 				freqBandTable[0]; /* start of sbr range
-						   */
+			                           */
 			/* qmf band to which sine should be added */
 			const int qmfBand =
 				( freqBandTable[i] +
@@ -360,8 +360,8 @@ static void mapSineFlags(
 			const int maskQmfBand  = 1
 				<< ( qmfBand &
 					   31 ); /* mask to extract
-						    harmonic flag
-						    from prevFlags */
+			                            harmonic flag
+			                            from prevFlags */
 
 			/* mapping of sfb with sine to a certain qmf
 			 * band -> for harmFlagsPrev */
@@ -407,23 +407,23 @@ static void mapSineFlags(
 */
 /*static*/ void mapSineFlagsPvc(
 	UCHAR * freqBandTable, /*!< Band borders (there's only 1 flag
-				  per band) */
+                                  per band) */
 	int nSfb, /*!< Number of bands in the table */
 	ULONG * harmFlagsPrev, /*!< Packed addHarmonics of previous
-				  frame (aligned to the MSB) */
+                                  frame (aligned to the MSB) */
 	ULONG * harmFlagsPrevActive, /*!< Packed sineMapped of previous
-					frame (aligned to the LSB) */
+                                        frame (aligned to the LSB) */
 	SCHAR * sineMapped, /*!< Resulting vector of sine start
-			       positions for each QMF band */
+                               positions for each QMF band */
 	int sinusoidalPos, /*!< sinusoidal position */
 	SCHAR * sinusoidalPosPrev, /*!< sinusoidal position of previous
-				      frame */
+                                      frame */
 	int trailingSbrFrame ) /*!< indication if the SBR framing is
-				  trailing the PVC framing */
+                                  trailing the PVC framing */
 {
 	/* Reset the output vector first */
 	FDKmemset( sineMapped, 32, MAX_FREQ_COEFFS ); /* 32 means 'no
-							 sine' */
+	                                                 sine' */
 
 	if( trailingSbrFrame )
 	{
@@ -436,8 +436,8 @@ static void mapSineFlags(
 			const int qmfBandDiv32 = i >> 5;
 			const int maskQmfBand  = 1
 				<< ( i & 31 ); /* mask to extract
-						  harmonic flag from
-						  prevFlags */
+			                          harmonic flag from
+			                          prevFlags */
 
 			/* Two cases need to be distinguished ... */
 			if( harmFlagsPrevActive[qmfBandDiv32] &
@@ -458,11 +458,11 @@ static void mapSineFlags(
 				sineMapped[i - lsb] =
 					*sinusoidalPosPrev -
 					PVC_NTIMESLOT; /* we are 16
-							  sbr time
-							  slots ahead
-							  of last
-							  frame now
-							*/
+				                          sbr time
+				                          slots ahead
+				                          of last
+				                          frame now
+				                        */
 			}
 		}
 	}
@@ -475,21 +475,21 @@ static void mapSineFlags(
 */
 /*static*/ void aliasingReduction(
 	FIXP_DBL * degreeAlias, /*!< estimated aliasing for each QMF
-				   channel */
+                                   channel */
 	ENV_CALC_NRGS * nrgs,
 	UCHAR * useAliasReduction, /*!< synthetic sine energy for each
-				      subband, used as flag */
+                                      subband, used as flag */
 	int noSubbands ) /*!< number of QMF channels to process */
 {
 	FIXP_DBL * nrgGain =
 		nrgs->nrgGain; /*!< subband gains to be modified */
 	SCHAR * nrgGain_e = nrgs->nrgGain_e; /*!< subband gains to be
-						modified (exponents) */
+	                                        modified (exponents) */
 	FIXP_DBL * nrgEst = nrgs->nrgEst; /*!< subband energy before
-					     amplification */
+	                                     amplification */
 	SCHAR * nrgEst_e =
 		nrgs->nrgEst_e; /*!< subband energy before
-				   amplification (exponents) */
+	                           amplification (exponents) */
 	int grouping = 0, index = 0, noGroups, k;
 	int groupVector[MAX_FREQ_COEFFS];
 
@@ -537,22 +537,22 @@ static void mapSineFlags(
 	{
 		FIXP_DBL nrgOrig = FL2FXCONST_DBL(
 			0.0f ); /* Original signal energy in
-				   current group of bands */
+		                   current group of bands */
 		SCHAR nrgOrig_e = 0;
 		FIXP_DBL nrgAmp = FL2FXCONST_DBL(
 			0.0f ); /* Amplified signal energy in group
-				   (using current gains) */
+		                   (using current gains) */
 		SCHAR nrgAmp_e  = 0;
 		FIXP_DBL nrgMod = FL2FXCONST_DBL(
 			0.0f ); /* Signal energy in group when
-				   applying modified gains */
+		                   applying modified gains */
 		SCHAR nrgMod_e = 0;
 		FIXP_DBL groupGain; /* Total energy gain in group */
 		SCHAR groupGain_e;
 		FIXP_DBL compensation; /* Compensation factor for the
-					  energy change when applying
-					  modified gains
-					*/
+		                          energy change when applying
+		                          modified gains
+		                        */
 		SCHAR compensation_e;
 
 		int startGroup = groupVector[2 * group];
@@ -690,7 +690,7 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 
 	/* gamma[gamma_idx] = {0.0f, 1.0f, 2.0f, 4.0f} */
 	int gamma_sf = (int)gamma_idx - 1; /* perhaps +1 to save one
-					      bit? (0.99999f vs 1.f) */
+	                                      bit? (0.99999f vs 1.f) */
 
 	int nbSubsample = stopPos - startPos;
 	int i, j;
@@ -710,10 +710,12 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 
 		for( i = 0; i < nbSubsample; ++i )
 		{
-			FIXP_DBL bufferReal[(
+			FIXP_DBL
+			bufferReal[(
 				( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) +
 				( 3 * ( 4 ) ) )];
-			FIXP_DBL bufferImag[(
+			FIXP_DBL
+			bufferImag[(
 				( ( 1024 ) / ( 32 ) * ( 4 ) / 2 ) +
 				( 3 * ( 4 ) ) )];
 			FIXP_DBL maxVal = (FIXP_DBL)0;
@@ -956,8 +958,8 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 			 * - 1.0f); */
 			FIXP_DBL one = (FIXP_DBL)MAXVAL_DBL >>
 				gain_sf[i]; /* to substract this
-					     * from gain[i]
-					     */
+			                     * from gain[i]
+			                     */
 
 			/* gamma is actually always 1 according to the
 			 * table, so skip the fMultDiv2 */
@@ -967,7 +969,7 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 			one     = FL2FXCONST_DBL( 0.5f ) >> mult_sf;
 			gain[i] = one + mult;
 			gain_sf[i] += gamma_sf + 1; /* +1 because of
-						       fMultDiv2() */
+			                               fMultDiv2() */
 
 			/* set gain to at least 0.2f */
 			/* limit and calculate gain[i]^2 too */
@@ -1007,7 +1009,7 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 
 			int new_summand_sf = subsample_power_high_sf
 				[i]; /* + gain_pow2_sf;
-				      */
+			              */
 			if( new_summand_sf >
 				total_power_high_after_sf )
 			{
@@ -1161,12 +1163,12 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
   \par
   \code
     calculateSbrEnvelope (&hSbrDec->sbrScaleFactor,
-			  &hSbrDec->SbrCalculateEnvelope,
-			  hHeaderData,
-			  hFrameData,
-			  QmfBufferReal,
-			  QmfBufferImag,
-			  timeOutPtr +
+                          &hSbrDec->SbrCalculateEnvelope,
+                          hHeaderData,
+                          hFrameData,
+                          QmfBufferReal,
+                          QmfBufferImag,
+                          timeOutPtr +
   sizeof(SBR_FRAME_DATA)/sizeof(Float) + 1); \endcode
 
   \par
@@ -1188,21 +1190,21 @@ static void apply_inter_tes( FIXP_DBL ** qmfReal,
 void calculateSbrEnvelope(
 	QMF_SCALE_FACTOR * sbrScaleFactor, /*!< Scaling factors */
 	HANDLE_SBR_CALCULATE_ENVELOPE h_sbr_cal_env, /*!< Handle to
-							struct filled
-							by the
-							create-function
-						      */
+                                                        struct filled
+                                                        by the
+                                                        create-function
+                                                      */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA hFrameData, /*!< Control data of current
-					     frame */
+                                             frame */
 	PVC_DYNAMIC_DATA * pPvcDynamicData,
 	FIXP_DBL ** analysBufferReal, /*!< Real part of subband samples
-					 to be processed */
+                                         to be processed */
 	FIXP_DBL ** analysBufferImag, /*!< Imag part of subband samples
-					 to be processed */
+                                         to be processed */
 	const int useLP,
 	FIXP_DBL * degreeAlias, /*!< Estimated aliasing
-				   for each QMF channel */
+                                   for each QMF channel */
 	const UINT flags,
 	const int frameErrorFlag )
 {
@@ -1341,8 +1343,8 @@ void calculateSbrEnvelope(
 		/* Energy -> magnitude (sqrt halfens exponent) */
 		maxSfbNrg_e = ( maxSfbNrg_e + 1 ) >>
 			1; /* +1 to go safe (round
-			    * to next higher int)
-			    */
+		            * to next higher int)
+		            */
 
 		/* Some safety margin is needed for 2 reasons:
 		   - The signal energy is not equally spread over all
@@ -1363,7 +1365,7 @@ void calculateSbrEnvelope(
 		{
 			INT maxSfbNrg_e = -FRACT_BITS +
 				NRG_EXP_OFFSET; /* start value for
-						   maximum search */
+			                           maximum search */
 
 			/* Fetch frequency resolution for current
 			 * envelope: */
@@ -1382,8 +1384,8 @@ void calculateSbrEnvelope(
 			 */
 			maxSfbNrg_e = ( maxSfbNrg_e + 1 ) >>
 				1; /* +1 to go safe (round to
-				    * next higher int)
-				    */
+			            * next higher int)
+			            */
 
 			/* Some safety margin is needed for 2 reasons:
 			   - The signal energy is not equally spread
@@ -1418,7 +1420,7 @@ void calculateSbrEnvelope(
 		/* iterate over SBR time slots starting with
 		 * bordersPvc[i] */
 		i = bordersPvc[0]; /* usually 0; can be >0 if switching
-				      from legacy SBR to PVC */
+		                      from legacy SBR to PVC */
 		i_stop = PVC_NTIMESLOT;
 		FDK_ASSERT(
 			bordersPvc[hFrameData->frameInfo.nEnvelopes] ==
@@ -1446,17 +1448,19 @@ void calculateSbrEnvelope(
 		{
 			start_pos = hHeaderData->timeStep *
 				i; /* Start-position in time
-				      (subband sample) for current
-				      envelope. */
+			              (subband sample) for current
+			              envelope. */
 			stop_pos = hHeaderData->timeStep *
 				( i + 1 ); /* Stop-position in time
-					      (subband sample) for
-					      current envelope. */
+			                      (subband sample) for
+			                      current envelope. */
 			freq_res = hFrameData->frameInfo
 					   .freqRes[0]; /* Frequency
-							   resolution
-							   for current
-							   envelope. */
+			                                   resolution
+			                                   for
+			                                   current
+			                                   envelope.
+			                                 */
 			FDK_ASSERT( freq_res ==
 				hFrameData->frameInfo
 					.freqRes[hFrameData->frameInfo
@@ -1467,19 +1471,21 @@ void calculateSbrEnvelope(
 		{
 			start_pos = hHeaderData->timeStep *
 				borders[i]; /* Start-position in time
-					       (subband sample) for
-					       current envelope. */
+			                       (subband sample) for
+			                       current envelope. */
 			stop_pos = hHeaderData->timeStep *
 				borders[i + 1]; /* Stop-position in
-						   time (subband
-						   sample) for
-						   current envelope.
-						 */
+			                           time (subband
+			                           sample) for
+			                           current envelope.
+			                         */
 			freq_res = hFrameData->frameInfo
 					   .freqRes[i]; /* Frequency
-							   resolution
-							   for current
-							   envelope. */
+			                                   resolution
+			                                   for
+			                                   current
+			                                   envelope.
+			                                 */
 		}
 
 		/* Always fully initialize the temporary energy table.
@@ -1520,15 +1526,15 @@ void calculateSbrEnvelope(
 				{
 					noiseLevels +=
 						noNoiseBands; /* The
-								 noise
-								 floor
-								 data
-								 is
-								 stored
-								 in a
-								 row
-								 [noiseFloor1
-								 noiseFloor2...].*/
+					                         noise
+					                         floor
+					                         data
+					                         is
+					                         stored
+					                         in a
+					                         row
+					                         [noiseFloor1
+					                         noiseFloor2...].*/
 				}
 				else
 				{
@@ -1576,11 +1582,11 @@ void calculateSbrEnvelope(
 			{
 				noiseLevels +=
 					noNoiseBands; /* The noise
-							 floor data is
-							 stored in a
-							 row
-							 [noiseFloor1
-							 noiseFloor2...].*/
+				                         floor data is
+				                         stored in a
+				                         row
+				                         [noiseFloor1
+				                         noiseFloor2...].*/
 				envNoise++;
 			}
 		}
@@ -1590,7 +1596,7 @@ void calculateSbrEnvelope(
 			noNoiseFlag = 1;
 			if( !useLP )
 				smooth_length = 0; /* No smoothing on
-						      attacks! */
+				                      attacks! */
 		}
 		else
 		{
@@ -1601,7 +1607,7 @@ void calculateSbrEnvelope(
 						hHeaderData->bs_data
 							.smoothingLength )
 					<< 2; /* can become either 0 or
-						 4 */
+				                 4 */
 		}
 
 		/*
@@ -1635,10 +1641,10 @@ void calculateSbrEnvelope(
 			UCHAR * table = pFreqBandTable[freq_res];
 			UCHAR * pUiNoise =
 				&pFreqBandTableNoise[1]; /*! Upper
-							    limit of
-							    the current
-							    noise floor
-							    band. */
+			                                    limit of
+			                                    the current
+			                                    noise floor
+			                                    band. */
 
 			FIXP_SGL * pNoiseLevels = noiseLevels;
 
@@ -2108,10 +2114,10 @@ void calculateSbrEnvelope(
 				equalizeFiltBufferExp(
 					h_sbr_cal_env
 						->filtBuffer, /* buffered
-							       */
+				                               */
 					h_sbr_cal_env
 						->filtBuffer_e, /* buffered
-								 */
+				                                 */
 					pNrgs->nrgGain, /* current  */
 					pNrgs->nrgGain_e, /* current */
 					noSubbands );
@@ -2217,15 +2223,15 @@ void calculateSbrEnvelope(
 					if( !useLP )
 						filtBufferNoiseShift =
 							shift; /* shifting
-								  of
-								  h_sbr_cal_env->filtBufferNoise[k]
-								  will
-								  be
-								  applied
-								  in
-								  function
-								  adjustTimeSlotHQ()
-								*/
+						                  of
+						                  h_sbr_cal_env->filtBufferNoise[k]
+						                  will
+						                  be
+						                  applied
+						                  in
+						                  function
+						                  adjustTimeSlotHQ()
+						                */
 					if( shift >= 0 )
 					{
 						shift = fixMin(
@@ -2279,9 +2285,9 @@ void calculateSbrEnvelope(
 						h_sbr_cal_env
 							->filtBufferNoise_e =
 							noise_e; /* scaling
-								    value
-								    unused!
-								  */
+						                    value
+						                    unused!
+						                  */
 
 					/* update gain buffer*/
 					sc_change -=
@@ -2384,8 +2390,8 @@ void calculateSbrEnvelope(
 				{
 					FDK_ASSERT(
 						!iTES_enable ); /* not
-								   supported
-								 */
+					                           supported
+					                         */
 					if( flags & SBRDEC_ELD_GRID )
 					{
 						/* FDKmemset(analysBufferReal[j],
@@ -2462,7 +2468,7 @@ void calculateSbrEnvelope(
 					noSubbands,
 					hFrameData->interTempShapeMode
 						[i] /* frameData->interTempShapeMode[env]
-						     */
+				                     */
 				);
 
 				/* add additional harmonics */
@@ -2681,10 +2687,10 @@ void calculateSbrEnvelope(
 SBR_ERROR
 createSbrEnvelopeCalc(
 	HANDLE_SBR_CALCULATE_ENVELOPE hs, /*!< pointer to envelope
-					     instance */
+                                             instance */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< static SBR control
-					       data, initialized with
-					       defaults */
+                                               data, initialized with
+                                               defaults */
 	const int chan, /*!< Channel for which to assign buffers */
 	const UINT flags )
 {
@@ -2748,7 +2754,7 @@ int deleteSbrEnvelopeCalc( HANDLE_SBR_CALCULATE_ENVELOPE hs )
 */
 void resetSbrEnvelopeCalc(
 	HANDLE_SBR_CALCULATE_ENVELOPE hCalEnv ) /*!< pointer to
-						   envelope instance */
+                                                   envelope instance */
 {
 	hCalEnv->phaseIndex = 0;
 
@@ -2772,7 +2778,7 @@ static void equalizeFiltBufferExp(
 	SCHAR * filtBuffer_e, /*!< exponents of bufferd gains */
 	FIXP_DBL * nrgGain, /*!< gains for current envelope */
 	SCHAR * nrgGain_e, /*!< exponents of gains for current envelope
-			    */
+                            */
 	int subbands ) /*!< Number of QMF subbands */
 {
 	int band;
@@ -2785,12 +2791,12 @@ static void equalizeFiltBufferExp(
 		{
 			filtBuffer[band] >>= fMin( diff,
 				DFRACT_BITS - 1 ); /* Compensate for
-						      the scale change
-						      by shifting the
-						      mantissa. */
+			                              the scale change
+			                              by shifting the
+			                              mantissa. */
 			filtBuffer_e[band] +=
 				diff; /* New gain is bigger, use
-					 its exponent */
+			                 its exponent */
 		}
 		else if( diff < 0 )
 		{
@@ -2811,18 +2817,18 @@ static void equalizeFiltBufferExp(
 				filtBuffer[band] <<= ( -diff );
 				filtBuffer_e[band] +=
 					diff; /* becomes equal to
-					       *ptrNewExp */
+				               *ptrNewExp */
 			}
 			else
 			{
 				filtBuffer[band] <<=
 					reserve; /* Shift the mantissa
-						    as far as possible:
-						  */
+				                    as far as possible:
+				                  */
 				filtBuffer_e[band] -=
 					reserve; /* Compensate in the
-						  * exponent:
-						  */
+				                  * exponent:
+				                  */
 
 				/* For the remaining difference, change
 				 * the new gain value */
@@ -2837,7 +2843,7 @@ static void equalizeFiltBufferExp(
 
 /*!
   \brief  Shift left the mantissas of all subband samples
-	  in the giventime and frequency range by the specified number
+          in the giventime and frequency range by the specified number
   of bits.
 
   This function is used to rescale the audio data in the overlap buffer
@@ -2845,10 +2851,10 @@ static void equalizeFiltBufferExp(
 */
 void rescaleSubbandSamples(
 	FIXP_DBL ** re, /*!< Real part of input and
-			   output subband samples */
+                           output subband samples */
 	FIXP_DBL ** im, /*!< Imaginary part of input and output subband
-			 * samples
-			 */
+                         * samples
+                         */
 	int lowSubband, /*!< Begin of frequency range to process */
 	int highSubband, /*!< End of frequency range to process */
 	int start_pos, /*!< Begin of time rage (QMF-timeslot) */
@@ -2907,9 +2913,9 @@ static inline FIXP_DBL FDK_get_maxval_real(
 */
 
 FIXP_DBL maxSubbandSample( FIXP_DBL ** re, /*!< Real part of input and
-					      output subband samples */
+                                              output subband samples */
 	FIXP_DBL ** im, /*!< Real part of input and output subband
-			   samples */
+                           samples */
 	int lowSubband, /*!< Begin of frequency range to process */
 	int highSubband, /*!< Number of QMF bands to process */
 	int start_pos, /*!< Begin of time rage (QMF-timeslot) */
@@ -2996,15 +3002,15 @@ FIXP_DBL maxSubbandSample( FIXP_DBL ** re, /*!< Real part of input and
 
 /*!
   \brief  Estimates the mean energy of each filter-bank channel for the
-	  duration of the current envelope
+          duration of the current envelope
 
   This function is used when interpolFreq is true.
 */
 static void calcNrgPerSubband(
 	FIXP_DBL ** analysBufferReal, /*!< Real part of subband samples
-				       */
+                                       */
 	FIXP_DBL ** analysBufferImag, /*!< Imaginary part of subband
-					 samples */
+                                         samples */
 	int lowSubband, /*!< Begin of the SBR frequency range */
 	int highSubband, /*!< High end of the SBR frequency range */
 	int start_pos, /*!< First QMF-slot of current envelope */
@@ -3190,7 +3196,7 @@ static void calcNrgPerSubband(
 			else
 				*nrgEst_e++ = frameExp - shift +
 					1; /* +1 due to missing
-					      imag. part */
+				              imag. part */
 		} /* maxVal!=0 */
 		else
 		{
@@ -3204,15 +3210,15 @@ static void calcNrgPerSubband(
 
 /*!
   \brief   Estimates the mean energy of each Scale factor band for the
-	   duration of the current envelope.
+           duration of the current envelope.
 
   This function is used when interpolFreq is false.
 */
 static void calcNrgPerSfb(
 	FIXP_DBL ** analysBufferReal, /*!< Real part of subband samples
-				       */
+                                       */
 	FIXP_DBL ** analysBufferImag, /*!< Imaginary part of subband
-					 samples */
+                                         samples */
 	int nSfb, /*!< Number of scale factor bands */
 	UCHAR * freqBandTable, /*!< First Subband for each Sfb */
 	int start_pos, /*!< First QMF-slot of current envelope */
@@ -3229,8 +3235,8 @@ static void calcNrgPerSfb(
 
 	int j, k, l, li, ui;
 	FIXP_DBL sumAll, sumLine; /* Single precision would be
-				   sufficient, but overflow bits are
-				   required for accumulation */
+	                           sufficient, but overflow bits are
+	                           required for accumulation */
 
 	/* Divide by width of envelope later: */
 	invWidth = FX_DBL2FX_SGL( GetInvInt( next_pos - start_pos ) );
@@ -3371,14 +3377,14 @@ static void calcNrgPerSfb(
 			if( analysBufferImag != NULL )
 				sum_e = input_e + 4 -
 					shift; /* -4 to compensate
-						* right-shift
-						*/
+				                * right-shift
+				                */
 			else
 				sum_e = input_e + 4 + 1 -
 					shift; /* -4 to compensate
-						  right-shift; +1 due
-						  to missing imag. part
-						*/
+				                  right-shift; +1 due
+				                  to missing imag. part
+				                */
 
 			sum_e -= 2 * preShift;
 		} /* maxVal!=0 */
@@ -3406,39 +3412,39 @@ static void calcNrgPerSfb(
 */
 static void calcSubbandGain(
 	FIXP_DBL nrgRef, /*!< Reference Energy according to envelope
-			    data */
+                            data */
 	SCHAR nrgRef_e, /*!< Reference Energy according to envelope
-			   data (exponent) */
+                           data (exponent) */
 	ENV_CALC_NRGS * nrgs,
 	int i,
 	FIXP_DBL tmpNoise, /*!< Relative noise level */
 	SCHAR tmpNoise_e, /*!< Relative noise level (exponent) */
 	UCHAR sinePresentFlag, /*!< Indicates if sine is present on
-				* band
-				*/
+                                * band
+                                */
 	UCHAR sineMapped, /*!< Indicates if sine must be added */
 	int noNoiseFlag ) /*!< Flag to suppress noise addition */
 {
 	FIXP_DBL nrgEst =
 		nrgs->nrgEst[i]; /*!< Energy in transposed signal */
 	SCHAR nrgEst_e = nrgs->nrgEst_e[i]; /*!< Energy in transposed
-					     signal (exponent) */
+	                                     signal (exponent) */
 	FIXP_DBL * ptrNrgGain =
 		&nrgs->nrgGain[i]; /*!< Resulting energy gain */
 	SCHAR * ptrNrgGain_e =
 		&nrgs->nrgGain_e[i]; /*!< Resulting energy gain
-					(exponent) */
+	                                (exponent) */
 	FIXP_DBL * ptrNoiseLevel =
 		&nrgs->noiseLevel[i]; /*!< Resulting absolute noise
-					 energy */
+	                                 energy */
 	SCHAR * ptrNoiseLevel_e =
 		&nrgs->noiseLevel_e[i]; /*!< Resulting absolute noise
-					   energy (exponent) */
+	                                   energy (exponent) */
 	FIXP_DBL * ptrNrgSine =
 		&nrgs->nrgSine[i]; /*!< Additional sine energy */
 	SCHAR * ptrNrgSine_e =
 		&nrgs->nrgSine_e[i]; /*!< Additional sine energy
-					(exponent) */
+	                                (exponent) */
 
 	FIXP_DBL a, b, c;
 	SCHAR a_e, b_e, c_e;
@@ -3558,20 +3564,20 @@ static void calcAvgGain( ENV_CALC_NRGS * nrgs,
 	FIXP_DBL * ptrSumRef,
 	SCHAR * ptrSumRef_e,
 	FIXP_DBL * ptrAvgGain, /*!< Resulting overall gain (mantissa)
-				*/
+                                */
 	SCHAR * ptrAvgGain_e ) /*!< Resulting overall gain (exponent)
-				*/
+                                */
 {
 	FIXP_DBL * nrgRef =
 		nrgs->nrgRef; /*!< Reference Energy according to
-				 envelope data */
+	                         envelope data */
 	SCHAR * nrgRef_e =
 		nrgs->nrgRef_e; /*!< Reference Energy according to
-				   envelope data (exponent) */
+	                           envelope data (exponent) */
 	FIXP_DBL * nrgEst =
 		nrgs->nrgEst; /*!< Energy in transposed signal */
 	SCHAR * nrgEst_e = nrgs->nrgEst_e; /*!< Energy in transposed
-					      signal (exponent) */
+	                                      signal (exponent) */
 
 	FIXP_DBL sumRef = 1;
 	FIXP_DBL sumEst = 1;
@@ -3611,14 +3617,14 @@ static void calcAvgGain( ENV_CALC_NRGS * nrgs,
 
 static void adjustTimeSlot_EldGrid(
 	FIXP_DBL * RESTRICT ptrReal, /*!< Subband samples to be
-					adjusted, real part */
+                                        adjusted, real part */
 	ENV_CALC_NRGS * nrgs,
 	UCHAR * ptrHarmIndex, /*!< Harmonic index */
 	int lowSubband, /*!< Lowest QMF-channel in the currently used
-			   SBR range. */
+                           SBR range. */
 	int noSubbands, /*!< Number of QMF subbands */
 	int scale_change, /*!< Number of bits to shift adjusted samples
-			   */
+                           */
 	int noNoiseFlag, /*!< Flag to suppress noise addition */
 	int * ptrPhaseIndex, /*!< Start index to random number array */
 	int scale_diff_low ) /*!<  */
@@ -3632,7 +3638,7 @@ static void adjustTimeSlot_EldGrid(
 		nrgs->nrgGain; /*!< Gains of current envelope */
 	FIXP_DBL * RESTRICT pNoiseLevel =
 		nrgs->noiseLevel; /*!< Noise levels of current envelope
-				   */
+	                           */
 	FIXP_DBL * RESTRICT pSineLevel =
 		nrgs->nrgSine; /*!< Sine levels */
 
@@ -3755,28 +3761,28 @@ static void adjustTimeSlot_EldGrid(
 
 /*!
   \brief   Amplify one timeslot of the signal with the calculated gains
-	   and add the noisefloor.
+           and add the noisefloor.
 */
 
 static void adjustTimeSlotLC(
 	FIXP_DBL * ptrReal, /*!< Subband samples to be adjusted, real
-			       part */
+                               part */
 	ENV_CALC_NRGS * nrgs,
 	UCHAR * ptrHarmIndex, /*!< Harmonic index */
 	int lowSubband, /*!< Lowest QMF-channel in the currently used
-			   SBR range. */
+                           SBR range. */
 	int noSubbands, /*!< Number of QMF subbands */
 	int scale_change, /*!< Number of bits to shift adjusted samples
-			   */
+                           */
 	int noNoiseFlag, /*!< Flag to suppress noise addition */
 	int * ptrPhaseIndex ) /*!< Start index to random number array
-			       */
+                               */
 {
 	FIXP_DBL * pGain =
 		nrgs->nrgGain; /*!< Gains of current envelope */
 	FIXP_DBL * pNoiseLevel =
 		nrgs->noiseLevel; /*!< Noise levels of current envelope
-				   */
+	                           */
 	FIXP_DBL * pSineLevel = nrgs->nrgSine; /*!< Sine levels */
 
 	int k;
@@ -4041,38 +4047,38 @@ static void adjustTimeSlotLC(
 
 static void adjustTimeSlotHQ_GainAndNoise(
 	FIXP_DBL * RESTRICT ptrReal, /*!< Subband samples to be
-					adjusted, real part */
+                                        adjusted, real part */
 	FIXP_DBL * RESTRICT ptrImag, /*!< Subband samples to be
-					adjusted, imag part */
+                                        adjusted, imag part */
 	HANDLE_SBR_CALCULATE_ENVELOPE h_sbr_cal_env,
 	ENV_CALC_NRGS * nrgs,
 	int lowSubband, /*!< Lowest QMF-channel in the currently used
-			   SBR range. */
+                           SBR range. */
 	int noSubbands, /*!< Number of QMF subbands */
 	int scale_change, /*!< Number of bits to shift adjusted samples
-			   */
+                           */
 	FIXP_SGL smooth_ratio, /*!< Impact of last envelope */
 	int noNoiseFlag, /*!< Start index to random number array */
 	int filtBufferNoiseShift ) /*!< Shift factor of filtBufferNoise
-				    */
+                                    */
 {
 	FIXP_DBL * RESTRICT gain =
 		nrgs->nrgGain; /*!< Gains of current envelope */
 	FIXP_DBL * RESTRICT noiseLevel =
 		nrgs->noiseLevel; /*!< Noise levels of current envelope
-				   */
+	                           */
 	FIXP_DBL * RESTRICT pSineLevel =
 		nrgs->nrgSine; /*!< Sine levels */
 
 	FIXP_DBL * RESTRICT filtBuffer =
 		h_sbr_cal_env->filtBuffer; /*!< Gains of last envelope
-					    */
+	                                    */
 	FIXP_DBL * RESTRICT filtBufferNoise =
 		h_sbr_cal_env->filtBufferNoise; /*!< Noise levels of
-						   last envelope */
+	                                           last envelope */
 	int * RESTRICT ptrPhaseIndex =
 		&h_sbr_cal_env->phaseIndex; /*!< Start index to random
-					       number array */
+	                                       number array */
 
 	int k;
 	FIXP_DBL signalReal, signalImag;
@@ -4245,16 +4251,16 @@ static void adjustTimeSlotHQ_GainAndNoise(
 
 static void adjustTimeSlotHQ_AddHarmonics(
 	FIXP_DBL * RESTRICT ptrReal, /*!< Subband samples to be
-					adjusted, real part */
+                                        adjusted, real part */
 	FIXP_DBL * RESTRICT ptrImag, /*!< Subband samples to be
-					adjusted, imag part */
+                                        adjusted, imag part */
 	HANDLE_SBR_CALCULATE_ENVELOPE h_sbr_cal_env,
 	ENV_CALC_NRGS * nrgs,
 	int lowSubband, /*!< Lowest QMF-channel in the currently used
-			   SBR range. */
+                           SBR range. */
 	int noSubbands, /*!< Number of QMF subbands */
 	int scale_change /*!< Scale mismatch between QMF input and
-			    sineLevel exponent. */
+                            sineLevel exponent. */
 )
 {
 	FIXP_DBL * RESTRICT pSineLevel =
@@ -4303,40 +4309,40 @@ static void adjustTimeSlotHQ_AddHarmonics(
 
 static void adjustTimeSlotHQ(
 	FIXP_DBL * RESTRICT ptrReal, /*!< Subband samples to be
-					adjusted, real part */
+                                        adjusted, real part */
 	FIXP_DBL * RESTRICT ptrImag, /*!< Subband samples to be
-					adjusted, imag part */
+                                        adjusted, imag part */
 	HANDLE_SBR_CALCULATE_ENVELOPE h_sbr_cal_env,
 	ENV_CALC_NRGS * nrgs,
 	int lowSubband, /*!< Lowest QMF-channel in the currently used
-			   SBR range. */
+                           SBR range. */
 	int noSubbands, /*!< Number of QMF subbands */
 	int scale_change, /*!< Number of bits to shift adjusted samples
-			   */
+                           */
 	FIXP_SGL smooth_ratio, /*!< Impact of last envelope */
 	int noNoiseFlag, /*!< Start index to random number array */
 	int filtBufferNoiseShift ) /*!< Shift factor of filtBufferNoise
-				    */
+                                    */
 {
 	FIXP_DBL * RESTRICT gain =
 		nrgs->nrgGain; /*!< Gains of current envelope */
 	FIXP_DBL * RESTRICT noiseLevel =
 		nrgs->noiseLevel; /*!< Noise levels of current envelope
-				   */
+	                           */
 	FIXP_DBL * RESTRICT pSineLevel =
 		nrgs->nrgSine; /*!< Sine levels */
 
 	FIXP_DBL * RESTRICT filtBuffer =
 		h_sbr_cal_env->filtBuffer; /*!< Gains of last envelope
-					    */
+	                                    */
 	FIXP_DBL * RESTRICT filtBufferNoise =
 		h_sbr_cal_env->filtBufferNoise; /*!< Noise levels of
-						   last envelope */
+	                                           last envelope */
 	UCHAR * RESTRICT ptrHarmIndex =
 		&h_sbr_cal_env->harmIndex; /*!< Harmonic index */
 	int * RESTRICT ptrPhaseIndex =
 		&h_sbr_cal_env->phaseIndex; /*!< Start index to random
-					       number array */
+	                                       number array */
 
 	int k;
 	FIXP_DBL signalReal, signalImag;
@@ -4607,17 +4613,17 @@ static void adjustTimeSlotHQ(
 SBR_ERROR
 ResetLimiterBands(
 	UCHAR * limiterBandTable, /*!< Resulting band borders
-				     in QMF channels */
+                                     in QMF channels */
 	UCHAR * noLimiterBands, /*!< Resulting number of limiter band
-				 */
+                                 */
 	UCHAR * freqBandTable, /*!< Table with possible band borders */
 	int noFreqBands, /*!< Number of bands in freqBandTable */
 	const PATCH_PARAM * patchParam, /*!< Transposer patch
-					 * parameters
-					 */
+                                         * parameters
+                                         */
 	int noPatches, /*!< Number of transposer patches */
 	int limiterBands, /*!< Selected 'band density' from bitstream
-			   */
+                           */
 	UCHAR sbrPatchingMode,
 	int xOverQmf[MAX_NUM_PATCHES],
 	int b41Sbr )

@@ -295,7 +295,7 @@ static void longsub( USHORT a[], USHORT b[], int lena, int lenb )
 	}
 
 	FDK_ASSERT( carry == 0 ); /* carry != 0 indicates subtraction
-				     underflow, e.g. b > a */
+	                             underflow, e.g. b > a */
 	return;
 }
 
@@ -383,8 +383,8 @@ int TsdRead( HANDLE_FDK_BITSTREAM hBs,
 		for( h = 2; h <= p; h++ )
 		{
 			longmult1( c, ( k - p + h ), c, 5 ); /* c *= k
-								- p
-								+ h; */
+			                                        - p
+			                                        + h; */
 			longdiv( c, h, c, r, 5 ); /* c /= h; */
 			FDK_ASSERT( *r == 0 );
 		}
@@ -398,8 +398,8 @@ int TsdRead( HANDLE_FDK_BITSTREAM hBs,
 				{
 					phaseData[k] =
 						1; /* means
-						      TsdSepData[] = 1
-						    */
+					              TsdSepData[] = 1
+					            */
 				}
 				break;
 			}

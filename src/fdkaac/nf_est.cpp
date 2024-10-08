@@ -147,17 +147,17 @@ static void smoothingOfNoiseLevels(
 	FIXP_DBL * NoiseLevels, /*!< pointer to noise-floor levels.*/
 	INT nEnvelopes, /*!< Number of noise floor envelopes.*/
 	INT noNoiseBands, /*!< Number of noise bands for every noise
-			   * floor envelope.
-			   */
+                           * floor envelope.
+                           */
 	FIXP_DBL prevNoiseLevels[NF_SMOOTHING_LENGTH]
 				[MAX_NUM_NOISE_VALUES], /*!< Previous
-							   noise floor
-							   envelopes.
-							 */
+                                                           noise floor
+                                                           envelopes.
+                                                         */
 	const FIXP_DBL * pSmoothFilter, /*!< filter used for smoothing
-					   the noise floor levels. */
+                                           the noise floor levels. */
 	INT transientFlag ) /*!< flag indicating if a transient is
-			       present*/
+                               present*/
 
 {
 	INT i, band, env;
@@ -220,32 +220,32 @@ static void smoothingOfNoiseLevels(
 /**************************************************************************/
 static void qmfBasedNoiseFloorDetection(
 	FIXP_DBL * noiseLevel, /*!< Pointer to vector to
-				  store the noise levels
-				  in.*/
+                                  store the noise levels
+                                  in.*/
 	FIXP_DBL ** quotaMatrixOrig, /*!< Matrix holding the quota
-					values of the original. */
+                                        values of the original. */
 	SCHAR * indexVector, /*!< Index vector to obtain the
-				patched data. */
+                                patched data. */
 	INT startIndex, /*!< Start index. */
 	INT stopIndex, /*!< Stop index. */
 	INT startChannel, /*!< Start channel of the current
-			     noise floor band.*/
+                             noise floor band.*/
 	INT stopChannel, /*!< Stop channel of the current
-			    noise floor band. */
+                            noise floor band. */
 	FIXP_DBL ana_max_level, /*!< Maximum level of the
-				   adaptive noise.*/
+                                   adaptive noise.*/
 	FIXP_DBL noiseFloorOffset, /*!< Noise floor offset. */
 	INT missingHarmonicFlag, /*!< Flag indicating if a
-				    strong tonal component
-				    is missing.*/
+                                    strong tonal component
+                                    is missing.*/
 	FIXP_DBL weightFac, /*!< Weightening factor for the
-			       difference between orig and sbr.
-			     */
+                               difference between orig and sbr.
+                             */
 	INVF_MODE diffThres, /*!< Threshold value to control the
-				inverse filtering decision.*/
+                                inverse filtering decision.*/
 	INVF_MODE inverseFilteringLevel ) /*!< Inverse filtering
-					     level of the current
-					     band.*/
+                                             level of the current
+                                             band.*/
 {
 	INT scale, l, k;
 	FIXP_DBL meanOrig   = FL2FXCONST_DBL( 0.0f ),
@@ -382,7 +382,7 @@ static void qmfBasedNoiseFloorDetection(
 	 **************************************************************/
 	*noiseLevel = fixMin( *noiseLevel,
 		ana_max_level ); /* ana_max_level is scaled
-				    with factor 0.25 */
+	                            with factor 0.25 */
 }
 
 /**************************************************************************/
@@ -400,28 +400,28 @@ static void qmfBasedNoiseFloorDetection(
 void FDKsbrEnc_sbrNoiseFloorEstimateQmf(
 	HANDLE_SBR_NOISE_FLOOR_ESTIMATE
 		h_sbrNoiseFloorEstimate, /*!< Handle to
-					  * SBR_NOISE_FLOOR_ESTIMATE
-					  * struct
-					  */
+                                          * SBR_NOISE_FLOOR_ESTIMATE
+                                          * struct
+                                          */
 	const SBR_FRAME_INFO * frame_info, /*!< Time frequency grid of
-					      the current frame. */
+                                              the current frame. */
 	FIXP_DBL * noiseLevels, /*!< Pointer to vector to store the
-				   noise levels in.*/
+                                   noise levels in.*/
 	FIXP_DBL ** quotaMatrixOrig, /*!< Matrix holding the quota
-					values of the original. */
+                                        values of the original. */
 	SCHAR * indexVector, /*!< Index vector to obtain the patched
-				data. */
+                                data. */
 	INT missingHarmonicsFlag, /*!< Flag indicating if a strong
-				     tonal component will be missing.
-				   */
+                                     tonal component will be missing.
+                                   */
 	INT startIndex, /*!< Start index. */
 	UINT numberOfEstimatesPerFrame, /*!< The number of tonality
-					   estimates per frame. */
+                                           estimates per frame. */
 	int transientFrame, /*!< A flag indicating if a transient is
-			     * present.
-			     */
+                             * present.
+                             */
 	INVF_MODE * pInvFiltLevels, /*!< Pointer to the vector holding
-				       the inverse filtering levels. */
+                                       the inverse filtering levels. */
 	UINT sbrSyntaxFlags )
 
 {
@@ -542,7 +542,7 @@ static INT downSampleLoRes( INT * v_result, /*!<    */
 		return ( 1 ); /* error downsampling */
 
 	for( j = 0; j <= i; j++ ) /* Use downsample vector to index
-				     LoResolution vector. */
+	                             LoResolution vector. */
 	{
 		v_result[j] = freqBandTableRef[v_index[j]];
 	}
@@ -563,9 +563,9 @@ static INT downSampleLoRes( INT * v_result, /*!<    */
 INT FDKsbrEnc_InitSbrNoiseFloorEstimate(
 	HANDLE_SBR_NOISE_FLOOR_ESTIMATE
 		h_sbrNoiseFloorEstimate, /*!< Handle to
-					  * SBR_NOISE_FLOOR_ESTIMATE
-					  * struct
-					  */
+                                          * SBR_NOISE_FLOOR_ESTIMATE
+                                          * struct
+                                          */
 	INT ana_max_level, /*!< Maximum level of the adaptive noise. */
 	const UCHAR * freqBandTable, /*!< Frequency band table. */
 	INT nSfb, /*!< Number of frequency bands. */
@@ -573,8 +573,8 @@ INT FDKsbrEnc_InitSbrNoiseFloorEstimate(
 	INT noiseFloorOffset, /*!< Noise floor offset. */
 	INT timeSlots, /*!< Number of time slots in a frame. */
 	UINT useSpeechConfig /*!< Flag: adapt tuning parameters
-			      * according to speech
-			      */
+                              * according to speech
+                              */
 )
 {
 	INT i, qexp, qtmp;
@@ -663,7 +663,7 @@ INT FDKsbrEnc_InitSbrNoiseFloorEstimate(
 /**************************************************************************/
 /*!
   \brief     Resets the current instance of the noise floor estiamtion
-	  module.
+          module.
 
 
   \return    errorCode, noError if successful
@@ -673,9 +673,9 @@ INT FDKsbrEnc_InitSbrNoiseFloorEstimate(
 INT FDKsbrEnc_resetSbrNoiseFloorEstimate(
 	HANDLE_SBR_NOISE_FLOOR_ESTIMATE
 		h_sbrNoiseFloorEstimate, /*!< Handle to
-					  * SBR_NOISE_FLOOR_ESTIMATE
-					  * struct
-					  */
+                                          * SBR_NOISE_FLOOR_ESTIMATE
+                                          * struct
+                                          */
 	const UCHAR * freqBandTable, /*!< Frequency band table. */
 	INT nSfb /*!< Number of bands in the frequency band table. */
 )
@@ -743,10 +743,10 @@ INT FDKsbrEnc_resetSbrNoiseFloorEstimate(
 void FDKsbrEnc_deleteSbrNoiseFloorEstimate(
 	HANDLE_SBR_NOISE_FLOOR_ESTIMATE
 		h_sbrNoiseFloorEstimate ) /*!< Handle
-					   * to
-					   * SBR_NOISE_FLOOR_ESTIMATE
-					   * struct
-					   */
+                                           * to
+                                           * SBR_NOISE_FLOOR_ESTIMATE
+                                           * struct
+                                           */
 {
 	if( h_sbrNoiseFloorEstimate )
 	{

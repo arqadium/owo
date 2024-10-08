@@ -176,28 +176,28 @@ typedef enum
 	INVF_MID_LEVEL,
 	INVF_HIGH_LEVEL,
 	INVF_SWITCHED /* not a real choice but used here to control
-		       * behaviour
-		       */
+	               * behaviour
+	               */
 } INVF_MODE;
 
 /** parameter set for one single patch */
 typedef struct
 {
 	UCHAR sourceStartBand; /*!< first band in lowbands where to
-				  take the samples from */
+	                          take the samples from */
 	UCHAR
 	sourceStopBand; /*!< first band in lowbands which is not
-			   included in the patch anymore */
+	                   included in the patch anymore */
 	UCHAR guardStartBand; /*!< first band in highbands to be filled
-				 with zeros in order to reduce
-				 interferences between patches */
+	                         with zeros in order to reduce
+	                         interferences between patches */
 	UCHAR
 	targetStartBand; /*!< first band in highbands to be filled with
-			    whitened lowband signal */
+	                    whitened lowband signal */
 	UCHAR targetBandOffs; /*!< difference between 'startTargetBand'
-				 and 'startSourceBand' */
+	                         and 'startSourceBand' */
 	UCHAR numBandsInPatch; /*!< number of consecutive bands in this
-				  one patch */
+	                          one patch */
 } PATCH_PARAM;
 
 /** whitening factors for different levels of whitening
@@ -218,41 +218,41 @@ typedef struct
 	UCHAR nCols; /*!< number subsamples of a codec frame */
 	UCHAR noOfPatches; /*!< number of patches */
 	UCHAR lbStartPatching; /*!< first band of lowbands that will be
-				* patched
-				*/
+	                        * patched
+	                        */
 	UCHAR lbStopPatching; /*!< first band that won't be patched
-				 anymore*/
+	                         anymore*/
 	UCHAR bwBorders[MAX_NUM_NOISE_VALUES]; /*!< spectral bands with
-						  different inverse
-						  filtering levels */
+	                                          different inverse
+	                                          filtering levels */
 
 	PATCH_PARAM
 	patchParam[MAX_NUM_PATCHES + 1]; /*!< new parameter set for
-					    patching */
+	                                    patching */
 	WHITENING_FACTORS
 	whFactors; /*!< the pole moving factors for certain
-		      whitening levels as indicated     in the
-		      bitstream depending on the crossover frequency */
+	              whitening levels as indicated     in the
+	              bitstream depending on the crossover frequency */
 	UCHAR overlap; /*!< Overlap size */
 } TRANSPOSER_SETTINGS;
 
 typedef struct
 {
 	TRANSPOSER_SETTINGS * pSettings; /*!< Common settings for both
-					  * channels
-					  */
+	                                  * channels
+	                                  */
 	FIXP_DBL
 	bwVectorOld[MAX_NUM_PATCHES]; /*!< pole moving factors of past
-					 frame */
+	                                 frame */
 	FIXP_DBL lpcFilterStatesRealLegSBR[LPC_ORDER + ( 3 * ( 4 ) )]
 					  [( 32 )]; /*!< pointer array
-						       to save filter
-						       states */
+	                                               to save filter
+	                                               states */
 
 	FIXP_DBL lpcFilterStatesImagLegSBR[LPC_ORDER + ( 3 * ( 4 ) )]
 					  [( 32 )]; /*!< pointer array
-						       to save filter
-						       states */
+	                                               to save filter
+	                                               states */
 
 	FIXP_DBL lpcFilterStatesRealHBE[LPC_ORDER + ( 3 * ( 4 ) )][(
 		64 )]; /*!< pointer array to save filter states */
@@ -280,25 +280,25 @@ void lppTransposer( HANDLE_SBR_LPP_TRANS hLppTrans,
 
 void lppTransposerHBE(
 	HANDLE_SBR_LPP_TRANS hLppTrans, /*!< Handle of lpp transposer
-					 */
+                                         */
 	HANDLE_HBE_TRANSPOSER hQmfTransposer,
 	QMF_SCALE_FACTOR * sbrScaleFactor, /*!< Scaling factors */
 	FIXP_DBL ** qmfBufferReal, /*!< Pointer to pointer to real part
-				      of subband samples (source) */
+                                      of subband samples (source) */
 	FIXP_DBL ** qmfBufferImag, /*!< Pointer to pointer to imaginary
-				      part of subband samples (source)
-				    */
+                                      part of subband samples (source)
+                                    */
 	const int timeStep, /*!< Time step of envelope */
 	const int firstSlotOffs, /*!< Start position in time */
 	const int lastSlotOffs, /*!< Number of overlap-slots into next
-				   frame */
+                                   frame */
 	const int nInvfBands, /*!< Number of bands for inverse
-			       * filtering
-			       */
+                               * filtering
+                               */
 	INVF_MODE * sbr_invf_mode, /*!< Current inverse filtering modes
-				    */
+                                    */
 	INVF_MODE * sbr_invf_mode_prev /*!< Previous inverse filtering
-					  modes */
+                                          modes */
 );
 
 SBR_ERROR

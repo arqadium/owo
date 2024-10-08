@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Christian Goettlinger
 
    Description: Encoder Library Interface
-		delay management of the encoder
+                delay management of the encoder
 
 *******************************************************************************/
 
@@ -144,8 +144,8 @@ struct DELAY
 		INT nCoreCoderDelay;
 		INT nSacStreamMuxDelay;
 		INT nSacTimeAlignment; /* Overwritten, if
-					  bSacTimeAlignmentDynamicOut
-					*/
+		                          bSacTimeAlignmentDynamicOut
+		                        */
 	} config;
 
 	/* Variable Delaybuffers -> Delays */
@@ -162,9 +162,9 @@ struct DELAY
 
 	/* Output: Infos */
 	INT nInfoDmxDelay; /* Delay of the downmixed signal after the
-			      space encoder */
+	                      space encoder */
 	INT nInfoCodecDelay; /* Delay of the whole en-/decoder
-				including CoreCoder */
+	                        including CoreCoder */
 	INT nInfoDecoderDelay; /* Delay of the Mpeg Surround decoder */
 };
 
@@ -280,8 +280,8 @@ fdk_sacenc_delay_SubCalulateBufferDelays( HANDLE_DELAY hDel )
 		{
 			nEncoderAnDelay = 2 * hDel->config.nQmfLen +
 				hDel->config.nQmfLen /
-					2; /* Only Ld-QMF Delay, no
-					      hybrid */
+					2; /* Only Ld-QMF Delay,
+			                      no hybrid */
 			nEncoderSynDelay = 1 * hDel->config.nQmfLen +
 				hDel->config.nQmfLen / 2;
 			nDecoderAnDelay = 2 * hDel->config.nQmfLen +
@@ -290,7 +290,7 @@ fdk_sacenc_delay_SubCalulateBufferDelays( HANDLE_DELAY hDel )
 				hDel->config.nQmfLen / 2;
 			nEncoderWinDelay = hDel->config.nFrameLen /
 				2; /* WindowLookahead is
-				      just half a frame */
+			              just half a frame */
 		}
 
 		{
@@ -414,14 +414,14 @@ fdk_sacenc_delay_SubCalulateBufferDelays( HANDLE_DELAY hDel )
 				hDel->config.nArbDmxDelay +
 				hDel->nArbDmxAnalysisBuffer +
 				nEncoderAnDelay; /* ArbDmx Compare
-						  * Path
-						  */
+			                          * Path
+			                          */
 			tempDelay3 = hDel->config.nArbDmxDelay +
 				hDel->config.nLimiterDelay +
 				hDel->config.nCoreCoderDelay +
 				hDel->config.nSacTimeAlignment +
 				nDecoderAnDelay; /* ArbDmx
-						    Passthrough*/
+			                            Passthrough*/
 
 			tempDelay12 =
 				FDKmax( nResidualCoderFrameDelay,

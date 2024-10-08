@@ -137,7 +137,7 @@ enum
 	SHORT_WINDOW,
 	STOP_WINDOW,
 	_LOWOV_WINDOW, /* Do not use this block type out side of
-			  block_switch.cpp */
+	                  block_switch.cpp */
 	WRONG_WINDOW
 };
 

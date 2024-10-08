@@ -206,9 +206,9 @@ static int calcFillLengthMax(
 
 static void fillFrameTran(
 	const int * v_tuningSegm, /*!< tuning: desired segment lengths
-				   */
+                                   */
 	const int * v_tuningFreq, /*!< tuning: desired frequency
-				     resolutions */
+                                     resolutions */
 	int tran, /*!< input : position of transient */
 	int * v_bord, /*!< memNew: borders */
 	int * length_v_bord, /*!< memNew: # borders */
@@ -308,7 +308,7 @@ static void ctrlSignal2FrameInfo( HANDLE_SBR_GRID hSbrGrid,
 /* table for 8 time slot index */
 static const int envelopeTable_8[8][5] = {
 	/* transientIndex  nEnv, tranIdx, shortEnv, border1, border2,
-	   ... */
+           ... */
 	/* borders from left to right side; -1 = not in use */
 	/*[|T-|------]*/ { 2, 0, 0, 1, -1 },
 	/*[|-T-|-----]*/ { 2, 0, 0, 2, -1 },
@@ -323,7 +323,7 @@ static const int envelopeTable_8[8][5] = {
 /* table for 16 time slot index */
 static const int envelopeTable_16[16][6] = {
 	/* transientIndex  nEnv, tranIdx, shortEnv, border1, border2,
-	   ... */
+           ... */
 	/* length from left to right side; -1 = not in use */
 	/*[|T---|------------|]*/ { 2, 0, 0, 4, -1, -1 },
 	/*[|-T---|-----------|]*/ { 2, 0, 0, 5, -1, -1 },
@@ -346,7 +346,7 @@ static const int envelopeTable_16[16][6] = {
 /* table for 15 time slot index */
 static const int envelopeTable_15[15][6] = {
 	/* transientIndex  nEnv, tranIdx, shortEnv, border1, border2,
-	   ... */
+           ... */
 	/* length from left to right side; -1 = not in use */
 	/*[|T---|------------]*/ { 2, 0, 0, 4, -1, -1 },
 	/*[|-T---|-----------]*/ { 2, 0, 0, 5, -1, -1 },
@@ -408,7 +408,7 @@ static void generateFixFixOnly( HANDLE_SBR_FRAME_INFO hSbrFrameInfo,
   Description:  produces the FRAME_INFO struct for the current frame
 
   Arguments:    hSbrEnvFrame          - pointer to sbr envelope handle
-		v_pre_transient_info  - pointer to transient info
+                v_pre_transient_info  - pointer to transient info
 vector v_transient_info      - pointer to previous transient info
 vector v_tuning              - pointer to tuning vector
 
@@ -643,8 +643,8 @@ FDKsbrEnc_frameInfoGenerator( HANDLE_SBR_ENVELOPE_FRAME hSbrEnvFrame,
 				length_v_freq,
 				bmin,
 				bmin - bufferFrameStart ); /* FH
-							      00-06-26
-							    */
+			                                      00-06-26
+			                                    */
 
 			/*--------------------------------------------------------------------------
 			  Fill region after new transient:
@@ -666,7 +666,7 @@ FDKsbrEnc_frameInfoGenerator( HANDLE_SBR_ENVELOPE_FRAME hSbrEnvFrame,
 			---------------------------------------------------------------------------*/
 			if( parts == 1 &&
 				d < dmin ) /* no fill, short
-					      last envelope */
+			                      last envelope */
 				specialCase( spreadFlag,
 					allowSpread,
 					v_bord,
@@ -763,8 +763,8 @@ FDKsbrEnc_frameInfoGenerator( HANDLE_SBR_ENVELOPE_FRAME hSbrEnvFrame,
 					hSbrEnvFrame->SbrGrid
 						.bs_abs_bord_1 -
 					numberTimeSlots; /* FH
-							  * 00-06-26
-							  */
+				                          * 00-06-26
+				                          */
 				v_freqFollow[0]      = 1;
 				*length_v_bordFollow = 1;
 				*length_v_freqFollow = 1;
@@ -815,7 +815,7 @@ FDKsbrEnc_frameInfoGenerator( HANDLE_SBR_ENVELOPE_FRAME hSbrEnvFrame,
 				---------------------------------------------------------------------------*/
 				if( parts == 1 &&
 					d < dmin ) /*% no fill, short
-						      last envelope */
+				                      last envelope */
 					specialCase( spreadFlag,
 						allowSpread,
 						v_bord,
@@ -977,9 +977,9 @@ static void generateFixFixOnly( HANDLE_SBR_FRAME_INFO hSbrFrameInfo,
  Description:
 
  Arguments:   hSbrEnvFrame  - pointer to sbr envelope handle
-	      allowSpread   - commandline parameter
-	      numEnvStatic  - commandline parameter
-	      staticFraming - commandline parameter
+              allowSpread   - commandline parameter
+              numEnvStatic  - commandline parameter
+              staticFraming - commandline parameter
 
  Return:      none
 
@@ -1069,29 +1069,29 @@ void FDKsbrEnc_initFrameInfoGenerator(
  *******************************************************************************
 
  Description:  Add mandatory borders, as described by the tuning vector
-	       and the current transient position
+               and the current transient position
 
  Arguments:
       modified:
-	      v_bord        - int pointer to v_bord vector
-	      length_v_bord - length of v_bord vector
-	      v_freq        - int pointer to v_freq vector
-	      length_v_freq - length of v_freq vector
-	      bmin          - int pointer to bmin (call by reference)
-	      bmax          - int pointer to bmax (call by reference)
+              v_bord        - int pointer to v_bord vector
+              length_v_bord - length of v_bord vector
+              v_freq        - int pointer to v_freq vector
+              length_v_freq - length of v_freq vector
+              bmin          - int pointer to bmin (call by reference)
+              bmax          - int pointer to bmax (call by reference)
       not modified:
-	      tran          - position of transient
-	      v_tuningSegm  - int pointer to v_tuningSegm vector
-	      v_tuningFreq  - int pointer to v_tuningFreq vector
+              tran          - position of transient
+              v_tuningSegm  - int pointer to v_tuningSegm vector
+              v_tuningFreq  - int pointer to v_tuningFreq vector
 
  Return:      none
 
 *******************************************************************************/
 static void fillFrameTran(
 	const int * v_tuningSegm, /*!< tuning: desired segment lengths
-				   */
+                                   */
 	const int * v_tuningFreq, /*!< tuning: desired frequency
-				     resolutions */
+                                     resolutions */
 	int tran, /*!< input : position of transient */
 	int * v_bord, /*!< memNew: borders */
 	int * length_v_bord, /*!< memNew: # borders */
@@ -1177,14 +1177,14 @@ static void fillFrameTran(
 
  Arguments:
        modified:
-	      v_bord        - int pointer to v_bord vector
-	      length_v_bord - length of v_bord vector
-	      v_freq        - int pointer to v_freq vector
-	      length_v_freq - length of v_freq vector
+              v_bord        - int pointer to v_bord vector
+              length_v_bord - length of v_bord vector
+              v_freq        - int pointer to v_freq vector
+              length_v_freq - length of v_freq vector
        not modified:
-	      dmax          - int value
-	      bmin          - int value
-	      rest          - int value
+              dmax          - int value
+              bmin          - int value
+              rest          - int value
 
  Return:      none
 
@@ -1297,20 +1297,20 @@ static int calcFillLengthMax(
  *******************************************************************************
 
  Description: -Add borders after mandatory borders, if needed
-	       Make a preliminary design of next frame,
-	       assuming no transient is present there
+               Make a preliminary design of next frame,
+               assuming no transient is present there
 
  Arguments:
        modified:
-	      parts         - int pointer to parts (call by reference)
-	      d             - int pointer to d (call by reference)
-	      v_bord        - int pointer to v_bord vector
-	      length_v_bord - length of v_bord vector
-	      v_freq        - int pointer to v_freq vector
-	      length_v_freq - length of v_freq vector
-	not modified:
-	      bmax          - int value
-	      dmax          - int value
+              parts         - int pointer to parts (call by reference)
+              d             - int pointer to d (call by reference)
+              v_bord        - int pointer to v_bord vector
+              length_v_bord - length of v_bord vector
+              v_freq        - int pointer to v_freq vector
+              length_v_freq - length of v_freq vector
+        not modified:
+              bmax          - int value
+              dmax          - int value
 
  Return:      none
 
@@ -1390,19 +1390,19 @@ static void fillFramePost( INT * parts,
  Description:
 
  Arguments:   nL                  -
-	      v_tuningSegm        -
-	      v_bord              -
-	      length_v_bord       -
-	      bmin                -
-	      v_freq              -
-	      length_v_freq       -
-	      v_bordFollow        -
-	      length_v_bordFollow -
-	      v_freqFollow        -
-	      length_v_freqFollow -
-	      i_fillFollow        -
-	      dmin                -
-	      dmax                -
+              v_tuningSegm        -
+              v_bord              -
+              length_v_bord       -
+              bmin                -
+              v_freq              -
+              length_v_freq       -
+              v_bordFollow        -
+              length_v_bordFollow -
+              v_freqFollow        -
+              length_v_freqFollow -
+              i_fillFollow        -
+              dmin                -
+              dmax                -
 
  Return:      none
 
@@ -1808,13 +1808,13 @@ static void calcFrameClass( FRAME_CLASS * frameClass,
  Description:
 
  Arguments:   spreadFlag
-	      allowSpread
-	      v_bord
-	      length_v_bord
-	      v_freq
-	      length_v_freq
-	      parts
-	      d
+              allowSpread
+              v_bord
+              length_v_bord
+              v_freq
+              length_v_freq
+              parts
+              d
 
  Return:      none
 
@@ -1854,7 +1854,7 @@ static void specialCase( INT * spreadFlag,
 				v_bord[L - 1] = v_bord[L - 1] - 2;
 				v_freq[*length_v_freq - 1] =
 					0; /* use low res for short
-					      segment */
+				              segment */
 			}
 		}
 	}
@@ -1867,10 +1867,10 @@ static void specialCase( INT * spreadFlag,
  Description:
 
  Arguments:   i_cmon
-	      i_tran
-	      v_bord
-	      length_v_bord
-	      tran
+              i_tran
+              v_bord
+              length_v_bord
+              tran
 
  Return:      none
 
@@ -1910,17 +1910,17 @@ static void calcCmonBorder( INT * i_cmon,
  Description:
 
  Arguments:   v_bordFollow
-	      length_v_bordFollow
-	      v_freqFollow
-	      length_v_freqFollow
-	      i_tranFollow
-	      i_fillFollow
-	      v_bord
-	      length_v_bord
-	      v_freq
-	      i_cmon
-	      i_tran
-	      parts)
+              length_v_bordFollow
+              v_freqFollow
+              length_v_freqFollow
+              i_tranFollow
+              i_fillFollow
+              v_bord
+              length_v_bord
+              v_freq
+              i_cmon
+              i_tran
+              parts)
 
  Return:      none
 
@@ -1968,15 +1968,15 @@ static void keepForFollowUp( INT * v_bordFollow,
  Description:
 
  Arguments:   hSbrGrid
-	      frameClass
-	      v_bord
-	      length_v_bord
-	      v_freq
-	      length_v_freq
-	      i_cmon
-	      i_tran
-	      spreadFlag
-	      nL
+              frameClass
+              v_bord
+              length_v_bord
+              v_freq
+              length_v_freq
+              i_cmon
+              i_tran
+              spreadFlag
+              nL
 
  Return:      none
 
@@ -2194,8 +2194,8 @@ static void calcCtrlSignal( HANDLE_SBR_GRID hSbrGrid,
 frameInfo passed by reference; only used for FIXFIX frames
 
  Arguments:   hFrameInfo             - HANLDE_SBR_FRAME_INFO
-	      nEnv                   - INT
-	      nTimeSlots             - INT
+              nEnv                   - INT
+              nTimeSlots             - INT
 
  Return:      none; hSbrFrameInfo contains a copy of the default
 frameInfo
@@ -2320,8 +2320,8 @@ standard, sub clause 4.6.18.3.3, Time / Frequency Grid.  See inline
 comments for explanation of the shorten and noise border algorithms.
 
  Arguments:   hSbrGrid - source
-	      hSbrFrameInfo - destination
-	      freq_res_fixfix - frequency resolution for FIXFIX frames
+              hSbrFrameInfo - destination
+              freq_res_fixfix - frequency resolution for FIXFIX frames
 
  Return:      void; hSbrFrameInfo contains the updated FRAME_INFO
 struct
@@ -2330,10 +2330,10 @@ struct
 static void ctrlSignal2FrameInfo(
 	HANDLE_SBR_GRID hSbrGrid, /* input : the grid handle       */
 	HANDLE_SBR_FRAME_INFO hSbrFrameInfo, /* output: the frame info
-					      * handle
-					      */
+                                              * handle
+                                              */
 	FREQ_RES * freq_res_fixfix /* in/out: frequency resolution for
-				      FIXFIX frames */
+                                      FIXFIX frames */
 )
 {
 	INT frameSplit = 0;
@@ -2369,7 +2369,7 @@ static void ctrlSignal2FrameInfo(
 		hSbrFrameInfo->nEnvelopes = nEnv;
 
 		border = hSbrGrid->bs_abs_bord; /* read the absolute
-						   border */
+		                                   border */
 
 		if( nEnv == 1 )
 			hSbrFrameInfo->nNoiseEnvelopes = 1;
@@ -2388,7 +2388,7 @@ static void ctrlSignal2FrameInfo(
 	case FIXVAR:
 		hSbrFrameInfo->borders[0] =
 			bufferFrameStart; /* start-position of 1st
-					     envelope */
+		                             envelope */
 
 		hSbrFrameInfo->borders[nEnv] = border;
 
@@ -2484,8 +2484,8 @@ static void ctrlSignal2FrameInfo(
 		nEnv = hSbrGrid->bs_num_rel_0 +
 			hSbrGrid->bs_num_rel_1 + 1;
 		FDK_ASSERT( nEnv <= MAX_ENVELOPES_VARVAR ); /* just to
-							       be sure
-							     */
+		                                               be sure
+		                                             */
 		hSbrFrameInfo->nEnvelopes = nEnv;
 
 		hSbrFrameInfo->borders[0] = border =

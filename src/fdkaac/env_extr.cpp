@@ -181,14 +181,14 @@ static int extractPvcFrameInfo(
 	HANDLE_FDK_BITSTREAM hBs, /*!< bitbuffer handle */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< pointer to memory
-					       where the frame-info
-					       will be stored */
+                                               where the frame-info
+                                               will be stored */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_frame_data, /*!< pointer to
-							 memory where
-							 the previous
-							 frame-info
-							 will be stored
-						       */
+                                                         memory where
+                                                         the previous
+                                                         frame-info
+                                                         will be stored
+                                                       */
 	UCHAR pvc_mode_last, /**< PVC mode of last frame */
 	const UINT flags );
 static int extractFrameInfo( HANDLE_FDK_BITSTREAM hBs,
@@ -226,8 +226,8 @@ static int checkFrameInfo( FRAME_INFO * pFrameInfo,
 typedef struct SR_MAPPING
 {
 	UINT fsRangeLo; /* If fsRangeLo(n+1)>fs>=fsRangeLo(n), it will
-			 * be mapped to...
-			 */
+	                 * be mapped to...
+	                 */
 	UINT fsMapped; /* fsMapped. */
 } SR_MAPPING;
 
@@ -255,8 +255,8 @@ static const SR_MAPPING stdSampleRatesMappingUsac[] = { { 0, 16000 },
 	{ 92017, 96000 } };
 
 UINT sbrdec_mapToStdSampleRate( UINT fs, UINT isUsac ) /*!< Output
-							  sampling
-							  frequency */
+                                                          sampling
+                                                          frequency */
 {
 	UINT fsMapped = fs, tableSize = 0;
 	const SR_MAPPING * mappingTable;
@@ -360,12 +360,12 @@ initHeaderData( HANDLE_SBR_HEADER_DATA hHeaderData,
 		hHeaderData->bs_data.stopFreq  = 0;
 		hHeaderData->bs_data.freqScale =
 			0; /* previously 2; for ELD reduced delay
-			   bitstreams /samplerates initializing of the
-			   sbr decoder instance fails if freqScale is
-			   set to 2 because no master table can be
-			   generated; in ELD reduced delay bitstreams
-			   this value is always 0; gets overwritten
-			   when header is read */
+		           bitstreams /samplerates initializing of the
+		           sbr decoder instance fails if freqScale is
+		           set to 2 because no master table can be
+		           generated; in ELD reduced delay bitstreams
+		           this value is always 0; gets overwritten
+		           when header is read */
 		hHeaderData->bs_data.alterScale      = 1;
 		hHeaderData->bs_data.noise_bands     = 2;
 		hHeaderData->bs_data.limiterBands    = 2;
@@ -378,7 +378,7 @@ initHeaderData( HANDLE_SBR_HEADER_DATA hHeaderData,
 		{
 			hHeaderData->bs_data.startFreq =
 				4; /*   having read these frequency
-				      values from bit stream before. */
+			              values from bit stream before. */
 			hHeaderData->bs_data.stopFreq = 3;
 		}
 		else if( sampleRateOut * downscaleFactor > 24000 )
@@ -386,7 +386,7 @@ initHeaderData( HANDLE_SBR_HEADER_DATA hHeaderData,
 		     without     */
 			hHeaderData->bs_data.startFreq =
 				7; /*   having read these frequency
-				      values from bit stream before. */
+			              values from bit stream before. */
 			hHeaderData->bs_data.stopFreq = 3;
 		}
 	}
@@ -430,8 +430,8 @@ bail:
 */
 void initSbrPrevFrameData(
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_data, /*!< handle to struct
-						   SBR_PREV_FRAME_DATA
-						 */
+                                                   SBR_PREV_FRAME_DATA
+                                                 */
 	int timeSlots ) /*!< Framelength in SBR-timeslots */
 {
 	int i;
@@ -656,11 +656,11 @@ int sbrGetSyntheticCodedData( HANDLE_SBR_HEADER_DATA hHeaderData,
 */
 static int extractExtendedData(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< handle to SBR header
-					     */
+                                             */
 	HANDLE_FDK_BITSTREAM hBs /*!< Handle to the bit buffer */
 	,
 	HANDLE_PS_DEC hParametricStereoDec /*!< Parametric Stereo
-					      Decoder */
+                                              Decoder */
 )
 {
 	INT nBitsLeft;
@@ -711,9 +711,9 @@ static int extractExtendedData(
 					{
 						cnt = nBitsLeft >>
 							3; /* number of
-							      remaining
-							      bytes
-							    */
+						              remaining
+						              bytes
+						            */
 						for( i = 0; i < cnt;
 							i++ )
 							FDKreadBits(
@@ -759,7 +759,7 @@ static int extractExtendedData(
 			default:
 				cnt = nBitsLeft >>
 					3; /* number of remaining bytes
-					    */
+				            */
 				for( i = 0; i < cnt; i++ )
 					FDKreadBits( hBs, 8 );
 				nBitsLeft -= cnt * 8;
@@ -1152,7 +1152,7 @@ int sbrGetChannelElement( HANDLE_SBR_HEADER_DATA hHeaderData,
 */
 void sbrGetDirectionControlData(
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< handle to struct
-					       SBR_FRAME_DATA */
+                                               SBR_FRAME_DATA */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to struct BIT_BUF */
 	const UINT flags,
 	const int bs_pvc_mode )
@@ -1198,7 +1198,7 @@ void sbrGetDirectionControlData(
 void sbrGetNoiseFloorData(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< handle to struct
-					       SBR_FRAME_DATA */
+                                               SBR_FRAME_DATA */
 	HANDLE_FDK_BITSTREAM hBs ) /*!< handle to struct BIT_BUF */
 {
 	int i, j;
@@ -1221,7 +1221,7 @@ void sbrGetNoiseFloorData(
 			(Huffman)&FDK_sbrDecoder_sbr_huffBook_NoiseBalance11T;
 		hcb_noiseF =
 			(Huffman)&FDK_sbrDecoder_sbr_huffBook_EnvBalance11F; /* "sbr_huffBook_NoiseBalance11F"
-									      */
+		                                                              */
 		envDataTableCompFactor = 1;
 	}
 	else
@@ -1230,7 +1230,7 @@ void sbrGetNoiseFloorData(
 			(Huffman)&FDK_sbrDecoder_sbr_huffBook_NoiseLevel11T;
 		hcb_noiseF =
 			(Huffman)&FDK_sbrDecoder_sbr_huffBook_EnvLevel11F; /* "sbr_huffBook_NoiseLevel11F"
-									    */
+		                                                            */
 		envDataTableCompFactor = 0;
 	}
 
@@ -1291,7 +1291,7 @@ static const UCHAR mapNsMode2ns[2][2] = {
 static int sbrGetPvcEnvelope(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< handle to struct
-					       SBR_FRAME_DATA */
+                                               SBR_FRAME_DATA */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to struct BIT_BUF */
 	const UINT flags,
 	const UINT pvcMode )
@@ -1417,7 +1417,7 @@ static int sbrGetPvcEnvelope(
 static int sbrGetEnvelope(
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< handle to struct
-					       SBR_FRAME_DATA */
+                                               SBR_FRAME_DATA */
 	HANDLE_FDK_BITSTREAM hBs, /*!< handle to struct BIT_BUF */
 	const UINT flags )
 {
@@ -1560,7 +1560,7 @@ static int sbrGetEnvelope(
 				h_frame_data->interTempShapeMode
 					[j] = FDKread2Bits(
 					hBs ); /* bs_inter_temp_shape_mode
-						*/
+				                */
 			}
 			else
 			{
@@ -1656,8 +1656,8 @@ static int extractLowDelayGrid(
 	HANDLE_FDK_BITSTREAM hBitBuf, /*!< bitbuffer handle */
 	HANDLE_SBR_HEADER_DATA hHeaderData,
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< contains the
-					       FRAME_INFO struct to be
-					       filled */
+                                               FRAME_INFO struct to be
+                                               filled */
 	int timeSlots,
 	const UINT flags )
 {
@@ -1718,14 +1718,14 @@ int extractPvcFrameInfo(
 	HANDLE_FDK_BITSTREAM hBs, /*!< bitbuffer handle */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< pointer to memory
-					       where the frame-info
-					       will be stored */
+                                               where the frame-info
+                                               will be stored */
 	HANDLE_SBR_PREV_FRAME_DATA h_prev_frame_data, /*!< pointer to
-							 memory where
-							 the previous
-							 frame-info
-							 will be stored
-						       */
+                                                         memory where
+                                                         the previous
+                                                         frame-info
+                                                         will be stored
+                                                       */
 	UCHAR pvc_mode_last, /**< PVC mode of last frame */
 	const UINT flags )
 {
@@ -1735,7 +1735,7 @@ int extractPvcFrameInfo(
 	int bs_var_len_hf, bs_noise_position;
 	bs_noise_position =
 		FDKreadBits( hBs, 4 ); /* SBR_PVC_NOISEPOSITION_BITS
-					  4 */
+	                                  4 */
 	bs_var_len_hf             = FDKreadBit( hBs );
 	pFrameInfo->noisePosition = bs_noise_position;
 	pFrameInfo->tranEnv       = -1;
@@ -1753,7 +1753,7 @@ int extractPvcFrameInfo(
 		{
 			pFrameInfo->varLength =
 				0; /* assume bs_var_len_hf == 0
-				      in case of error */
+			              in case of error */
 			return 0; /* reserved value -> parse error */
 		}
 	}
@@ -1847,8 +1847,8 @@ int extractFrameInfo(
 	HANDLE_FDK_BITSTREAM hBs, /*!< bitbuffer handle */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA h_frame_data, /*!< pointer to memory
-					       where the frame-info
-					       will be stored */
+                                               where the frame-info
+                                               will be stored */
 	const UINT nrOfChannels,
 	const UINT flags )
 {
@@ -1864,7 +1864,7 @@ int extractFrameInfo(
 		 * non-transient Frames and the LowDelayGrid for
 		 * transient Frames */
 		frameClass = FDKreadBits( hBs, 1 ); /* frameClass = [1
-						       bit] */
+		                                       bit] */
 		if( frameClass == 1 )
 		{
 			/* if frameClass == 1, extract LowDelaySbrGrid,
@@ -1884,7 +1884,7 @@ int extractFrameInfo(
 	else
 	{
 		frameClass = FDKreadBits( hBs, 2 ); /* frameClass = C
-						       [2 bits] */
+		                                       [2 bits] */
 	}
 
 	switch( frameClass )
@@ -1896,8 +1896,8 @@ int extractFrameInfo(
 		if( ( flags & SBRDEC_ELD_GRID ) && ( nEnv == 1 ) )
 			h_frame_data->ampResolutionCurrentFrame =
 				FDKreadBits( hBs, 1 ); /* new ELD
-							  Syntax
-							  07-11-09 */
+			                                  Syntax
+			                                  07-11-09 */
 
 		staticFreqRes = FDKreadBits( hBs, 1 );
 
@@ -2037,8 +2037,8 @@ int extractFrameInfo(
 		{
 			pFrameInfo->freqRes[k] =
 				FDKreadBits( hBs, 1 ); /* f = F [1
-							* bits]
-							*/
+			                                * bits]
+			                                */
 		}
 
 		/* Calculate noise floor middle border: */
@@ -2084,8 +2084,8 @@ int extractFrameInfo(
 		{
 			pFrameInfo->freqRes[k] =
 				FDKreadBits( hBs, 1 ); /* f = F [1
-							* bits]
-							*/
+			                                * bits]
+			                                */
 		}
 
 		/* Calculate noise floor middle border: */
@@ -2176,8 +2176,8 @@ int extractFrameInfo(
 		{
 			pFrameInfo->freqRes[k] =
 				FDKreadBits( hBs, 1 ); /* f = F [1
-							* bits]
-							*/
+			                                * bits]
+			                                */
 		}
 
 		/*-------------------------------------------------------------------------
@@ -2278,12 +2278,12 @@ static int checkFrameInfo(
 		return 0;
 	if( startPos >
 		maxPos - numberOfTimeSlots ) /* First env. must start
-						in or directly after
-						the overlap buffer */
+	                                        in or directly after
+	                                        the overlap buffer */
 		return 0;
 	if( stopPos <
 		numberOfTimeSlots ) /* One complete frame must be ready
-				       for output after processing */
+	                               for output after processing */
 		return 0;
 	if( stopPos > maxPos )
 		return 0;

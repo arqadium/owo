@@ -196,8 +196,8 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 			/* step 1 */
 			numCodeword -=
 				*pNumSegment; /* number of remaining
-						 non PCWs [for all
-						 sets] */
+			                         non PCWs [for all
+			                         sets] */
 			if( numCodeword < *pNumSegment )
 			{
 				codewordInSet =
@@ -207,9 +207,9 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 			{
 				codewordInSet =
 					*pNumSegment; /* for all sets
-							 except last
-							 set
-						       */
+				                         except last
+				                         set
+				                       */
 			}
 
 			/* step 2 */
@@ -236,10 +236,10 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 						tempWord;
 					codewordInSet -=
 						NUMBER_OF_BIT_IN_WORD; /* subtract
-									  number
-									  of
-									  bits
-									*/
+					                                  number
+					                                  of
+					                                  bits
+					                                */
 				}
 				else
 				{
@@ -254,13 +254,13 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 							~( 1 << ( NUMBER_OF_BIT_IN_WORD -
 								   1 -
 								   remainingCodewordsInSet ) ); /* set a
-												   zero at
-												   bit
-												   number
-												   (NUMBER_OF_BIT_IN_WORD-1-i)
-												   in
-												   tempWord
-												 */
+						                                                   zero at
+						                                                   bit
+						                                                   number
+						                                                   (NUMBER_OF_BIT_IN_WORD-1-i)
+						                                                   in
+						                                                   tempWord
+						                                                 */
 					}
 					*pCodewordBitfield++ =
 						tempWord;
@@ -285,17 +285,17 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 				/* loop over number of words in
 				 * bitfields */
 				segmentOffset = 0; /* start at zero in
-						      every segment */
+				                      every segment */
 				pHcr->segmentInfo.segmentOffset =
 					segmentOffset; /* store in
-							  structure for
-							  states */
+				                          structure for
+				                          states */
 				codewordOffset = codewordOffsetBase;
 				pHcr->nonPcwSideinfo.codewordOffset =
 					codewordOffset; /* store in
-							   structure
-							   for states
-							 */
+				                           structure
+				                           for states
+				                         */
 
 				for( bitfieldWord = 0; bitfieldWord <
 					*pNumWordForBitfield;
@@ -363,31 +363,31 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 							 */
 							segmentOffset +=
 								1; /* add
-								      NUMBER_OF_BIT_IN_WORD
-								      times
-								      one
-								    */
+							              NUMBER_OF_BIT_IN_WORD
+							              times
+							              one
+							            */
 							pHcr->segmentInfo
 								.segmentOffset =
 								segmentOffset;
 							codewordOffset +=
 								1; /* add
-								      NUMBER_OF_BIT_IN_WORD
-								      times
-								      one
-								    */
+							              NUMBER_OF_BIT_IN_WORD
+							              times
+							              one
+							            */
 							codewordOffset = ModuloValue(
 								codewordOffset,
 								*pNumSegment ); /* index
-										   of
-										   the
-										   current
-										   codeword
-										   lies
-										   within
-										   modulo
-										   range
-										 */
+							                           of
+							                           the
+							                           current
+							                           codeword
+							                           lies
+							                           within
+							                           modulo
+							                           range
+							                         */
 							pHcr->nonPcwSideinfo
 								.codewordOffset =
 								codewordOffset;
@@ -405,15 +405,15 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 						codewordOffset = ModuloValue(
 							codewordOffset,
 							*pNumSegment ); /* index
-									   of
-									   the
-									   current
-									   codeword
-									   lies
-									   within
-									   modulo
-									   range
-									 */
+						                           of
+						                           the
+						                           current
+						                           codeword
+						                           lies
+						                           within
+						                           modulo
+						                           range
+						                         */
 						pHcr->nonPcwSideinfo
 							.codewordOffset =
 							codewordOffset;
@@ -425,12 +425,12 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 				codewordOffsetBase = ModuloValue(
 					codewordOffsetBase,
 					*pNumSegment ); /* index of the
-							   current
-							   codeword
-							   base lies
-							   within
-							   modulo range
-							 */
+				                           current
+				                           codeword
+				                           base lies
+				                           within
+				                           modulo range
+				                         */
 
 				/* rotate numSegment bits in
 				 * codewordBitfield
@@ -528,11 +528,11 @@ void DecodeNonPCWs( HANDLE_FDK_BITSTREAM bs, H_HCR_INFO pHcr )
 
 /*---------------------------------------------------------------------------------------------
      description:   This function prepares the bitfield used for the
-		    segments. The list is set up once to be used in all
+                    segments. The list is set up once to be used in all
 following sets. If a segment is decoded empty, the according bit from
 the Bitfield is removed.
 -----------------------------------------------------------------------------------------------
-	return:     numValidSegment = the number of valid segments
+        return:     numValidSegment = the number of valid segments
 --------------------------------------------------------------------------------------------
 */
 static UINT InitSegmentBitfield( UINT * pNumSegment,
@@ -574,26 +574,26 @@ static UINT InitSegmentBitfield( UINT * pNumSegment,
 					~( 1 << ( NUMBER_OF_BIT_IN_WORD -
 						   1 -
 						   i ) ); /* set a zero
-							     at bit
-							     number
-							     (NUMBER_OF_BIT_IN_WORD-1-i)
-							     in
-							     tempWord
-							   */
+				                             at bit
+				                             number
+				                             (NUMBER_OF_BIT_IN_WORD-1-i)
+				                             in
+				                             tempWord
+				                           */
 			}
 			else
 			{
 				numValidSegment +=
 					1; /* count segments which
-					      are not empty */
+				              are not empty */
 			}
 		}
 		pSegmentBitfield[bitfieldWord] =
 			tempWord; /* store result */
 		*pNumBitValidInLastWord -=
 			NUMBER_OF_BIT_IN_WORD; /* calculate number of
-						  zeros on LSB side in
-						  the last word */
+		                                  zeros on LSB side in
+		                                  the last word */
 	}
 
 	/* calculate last word: prepare special tempWord */
@@ -615,14 +615,14 @@ static UINT InitSegmentBitfield( UINT * pNumSegment,
 			tempWord = tempWord &
 				~( 1 << ( NUMBER_OF_BIT_IN_WORD - 1 -
 					   i ) ); /* set a zero at bit
-						     number
-						     (NUMBER_OF_BIT_IN_WORD-1-i)
-						     in tempWord */
+			                             number
+			                             (NUMBER_OF_BIT_IN_WORD-1-i)
+			                             in tempWord */
 		}
 		else
 		{
 			numValidSegment += 1; /* count segments which
-						 are not empty */
+			                         are not empty */
 		}
 	}
 	pSegmentBitfield[bitfieldWord] = tempWord; /* store result */
@@ -700,23 +700,23 @@ static void InitNonPCWSideInformationForCurrentSet( H_HCR_INFO pHcr )
 			*pEscapeSequenceInfo++ = 0;
 			quantizedSpectralCoefficientsIdx +=
 				codebookDim; /* update pointer by
-						codebookDim
-						--> point to next
-						starting value for
-						writing out */
+			                        codebookDim
+			                        --> point to next
+			                        starting value for
+			                        writing out */
 			if( quantizedSpectralCoefficientsIdx >= 1024 )
 			{
 				return;
 			}
 		}
 		numExtendedSortedCodewordInSectionIdx++; /* inc ptr for
-							    next ext
-							    sort sec in
-							    current set
-							  */
+		                                            next ext
+		                                            sort sec in
+		                                            current set
+		                                          */
 		extendedSortedCodebookIdx++; /* inc ptr for next ext
-					      * sort sec in current set
-					      */
+		                              * sort sec in current set
+		                              */
 		if( numExtendedSortedCodewordInSectionIdx >=
 				( MAX_SFB_HCR + MAX_HCR_SETS ) ||
 			extendedSortedCodebookIdx >=
@@ -726,7 +726,7 @@ static void InitNonPCWSideInformationForCurrentSet( H_HCR_INFO pHcr )
 		}
 	}
 	numExtendedSortedSectionsInSetsIdx++; /* inc ptr for next set
-						 of non-PCWs */
+	                                         of non-PCWs */
 	if( numExtendedSortedCodewordInSectionIdx >=
 		( MAX_SFB_HCR + MAX_HCR_SETS ) )
 	{
@@ -751,7 +751,7 @@ static void InitNonPCWSideInformationForCurrentSet( H_HCR_INFO pHcr )
 in the range of bufferlength. If <input> is smaller, one bufferlength
 is added, if <input> is bigger one bufferlength is subtracted.
 -----------------------------------------------------------------------------------------------
-	return:   modulo result
+        return:   modulo result
 --------------------------------------------------------------------------------------------
 */
 static INT ModuloValue( INT input, INT bufferlength )
@@ -769,10 +769,10 @@ static INT ModuloValue( INT input, INT bufferlength )
 
 /*---------------------------------------------------------------------------------------------
      description: This function clears a bit from current bitfield and
-		  switches off the statemachine.
+                  switches off the statemachine.
 
-		  A bit is cleared in two cases:
-		  a) a codeword is decoded, then a bit is cleared in
+                  A bit is cleared in two cases:
+                  a) a codeword is decoded, then a bit is cleared in
 codeword bitfield b) a segment is decoded empty, then a bit is cleared
 in segment bitfield
 --------------------------------------------------------------------------------------------
@@ -789,8 +789,8 @@ static void ClearBitFromBitfield(
 	numBitfieldBit = offset -
 		( numBitfieldWord
 			<< THIRTYTWO_LOG_DIV_TWO_LOG ); /* fract =
-							 * bitNr
-							 */
+	                                                 * bitNr
+	                                                 */
 
 	/* clear a bit in bitfield */
 	pBitfield[numBitfieldWord] = pBitfield[numBitfieldWord] &
@@ -803,7 +803,7 @@ static void ClearBitFromBitfield(
 }
 
 /* =========================================================================================
-			      the states of the statemachine
+                              the states of the statemachine
    =========================================================================================
  */
 
@@ -813,10 +813,10 @@ for codebooks 1,2,5 and 6. No sign bits are decoded, because the table
 of the quantized spectral values has got a valid sign at the quantized
 spectral lines.
 -----------------------------------------------------------------------------------------------
-	output:   Two or four quantizes spectral values written at
+        output:   Two or four quantizes spectral values written at
 position where pResultPointr points to
 -----------------------------------------------------------------------------------------------
-	return:   0
+        return:   0
 --------------------------------------------------------------------------------------------
 */
 UINT Hcr_State_BODY_ONLY( HANDLE_FDK_BITSTREAM bs, void * ptr )
@@ -888,25 +888,26 @@ UINT Hcr_State_BODY_ONLY( HANDLE_FDK_BITSTREAM bs, void * ptr )
 		{ /* test bit 10 ; ==> body is complete */
 			pQuantValBase = aQuantTable[pCodebook
 					[codewordOffset]]; /* get base
-							      address
-							      of
-							      quantized
-							      values
-							      belonging
-							      to
-							      current
-							      codebook
-							    */
+			                                      address
+			                                      of
+			                                      quantized
+			                                      values
+			                                      belonging
+			                                      to
+			                                      current
+			                                      codebook
+			                                    */
 			pQuantVal = pQuantValBase +
 				branchValue; /* set pointer to first
-						valid line [of 2 or 4
-						quantized values] */
+			                        valid line [of 2 or 4
+			                        quantized values] */
 
 			iQSC = iResultPointer
 				[codewordOffset]; /* get position
-						     of first line
-						     for writing
-						     out result */
+			                             of first
+			                             line for
+			                             writing out
+			                             result */
 
 			for( dimCntr = pCbDimension
 					[pCodebook[codewordOffset]];
@@ -915,56 +916,56 @@ UINT Hcr_State_BODY_ONLY( HANDLE_FDK_BITSTREAM bs, void * ptr )
 			{
 				pResultBase[iQSC++] =
 					(FIXP_DBL)*pQuantVal++; /* write
-								   out
-								   2 or
-								   4
-								   lines
-								   into
-								   spectrum;
-								   no
-								   Sign
-								   bits
-								   available
-								   in
-								   this
-								   state
-								 */
+				                                   out
+				                                   2 or
+				                                   4
+				                                   lines
+				                                   into
+				                                   spectrum;
+				                                   no
+				                                   Sign
+				                                   bits
+				                                   available
+				                                   in
+				                                   this
+				                                   state
+				                                 */
 			}
 
 			ClearBitFromBitfield(
 				&( pHcr->nonPcwSideinfo.pState ),
 				segmentOffset,
 				pCodewordBitfield ); /* clear a bit in
-							bitfield and
-							switch off
-							statemachine */
+			                                bitfield and
+			                                switch off
+			                                statemachine */
 			pRemainingBitsInSegment[segmentOffset] -=
 				1; /* last reinitialzation of
-				      for loop counter (see
-				      above) is done here */
+			              for loop counter (see
+			              above) is done here */
 			break; /* end of branch in tree reached  i.e. a
-				  whole nonPCW-Body is decoded */
+			          whole nonPCW-Body is decoded */
 		}
 		else
 		{ /* body is not decoded completely: */
 			treeNode = *( pCurrentTree +
 				branchValue ); /* update treeNode for
-						  further step in
-						  decoding tree */
+			                          further step in
+			                          decoding tree */
 		}
 	}
 	iNode[codewordOffset] =
 		treeNode; /* store updated treeNode because
-			     maybe decoding of codeword body
-			     not finished yet */
+	                     maybe decoding of codeword body
+	                     not finished yet */
 
 	if( pRemainingBitsInSegment[segmentOffset] <= 0 )
 	{
 		ClearBitFromBitfield( &( pHcr->nonPcwSideinfo.pState ),
 			segmentOffset,
 			pSegmentBitfield ); /* clear a bit in bitfield
-					       and switch off
-					       statemachine */
+		                               and switch off
+		                               statemachine */
 
 		if( pRemainingBitsInSegment[segmentOffset] < 0 )
 		{
@@ -982,16 +983,16 @@ UINT Hcr_State_BODY_ONLY( HANDLE_FDK_BITSTREAM bs, void * ptr )
 counts the number of quantized spectral values, which are different
 form zero. For those values sign bits are needed.
 
-		  If sign bit counter cntSign is different from zero,
+                  If sign bit counter cntSign is different from zero,
 switch to next state to decode sign Bits there. If sign bit counter
 cntSign is zero, no sign bits are needed and codeword is decoded.
 -----------------------------------------------------------------------------------------------
-	output:   Two or four written quantizes spectral values written
+        output:   Two or four written quantizes spectral values written
 at position where pResultPointr points to. The signs of those lines may
 be wrong. If the signs [on just one signle sign] is wrong, the next
 state will correct it.
 -----------------------------------------------------------------------------------------------
-	return:   0
+        return:   0
 --------------------------------------------------------------------------------------------
 */
 UINT Hcr_State_BODY_SIGN__BODY( HANDLE_FDK_BITSTREAM bs, void * ptr )
@@ -1073,25 +1074,26 @@ UINT Hcr_State_BODY_SIGN__BODY( HANDLE_FDK_BITSTREAM bs, void * ptr )
 			 * four) quantized spectral coefficients */
 			pQuantValBase = aQuantTable[pCodebook
 					[codewordOffset]]; /* get base
-							      address
-							      of
-							      quantized
-							      values
-							      belonging
-							      to
-							      current
-							      codebook
-							    */
+			                                      address
+			                                      of
+			                                      quantized
+			                                      values
+			                                      belonging
+			                                      to
+			                                      current
+			                                      codebook
+			                                    */
 			pQuantVal = pQuantValBase +
 				branchValue; /* set pointer to first
-						valid line [of 2 or 4
-						quantized values] */
+			                        valid line [of 2 or 4
+			                        quantized values] */
 
 			iQSC = iResultPointer
 				[codewordOffset]; /* get position
-						     of first line
-						     for writing
-						     result */
+			                             of first
+			                             line for
+			                             writing
+			                             result */
 
 			/* codeword decoding result is written out
 			 * here: Write out 2 or 4 quantized spectral
@@ -1108,12 +1110,12 @@ UINT Hcr_State_BODY_SIGN__BODY( HANDLE_FDK_BITSTREAM bs, void * ptr )
 			{
 				pResultBase[iQSC++] =
 					(FIXP_DBL)*pQuantVal; /* write
-								 quant.
-								 spec.
-								 coef.
-								 into
-								 spectrum
-							       */
+				                                 quant.
+				                                 spec.
+				                                 coef.
+				                                 into
+				                                 spectrum
+				                               */
 				if( *pQuantVal++ != 0 )
 				{
 					cntSign += 1;
@@ -1127,63 +1129,63 @@ UINT Hcr_State_BODY_SIGN__BODY( HANDLE_FDK_BITSTREAM bs, void * ptr )
 							.pState ),
 					segmentOffset,
 					pCodewordBitfield ); /* clear a
-								bit in
-								bitfield
-								and
-								switch
-								off
-								statemachine
-							      */
+				                                bit in
+				                                bitfield
+				                                and
+				                                switch
+				                                off
+				                                statemachine
+				                              */
 			}
 			else
 			{
 				pCntSign[codewordOffset] =
 					cntSign; /* write sign count
-						    result into
-						    codewordsideinfo of
-						    current codeword */
+				                    result into
+				                    codewordsideinfo of
+				                    current codeword */
 				pSta[codewordOffset] =
 					BODY_SIGN__SIGN; /* change
-							  * state
-							  */
+				                          * state
+				                          */
 				pHcr->nonPcwSideinfo
 					.pState = aStateConstant2State
 					[pSta[codewordOffset]]; /* get
-								   state
-								   from
-								   separate
-								   array
-								   of
-								   cw-sideinfo
-								 */
+				                                   state
+				                                   from
+				                                   separate
+				                                   array
+				                                   of
+				                                   cw-sideinfo
+				                                 */
 			}
 			pRemainingBitsInSegment[segmentOffset] -=
 				1; /* last reinitialzation of
-				      for loop counter (see
-				      above) is done here */
+			              for loop counter (see
+			              above) is done here */
 			break; /* end of branch in tree reached  i.e. a
-				  whole nonPCW-Body is decoded */
+			          whole nonPCW-Body is decoded */
 		}
 		else
 		{ /* body is not decoded completely: */
 			treeNode = *( pCurrentTree +
 				branchValue ); /* update treeNode for
-						  further step in
-						  decoding tree */
+			                          further step in
+			                          decoding tree */
 		}
 	}
 	iNode[codewordOffset] =
 		treeNode; /* store updated treeNode because
-			     maybe decoding of codeword body
-			     not finished yet */
+	                     maybe decoding of codeword body
+	                     not finished yet */
 
 	if( pRemainingBitsInSegment[segmentOffset] <= 0 )
 	{
 		ClearBitFromBitfield( &( pHcr->nonPcwSideinfo.pState ),
 			segmentOffset,
 			pSegmentBitfield ); /* clear a bit in bitfield
-					       and switch off
-					       statemachine */
+		                               and switch off
+		                               statemachine */
 
 		if( pRemainingBitsInSegment[segmentOffset] < 0 )
 		{
@@ -1201,10 +1203,10 @@ UINT Hcr_State_BODY_SIGN__BODY( HANDLE_FDK_BITSTREAM bs, void * ptr )
 codeword. The state is called as often in different "trials" until
 pCntSgn[codewordOffset] is zero.
 -----------------------------------------------------------------------------------------------
-	output:   The two or four quantizes spectral values (written in
+        output:   The two or four quantizes spectral values (written in
 previous state) have now the correct sign.
 -----------------------------------------------------------------------------------------------
-	return:   0
+        return:   0
 --------------------------------------------------------------------------------------------
 */
 UINT Hcr_State_BODY_SIGN__SIGN( HANDLE_FDK_BITSTREAM bs, void * ptr )
@@ -1255,7 +1257,7 @@ UINT Hcr_State_BODY_SIGN__SIGN( HANDLE_FDK_BITSTREAM bs, void * ptr )
 			&pRightStartOfSegment[segmentOffset],
 			readDirection );
 		cntSign -= 1; /* decrement sign counter because one
-				 sign bit has been read */
+		                 sign bit has been read */
 
 		/* search for a line (which was decoded in previous
 		 * state) which is not zero. [This value will get a
@@ -1277,11 +1279,11 @@ UINT Hcr_State_BODY_SIGN__SIGN( HANDLE_FDK_BITSTREAM bs, void * ptr )
 		{
 			pResultBase[iQSC] =
 				-pResultBase[iQSC]; /* carryBit = 1
-						       --> minus */
+			                               --> minus */
 		}
 
 		iQSC++; /* update pointer to next (maybe valid) value
-			 */
+		         */
 
 		if( cntSign == 0 )
 		{ /* if (cntSign==0)  ==>  set state CODEWORD_DECODED
@@ -1290,15 +1292,15 @@ UINT Hcr_State_BODY_SIGN__SIGN( HANDLE_FDK_BITSTREAM bs, void * ptr )
 				&( pHcr->nonPcwSideinfo.pState ),
 				segmentOffset,
 				pCodewordBitfield ); /* clear a bit in
-							bitfield and
-							switch off
-							statemachine */
+			                                bitfield and
+			                                switch off
+			                                statemachine */
 			pRemainingBitsInSegment[segmentOffset] -=
 				1; /* last reinitialzation of
-				      for loop counter (see
-				      above) is done here */
+			              for loop counter (see
+			              above) is done here */
 			break; /* whole nonPCW-Body and according sign
-				  bits are decoded */
+			          bits are decoded */
 		}
 	}
 	pCntSign[codewordOffset] = cntSign;
@@ -1310,8 +1312,8 @@ UINT Hcr_State_BODY_SIGN__SIGN( HANDLE_FDK_BITSTREAM bs, void * ptr )
 		ClearBitFromBitfield( &( pHcr->nonPcwSideinfo.pState ),
 			segmentOffset,
 			pSegmentBitfield ); /* clear a bit in bitfield
-					       and switch off
-					       statemachine */
+		                               and switch off
+		                               statemachine */
 
 		if( pRemainingBitsInSegment[segmentOffset] < 0 )
 		{
@@ -1332,12 +1334,12 @@ information is needed in next state where sign bits will be decoded, if
 necessary. If sign bit counter cntSign is zero, no sign bits are needed
 and codeword is decoded completely.
 -----------------------------------------------------------------------------------------------
-	output:   Two lines (quantizes spectral coefficients) which are
+        output:   Two lines (quantizes spectral coefficients) which are
 probably wrong. The sign may be wrong and if one or two values is/are
 16, the following states will decode the escape sequence to correct the
 values which are wirtten here.
 -----------------------------------------------------------------------------------------------
-	return:   0
+        return:   0
 --------------------------------------------------------------------------------------------
 */
 UINT Hcr_State_BODY_SIGN_ESC__BODY(
@@ -1419,17 +1421,17 @@ UINT Hcr_State_BODY_SIGN_ESC__BODY(
 			 */
 			pQuantValBase = aQuantTable
 				[ESCAPE_CODEBOOK]; /* get base
-						      address of
-						      quantized
-						      values
-						      belonging
-						      to current
-						      codebook
-						    */
+			                              address of
+			                              quantized
+			                              values
+			                              belonging
+			                              to current
+			                              codebook
+			                            */
 			pQuantVal = pQuantValBase +
 				branchValue; /* set pointer to first
-						valid line [of 2 or 4
-						quantized values] */
+			                        valid line [of 2 or 4
+			                        quantized values] */
 
 			/* make backup from original resultPointer in
 			 * node storage for state BODY_SIGN_ESC__SIGN
@@ -1457,12 +1459,12 @@ UINT Hcr_State_BODY_SIGN_ESC__BODY(
 			{
 				pResultBase[iQSC++] =
 					(FIXP_DBL)*pQuantVal; /* write
-								 quant.
-								 spec.
-								 coef.
-								 into
-								 spectrum
-							       */
+				                                 quant.
+				                                 spec.
+				                                 coef.
+				                                 into
+				                                 spectrum
+				                               */
 				if( *pQuantVal++ != 0 )
 				{
 					cntSign += 1;
@@ -1476,13 +1478,13 @@ UINT Hcr_State_BODY_SIGN_ESC__BODY(
 							.pState ),
 					segmentOffset,
 					pCodewordBitfield ); /* clear a
-								bit in
-								bitfield
-								and
-								switch
-								off
-								statemachine
-							      */
+				                                bit in
+				                                bitfield
+				                                and
+				                                switch
+				                                off
+				                                statemachine
+				                              */
 				/* codeword decoded */
 			}
 			else
@@ -1493,25 +1495,25 @@ UINT Hcr_State_BODY_SIGN_ESC__BODY(
 				pCntSign[codewordOffset] = cntSign;
 				pSta[codewordOffset] =
 					BODY_SIGN_ESC__SIGN; /* change
-								state
-							      */
+				                                state
+				                              */
 				pHcr->nonPcwSideinfo
 					.pState = aStateConstant2State
 					[pSta[codewordOffset]]; /* get
-								   state
-								   from
-								   separate
-								   array
-								   of
-								   cw-sideinfo
-								 */
+				                                   state
+				                                   from
+				                                   separate
+				                                   array
+				                                   of
+				                                   cw-sideinfo
+				                                 */
 			}
 			pRemainingBitsInSegment[segmentOffset] -=
 				1; /* the last reinitialzation
-				      of for loop counter (see
-				      above) is done here */
+			              of for loop counter (see
+			              above) is done here */
 			break; /* end of branch in tree reached  i.e. a
-				  whole nonPCW-Body is decoded */
+			          whole nonPCW-Body is decoded */
 		}
 		else
 		{ /* body is not decoded completely: */
@@ -1528,8 +1530,8 @@ UINT Hcr_State_BODY_SIGN_ESC__BODY(
 		ClearBitFromBitfield( &( pHcr->nonPcwSideinfo.pState ),
 			segmentOffset,
 			pSegmentBitfield ); /* clear a bit in bitfield
-					       and switch off
-					       statemachine */
+		                               and switch off
+		                               statemachine */
 
 		if( pRemainingBitsInSegment[segmentOffset] < 0 )
 		{
@@ -1549,27 +1551,27 @@ set, if the second line of quantized spectral values is 16. The 'flagB'
 is used in case of decoding of a escape sequence is necessary as far as
 the second line is concerned.
 
-		  If only the first line needs an escape sequence, the
+                  If only the first line needs an escape sequence, the
 flagB is cleared. If only the second line needs an escape sequence, the
 flagB is not used.
 
-		  For storing sideinfo in case of escape sequence
+                  For storing sideinfo in case of escape sequence
 decoding one single word can be used for both escape sequences because
 they are decoded not at the same time:
 
 
-		  bit 23 22 21 20 19 18 17 16 15 14 13 12 11 10  9  8 7
+                  bit 23 22 21 20 19 18 17 16 15 14 13 12 11 10  9  8 7
 6  5 4  3  2  1  0
-		      ===== == == =========== ===========
+                      ===== == == =========== ===========
 =================================== ^      ^  ^         ^            ^
 ^ |      |  |         |            |                    | res. flagA
 flagB escapePrefixUp  escapePrefixDown  escapeWord
 
 -----------------------------------------------------------------------------------------------
-	output:   Two lines with correct sign. If one or two values
+        output:   Two lines with correct sign. If one or two values
 is/are 16, the lines are not valid, otherwise they are.
 -----------------------------------------------------------------------------------------------
-	return:   0
+        return:   0
 --------------------------------------------------------------------------------------------
 */
 UINT Hcr_State_BODY_SIGN_ESC__SIGN(
@@ -1654,7 +1656,7 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 		{
 			pResultBase[iQSC] =
 				-pResultBase[iQSC]; /* carryBit = 1
-						       --> minus */
+			                               --> minus */
 		}
 		iQSC++; /* update index to next (maybe valid) value */
 		iResultPointer[codewordOffset] = iQSC;
@@ -1664,8 +1666,8 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 			/* all sign bits are decoded now */
 			pRemainingBitsInSegment[segmentOffset] -=
 				1; /* last reinitialzation of
-				      for loop counter (see
-				      above) is done here */
+			              for loop counter (see
+			              above) is done here */
 
 			/* check decoded values if codeword is decoded:
 			 * Check if one or two escape sequences 16
@@ -1682,8 +1684,8 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 			/* test first value if escape sequence follows
 			 */
 			flagA = 0; /* for first possible escape
-				    * sequence
-				    */
+			            * sequence
+			            */
 			if( fixp_abs( pResultBase[iQSC++] ) ==
 				(FIXP_DBL)ESCAPE_VALUE )
 			{
@@ -1694,7 +1696,7 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 			/* test second value if escape sequence follows
 			 */
 			flagB = 0; /* for second possible escape
-				      sequence */
+			              sequence */
 			if( fixp_abs( pResultBase[iQSC] ) ==
 				(FIXP_DBL)ESCAPE_VALUE )
 			{
@@ -1711,13 +1713,13 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 							.pState ),
 					segmentOffset,
 					pCodewordBitfield ); /* clear a
-								bit in
-								bitfield
-								and
-								switch
-								off
-								statemachine
-							      */
+				                                bit in
+				                                bitfield
+				                                and
+				                                switch
+				                                off
+				                                statemachine
+				                              */
 			}
 			else
 			{
@@ -1739,13 +1741,13 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 				pHcr->nonPcwSideinfo
 					.pState = aStateConstant2State
 					[pSta[codewordOffset]]; /* get
-								   state
-								   from
-								   separate
-								   array
-								   of
-								   cw-sideinfo
-								 */
+				                                   state
+				                                   from
+				                                   separate
+				                                   array
+				                                   of
+				                                   cw-sideinfo
+				                                 */
 
 				/* set result pointer to the first line
 				 * of the two decoded lines */
@@ -1771,7 +1773,7 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 
 			} /* at least one of two lines is 16 */
 			break; /* nonPCW-Body at cb 11 and according
-				  sign bits are decoded */
+			          sign bits are decoded */
 
 		} /* if ( cntSign == 0 ) */
 	} /* loop over remaining Bits in segment */
@@ -1781,8 +1783,8 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 		ClearBitFromBitfield( &( pHcr->nonPcwSideinfo.pState ),
 			segmentOffset,
 			pSegmentBitfield ); /* clear a bit in bitfield
-					       and switch off
-					       statemachine */
+		                               and switch off
+		                               statemachine */
 
 		if( pRemainingBitsInSegment[segmentOffset] < 0 )
 		{
@@ -1799,16 +1801,16 @@ UINT Hcr_State_BODY_SIGN_ESC__SIGN(
 sequence. The escape prefix consists of ones. The following zero is
 also decoded here.
 -----------------------------------------------------------------------------------------------
-	output:   If the single separator-zero which follows the
+        output:   If the single separator-zero which follows the
 escape-prefix-ones is not yet decoded: The value 'escapePrefixUp' in
 word pEscapeSequenceInfo[codewordOffset] is updated.
 
-		  If the single separator-zero which follows the
+                  If the single separator-zero which follows the
 escape-prefix-ones is decoded: Two updated values 'escapePrefixUp' and
 'escapePrefixDown' in word pEscapeSequenceInfo[codewordOffset]. This
 State is finished. Switch to next state.
 -----------------------------------------------------------------------------------------------
-	return:   0
+        return:   0
 --------------------------------------------------------------------------------------------
 */
 UINT Hcr_State_BODY_SIGN_ESC__ESC_PREFIX(
@@ -1868,76 +1870,76 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_PREFIX(
 			 * codeword */
 			pEscapeSequenceInfo[codewordOffset] &=
 				~MASK_ESCAPE_PREFIX_UP; /* delete old
-							   escapePrefixUp
-							 */
+			                                   escapePrefixUp
+			                                 */
 			escapePrefixUp <<=
 				LSB_ESCAPE_PREFIX_UP; /* shift to
-							 correct
-							 position */
+			                                 correct
+			                                 position */
 			pEscapeSequenceInfo[codewordOffset] |=
 				escapePrefixUp; /* insert new
-						   escapePrefixUp */
+			                           escapePrefixUp */
 			escapePrefixUp >>=
 				LSB_ESCAPE_PREFIX_UP; /* shift back
-						       * down
-						       */
+			                               * down
+			                               */
 		}
 		else
 		{ /* separator [zero] reached */
 			pRemainingBitsInSegment[segmentOffset] -=
 				1; /* last reinitialzation of
-				      for loop counter (see
-				      above) is done here */
+			              for loop counter (see
+			              above) is done here */
 			escapePrefixUp +=
 				4; /* if escape_separator '0'
-				      appears, add 4 and ==> break */
+			              appears, add 4 and ==> break */
 
 			/* store escapePrefixUp in
 			 * pEscapeSequenceInfo[codewordOffset] at bit
 			 * position escapePrefixUp */
 			pEscapeSequenceInfo[codewordOffset] &=
 				~MASK_ESCAPE_PREFIX_UP; /* delete old
-							   escapePrefixUp
-							 */
+			                                   escapePrefixUp
+			                                 */
 			escapePrefixUp <<=
 				LSB_ESCAPE_PREFIX_UP; /* shift to
-							 correct
-							 position */
+			                                 correct
+			                                 position */
 			pEscapeSequenceInfo[codewordOffset] |=
 				escapePrefixUp; /* insert new
-						   escapePrefixUp */
+			                           escapePrefixUp */
 			escapePrefixUp >>=
 				LSB_ESCAPE_PREFIX_UP; /* shift back
-						       * down
-						       */
+			                               * down
+			                               */
 
 			/* store escapePrefixUp in
 			 * pEscapeSequenceInfo[codewordOffset] at bit
 			 * position escapePrefixDown */
 			pEscapeSequenceInfo[codewordOffset] &=
 				~MASK_ESCAPE_PREFIX_DOWN; /* delete old
-							     escapePrefixDown
-							   */
+			                                     escapePrefixDown
+			                                   */
 			escapePrefixUp <<=
 				LSB_ESCAPE_PREFIX_DOWN; /* shift to
-							   correct
-							   position */
+			                                   correct
+			                                   position */
 			pEscapeSequenceInfo[codewordOffset] |=
 				escapePrefixUp; /* insert new
-						 * escapePrefixDown
-						 */
+			                         * escapePrefixDown
+			                         */
 
 			pSta[codewordOffset] =
 				BODY_SIGN_ESC__ESC_WORD; /* set next
-							    state */
+			                                    state */
 			pHcr->nonPcwSideinfo
 				.pState = aStateConstant2State
 				[pSta[codewordOffset]]; /* get state
-							   from
-							   separate
-							   array of
-							   cw-sideinfo
-							 */
+			                                   from
+			                                   separate
+			                                   array of
+			                                   cw-sideinfo
+			                                 */
 			break;
 		}
 	}
@@ -1947,8 +1949,8 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_PREFIX(
 		ClearBitFromBitfield( &( pHcr->nonPcwSideinfo.pState ),
 			segmentOffset,
 			pSegmentBitfield ); /* clear a bit in bitfield
-					       and switch off
-					       statemachine */
+		                               and switch off
+		                               statemachine */
 
 		if( pRemainingBitsInSegment[segmentOffset] < 0 )
 		{
@@ -1969,10 +1971,10 @@ quantized-spectral-escape-coefficient and replace the previous decoded
 sequence must be decoded. If flagB is not set, the codeword is decoded
 and the state machine is switched off.
 -----------------------------------------------------------------------------------------------
-	output:   Two lines with valid sign. At least one of both lines
+        output:   Two lines with valid sign. At least one of both lines
 has got the correct value.
 -----------------------------------------------------------------------------------------------
-	return:   0
+        return:   0
 --------------------------------------------------------------------------------------------
 */
 UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
@@ -2035,10 +2037,10 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 
 		/* build escape word */
 		escapeWord <<= 1; /* left shift previous decoded part
-				     of escapeWord by on bit */
+		                     of escapeWord by on bit */
 		escapeWord =
 			escapeWord | carryBit; /* assemble escape word
-						  by bitwise or */
+		                                  by bitwise or */
 
 		/* decrement counter for length of escape word because
 		 * one more bit was decoded */
@@ -2047,15 +2049,15 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 		/* store updated escapePrefixDown */
 		pEscapeSequenceInfo[codewordOffset] &=
 			~MASK_ESCAPE_PREFIX_DOWN; /* delete old
-						     escapePrefixDown
-						   */
+		                                     escapePrefixDown
+		                                   */
 		escapePrefixDown <<=
 			LSB_ESCAPE_PREFIX_DOWN; /* shift to correct
-						   position */
+		                                   position */
 		pEscapeSequenceInfo[codewordOffset] |=
 			escapePrefixDown; /* insert new
-					   * escapePrefixDown
-					   */
+		                           * escapePrefixDown
+		                           */
 		escapePrefixDown >>=
 			LSB_ESCAPE_PREFIX_DOWN; /* shift back */
 
@@ -2069,8 +2071,8 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 		{
 			pRemainingBitsInSegment[segmentOffset] -=
 				1; /* last reinitialzation of
-				      for loop counter (see
-				      above) is done here */
+			              for loop counter (see
+			              above) is done here */
 
 			/* escape sequence decoded. Assemble
 			 * escape-line and replace original line
@@ -2082,7 +2084,7 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 			sign = ( pResultBase[iQSC] >= (FIXP_DBL)0 )
 				? 1
 				: -1; /* get sign of escape value
-					 16 */
+			                 16 */
 
 			/* step 1 */
 			/* get escapePrefixUp */
@@ -2129,13 +2131,13 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 								.pState ),
 						segmentOffset,
 						pCodewordBitfield ); /* clear a
-									bit in
-									bitfield
-									and
-									switch
-									off
-									statemachine
-								      */
+					                                bit in
+					                                bitfield
+					                                and
+					                                switch
+					                                off
+					                                statemachine
+					                              */
 				}
 				else
 				{
@@ -2153,13 +2155,13 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 					pHcr->nonPcwSideinfo
 						.pState = aStateConstant2State
 						[pSta[codewordOffset]]; /* get
-									   state
-									   from
-									   separate
-									   array
-									   of
-									   cw-sideinfo
-									 */
+					                                   state
+					                                   from
+					                                   separate
+					                                   array
+					                                   of
+					                                   cw-sideinfo
+					                                 */
 				}
 			}
 			else
@@ -2169,13 +2171,13 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 							.pState ),
 					segmentOffset,
 					pCodewordBitfield ); /* clear a
-								bit in
-								bitfield
-								and
-								switch
-								off
-								statemachine
-							      */
+				                                bit in
+				                                bitfield
+				                                and
+				                                switch
+				                                off
+				                                statemachine
+				                              */
 			}
 			break;
 		}
@@ -2186,8 +2188,8 @@ UINT Hcr_State_BODY_SIGN_ESC__ESC_WORD(
 		ClearBitFromBitfield( &( pHcr->nonPcwSideinfo.pState ),
 			segmentOffset,
 			pSegmentBitfield ); /* clear a bit in bitfield
-					       and switch off
-					       statemachine */
+		                               and switch off
+		                               statemachine */
 
 		if( pRemainingBitsInSegment[segmentOffset] < 0 )
 		{

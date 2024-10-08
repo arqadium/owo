@@ -737,7 +737,7 @@ void pvcDecodeTimeSlot( PVC_STATIC_DATA * pPvcStaticData,
 		{
 			pEsg[ksg] = FL2FXCONST_DBL( -10.0 /
 				( 1 << PVC_ESG_EXP ) ); /* 10*log10(0.1)
-							 */
+			                                 */
 		}
 	}
 
@@ -833,7 +833,7 @@ void pvcDecodeTimeSlot( PVC_STATIC_DATA * pPvcStaticData,
 						->pScalingCoef[kb] +
 					1 -
 					2 ); /* +1 to compensate for
-						Div2; -2 for accu */
+				                Div2; -2 for accu */
 				accu += fMultDiv2(
 						E[kb], predCoeff ) >>
 					predCoeff_exp;
@@ -844,9 +844,9 @@ void pvcDecodeTimeSlot( PVC_STATIC_DATA * pPvcStaticData,
 			accu = f2Pow( accu,
 				PVC_ESG_EXP - 1 + 2,
 				&predCoeff_exp ); /* -1 compensates for
-						     exponent of
-						     LOG10FAC_INV; +2
-						     for accu */
+			                             exponent of
+			                             LOG10FAC_INV; +2
+			                             for accu */
 			predictedEsgSlot[ksg] = accu;
 			E_high_exp[ksg]       = predCoeff_exp;
 			if( predCoeff_exp > E_high_exp_max )

@@ -129,13 +129,13 @@ typedef enum
 
 	MPS_UNSUPPORTED_UPMIX_TYPE, /* CheckLevelTreeUpmixType() */
 	MPS_UNSUPPORTED_FORMAT, /* various functions; unknown aot or
-				   no_channels in filterbank */
+	                           no_channels in filterbank */
 	MPS_OUTPUT_BUFFER_TOO_SMALL, /* Size of provided output time
-					buffer is too small */
+	                                buffer is too small */
 
 	/* ssc errors */
 	MPS_INVALID_PARAMETERBANDS, /* unsupported numParameterBands in
-				       SpatialDecDecodeHeader() */
+	                               SpatialDecDecodeHeader() */
 	MPS_INVALID_TREECONFIG,
 	MPS_INVALID_HRTFSET, /* SpatialDecDecodeHeader() */
 	MPS_INVALID_TTT, /* SpatialDecDecodeHeader() */
@@ -143,10 +143,10 @@ typedef enum
 	MPS_INVALID_SETIDX, /* ecDataDec() */
 	MPS_INVALID_QUANTMODE, /* SpatialDecParseSpecificConfig() */
 	MPS_UNEQUAL_SSC, /* FDK_SpatialDecCompareSpatialSpecificConfigHeader()
-			  */
+	                  */
 	MPS_UNSUPPORTED_CONFIG, /* number of core channels;
-				 * 3DStereoInversion;
-				 */
+	                         * 3DStereoInversion;
+	                         */
 
 	/* parse errors */
 	MPS_PARSE_ERROR,

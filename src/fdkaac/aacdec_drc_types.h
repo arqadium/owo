@@ -115,10 +115,10 @@ amm-info@iis.fraunhofer.de
 
 #define MAX_DRC_THREADS \
 	( ( 8 ) + 1 ) /* Heavy compression value is handled just like \
-			 MPEG DRC data */
+	                 MPEG DRC data */
 #define MAX_DRC_BANDS \
 	( 16 ) /* 2^LEN_DRC_BAND_INCR (LEN_DRC_BAND_INCR = 4) \
-		*/
+	        */
 
 /**
  * \brief DRC module global data types
@@ -138,10 +138,10 @@ typedef enum
 {
 	DISABLED_PARAMETER_HANDLING =
 		-1, /*!< DRC parameter handling disabled, all
-		       parameters are applied as requested. */
+	               parameters are applied as requested. */
 	ENABLED_PARAMETER_HANDLING =
 		0, /*!< Apply changes to requested DRC
-		      parameters to prevent clipping */
+	              parameters to prevent clipping */
 	DRC_PRESENTATION_MODE_1 = 1, /*!< DRC Presentation mode 1*/
 	DRC_PRESENTATION_MODE_2 = 2 /*!< DRC Presentation mode 2*/
 
@@ -163,7 +163,7 @@ typedef struct
 	UINT excludedChnsMask;
 	SCHAR progRefLevel;
 	SCHAR presMode; /* Presentation mode: 0 (not indicated), 1, 2,
-			   and 3 (reserved). */
+	                   and 3 (reserved). */
 	SCHAR pceInstanceTag;
 
 	CDrcChannelData channelData;
@@ -182,7 +182,7 @@ typedef struct
 	FIXP_DBL cut; /* attenuation scale factor */
 	FIXP_DBL boost; /* boost scale factor  */
 	SCHAR targetRefLevel; /* target reference level for loudness
-				 normalization */
+	                         normalization */
 	UCHAR applyHeavyCompression; /* heavy compression (DVB) flag */
 
 	UINT expiryFrame;
@@ -196,55 +196,55 @@ typedef struct
 typedef struct
 {
 	CDrcParams params; /* Module parameters that can be set by user
-			      (via SetParam API function) */
+	                      (via SetParam API function) */
 
 	UCHAR enable; /* Switch that controls dynamic range processing
-		       */
+	               */
 	UCHAR digitalNorm; /* Switch to en-/disable reference level
-			      normalization in digital domain */
+	                      normalization in digital domain */
 
 	UCHAR update; /* Flag indicating the change of a user or
-			 bitstream parameter which affects
-			 aacDecoder_drcParameterHandling */
+	                 bitstream parameter which affects
+	                 aacDecoder_drcParameterHandling */
 	INT numOutChannels; /* Number of output channels */
 	INT prevAacNumChannels; /* Previous number of channels of aac
-				   bitstream, used for update flag */
+	                           bitstream, used for update flag */
 
 	USHORT numPayloads; /* The number of DRC data payload elements
-			       found within frame */
+	                       found within frame */
 	USHORT
 	numThreads; /* The number of DRC data threads extracted from
-		       the found payload elements */
+	               the found payload elements */
 	SCHAR progRefLevel; /* Program reference level for all channels
-			     */
+	                     */
 	UCHAR progRefLevelPresent; /* Program reference level found in
-				      bitstream */
+	                              bitstream */
 
 	UINT prlExpiryCount; /* Counter that can be used to monitor the
-				life time of the program reference
-				level. */
+	                        life time of the program reference
+	                        level. */
 
 	SCHAR presMode; /* Presentation mode as defined in ETSI TS 101
-			   154 */
+	                   154 */
 	UCHAR dvbAncDataAvailable; /* Flag that indicates whether DVB
-				      ancillary data is present or not
-				    */
+	                              ancillary data is present or not
+	                            */
 	UINT dvbAncDataPosition; /* Used to store the DVB ancillary
-				    data payload position in the
-				    bitstream (only one per frame) */
+	                            data payload position in the
+	                            bitstream (only one per frame) */
 	UINT drcPayloadPosition[MAX_DRC_THREADS]; /* Used to store the
-						     DRC payload
-						     positions in the
-						     bitstream */
+	                                             DRC payload
+	                                             positions in the
+	                                             bitstream */
 	UCHAR applyExtGain; /* Flag is 1 if extGain has to be applied,
-			       otherwise 0. */
+	                       otherwise 0. */
 
 	FIXP_DBL additionalGainPrev; /* Gain of previous frame to be
-					applied to the time data */
+	                                applied to the time data */
 	FIXP_DBL additionalGainFilterState; /* Filter state for the
-					       gain smoothing */
+	                                       gain smoothing */
 	FIXP_DBL additionalGainFilterState1; /* Filter state for the
-						gain smoothing */
+	                                        gain smoothing */
 
 } CDrcInfo;
 

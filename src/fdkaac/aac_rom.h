@@ -246,12 +246,12 @@ extern const MP4_ELEMENT_ID elementsTab[AACDEC_MAX_CH_CONF]
 #endif
 
 extern const FIXP_FILT mdst_filt_coef_curr[20][3]; /* MDST-filter
-						      coefficient
-						      tables used for
-						      current window */
+                                                      coefficient
+                                                      tables used for
+                                                      current window */
 extern const FIXP_FILT mdst_filt_coef_prev[6][4]; /* MDST-filter
-						     coefficient tables
-						     used for previous
-						     window */
+                                                     coefficient tables
+                                                     used for previous
+                                                     window */
 
 #endif /* #ifndef AAC_ROM_H */

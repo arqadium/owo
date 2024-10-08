@@ -136,8 +136,8 @@ typedef enum
 typedef enum
 {
 	OUTPUT_CHANNELS_DEFAULT, /*!< Default configuration depending
-				  * on Decoder Level
-				  */
+	                          * on Decoder Level
+	                          */
 	OUTPUT_CHANNELS_2_0, /*!< Limitation to stereo output */
 	OUTPUT_CHANNELS_5_1 /*!< Limitation to 5.1 output */
 } CFG_RESTRICTION;
@@ -189,7 +189,7 @@ typedef enum
 typedef enum
 {
 	UPMIX_TYPE_BYPASS = -1, /*!< Bypass the downmix channels from
-				   the core decoder. */
+	                           the core decoder. */
 	UPMIX_TYPE_NORMAL = 0 /*!< Multi channel output. */
 
 } SPATIAL_DEC_UPMIX_TYPE;
@@ -223,43 +223,43 @@ typedef enum
 
 	MPEGS_INIT_CONFIG =
 		0x00000010, /*!< Indicates a configuration change
-			       due to SSC value changes */
+	                       due to SSC value changes */
 
 	MPEGS_INIT_STATES_ANA_QMF_FILTER =
 		0x00000100, /*!< Controls the initialization of the
-			       analysis qmf filter states */
+	                       analysis qmf filter states */
 	MPEGS_INIT_STATES_SYN_QMF_FILTER =
 		0x00000200, /*!< Controls the initialization of the
-			       synthesis qmf filter states */
+	                       synthesis qmf filter states */
 	MPEGS_INIT_STATES_ANA_HYB_FILTER =
 		0x00000400, /*!< Controls the
-			       initialization of the
-			       analysis hybrid
-			       filter states */
+	                       initialization of the
+	                       analysis hybrid
+	                       filter states */
 	MPEGS_INIT_STATES_DECORRELATOR =
 		0x00000800, /*!< Controls the initialization of the
-			       decorrelator states */
+	                       decorrelator states */
 	MPEGS_INIT_STATES_M1M2 =
 		0x00002000, /*!< Controls the initialization
-			       of the history in m1 and m2
-			       parameter calculation */
+	                       of the history in m1 and m2
+	                       parameter calculation */
 	MPEGS_INIT_STATES_GES =
 		0x00004000, /*!< Controls the initialization of the
-			       history in the ges calculation */
+	                       history in the ges calculation */
 	MPEGS_INIT_STATES_REVERB =
 		0x00008000, /*!< Controls the initialization
-			       of the reverb states */
+	                       of the reverb states */
 	MPEGS_INIT_STATES_PARAM =
 		0x00020000, /*!< Controls the initialization of the
-			       history of all other parameter */
+	                       history of all other parameter */
 	MPEGS_INIT_STATES_ERROR_CONCEALMENT =
 		0x00080000, /*!< Controls the initialization of the
-			       error concealment module state */
+	                       error concealment module state */
 	MPEGS_INIT_PARAMS_ERROR_CONCEALMENT =
 		0x00200000 /*!< Controls the
-			      initialization of the
-			      whole error concealment
-			      parameter set */
+	                      initialization of the
+	                      whole error concealment
+	                      parameter set */
 
 } MPEGS_INIT_CTRL_FLAGS;
 
@@ -344,7 +344,7 @@ SACDEC_ERROR SpatialDecApplyFrame( spatialDec * self,
 	FIXP_DBL ** qmfInDataImag, /* interleaved l/r */
 	PCM_MPS *
 		pcmOutBuf, /* MAX_OUTPUT_CHANNELS*MAX_TIME_SLOTS*NUM_QMF_BANDS]
-			    */
+                            */
 	UINT nSamples,
 	UINT * pControlFlags,
 	int numInputChannels,

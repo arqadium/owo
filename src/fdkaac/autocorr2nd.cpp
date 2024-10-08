@@ -119,7 +119,7 @@ amm-info@iis.fraunhofer.de
 INT autoCorr2nd_real(
 	ACORR_COEFS * ac, /*!< Pointer to autocorrelation coeffs */
 	const FIXP_DBL * reBuffer, /*!< Pointer to to real part of
-				      input samples */
+                                      input samples */
 	const int len /*!< Number input samples */
 )
 {
@@ -205,14 +205,14 @@ INT autoCorr2nd_real(
 INT autoCorr2nd_cplx(
 	ACORR_COEFS * ac, /*!< Pointer to autocorrelation coeffs */
 	const FIXP_DBL * reBuffer, /*!< Pointer to real part of input
-				    * samples
-				    */
+                                    * samples
+                                    */
 	const FIXP_DBL * imBuffer, /*!< Pointer to imag part of input
-				    * samples
-				    */
+                                    * samples
+                                    */
 	const int len /*!< Number of input samples (should be smaller
-		       * than 128)
-		       */
+                       * than 128)
+                       */
 )
 {
 	int j, autoCorrScaling, mScale;

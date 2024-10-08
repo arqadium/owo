@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Max Neuendorf
 
    Description: Encoder Library Interface
-		Detect Onset in current frame
+                Detect Onset in current frame
 
 *******************************************************************************/
 
@@ -177,7 +177,7 @@ FDK_SACENC_ERROR fdk_sacenc_onsetDetect_Open(
 		hOnset->maxTimeSlots = maxTimeSlots;
 		hOnset->minTransientDistance =
 			8; /* minimum distance between detected
-			      transients */
+		              transients */
 		hOnset->avgEnergyDistance =
 			16; /* average energy distance */
 
@@ -224,7 +224,7 @@ FDK_SACENC_ERROR fdk_sacenc_onsetDetect_Init(
 
 		hOnset->minTransientDistance =
 			8; /* minimum distance between detected
-			      transients */
+		              transients */
 		hOnset->avgEnergyDistance =
 			16; /* average energy distance */
 
@@ -394,7 +394,7 @@ FDK_SACENC_ERROR fdk_sacenc_onsetDetect_Apply(
 			 */
 			int outScale;
 			int inScale = 3; /* scale factor determined
-					    empirically */
+			                    empirically */
 			for( ts = 0; ts < nTimeSlots; ts++ )
 			{
 				env[M + ts] = sumUpCplxPow2(

@@ -160,8 +160,8 @@ typedef struct
 	} overlap; /**< Pointer to overlap memory */
 
 	const FIXP_WTP * prev_wrs; /**< pointer to previous right
-				    * window slope
-				    */
+	                            * window slope
+	                            */
 	int prev_tl; /**< previous transform length */
 	int prev_nr; /**< previous right window offset */
 	int prev_fr; /**< previous right window slope length */
@@ -173,7 +173,7 @@ typedef struct
 
 	FIXP_DBL * pFacZir;
 	FIXP_DBL * pAsymOvlp; /**< pointer to asymmetric overlap (used
-				 for stereo LPD transition) */
+	                         for stereo LPD transition) */
 } mdct_t;
 
 typedef mdct_t * H_MDCT;

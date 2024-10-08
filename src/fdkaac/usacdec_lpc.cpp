@@ -283,7 +283,7 @@ void RE8_PPV( FIXP_ZF x[], SHORT y[], int r )
 		tmp = x[i] - INT2ZF( y0[i], 0 );
 		e += (INT64)fPow2Div2(
 			tmp << r ); /* shift left to ensure that no
-				       fract part bits get lost. */
+		                       fract part bits get lost. */
 		tmp = x[i] - INT2ZF( y1[i], 0 );
 		e -= (INT64)fPow2Div2( tmp << r );
 	}
@@ -409,8 +409,8 @@ static void re8_decode_rank_of_permutation(
 		{
 			fac = fac_B *
 				fdk_dec_tab_factorial[i]; /* fac
-							     = 1..5040
-							   */
+			                                     = 1..5040
+			                                   */
 			j = -1;
 			do
 			{
@@ -494,7 +494,7 @@ static void re8_decode_base_index( int * n, UINT index, SHORT y[8] )
 		/* compute and decode the rank of the permutation */
 		rank = index -
 			fdk_dec_Is[t + ks]; /* rank = index -
-					       cardinality offset */
+		                               cardinality offset */
 
 		re8_decode_rank_of_permutation( rank, leader, y );
 	}
@@ -821,7 +821,7 @@ static int vlpc_2st_dec( HANDLE_FDK_BITSTREAM hBs,
 {
 	int err;
 	FIXP_DBL xq[M_LP_FILTER_ORDER]; /* weighted residual LSF vector
-					 */
+	                                 */
 
 	/* Decode AVQ refinement */
 	{
@@ -1311,7 +1311,7 @@ void CLpc_Conceal( FIXP_LPC lsp[][M_LP_FILTER_ORDER],
 			/* lsf_mean[i] =
 			   FX_DBL2FX_LPC(fMult((FIXP_LPC)(BETA + j *
 			   FL2FXCONST_LPC(0.1f)), fdk_dec_lsf_init[i])
-						      +
+			                              +
 			   fMult((FIXP_LPC)(ONE_BETA - j *
 			   FL2FXCONST_LPC(0.1f)),
 			   lsf_adaptive_mean[i])); */

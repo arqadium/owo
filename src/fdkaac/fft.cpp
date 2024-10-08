@@ -203,7 +203,7 @@ static inline void fft2( FIXP_DBL * RESTRICT pDat )
 
 #define C31 \
 	( STC( 0x91261468 ) ) /* FL2FXCONST_DBL(-0.86602540) = \
-				 -sqrt(3)/2  */
+	                         -sqrt(3)/2  */
 
 #ifndef FUNCTION_fft3
 /* Performs the FFT of length 3 according to the algorithm after
@@ -481,7 +481,7 @@ static void fft10(
 #undef C31
 #define C31 \
 	( STC( 0x91261468 ) ) /* FL2FXCONST_DBL(-0.86602540) = \
-				 -sqrt(3)/2  */
+	                         -sqrt(3)/2  */
 
 static inline void fft12( FIXP_DBL * pInput )
 {
@@ -724,8 +724,8 @@ static inline void fft15( FIXP_DBL * pInput )
 	}
 	/* Sort output vector of length 15
 	output = [out5(0)  out5(6)  out5(12) out5(3)  out5(9)
-		  out5(10) out5(1)  out5(7)  out5(13) out5(4)
-		  out5(5)  out5(11) out5(2)  out5(8)  out5(14)]; */
+	          out5(10) out5(1)  out5(7)  out5(13) out5(4)
+	          out5(5)  out5(11) out5(2)  out5(8)  out5(14)]; */
 	/* optimize clumsy loop, brings about 5% */
 	{
 		const FIXP_DBL * pSrc    = aDst1;
@@ -755,7 +755,7 @@ static inline void fft15( FIXP_DBL * pInput )
 			pDst[k + 8] = pSrc[l];
 			pDst[k + 9] = pSrc[l + 1];
 			l += 2; /* no modulo check needed, it cannot
-				   occur */
+			           occur */
 		}
 	}
 }
@@ -776,8 +776,8 @@ static inline void fft15( FIXP_DBL * pInput )
 #endif
 
 #ifndef FUNCTION_fft_16 /* we check, if fft_16 (FIXP_DBL *) is not \
-			 * yet defined \
-			 */
+                         * yet defined \
+                         */
 
 /* This defines prevents this array to be declared twice, if 16-bit fft
  * is enabled too */
@@ -1091,17 +1091,17 @@ inline void fft_32( FIXP_DBL * const _x )
 		ui = ( x[17] + x[49] ) SHIFT_A; /* Im C + Im D */
 
 		x[0] = vr + ( vi SHIFT_B ); /* Re A' = ReA + ReB +ReC +
-					       ReD */
+		                               ReD */
 		x[1] = ur + ( ui SHIFT_B ); /* Im A' = sum of imag
-					       values */
+		                               values */
 
 		vr2 = ( x[4] + x[36] ) >> 1; /* Re A + Re B */
 		ur2 = ( x[5] + x[37] ) >> 1; /* Im A + Im B */
 
 		x[4] = vr - ( vi SHIFT_B ); /* Re C' = -(ReC+ReD) +
-					       (ReA+ReB) */
+		                               (ReA+ReB) */
 		x[5] = ur - ( ui SHIFT_B ); /* Im C' = -Im C -Im D +Im
-					       A +Im B */
+		                               A +Im B */
 
 		vr -= x[32]; /* Re A - Re B */
 		ur -= x[33]; /* Im A - Im B */
@@ -1127,13 +1127,13 @@ inline void fft_32( FIXP_DBL * const _x )
 		ui = ( x[21] + x[53] ) SHIFT_A; /* Im C + Im D */
 
 		x[16] = vr2 + ( vi SHIFT_B ); /* Re A' = ReA + ReB +ReC
-						 + ReD */
+		                                 + ReD */
 		x[17] = ur2 + ( ui SHIFT_B ); /* Im A' = sum of imag
-						 values */
+		                                 values */
 		x[20] = vr2 - ( vi SHIFT_B ); /* Re C' = -(ReC+ReD) +
-						 (ReA+ReB) */
+		                                 (ReA+ReB) */
 		x[21] = ur2 - ( ui SHIFT_B ); /* Im C' = -Im C -Im D
-						 +Im A +Im B */
+		                                 +Im A +Im B */
 
 		vr2 -= x[36]; /* Re A - Re B */
 		ur2 -= x[37]; /* Im A - Im B */
@@ -1160,13 +1160,13 @@ inline void fft_32( FIXP_DBL * const _x )
 
 		x[32] = vr3 +
 			( vi2 SHIFT_B ); /* Re A' = ReA + ReB +ReC
-					    + ReD */
+		                            + ReD */
 		x[33] = ur3 + ( ui2 SHIFT_B ); /* Im A' = sum of imag
-						  values */
+		                                  values */
 		x[36] = vr3 - ( vi2 SHIFT_B ); /* Re C' = -(ReC+ReD) +
-						  (ReA+ReB) */
+		                                  (ReA+ReB) */
 		x[37] = ur3 - ( ui2 SHIFT_B ); /* Im C' = -Im C -Im D
-						  +Im A +Im B */
+		                                  +Im A +Im B */
 
 		vr3 -= x[34]; /* Re A - Re B */
 		ur3 -= x[35]; /* Im A - Im B */
@@ -1182,13 +1182,13 @@ inline void fft_32( FIXP_DBL * const _x )
 
 		x[48] = vr4 +
 			( vi3 SHIFT_B ); /* Re A' = ReA + ReB +ReC
-					    + ReD */
+		                            + ReD */
 		x[52] = vr4 - ( vi3 SHIFT_B ); /* Re C' = -(ReC+ReD) +
-						  (ReA+ReB) */
+		                                  (ReA+ReB) */
 		x[49] = ur4 + ( ui3 SHIFT_B ); /* Im A' = sum of imag
-						  values */
+		                                  values */
 		x[53] = ur4 - ( ui3 SHIFT_B ); /* Im C' = -Im C -Im D
-						  +Im A +Im B */
+		                                  +Im A +Im B */
 
 		vr4 -= x[38]; /* Re A - Re B */
 		ur4 -= x[39]; /* Im A - Im B */
@@ -1217,17 +1217,17 @@ inline void fft_32( FIXP_DBL * const _x )
 		ui = ( x[25] + x[57] ) SHIFT_A; /* Im C + Im D */
 
 		x[8] = vr + ( vi SHIFT_B ); /* Re A' = ReA + ReB +ReC +
-					       ReD */
+		                               ReD */
 		x[9] = ur + ( ui SHIFT_B ); /* Im A' = sum of imag
-					       values */
+		                               values */
 
 		vr2 = ( x[12] + x[44] ) >> 1; /* Re A + Re B */
 		ur2 = ( x[13] + x[45] ) >> 1; /* Im A + Im B */
 
 		x[12] = vr - ( vi SHIFT_B ); /* Re C' = -(ReC+ReD) +
-						(ReA+ReB) */
+		                                (ReA+ReB) */
 		x[13] = ur - ( ui SHIFT_B ); /* Im C' = -Im C -Im D +Im
-						A +Im B */
+		                                A +Im B */
 
 		vr -= x[40]; /* Re A - Re B */
 		ur -= x[41]; /* Im A - Im B */
@@ -1254,13 +1254,13 @@ inline void fft_32( FIXP_DBL * const _x )
 		ui = ( x[29] + x[61] ) SHIFT_A; /* Im C + Im D */
 
 		x[24] = vr2 + ( vi SHIFT_B ); /* Re A' = ReA + ReB +ReC
-						 + ReD */
+		                                 + ReD */
 		x[28] = vr2 - ( vi SHIFT_B ); /* Re C' = -(ReC+ReD) +
-						 (ReA+ReB) */
+		                                 (ReA+ReB) */
 		x[25] = ur2 + ( ui SHIFT_B ); /* Im A' = sum of imag
-						 values */
+		                                 values */
 		x[29] = ur2 - ( ui SHIFT_B ); /* Im C' = -Im C -Im D
-						 +Im A +Im B */
+		                                 +Im A +Im B */
 
 		vr2 -= x[44]; /* Re A - Re B */
 		ur2 -= x[45]; /* Im A - Im B */
@@ -1287,13 +1287,13 @@ inline void fft_32( FIXP_DBL * const _x )
 
 		x[40] = vr3 +
 			( vi2 SHIFT_B ); /* Re A' = ReA + ReB +ReC
-					    + ReD */
+		                            + ReD */
 		x[44] = vr3 - ( vi2 SHIFT_B ); /* Re C' = -(ReC+ReD) +
-						  (ReA+ReB) */
+		                                  (ReA+ReB) */
 		x[41] = ur3 + ( ui2 SHIFT_B ); /* Im A' = sum of imag
-						  values */
+		                                  values */
 		x[45] = ur3 - ( ui2 SHIFT_B ); /* Im C' = -Im C -Im D
-						  +Im A +Im B */
+		                                  +Im A +Im B */
 
 		vr3 -= x[42]; /* Re A - Re B */
 		ur3 -= x[43]; /* Im A - Im B */
@@ -1309,13 +1309,13 @@ inline void fft_32( FIXP_DBL * const _x )
 
 		x[56] = vr4 +
 			( vi3 SHIFT_B ); /* Re A' = ReA + ReB +ReC
-					    + ReD */
+		                            + ReD */
 		x[60] = vr4 - ( vi3 SHIFT_B ); /* Re C' = -(ReC+ReD) +
-						  (ReA+ReB) */
+		                                  (ReA+ReB) */
 		x[57] = ur4 + ( ui3 SHIFT_B ); /* Im A' = sum of imag
-						  values */
+		                                  values */
 		x[61] = ur4 - ( ui3 SHIFT_B ); /* Im C' = -Im C -Im D
-						  +Im A +Im B */
+		                                  +Im A +Im B */
 
 		vr4 -= x[46]; /* Re A - Re B */
 		ur4 -= x[47]; /* Im A - Im B */

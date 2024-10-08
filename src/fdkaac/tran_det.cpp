@@ -218,9 +218,9 @@ static FIXP_DBL spectralChange(
 
 	/* Sum up energies of all QMF-timeslots for both halfs */
 	FDK_ASSERT( len1 <= 8 ); /* otherwise an overflow is possible
-				  */
+	                          */
 	FDK_ASSERT( len2 <= 8 ); /* otherwise an overflow is possible
-				  */
+	                          */
 
 	for( j = 0; j < nSfb; j++ )
 	{
@@ -257,16 +257,16 @@ static FIXP_DBL spectralChange(
 
 		/* Weighting with amplitude ratio of this band */
 		accu_e++; /* scale at least one bit due to
-			   * (accu1+accu2)
-			   */
+		           * (accu1+accu2)
+		           */
 		accu1 >>= 1;
 		accu2 >>= 1;
 
 		if( accu_e & 1 )
 		{
 			accu_e++; /* for a defined square result
-				     exponent, the exponent has to be
-				     even */
+			             exponent, the exponent has to be
+			             even */
 			accu1 >>= 1;
 			accu2 >>= 1;
 		}
@@ -279,7 +279,7 @@ static FIXP_DBL spectralChange(
 	{
 		energyTotal_e +=
 			1; /* for a defined square result exponent,
-			      the exponent has to be even */
+		              the exponent has to be even */
 		EnergyTotal >>= 1;
 	}
 
@@ -381,9 +381,9 @@ static FIXP_DBL addHighbandEnergies(
 	INT YBufferWriteOffset,
 	FIXP_DBL EnergiesM[NUMBER_TIME_SLOTS_2304]
 			  [MAX_FREQ_COEFFS], /*!<
-						Combined
-						output
-					      */
+                                                Combined
+                                                output
+                                              */
 	UCHAR * RESTRICT freqBandTable,
 	INT nSfb,
 	INT sbrSlots,
@@ -533,7 +533,7 @@ void FDKsbrEnc_frameSplitter( FIXP_DBL ** Energies,
 				( h_sbrTransientDetector
 						->prevLowBandEnergy >>
 					1 ); /* mean of new and prev
-						LB NRG */
+			                        LB NRG */
 			EnergyTotal = fAddSaturate( EnergyTotal,
 				newHighbandEnergy ); /* Add HB NRG */
 			/* The below border should specify the same
@@ -656,8 +656,8 @@ static void calculateThresholds( FIXP_DBL ** RESTRICT Energies,
 		shift = fixMax( 0,
 			CountLeadingBits( mean_val ) -
 				6 ); /* -6 to keep room for
-					accumulating upto N = 24 values
-				      */
+		                        accumulating upto N = 24 values
+		                      */
 
 		/* calculate standard deviation */
 		accu = FL2FXCONST_DBL( 0.0f );
@@ -746,18 +746,18 @@ static void extractTransientCandidates( FIXP_DBL ** RESTRICT Energies,
 		noCols * sizeof( FIXP_DBL ) );
 
 	endCond = noCols; /* Amount of new transient values to be
-			     calculated. */
+	                     calculated. */
 	startEnerg = ( tran_off - 3 ) >>
 		YBufferSzShift; /* >>YBufferSzShift because of
-				   amount of energy values. -3
-				   because of neighbors being
-				   watched. */
+	                           amount of energy values. -3
+	                           because of neighbors being
+	                           watched. */
 	endEnerg =
 		( ( noCols +
 			  ( YBufferWriteOffset << YBufferSzShift ) ) -
 			1 ) >>
 		YBufferSzShift; /* YBufferSzShift shifts because of
-				   half energy values. */
+	                           half energy values. */
 
 	/* Compute differential values with two different weightings in
 	 * every subband
@@ -827,9 +827,9 @@ static void extractTransientCandidates( FIXP_DBL ** RESTRICT Energies,
 			for( d = 1; d < 4; d++ )
 			{
 				delta += EnergiesTemp[jIndex + d]; /* R
-								    */
+				                                    */
 				delta -= EnergiesTemp[jIndex - d]; /* L
-								    */
+				                                    */
 				delta -= thres;
 
 				if( delta > (FIXP_DBL)0 )
@@ -1203,10 +1203,10 @@ void FDKsbrEnc_fastTransientDetect(
 	int timeSlot, band;
 
 	FIXP_DBL max_delta_energy; /* helper to store maximum energy
-				      ratio */
+	                              ratio */
 	int max_delta_energy_scale; /* helper to store scale of maximum
-				     * energy ratio
-				     */
+	                             * energy ratio
+	                             */
 	int ind_max =
 		0; /* helper to store index of maximum energy ratio */
 	int isTransientInFrame = 0;

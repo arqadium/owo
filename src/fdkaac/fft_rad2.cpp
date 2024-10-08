@@ -127,8 +127,8 @@ amm-info@iis.fraunhofer.de
 
     functionname: dit_fft (analysis)
     description:  dit-tukey-algorithm
-		  scrambles data at entry
-		  i.e. loop is made with scrambled data
+                  scrambles data at entry
+                  i.e. loop is made with scrambled data
     returns:
     input:
     output:

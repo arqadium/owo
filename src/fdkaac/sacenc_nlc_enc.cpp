@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Karsten Linzmeier
 
    Description: Noiseless Coding
-		Huffman encoder
+                Huffman encoder
 
 *******************************************************************************/
 

@@ -129,17 +129,17 @@ static const FIXP_DBL quantStepsSbr[4] = { 0x00400000,
 	0x02800000,
 	0x03800000,
 	0x04c00000 }; /* table scaled with
-			 SCALE_FAC_QUO */
+                         SCALE_FAC_QUO */
 static const FIXP_DBL quantStepsOrig[4] = { 0x00000000,
 	0x00c00000,
 	0x01c00000,
 	0x02800000 }; /* table scaled with
-			 SCALE_FAC_QUO */
+                         SCALE_FAC_QUO */
 static const FIXP_DBL nrgBorders[4] = { 0x0c800000,
 	0x0f000000,
 	0x11800000,
 	0x14000000 }; /* table scaled with
-			 SCALE_FAC_NRG */
+                         SCALE_FAC_NRG */
 
 static const DETECTOR_PARAMETERS detectorParamsAAC = {
 	quantStepsSbr,
@@ -154,12 +154,14 @@ static const DETECTOR_PARAMETERS detectorParamsAAC = {
 			INVF_LOW_LEVEL,
 			INVF_OFF,
 			INVF_OFF,
-			INVF_OFF }, /*    |      */
+			INVF_OFF }, /*    |
+                                     */
 		{ INVF_MID_LEVEL,
 			INVF_LOW_LEVEL,
 			INVF_OFF,
 			INVF_OFF,
-			INVF_OFF }, /*    |      */
+			INVF_OFF }, /*    |
+                                     */
 		{ INVF_HIGH_LEVEL,
 			INVF_MID_LEVEL,
 			INVF_LOW_LEVEL,
@@ -176,7 +178,7 @@ static const DETECTOR_PARAMETERS detectorParamsAAC = {
 			INVF_OFF,
 			INVF_OFF } /*    |      */
 	}, /*------------------------ regionOrig
-	      ---------------------------------*/
+              ---------------------------------*/
 	{
 		/* Region space transient. */
 		{ INVF_LOW_LEVEL,
@@ -205,14 +207,14 @@ static const DETECTOR_PARAMETERS detectorParamsAAC = {
 			INVF_OFF,
 			INVF_OFF } /*    |      */
 	}, /*------------------------ regionOrig
-	      ---------------------------------*/
+              ---------------------------------*/
 	{ -4, -3, -2, -1, 0 } /* Reduction factor of the inverse
-				 filtering for low energies.*/
+                                 filtering for low energies.*/
 };
 
 static const FIXP_DBL hysteresis =
 	0x00400000; /* Delta value for hysteresis. scaled with
-		       SCALE_FAC_QUO */
+                       SCALE_FAC_QUO */
 
 /*
  * AAC+SBR PARAMETERS for Speech
@@ -252,7 +254,7 @@ static const DETECTOR_PARAMETERS detectorParamsAACSpeech = {
 			INVF_OFF,
 			INVF_OFF } /*    |      */
 	}, /*------------------------ regionOrig
-	      ---------------------------------*/
+              ---------------------------------*/
 	{
 		/* Region space transient. */
 		{ INVF_MID_LEVEL,
@@ -281,9 +283,9 @@ static const DETECTOR_PARAMETERS detectorParamsAACSpeech = {
 			INVF_OFF,
 			INVF_OFF } /*    |      */
 	}, /*------------------------ regionOrig
-	      ---------------------------------*/
+              ---------------------------------*/
 	{ -4, -3, -2, -1, 0 } /* Reduction factor of the inverse
-				 filtering for low energies.*/
+                                 filtering for low energies.*/
 };
 
 /*
@@ -316,18 +318,18 @@ static const FIR_FILTER * const fir_table[5] = {
 /**************************************************************************/
 static void calculateDetectorValues(
 	FIXP_DBL ** quotaMatrixOrig, /*!< Matrix holding the tonality
-					values of the original. */
+                                        values of the original. */
 	SCHAR * indexVector, /*!< Index vector to obtain the patched
-				data. */
+                                data. */
 	FIXP_DBL * nrgVector, /*!< Energy vector. */
 	DETECTOR_VALUES * detectorValues, /*!< pointer to
-					     DETECTOR_VALUES struct. */
+                                             DETECTOR_VALUES struct. */
 	INT startChannel, /*!< Start channel. */
 	INT stopChannel, /*!< Stop channel. */
 	INT startIndex, /*!< Start index. */
 	INT stopIndex, /*!< Stop index. */
 	INT numberOfStrongest /*!< The number of sorted tonal
-				 components to be considered. */
+                                 components to be considered. */
 )
 {
 	INT i, temp, j;
@@ -500,7 +502,7 @@ static INT findRegion( FIXP_DBL currVal, /*!< The current value. */
 	}
 
 	return 0; /* We never get here, it's just to avoid compiler
-		     warnings.*/
+	             warnings.*/
 }
 
 /**************************************************************************/
@@ -514,17 +516,17 @@ static INT findRegion( FIXP_DBL currVal, /*!< The current value. */
 /**************************************************************************/
 static INVF_MODE decisionAlgorithm(
 	const DETECTOR_PARAMETERS * detectorParams, /*!< Struct with
-						       the detector
-						       parameters. */
+                                                       the detector
+                                                       parameters. */
 	DETECTOR_VALUES * detectorValues, /*!< Struct with the detector
-					   * values.
-					   */
+                                           * values.
+                                           */
 	INT transientFlag, /*!< Flag indicating if there is a transient
-			      present.*/
+                              present.*/
 	INT * prevRegionSbr, /*!< The previous region in which the Sbr
-				value was. */
+                                value was. */
 	INT * prevRegionOrig /*!< The previous region in which the Orig
-				value was. */
+                                value was. */
 )
 {
 	INT invFiltLevel, regionSbr, regionOrig, regionNrg;
@@ -628,7 +630,7 @@ static INVF_MODE decisionAlgorithm(
 /**************************************************************************/
 /*!
   \brief     Estiamtion of the inverse filtering level required
-	     in the decoder.
+             in the decoder.
 
    A second order LPC is calculated for every filterbank channel, using
    the covariance method. THe ratio between the energy of the predicted
@@ -640,19 +642,19 @@ static INVF_MODE decisionAlgorithm(
 /**************************************************************************/
 void FDKsbrEnc_qmfInverseFilteringDetector(
 	HANDLE_SBR_INV_FILT_EST hInvFilt, /*!< Handle to the
-					     SBR_INV_FILT_EST struct.
-					   */
+                                             SBR_INV_FILT_EST struct.
+                                           */
 	FIXP_DBL ** quotaMatrix, /*!< The matrix holding the tonality
-				    values of the original. */
+                                    values of the original. */
 	FIXP_DBL * nrgVector, /*!< The energy vector. */
 	SCHAR * indexVector, /*!< Index vector to obtain the patched
-				data. */
+                                data. */
 	INT startIndex, /*!< Start index. */
 	INT stopIndex, /*!< Stop index. */
 	INT transientFlag, /*!< Flag indicating if a transient is
-			      present or not.*/
+                              present or not.*/
 	INVF_MODE * infVec /*!< Vector holding the inverse filtering
-			      levels. */
+                              levels. */
 )
 {
 	INT band;
@@ -698,14 +700,14 @@ void FDKsbrEnc_qmfInverseFilteringDetector(
 /**************************************************************************/
 INT FDKsbrEnc_initInvFiltDetector(
 	HANDLE_SBR_INV_FILT_EST hInvFilt, /*!< Pointer to a handle to
-					     the SBR_INV_FILT_EST
-					     struct. */
+                                             the SBR_INV_FILT_EST
+                                             struct. */
 	INT * freqBandTableDetector, /*!< Frequency band table for the
-					inverse filtering. */
+                                        inverse filtering. */
 	INT numDetectorBands, /*!< Number of inverse filtering bands.
-			       */
+                               */
 	UINT useSpeechConfig /*!< Flag: adapt tuning parameters
-				according to speech*/
+                                according to speech*/
 )
 {
 	INT i;
@@ -752,12 +754,12 @@ INT FDKsbrEnc_initInvFiltDetector(
 /**************************************************************************/
 INT FDKsbrEnc_resetInvFiltDetector(
 	HANDLE_SBR_INV_FILT_EST hInvFilt, /*!< Handle to the
-					     SBR_INV_FILT_EST struct.
-					   */
+                                             SBR_INV_FILT_EST struct.
+                                           */
 	INT * freqBandTableDetector, /*!< Frequency band table for the
-					inverse filtering. */
+                                        inverse filtering. */
 	INT numDetectorBands ) /*!< Number of inverse filtering bands.
-				*/
+                                */
 {
 	hInvFilt->numberOfStrongest = 1;
 	FDKmemcpy( hInvFilt->freqBandTableInvFilt,

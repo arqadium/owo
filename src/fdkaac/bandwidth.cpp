@@ -411,7 +411,7 @@ AAC_ENCODER_ERROR FDKaacEnc_DetermineBandWidth(
 			{
 			case MODE_1: /* mono      */
 				entryNo = 0; /* use mono bandwidth
-						settings */
+				                settings */
 				break;
 
 			case MODE_2: /* stereo    */
@@ -419,7 +419,7 @@ AAC_ENCODER_ERROR FDKaacEnc_DetermineBandWidth(
 			case MODE_1_2_1: /* sce + cpe + sce */
 			case MODE_1_2_2: /* sce + cpe + cpe */
 			case MODE_1_2_2_1: /* (5.1) sce + cpe + cpe +
-					      lfe */
+			                      lfe */
 			case MODE_6_1:
 			case MODE_1_2_2_2_1:
 			case MODE_7_1_REAR_SURROUND:
@@ -427,7 +427,7 @@ AAC_ENCODER_ERROR FDKaacEnc_DetermineBandWidth(
 			case MODE_7_1_BACK:
 			case MODE_7_1_TOP_FRONT:
 				entryNo = 1; /* use stereo bandwidth
-						settings */
+				                settings */
 				break;
 
 			default:

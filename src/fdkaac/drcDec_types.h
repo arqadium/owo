@@ -138,8 +138,8 @@ typedef struct
 typedef struct
 {
 	UCHAR nNodes[12]; /* unsaturated value, i.e. as provided in
-			   * bitstream
-			   */
+	                   * bitstream
+	                   */
 	GAIN_NODE gainNode[12][16];
 
 	UCHAR uniDrcGainExtPresent;
@@ -299,8 +299,8 @@ typedef struct
 	CUSTOM_DRC_CHAR customCharacteristicRight[16];
 	UCHAR
 	gainSequenceCount; /* unsaturated value, i.e. as provided in
-			    * bitstream
-			    */
+	                    * bitstream
+	                    */
 	UCHAR gainSetCount; /* saturated to 12 */
 	GAIN_SET gainSet[12];
 	/* derived data */
@@ -383,7 +383,7 @@ typedef struct
 	UCHAR drcInstructionsUniDrcCountV0;
 	UCHAR drcInstructionsUniDrcCountV1;
 	UCHAR drcInstructionsUniDrcCount; /* saturated to (12 + 1 + 6)
-					   */
+	                                   */
 	CHANNEL_LAYOUT channelLayout;
 	DOWNMIX_INSTRUCTIONS downmixInstructions[6];
 	DRC_COEFFICIENTS_UNI_DRC drcCoefficientsUniDrc[2];

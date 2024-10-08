@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):
 
    Description: Encoder Library Interface
-		Bitstream Writer
+                Bitstream Writer
 
 *******************************************************************************/
 

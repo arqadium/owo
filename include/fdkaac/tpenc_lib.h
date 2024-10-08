@@ -123,38 +123,38 @@ typedef enum
 	TRANSPORTENC_UNKOWN_ERROR =
 		1, /*!< Unknown error (embarrasing).   */
 	TRANSPORTENC_INVALID_PARAMETER, /*!< An invalid parameter was
-					   passed to a function . */
+	                                   passed to a function . */
 	TRANSPORTENC_UNSUPPORTED_FORMAT, /*!< Unsupported transport
-					    format. */
+	                                    format. */
 	TRANSPORTENC_NOT_ENOUGH_BITS, /*!< Out of bits. Provide more
-					 bits and try again. */
+	                                 bits and try again. */
 
 	TRANSPORTENC_INVALID_CONFIG, /*!< Error in configuration. */
 	TRANSPORTENC_LATM_INVALID_NR_OF_SUBFRAMES, /*!< LATM: number of
-						      subframes out of
-						      range.
-						    */
+	                                              subframes out of
+	                                              range.
+	                                            */
 	TRANSPORTENC_LOAS_NOT_AVAILABLE, /*!< LOAS format not
-					  * supported.
-					  */
+	                                  * supported.
+	                                  */
 	TRANSPORTENC_INVALID_LATM_ALIGNMENT, /*!< AudioMuxElement
-						length not aligned to 1
-						byte.
-					      */
+	                                        length not aligned to 1
+	                                        byte.
+	                                      */
 
 	TRANSPORTENC_INVALID_TRANSMISSION_FRAME_LENGTH, /*!< Invalid
-							   transmission
-							   frame length
-							   (< 0). */
+	                                                   transmission
+	                                                   frame length
+	                                                   (< 0). */
 	TRANSPORTENC_INVALID_CELP_FRAME_LENGTH, /*!< Invalid CELP frame
-						   length found
-						   (>= 62). */
+	                                           length found
+	                                           (>= 62). */
 	TRANSPORTENC_INVALID_FRAME_BITS, /*!< Frame bits is not 40 and
-					  * not 80.
-					  */
+	                                  * not 80.
+	                                  */
 	TRANSPORTENC_INVALID_AOT, /*!< Unknown AOT found.        */
 	TRANSPORTENC_INVALID_AU_LENGTH /*!< Invalid Access Unit length
-					  (not byte-aligned). */
+	                                  (not byte-aligned). */
 
 } TRANSPORTENC_ERROR;
 

@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Max Neuendorf
 
    Description: Encoder Library Interface
-		Interface to Spacial Audio Coding Encoder lib
+                Interface to Spacial Audio Coding Encoder lib
 
 *******************************************************************************/
 
@@ -167,7 +167,7 @@ typedef struct
 	UINT sampleRate;
 	UINT frameTimeSlots; /* e.g. 32 when used with HE-AAC */
 	UINT independencyFactor; /* how often should we set the
-				    independency flag */
+	                            independency flag */
 	INT timeAlignment; /* additional delay for downmix */
 
 } MP4SPACEENC_SETUP, *HANDLE_MP4SPACEENC_SETUP;
@@ -195,7 +195,7 @@ struct MP4SPACE_ENCODER
 
 	HANDLE_FRAMEWINDOW
 	hFrameWindow; /* Windowing, only created+updated, but not used
-		       */
+	               */
 	INT nSamplesValid; /* Input Buffer Handling */
 
 	/* Routing Sensible Switches/Variables */
@@ -218,8 +218,8 @@ struct MP4SPACE_ENCODER
 	UCHAR nQmfBands;
 	UCHAR nHybridBands;
 	UINT nFrameLength; /* number of output waveform
-			    * samples/channel/frame
-			    */
+	                    * samples/channel/frame
+	                    */
 
 	/* not Routing Sensible Switches/Varibles + lower Classes,
 	 * secondary computed
@@ -244,7 +244,7 @@ struct MP4SPACE_ENCODER
 	UCHAR useCoarseQuantIcc; /* Only Used in SpaceTreeSetup */
 	UCHAR useCoarseQuantCpc; /* Only Used in SpaceTreeSetup */
 	UCHAR useCoarseQuantArbDmx; /* ArbitraryDmx,... not available
-				       yet */
+	                               yet */
 	MP4SPACEENC_QUANTMODE
 	quantMode; /* Used for quanitzation and in bitstream writer */
 	INT coreCoderDelay; /* Used in delay compensation */
@@ -255,8 +255,8 @@ struct MP4SPACE_ENCODER
 	INT independencyFlag;
 	INT ** ppTrCurrPos; /* belongs somehow to Onset Detection */
 	INT trPrevPos[2 * MAX_NUM_TRANS]; /* belongs somehow to Onset
-					   * Detection
-					   */
+	                                   * Detection
+	                                   */
 
 	FRAMEWIN_LIST frameWinList;
 	SPATIALFRAME saveFrame;
@@ -810,7 +810,7 @@ static FDK_SACENC_ERROR mp4SpaceEnc_create(
 			hEnc->pnOutputBits, MAX_BITSTREAM_DELAY, INT );
 
 		hEnc->setup = setup; /* save configuration used while
-					encoder allocation. */
+		                        encoder allocation. */
 		mp4SpaceEnc_InitDefault( hEnc );
 
 		if( NULL != phMp4SpaceEnc )
@@ -990,19 +990,19 @@ FDK_sacenc_init( HANDLE_MP4SPACE_ENCODER hEnc, const INT dmxDelay )
 			hEnc->nInputChannels =
 				spaceTreeDescription
 					.nOutChannels; /* space tree
-							  description
-							  describes
-							  decoder
-							  configuration
-							*/
+			                                  description
+			                                  describes
+			                                  decoder
+			                                  configuration
+			                                */
 			hEnc->nOutputChannels =
 				spaceTreeDescription
 					.nInChannels; /* space tree
-							 description
-							 describes
-							 decoder
-							 configuration
-						       */
+			                                 description
+			                                 describes
+			                                 decoder
+			                                 configuration
+			                               */
 		}
 
 		nChInArbDmx = 0;
@@ -1250,7 +1250,7 @@ static FDK_SACENC_ERROR __FeedDeinterPreScale(
 	else if( nSamples == 0 )
 	{
 		error = SACENC_INVALID_CONFIG; /* Flushing not
-						  implemented */
+		                                  implemented */
 	}
 	else
 	{
@@ -1505,7 +1505,7 @@ FDK_SACENC_ERROR FDK_sacenc_encode(
 		     Reset Counter*/
 			hMp4SpaceEnc->independencyCount =
 				0; /* Reset the counter, first valid
-				      frame is an independent one*/
+			              frame is an independent one*/
 			hMp4SpaceEnc->independencyFlag = 1;
 		}
 		else
@@ -1780,9 +1780,9 @@ FDK_SACENC_ERROR FDK_sacenc_encode(
 							  [ch],
 						  hMp4SpaceEnc->trPrevPos
 							  [1], /* contains
-								  previous
-								  Transient
-								*/
+				                                  previous
+				                                  Transient
+				                                */
 						  hMp4SpaceEnc->ppTrCurrPos
 							  [ch] ) ) )
 				{
@@ -1945,8 +1945,8 @@ FDK_SACENC_ERROR FDK_sacenc_encode(
 						  pFrameWindowAna__FDK,
 						  pppHybridIn__FDK,
 						  pppProcDataIn__FDK, /* multi-channel
-									 input
-								       */
+				                                         input
+				                                       */
 						  pFrameData,
 						  hMp4SpaceEnc
 							  ->avoid_keep,
@@ -2134,7 +2134,7 @@ FDK_SACENC_ERROR FDK_sacenc_encode(
 			( hMp4SpaceEnc->nDiscardOutFrames == 0 )
 			? ( nOutputSamplesMax )
 			: 0; /* don't output samples in case
-				frames to be discarded */
+		                frames to be discarded */
 		if( nOutputSamples > nOutputSamplesBufferSize )
 		{
 			error = SACENC_INVALID_CONFIG;
@@ -2609,12 +2609,12 @@ static FDK_SACENC_ERROR FillSpatialSpecificConfig(
 		/* Fill SSC */
 		FDKmemclear( hSsc,
 			sizeof( SPATIALSPECIFICCONFIG ) ); /* reset
-							    */
+		                                            */
 
 		hSsc->numBands =
 			hEnc->spaceTreeSetup.nParamBands; /* for
-							     bsFreqRes
-							   */
+		                                             bsFreqRes
+		                                           */
 
 		/* Fill tree configuration */
 		hSsc->treeDescription.numOttBoxes =
@@ -2642,8 +2642,8 @@ static FDK_SACENC_ERROR FillSpatialSpecificConfig(
 
 		hSsc->bsSamplingFrequency =
 			hEnc->nSampleRate; /* for
-					      bsSamplingFrequencyIndex
-					    */
+		                              bsSamplingFrequencyIndex
+		                            */
 		hSsc->bsFrameLength = hEnc->nFrameTimeSlots - 1;
 
 		/* map decorr type */

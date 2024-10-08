@@ -181,8 +181,8 @@ static DRC_ERROR _generateDrcInstructionsDerivedData(
 		}
 		pActiveDrc->gainElementCount =
 			pInst->nDrcChannelGroups; /* one gain element
-						     per channel group
-						   */
+		                                     per channel group
+		                                   */
 	}
 	else
 	{
@@ -220,9 +220,10 @@ static DRC_ERROR _generateDrcInstructionsDerivedData(
 		pActiveDrc->gainElementForGroup[g] =
 			pActiveDrc->gainElementForGroup[g - 1] +
 			pActiveDrc->bandCountForChannelGroup[g -
-				1]; /* index of first gain
-				       sequence in channel
-				       group */
+				1]; /* index of first
+		                       gain sequence
+		                       in channel
+		                       group */
 	}
 
 	return DE_OK;
@@ -290,7 +291,7 @@ void initDrcGainBuffers(
 					.linearNode[j][0]
 					.time =
 					0; /* initialize last node
-					      with startup node */
+				              with startup node */
 			}
 			else
 			{

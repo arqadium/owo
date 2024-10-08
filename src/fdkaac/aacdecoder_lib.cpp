@@ -356,8 +356,8 @@ static INT aacDecoder_ConfigCallback( void * handle,
 			    CConcealment_GetDelay(
 				    &self->concealCommonData ) >
 				    0 ) /* might not be meaningful but
-					   allow if user has set it
-					   expicitly */
+		                           allow if user has set it
+		                           expicitly */
 			|| ( self->flags[0] &
 					   ( AC_USAC | AC_RSVD50 |
 						   AC_RSV603DA ) &&
@@ -734,7 +734,7 @@ static int isSupportedMpsConfig( AUDIO_OBJECT_TYPE aot,
 
 static AAC_DECODER_ERROR setConcealMethod(
 	const HANDLE_AACDECODER self, /*!< Handle of the decoder
-					 instance */
+                                         instance */
 	const INT method )
 {
 	AAC_DECODER_ERROR errorStatus   = AAC_DEC_OK;
@@ -878,7 +878,7 @@ bail:
 
 LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_SetParam(
 	const HANDLE_AACDECODER self, /*!< Handle of the decoder
-					 instance */
+                                         instance */
 	const AACDEC_PARAM param, /*!< Parameter to set */
 	const INT value ) /*!< Parameter valued               */
 {
@@ -1100,9 +1100,9 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_SetParam(
 		if( ( value >= 0 ) &&
 			( ( value < 40 ) ||
 				( value > 127 ) ) ) /* allowed
-						       range: -10 to
-						       -31.75 dB
-						     */
+		                                       range: -10
+		                                       to -31.75 dB
+		                                     */
 			return AAC_DEC_SET_PARAM_FAIL;
 		/* DRC target reference level quantized in 0.25dB steps
 		   using values [40..127]. Negative values switch off
@@ -1377,11 +1377,11 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_Fill( HANDLE_AACDECODER self,
 				if( tpErr != TRANSPORTDEC_OK )
 				{
 					return AAC_DEC_UNKNOWN; /* Must
-								   be
-								   an
-								   internal
-								   error
-								 */
+					                           be
+					                           an
+					                           internal
+					                           error
+					                         */
 				}
 			}
 		}
@@ -1610,8 +1610,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_DecodeFrame(
 					AACDEC_RSV60_BUILD_UP_IDLE_IN_BAND ) ) &&
 			!fTpInterruption &&
 			!fTpConceal /* Bit stream pointer needs to be
-				       at the beginning of a (valid)
-				       AU. */
+		                       at the beginning of a (valid)
+		                       AU. */
 		)
 		{
 			ErrorStatus =
@@ -1931,8 +1931,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_DecodeFrame(
 			{
 				self->frameOK =
 					0; /* if an error has occured
-					      do concealment in the SBR
-					      decoder too */
+				              do concealment in the SBR
+				              decoder too */
 			}
 
 			if( self->sbrEnabled &&
@@ -2278,8 +2278,8 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_DecodeFrame(
 				{
 					ErrorStatus =
 						AAC_DEC_UNKNOWN; /* no
-								  * output
-								  */
+					                          * output
+					                          */
 				}
 			}
 
@@ -2560,10 +2560,10 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_DecodeFrame(
 						drcWorkBuffer,
 						&self->streamInfo
 							 .numChannels ); /* self->streamInfo.numChannels
-									    may
-									    change
-									    here
-									  */
+					                                    may
+					                                    change
+					                                    here
+					                                  */
 					/* apply DRC2/3 gain sequence
 					 */
 					FDK_drcDec_ProcessTime(
@@ -2626,14 +2626,14 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_DecodeFrame(
 							.outputLoudness =
 							-(INT)outputLoudness >>
 							22; /* negate
-							       and
-							       scale
-							       from
-							       e =
-							       7 to
-							       e =
-							       (31-2)
-							     */
+						               and
+						               scale
+						               from
+						               e =
+						               7 to
+						               e =
+						               (31-2)
+						             */
 					}
 				}
 			}
@@ -2797,7 +2797,7 @@ LINKSPEC_CPP AAC_DECODER_ERROR aacDecoder_DecodeFrame(
 						interleaved );
 					self->applyCrossfade =
 						AACDEC_CROSSFADE_BITMASK_OFF; /* disable cross-fade between frames
-										 at nect config change */
+					                                         at nect config change */
 				}
 			}
 

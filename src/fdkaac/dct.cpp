@@ -268,7 +268,7 @@ void dct_III( FIXP_DBL * pDat, /*!< pointer to input/output */
 
 	xr = fMultDiv2( pDat[M],
 		sin_twiddle[M * inc].v.re ); /* cos((PI/(2*L))*M);
-					      */
+	                                      */
 	tmp[0] = ( ( pDat[0] >> 1 ) + xr ) >> 1;
 	tmp[1] = ( ( pDat[0] >> 1 ) - xr ) >> 1;
 
@@ -336,8 +336,8 @@ void dst_III( FIXP_DBL * pDat, /*!< pointer to input/output */
 void dct_II( FIXP_DBL * pDat, /*!< pointer to input/output */
 	FIXP_DBL * tmp, /*!< pointer to temporal working buffer */
 	int L, /*!< lenght of transform (has to be a multiple of 8 (or
-		  4 in case DCT_II_L_MULTIPLE_OF_4_SUPPORT is defined)
-		*/
+                  4 in case DCT_II_L_MULTIPLE_OF_4_SUPPORT is defined)
+                */
 	int * pDat_e )
 {
 	const FIXP_WTP * sin_twiddle;

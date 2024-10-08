@@ -290,8 +290,9 @@ FIXP_DBL FDKsbrEnc_LSI_divide_scale_fract(
 		}
 		else
 		{
-			tmp = /*FL2FXCONST_DBL(1.0)*/ (
-				FIXP_DBL)MAXVAL_DBL;
+			tmp =
+				/*FL2FXCONST_DBL(1.0)*/ (
+					FIXP_DBL)MAXVAL_DBL;
 		}
 	}
 

@@ -123,12 +123,12 @@ amm-info@iis.fraunhofer.de
 	/*!< Pack huffman value and length information. */
 #define HUFF_VALUE( a ) \
 	( ( ( a.packed >> 8 ) & 0x00FFFFFF ) ) /*!< Return value from \
-						* packed table entry. \
-						*/
+	                                        * packed table entry. \
+	                                        */
 #define HUFF_LENGTH( a ) \
 	( ( a.packed & 0xFF ) ) /*!< Return length from packed table \
-				 * entry. \
-				 */
+	                         * entry. \
+	                         */
 
 /* Data Types
  * ****************************************************************/
@@ -145,9 +145,9 @@ amm-info@iis.fraunhofer.de
 typedef struct
 {
 	ULONG packed; /*! Packed huffman entry:
-			  - lower 8 bit are reservoed for length
-			 information
-			  - upper 24 bit contains huffman value */
+	                  - lower 8 bit are reservoed for length
+	                 information
+	                  - upper 24 bit contains huffman value */
 } HUFF_ENTRY;
 
 typedef struct

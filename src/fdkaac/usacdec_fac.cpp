@@ -300,9 +300,9 @@ static void CFac_CalcFacSignal( FIXP_DBL * pOut,
 	}
 	scaleValuesSaturate(
 		pOut, pFac, fac_length, scale ); /* Avoid overflow
-						    issues and
-						    saturate.
-						  */
+	                                            issues and
+	                                            saturate.
+	                                          */
 
 	E_LPC_a_weight( wA, A, M_LP_FILTER_ORDER );
 

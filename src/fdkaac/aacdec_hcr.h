@@ -106,7 +106,7 @@ amm-info@iis.fraunhofer.de
 
    Description: HCR Decoder: Interface function declaration; common
 defines and structures; defines for switching error-generator,
-		-detector, and -concealment
+                -detector, and -concealment
 
 *******************************************************************************/
 

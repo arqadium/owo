@@ -336,16 +336,16 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 	LONG * timeIn, /*!< pointer to input time signal */
 	LONG * timeOut, /*!< pointer to output time signal */
 	HANDLE_SBR_DEC hSbrDecRight, /*!< handle to Decoder channel
-					right */
+                                        right */
 	LONG * timeOutRight, /*!< pointer to output time signal */
 	const int strideOut, /*!< Time data traversal strideOut */
 	HANDLE_SBR_HEADER_DATA hHeaderData, /*!< Static control data */
 	HANDLE_SBR_FRAME_DATA hFrameData, /*!< Control data of current
-					     frame */
+                                             frame */
 	HANDLE_SBR_PREV_FRAME_DATA hPrevFrameData, /*!< Some control
-						      data of last
-						      frame
-						    */
+                                                      data of last
+                                                      frame
+                                                    */
 	const int applyProcessing, /*!< Flag for SBR operation */
 	HANDLE_PS_DEC h_ps_d,
 	const UINT flags,
@@ -445,7 +445,7 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 	{
 		if( !( flags &
 			    SBRDEC_USAC_HARMONICSBR ) ) /* stereoCfgIndex3
-							   w/o HBE */
+		                                           w/o HBE */
 			FDK_QmfDomain_WorkBuffer2ProcChannel(
 				hSbrDec->qmfDomainInCh );
 	}
@@ -1004,8 +1004,8 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 			{
 				h_ps_d->procFrameBased =
 					1; /* we here do frame based
-					    * processing
-					    */
+				            * processing
+				            */
 			}
 
 			sbrDecoder_drcApply( &hSbrDec->sbrDrcChannel,
@@ -1135,7 +1135,7 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 
 		if( h_ps_d->procFrameBased ==
 			1 ) /* If we have switched from frame to slot
-			       based processing copy filter states */
+		               based processing copy filter states */
 		{ /* procFrameBased will be unset later */
 			/* copy filter states from left to right */
 			/* was ((640)-(64))*sizeof(FIXP_QSS)
@@ -1250,31 +1250,31 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 
 					ApplyPsSlot(
 						h_ps_d, /* parametric
-							   stereo
-							   decoder
-							   handle  */
+					                   stereo
+					                   decoder
+					                   handle  */
 						( pLowBandReal +
 							i ), /* one
-								timeslot
-								of
-								left/mono
-								channel
-							      */
+					                        timeslot
+					                        of
+					                        left/mono
+					                        channel
+					                      */
 						( pLowBandImag +
 							i ), /* one
-								timeslot
-								of
-								left/mono
-								channel
-							      */
+					                        timeslot
+					                        of
+					                        left/mono
+					                        channel
+					                      */
 						rQmfReal, /* one
-							     timeslot
-							     or right
-							     channel */
+					                     timeslot
+					                     or right
+					                     channel */
 						rQmfImag, /* one
-							     timeslot
-							     or right
-							     channel */
+					                     timeslot
+					                     or right
+					                     channel */
 						scaleFactorLowBand_no_ov,
 						( i < hSbrDec->LppTrans
 								.pSettings
@@ -1287,7 +1287,7 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 				}
 
 				sbrDecoder_drcApplySlot( /* right
-							    channel */
+				                            channel */
 					&hSbrDecRight->sbrDrcChannel,
 					rQmfReal,
 					rQmfImag,
@@ -1296,8 +1296,8 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 					maxShift );
 
 				sbrDecoder_drcApplySlot( /* left
-							  * channel
-							  */
+				                          * channel
+				                          */
 					&hSbrDec->sbrDrcChannel,
 					*( pLowBandReal + i ),
 					*( pLowBandImag + i ),
@@ -1317,9 +1317,9 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 					qmfSynthesisFilteringSlot(
 						synQmfRight,
 						rQmfReal, /* QMF real
-							     buffer */
+					                     buffer */
 						rQmfImag, /* QMF imag
-							     buffer */
+					                     buffer */
 						outScalefactorL,
 						outScalefactorL,
 						timeOutRight +
@@ -1332,14 +1332,14 @@ void sbr_dec( HANDLE_SBR_DEC hSbrDec, /*!< handle to Decoder channel */
 						synQmf,
 						*( pLowBandReal +
 							i ), /* QMF
-							      * real
-							      * buffer
-							      */
+					                      * real
+					                      * buffer
+					                      */
 						*( pLowBandImag +
 							i ), /* QMF
-							      * imag
-							      * buffer
-							      */
+					                      * imag
+					                      * buffer
+					                      */
 						outScalefactorR,
 						outScalefactorR,
 						timeOut +
@@ -1398,7 +1398,7 @@ createSbrDec( SBR_CHANNEL * hSbrChannel,
 	TRANSPOSER_SETTINGS * pSettings,
 	const int downsampleFac, /*!< Downsampling factor */
 	const UINT qmfFlags, /*!< flags -> 1: HQ/LP selector, 2: CLDFB
-			      */
+                              */
 	const UINT flags,
 	const int overlap,
 	int chan, /*!< Channel for which to assign buffers etc. */
@@ -1408,10 +1408,10 @@ createSbrDec( SBR_CHANNEL * hSbrChannel,
 	SBR_ERROR err = SBRDEC_OK;
 	int timeSlots =
 		hHeaderData->numberTimeSlots; /* Number of SBR slots
-						 per frame */
+	                                         per frame */
 	int noCols = timeSlots *
 		hHeaderData->timeStep; /* Number of QMF
-					  slots per frame */
+	                                  slots per frame */
 	HANDLE_SBR_DEC hs = &( hSbrChannel->SbrDec );
 
 #if( SBRDEC_MAX_HB_FADE_FRAMES > 0 )
@@ -1468,7 +1468,7 @@ createSbrDec( SBR_CHANNEL * hSbrChannel,
 		noChannels = QMF_SYNTH_CHANNELS /
 			( ( bSbr41 + 1 ) *
 				2 ); /* 32 for (32:64 and 24:64)
-					and 16 for 16:64 */
+		                        and 16 for 16:64 */
 
 		/* shared memory between hbeLightTimeDelayBuffer and
 		 * hQmfHBESlotsReal if SBRDEC_HBE_ENABLE */
@@ -1807,11 +1807,11 @@ resetSbrDec( HANDLE_SBR_DEC hSbrDec,
 		reserve = fixMin( reserve,
 			DFRACT_BITS - 1 -
 				EXP2SCALE( source_exp ) ); /* what is
-							      this line
-							      for, why
-							      do we
-							      need it?
-							    */
+		                                              this line
+		                                              for, why
+		                                              do we
+		                                              need it?
+		                                            */
 
 		/* process only if x-over-area is not dominant after
 		   rescale; otherwise I'm not sure if all buffers are
@@ -2103,9 +2103,9 @@ resetSbrDec( HANDLE_SBR_DEC hSbrDec,
 						hSbrDec->LppTrans
 							.lpcFilterStatesImagHBE,
 						0 /* not required for
-						     keeping states
-						     updated in this
-						     frame*/
+					             keeping states
+					             updated in this
+					             frame*/
 						,
 						hSbrDec->scale_lb,
 						hSbrDec->scale_lb,

@@ -126,7 +126,7 @@ amm-info@iis.fraunhofer.de
 
 #define PS_QUANT_SCALE_FT \
 	( 64.f ) /* error smaller (64-25)/64 * 20 bands * 4 env -> \
-		    QuantScale 64 */
+	            QuantScale 64 */
 #define PS_QUANT_SCALE \
 	6 /* error smaller (64-25)/64 * 20 bands * 4 env -> \
 	   * QuantScale 6 bit \

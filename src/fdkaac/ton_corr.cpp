@@ -141,15 +141,15 @@ amm-info@iis.fraunhofer.de
 
 void FDKsbrEnc_CalculateTonalityQuotas(
 	HANDLE_SBR_TON_CORR_EST hTonCorr, /*!< Handle to SBR_TON_CORR
-					   * struct.
-					   */
+                                           * struct.
+                                           */
 	FIXP_DBL ** RESTRICT sourceBufferReal, /*!< The real part of
-						  the QMF-matrix.  */
+                                                  the QMF-matrix.  */
 	FIXP_DBL ** RESTRICT sourceBufferImag, /*!< The imaginary part
-						  of the QMF-matrix. */
+                                                  of the QMF-matrix. */
 	INT usb, /*!< upper side band, highest + 1 QMF band in the SBR
-		  * range.
-		  */
+                  * range.
+                  */
 	INT qmfScale /*!< sclefactor of QMF subsamples */
 )
 {
@@ -271,7 +271,7 @@ void FDKsbrEnc_CalculateTonalityQuotas(
 				autoCorrScaling );
 
 			autoCorrScaling <<= 1; /* consider qmf buffer
-						  scaling twice */
+			                          scaling twice */
 			autoCorrScaling += autoCorr2nd_cplx( ac,
 				realBuf + k,
 				imagBuf + k,
@@ -443,12 +443,12 @@ void FDKsbrEnc_CalculateTonalityQuotas(
 				if( sign < 0 )
 				{
 					r2 = r; /* (INT) pow(-1, band);
-						 */
+					         */
 				}
 				else
 				{
 					r2 = r + 1; /* (INT) pow(-1,
-						       band+1); */
+					               band+1); */
 				}
 				signMatrix[timeIndex][r] =
 					1 - 2 * ( r2 & 0x1 );
@@ -499,36 +499,36 @@ void FDKsbrEnc_CalculateTonalityQuotas(
 /**************************************************************************/
 void FDKsbrEnc_TonCorrParamExtr(
 	HANDLE_SBR_TON_CORR_EST hTonCorr, /*!< Handle to SBR_TON_CORR
-					   * struct.
-					   */
+                                           * struct.
+                                           */
 	INVF_MODE * infVec, /*!< Vector where the inverse filtering
-			       levels will be stored. */
+                               levels will be stored. */
 	FIXP_DBL * noiseLevels, /*!< Vector where the noise levels will
-				   be stored. */
+                                   be stored. */
 	INT * missingHarmonicFlag, /*!< Flag set to one or zero,
-				      dependent on if any strong sines
-				      are missing.*/
+                                      dependent on if any strong sines
+                                      are missing.*/
 	UCHAR * missingHarmonicsIndex, /*!< Vector indicating where
-					  sines are missing. */
+                                          sines are missing. */
 	UCHAR * envelopeCompensation, /*!< Vector to store compensation
-					 values for the energies in. */
+                                         values for the energies in. */
 	const SBR_FRAME_INFO * frameInfo, /*!< Frame info struct,
-					     contains the time and
-					     frequency grid of the
-					     current frame.*/
+                                             contains the time and
+                                             frequency grid of the
+                                             current frame.*/
 	UCHAR * transientInfo, /*!< Transient info.*/
 	UCHAR * freqBandTable, /*!< Frequency band tables for
-				  high-res.*/
+                                  high-res.*/
 	INT nSfb, /*!< Number of scalefactor bands for high-res. */
 	XPOS_MODE xposType, /*!< Type of transposer used in the
-			       decoder.*/
+                               decoder.*/
 	UINT sbrSyntaxFlags )
 {
 	INT band;
 	INT transientFlag =
 		transientInfo[1]; /*!< Flag indicating if a transient
-				     is present in the current frame.
-				   */
+	                             is present in the current frame.
+	                           */
 	INT transientPos =
 		transientInfo[0]; /*!< Position of the transient.*/
 	INT transientFrame, transientFrameInvfEst;
@@ -701,12 +701,12 @@ static INT findClosestEntry(
 /**************************************************************************/
 static INT resetPatch(
 	HANDLE_SBR_TON_CORR_EST hTonCorr, /*!< Handle to SBR_TON_CORR
-					   * struct.
-					   */
+                                           * struct.
+                                           */
 	INT xposctrl, /*!< Different patch modes. */
 	INT highBandStartSb, /*!< Start band of the SBR range. */
 	UCHAR * v_k_master, /*!< Master frequency table from which all
-			       other table are derived.*/
+                               other table are derived.*/
 	INT numMaster, /*!< Number of elements in the master table. */
 	INT fs, /*!< Sampling frequency. */
 	INT noChannels ) /*!< Number of QMF-channels. */
@@ -722,12 +722,12 @@ static INT resetPatch(
 	INT numBandsInPatch;
 
 	INT lsb = v_k_master[0]; /* Lowest subband related to the
-				    synthesis filterbank */
+	                            synthesis filterbank */
 	INT usb = v_k_master[numMaster]; /* Stop subband related to the
-					    synthesis filterbank */
+	                                    synthesis filterbank */
 	INT xoverOffset = highBandStartSb -
 		v_k_master[0]; /* Calculate distance in subbands
-				  between k0 and kx */
+	                          between k0 and kx */
 
 	INT goalSb;
 
@@ -745,7 +745,7 @@ static INT resetPatch(
 		fs ); /* 16 kHz band */
 	goalSb = findClosestEntry(
 		goalSb, v_k_master, numMaster, 1 ); /* Adapt region to
-						       master-table */
+	                                               master-table */
 
 	/* First patch */
 	sourceStartBand = hTonCorr->shiftStartSb + xoverOffset;
@@ -767,7 +767,7 @@ static INT resetPatch(
 
 		numBandsInPatch = goalSb -
 			targetStopBand; /* get the desired range
-					   of the patch */
+		                           of the patch */
 
 		if( numBandsInPatch >= lsb - sourceStartBand )
 		{
@@ -775,11 +775,11 @@ static INT resetPatch(
 			 * patch whole source range */
 			patchDistance = targetStopBand -
 				sourceStartBand; /* get the
-						  * targetOffset
-						  */
+			                          * targetOffset
+			                          */
 			patchDistance = patchDistance &
 				~1; /* rounding off odd numbers
-				       and make all even */
+			               and make all even */
 			numBandsInPatch = lsb -
 				( targetStopBand - patchDistance );
 			numBandsInPatch =
@@ -789,8 +789,8 @@ static INT resetPatch(
 					numMaster,
 					0 ) -
 				targetStopBand; /* Adapt region to
-						 * master-table
-						 */
+			                         * master-table
+			                         */
 		}
 
 		/* desired number bands are available -> get the
@@ -798,9 +798,9 @@ static INT resetPatch(
 		patchDistance = numBandsInPatch + targetStopBand -
 			lsb; /* get minimal distance */
 		patchDistance = ( patchDistance + 1 ) &
-			~1; /* rounding up odd numbers and make
-			     * all even
-			     */
+			~1; /* rounding up odd numbers
+		             * and make all even
+		             */
 
 		if( numBandsInPatch <= 0 )
 		{
@@ -885,7 +885,7 @@ static INT resetPatch(
 /**************************************************************************/
 INT FDKsbrEnc_CreateTonCorrParamExtr(
 	HANDLE_SBR_TON_CORR_EST hTonCorr, /*!< Pointer to handle to
-					     SBR_TON_CORR struct. */
+                                             SBR_TON_CORR struct. */
 	INT chan ) /*!< Channel index, needed for mem allocation */
 {
 	INT i;
@@ -938,9 +938,9 @@ bail:
 INT FDKsbrEnc_InitTonCorrParamExtr(
 	INT frameSize, /*!< Current SBR frame size. */
 	HANDLE_SBR_TON_CORR_EST hTonCorr, /*!< Pointer to handle to
-					     SBR_TON_CORR struct. */
+                                             SBR_TON_CORR struct. */
 	HANDLE_SBR_CONFIG_DATA sbrCfg, /*!< Pointer to SBR
-					  configuration parameters. */
+                                          configuration parameters. */
 	INT timeSlots, /*!< Number of time-slots per frame */
 	INT xposCtrl, /*!< Different patch modes. */
 	INT ana_max_level, /*!< Maximum level of the adaptive noise. */
@@ -1033,24 +1033,24 @@ INT FDKsbrEnc_InitTonCorrParamExtr(
 	hTonCorr->nextSample = LPC_ORDER; /* firstSample */
 	hTonCorr->move       = hTonCorr->numberOfEstimates -
 		hTonCorr->numberOfEstimatesPerFrame; /* Number of
-							estimates to
-							move when
-							buffering.*/
+	                                                estimates to
+	                                                move when
+	                                                buffering.*/
 	if( hTonCorr->move < 0 )
 	{
 		return -1;
 	}
 	hTonCorr->startIndexMatrix = hTonCorr->numberOfEstimates -
 		hTonCorr->numberOfEstimatesPerFrame; /* Where to
-							store the
-							latest
-							estimations
-							in the
-							tonality
-							Matrix.*/
+	                                                store the
+	                                                latest
+	                                                estimations
+	                                                in the
+	                                                tonality
+	                                                Matrix.*/
 	hTonCorr->frameStartIndex =
 		0; /* Where in the tonality matrix the current
-		      frame (to be sent to the decoder) starts. */
+	              frame (to be sent to the decoder) starts. */
 	hTonCorr->prevTransientFlag  = 0;
 	hTonCorr->transientNextFrame = 0;
 
@@ -1121,18 +1121,18 @@ INT FDKsbrEnc_InitTonCorrParamExtr(
 /**************************************************************************/
 INT FDKsbrEnc_ResetTonCorrParamExtr(
 	HANDLE_SBR_TON_CORR_EST hTonCorr, /*!< Handle to SBR_TON_CORR
-					   * struct.
-					   */
+                                           * struct.
+                                           */
 	INT xposctrl, /*!< Different patch modes. */
 	INT highBandStartSb, /*!< Start band of the SBR range. */
 	UCHAR * v_k_master, /*!< Master frequency table from which all
-			       other table are derived.*/
+                               other table are derived.*/
 	INT numMaster, /*!< Number of elements in the master table. */
 	INT fs, /*!< Sampling frequency (of the SBR part). */
 	UCHAR ** freqBandTable, /*!< Frequency band table for low-res
-				   and high-res. */
+                                   and high-res. */
 	INT * nSfb, /*!< Number of frequency bands (hig-res and
-		       low-res). */
+                       low-res). */
 	INT noQmfChannels /*!< Number of QMF channels. */
 )
 {
@@ -1184,8 +1184,8 @@ INT FDKsbrEnc_ResetTonCorrParamExtr(
 /**************************************************************************/
 void FDKsbrEnc_DeleteTonCorrParamExtr(
 	HANDLE_SBR_TON_CORR_EST hTonCorr ) /*!< Handle to SBR_TON_CORR
-					    * struct.
-					    */
+                                            * struct.
+                                            */
 {
 	if( hTonCorr )
 	{

@@ -257,7 +257,7 @@ static const CONFIG_TAB_ENTRY_VBR configTabVBR[] = {
      functionname: FDKaacEnc_GetVBRBitrate
      description:  Get VBR bitrate from vbr quality
      input params: int vbrQuality (VBR0, VBR1, VBR2)
-		   channelMode
+                   channelMode
      returns:      vbr bitrate
 
  ------------------------------------------------------------------------------*/
@@ -304,8 +304,8 @@ INT FDKaacEnc_GetVBRBitrate(
     functionname: FDKaacEnc_AdjustVBRBitrateMode
     description:  Adjust bitrate mode to given bitrate parameter
     input params: int vbrQuality (VBR0, VBR1, VBR2)
-		  bitrate
-		  channelMode
+                  bitrate
+                  channelMode
     returns:      vbr bitrate mode
 
  ------------------------------------------------------------------------------*/
@@ -381,8 +381,8 @@ static INT FDKaacEnc_EncBitresToTpBitres(
 	case AACENC_BR_MODE_CBR:
 		transportBitreservoir =
 			hAacEnc->qcKernel->bitResTot; /* encoder
-							 bitreservoir
-							 level */
+		                                         bitreservoir
+		                                         level */
 		break;
 	case AACENC_BR_MODE_VBR_1:
 	case AACENC_BR_MODE_VBR_2:
@@ -435,21 +435,21 @@ void FDKaacEnc_AacInitDefaultConfig( AACENC_CONFIG * config )
 	/* default configurations */
 	config->bitRate     = -1; /* bitrate must be set*/
 	config->averageBits = -1; /* instead of bitrate/s we can
-				     configure bits/superframe */
+	                             configure bits/superframe */
 	config->bitrateMode =
 		AACENC_BR_MODE_CBR; /* set bitrate mode to
-				       constant bitrate */
+	                               constant bitrate */
 	config->bandWidth = 0; /* get bandwidth from table */
 	config->useTns = TNS_ENABLE_MASK; /* tns enabled completly */
 	config->usePns = 1; /* depending on channelBitrate this might
-			       be set to 0 later */
+	                       be set to 0 later */
 	config->useIS       = 1; /* Intensity Stereo Configuration */
 	config->useMS       = 1; /* MS Stereo tool */
 	config->framelength = -1; /* Framesize not configured */
 	config->syntaxFlags =
 		0; /* default syntax with no specialities */
 	config->epConfig = -1; /* no ER syntax -> no additional error
-				  protection */
+	                          protection */
 	config->nSubFrames = 1; /* default, no sub frames */
 	config->channelOrder =
 		CH_ORDER_MPEG; /* Use MPEG channel ordering. */
@@ -462,7 +462,7 @@ void FDKaacEnc_AacInitDefaultConfig( AACENC_CONFIG * config )
 		-1; /* audio mux version not configured */
 	config->downscaleFactor =
 		1; /* downscale factor for ELD reduced
-		      delay mode, 1 is normal ELD */
+	              delay mode, 1 is normal ELD */
 }
 
 /*---------------------------------------------------------------------------
@@ -783,9 +783,9 @@ AAC_ENCODER_ERROR FDKaacEnc_Initialize( HANDLE_AAC_ENC hAacEnc,
 				( brPerChannel - BITRATE_MIN_LD ),
 				BITRATE_MAX_LD -
 					BITRATE_MIN_LD ); /* calc slope
-							     for
-							     interpolation
-							   */
+			                                     for
+			                                     interpolation
+			                                   */
 			bitreservoir =
 				fMultI( slope,
 					(INT)( BITRES_MAX_LD -
@@ -854,13 +854,13 @@ AAC_ENCODER_ERROR FDKaacEnc_Initialize( HANDLE_AAC_ENC hAacEnc,
 	{
 		qcInit.bitResMode =
 			AACENC_BR_MODE_REDUCED; /* reduced bitreservoir
-						 */
+		                                 */
 	}
 	else
 	{
 		qcInit.bitResMode =
 			AACENC_BR_MODE_DISABLED; /* disabled
-						    bitreservoir */
+		                                    bitreservoir */
 	}
 
 	/* Configure bitrate distribution strategy. */
@@ -1112,13 +1112,13 @@ AAC_ENCODER_ERROR FDKaacEnc_EncodeFrame(
 						.type =
 						extPayload[n]
 							.dataType; /* Perform
-								      a
-								      sanity
-								      check
-								      on
-								      the
-								      type?
-								    */
+					                              a
+					                              sanity
+					                              check
+					                              on
+					                              the
+					                              type?
+					                            */
 					qcOut->qcElement[el]
 						->extension[idx]
 						.nPayloadBits =
@@ -1219,10 +1219,10 @@ AAC_ENCODER_ERROR FDKaacEnc_EncodeFrame(
 				qcOut->extension[idx].type =
 					extPayload[n]
 						.dataType; /* Perform a
-							      sanity
-							      check on
-							      the type?
-							    */
+				                              sanity
+				                              check on
+				                              the type?
+				                            */
 				qcOut->extension[idx].nPayloadBits =
 					payloadBits;
 				qcOut->extension[idx].pPayload =

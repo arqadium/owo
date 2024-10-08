@@ -123,37 +123,37 @@ typedef enum
 	   again. */
 	tpdec_sync_error_start = 0x100,
 	TRANSPORTDEC_NOT_ENOUGH_BITS, /*!< Out of bits. Provide more
-					 bits and try again. */
+	                                 bits and try again. */
 	TRANSPORTDEC_SYNC_ERROR, /*!< No sync was found or sync got
-				  * lost. Keep trying.
-				  */
+	                          * lost. Keep trying.
+	                          */
 	tpdec_sync_error_end,
 
 	/* Decode errors. Mostly caused due to bit errors. */
 	tpdec_decode_error_start = 0x400,
 	TRANSPORTDEC_PARSE_ERROR, /*!< Bitstream data showed
-				     inconsistencies (wrong syntax). */
+	                             inconsistencies (wrong syntax). */
 	TRANSPORTDEC_UNSUPPORTED_FORMAT, /*!< Unsupported format or
-					    feature found in the
-					    bitstream data. */
+	                                    feature found in the
+	                                    bitstream data. */
 	TRANSPORTDEC_CRC_ERROR, /*!< CRC error encountered in bitstream
-				 * data.
-				 */
+	                         * data.
+	                         */
 	tpdec_decode_error_end,
 
 	/* Fatal errors. Stop immediately on one of these errors! */
 	tpdec_fatal_error_start = 0x200,
 	TRANSPORTDEC_UNKOWN_ERROR, /*!< An unknown error occured. */
 	TRANSPORTDEC_INVALID_PARAMETER, /*!< An invalid parameter was
-					   passed to a function. */
+	                                   passed to a function. */
 	TRANSPORTDEC_NEED_TO_RESTART, /*!< The decoder needs to be
-					 restarted, since the requiered
-					 configuration change cannot be
-					 performed. */
+	                                 restarted, since the requiered
+	                                 configuration change cannot be
+	                                 performed. */
 	TRANSPORTDEC_TOO_MANY_BITS, /*!< In case of packet based
-				       formats: Supplied number of bits
-				       exceed the size of the internal
-				       bit buffer. */
+	                               formats: Supplied number of bits
+	                               exceed the size of the internal
+	                               bit buffer. */
 	tpdec_fatal_error_end
 
 } TRANSPORTDEC_ERROR;
@@ -178,21 +178,21 @@ typedef enum
 {
 	TPDEC_PARAM_MINIMIZE_DELAY =
 		1, /** Delay minimization strategy. 0: none, 1:
-		      discard as many frames as possible. */
+	              discard as many frames as possible. */
 	TPDEC_PARAM_EARLY_CONFIG, /** Enable early config discovery. */
 	TPDEC_PARAM_IGNORE_BUFFERFULLNESS, /** Ignore buffer fullness.
-					    */
+	                                    */
 	TPDEC_PARAM_SET_BITRATE, /** Set average bit rate for bit
-				    stream interruption frame misses
-				    estimation. */
+	                            stream interruption frame misses
+	                            estimation. */
 	TPDEC_PARAM_RESET, /** Reset transport decoder instance status.
-			    */
+	                    */
 	TPDEC_PARAM_BURST_PERIOD, /** Set data reception burst period
-				   * in mili seconds.
-				   */
+	                           * in mili seconds.
+	                           */
 	TPDEC_PARAM_TARGETLAYOUT, /** Set CICP target layout */
 	TPDEC_PARAM_FORCE_CONFIG_CHANGE, /** Force config change for
-					    next received config */
+	                                    next received config */
 	TPDEC_PARAM_USE_ELEM_SKIPPING
 } TPDEC_PARAM;
 
@@ -371,19 +371,19 @@ enum
 /* Capability flags */
 #define CAPF_TPDEC_ADIF \
 	0x00001000 /**< Flag indicating support for ADIF transport \
-		      format. */
+	              format. */
 #define CAPF_TPDEC_ADTS \
 	0x00002000 /**< Flag indicating support for ADTS transport \
-		      format. */
+	              format. */
 #define CAPF_TPDEC_LOAS \
 	0x00004000 /**< Flag indicating support for LOAS transport \
-		      format. */
+	              format. */
 #define CAPF_TPDEC_LATM \
 	0x00008000 /**< Flag indicating support for LATM transport \
-		      format. */
+	              format. */
 #define CAPF_TPDEC_RAWPACKETS \
 	0x00010000 /**< Flag indicating support for raw packets \
-		      transport format. */
+	              transport format. */
 
 typedef struct TRANSPORTDEC * HANDLE_TRANSPORTDEC;
 

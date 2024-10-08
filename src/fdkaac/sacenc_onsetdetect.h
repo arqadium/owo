@@ -105,7 +105,7 @@ amm-info@iis.fraunhofer.de
    Author(s):   Max Neuendorf
 
    Description: Encoder Library Interface
-		Determine TES flags
+                Determine TES flags
 
 *******************************************************************************/
 

@@ -128,16 +128,16 @@ amm-info@iis.fraunhofer.de
 	   */
 #define SF_DRY_NRG \
 	( 4 - 1 ) /* 8.495f = sum(BP_GF__FDK[i]) \
-		     i=0,..,(sizeof(BP_GF__FDK)/sizeof(FIXP_CFG)-1) \
-		     => energy calculation needs 4 bits headroom, \
-		     headroom can be reduced by 1 bit due to \
-		     fPow2Div2() usage */
+	             i=0,..,(sizeof(BP_GF__FDK)/sizeof(FIXP_CFG)-1) \
+	             => energy calculation needs 4 bits headroom, \
+	             headroom can be reduced by 1 bit due to \
+	             fPow2Div2() usage */
 #define SF_WET_NRG \
 	( 4 - 1 ) /* 8.495f = sum(BP_GF__FDK[i]) \
-		     i=0,..,(sizeof(BP_GF__FDK)/sizeof(FIXP_CFG)-1) \
-		     => energy calculation needs 4 bits headroom, \
-		     headroom can be reduced by 1 bit due to \
-		     fPow2Div2() usage */
+	             i=0,..,(sizeof(BP_GF__FDK)/sizeof(FIXP_CFG)-1) \
+	             => energy calculation needs 4 bits headroom, \
+	             headroom can be reduced by 1 bit due to \
+	             fPow2Div2() usage */
 #define SF_PRODUCT_BP_GF 13
 #define SF_PRODUCT_BP_GF_GF 26
 #define SF_SCALE 2
@@ -147,42 +147,42 @@ amm-info@iis.fraunhofer.de
 #define STP_LPF_COEFF1__FDK FL2FXCONST_DBL( 0.950f ) /* 0.95 */
 #define ONE_MINUS_STP_LPF_COEFF1__FDK \
 	FL2FXCONST_DBL( 0.05f ) /* 1.0 - 0.95 \
-				 */
+	                         */
 #define STP_LPF_COEFF2__FDK FL2FXCONST_DBL( 0.450f ) /* 0.45 */
 #define ONE_MINUS_STP_LPF_COEFF2__FDK \
 	FL2FXCONST_DBL( 1.0f - 0.450f ) /* 1.0 - 0.45 */
 #define STP_SCALE_LIMIT__FDK \
 	FL2FXCONST_DBL( \
 		2.82f / (float)( 1 << SF_SCALE ) ) /* scaled by \
-						      SF_SCALE */
+	                                              SF_SCALE */
 #define ONE_DIV_STP_SCALE_LIMIT__FDK \
 	FL2FXCONST_DBL( 1.0f / 2.82f / \
 		(float)( 1 << SF_SCALE ) ) /* scaled by SF_SCALE \
-					    */
+	                                    */
 #define ABS_THR__FDK \
 	FL2FXCONST_DBL( ABS_THR / \
 		( (float)( 1 << ( 22 + 22 - 26 ) ) ) ) /* scaled by \
-							* 18 bits \
-							*/
+	                                                * 18 bits \
+	                                                */
 #define ABS_THR2__FDK \
 	FL2FXCONST_DBL( ABS_THR * 32.0f * 32.0f / \
 		( (float)( 1 << ( 22 + 22 - 26 ) ) ) ) /* scaled by \
-							* 10 bits \
-							*/
+	                                                * 10 bits \
+	                                                */
 #define STP_SCALE_LIMIT_HI \
 	FL2FXCONST_DBL( 3.02222222222 / ( 1 << SF_SCALE ) ) /* see 4. \
-							     * below \
-							     */
+	                                                     * below \
+	                                                     */
 #define STP_SCALE_LIMIT_LO \
 	FL2FXCONST_DBL( 0.28289992119 / ( 1 << SF_SCALE ) ) /* see 4. \
-							     * below \
-							     */
+	                                                     * below \
+	                                                     */
 #define STP_SCALE_LIMIT_HI_LD64 \
 	FL2FXCONST_DBL( 0.04986280452 ) /* see 4. below \
-					 */
+	                                 */
 #define STP_SCALE_LIMIT_LO_LD64 \
 	FL2FXCONST_DBL( 0.05692613500 ) /* see 4. below \
-					 */
+	                                 */
 
 /*  Scale factor calculation for the diffuse signal needs adapted
    thresholds for STP_SCALE_LIMIT and 1/STP_SCALE_LIMIT:
@@ -193,7 +193,7 @@ amm-info@iis.fraunhofer.de
        scale2 = 0.1 + 0.9 * scale
 
     3. Limiting of scale factor
-	  STP_SCALE_LIMIT           >=        scale2        >=
+          STP_SCALE_LIMIT           >=        scale2        >=
    1/STP_SCALE_LIMIT
        => STP_SCALE_LIMIT           >=  (0.1 + 0.9 * scale) >=
    1/STP_SCALE_LIMIT
@@ -412,8 +412,8 @@ subbandTPApply( spatialDec * self, const SPATIAL_BS_FRAME * frame )
 		{
 			dry_scale_dmx =
 				2; /* 2 bits to compensate fMultDiv2()
-				      and fPow2Div2() used in energy
-				      calculation */
+			              and fPow2Div2() used in energy
+			              calculation */
 		}
 		else
 		{

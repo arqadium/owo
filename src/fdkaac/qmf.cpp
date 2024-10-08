@@ -167,7 +167,7 @@ amm-info@iis.fraunhofer.de
  */
 static void qmfForwardModulationLP_even(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Analysis Bank
-					*/
+                                        */
 	FIXP_DBL * timeIn, /*!< Time Signal */
 	FIXP_DBL * rSubband ) /*!< Real Output */
 {
@@ -207,7 +207,7 @@ static void qmfForwardModulationLP_even(
 #if !defined( FUNCTION_qmfForwardModulationLP_odd )
 static void qmfForwardModulationLP_odd(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Analysis Bank
-					*/
+                                        */
 	const FIXP_DBL * timeIn, /*!< Time Signal */
 	FIXP_DBL * rSubband ) /*!< Real Output */
 {
@@ -239,7 +239,7 @@ static void qmfForwardModulationLP_odd(
 #if !defined( FUNCTION_qmfForwardModulationHQ )
 static void qmfForwardModulationHQ(
 	HANDLE_QMF_FILTER_BANK anaQmf, /*!< Handle of Qmf Analysis Bank
-					*/
+                                        */
 	const FIXP_DBL * RESTRICT timeIn, /*!< Time Signal */
 	FIXP_DBL * RESTRICT rSubband, /*!< Real Output */
 	FIXP_DBL * RESTRICT iSubband /*!< Imaginary Output */
@@ -325,9 +325,9 @@ static void qmfForwardModulationHQ(
 			const FIXP_QTW * sbr_t_sin;
 			const int len =
 				L; /* was len = fMin(anaQmf->lsb, L)
-				      but in case of USAC the signal
-				      above lsb is actually needed in
-				      some cases (HBE?) */
+			              but in case of USAC the signal
+			              above lsb is actually needed in
+			              some cases (HBE?) */
 			sbr_t_cos = anaQmf->t_cos;
 			sbr_t_sin = anaQmf->t_sin;
 
@@ -354,14 +354,14 @@ static void qmfForwardModulationHQ(
  */
 inline static void qmfInverseModulationLP_even(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	const FIXP_DBL * qmfReal, /*!< Pointer to qmf real subband slot
-				   * (input)
-				   */
+                                   * (input)
+                                   */
 	const int scaleFactorLowBand, /*!< Scalefactor for Low band */
 	const int scaleFactorHighBand, /*!< Scalefactor for High band
-					*/
+                                        */
 	FIXP_DBL * pTimeOut /*!< Pointer to qmf subband slot (output)*/
 )
 {
@@ -423,14 +423,14 @@ inline static void qmfInverseModulationLP_even(
 
 inline static void qmfInverseModulationLP_odd(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	const FIXP_DBL * qmfReal, /*!< Pointer to qmf real subband slot
-				   * (input)
-				   */
+                                   * (input)
+                                   */
 	const int scaleFactorLowBand, /*!< Scalefactor for Low band */
 	const int scaleFactorHighBand, /*!< Scalefactor for High band
-					*/
+                                        */
 	FIXP_DBL * pTimeOut /*!< Pointer to qmf subband slot (output)*/
 )
 {
@@ -469,15 +469,15 @@ inline static void qmfInverseModulationLP_odd(
  */
 inline static void qmfInverseModulationHQ(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	const FIXP_DBL * qmfReal, /*!< Pointer to qmf real subband slot
-				   */
+                                   */
 	const FIXP_DBL * qmfImag, /*!< Pointer to qmf imag subband slot
-				   */
+                                   */
 	const int scaleFactorLowBand, /*!< Scalefactor for Low band */
 	const int scaleFactorHighBand, /*!< Scalefactor for High band
-					*/
+                                        */
 	FIXP_DBL * pWorkBuffer /*!< WorkBuffer (output)              */
 )
 {
@@ -691,7 +691,7 @@ static int qmfInitFilterBank(
 			{
 				h_Qmf->p_filter =
 					qmf_pfilt400; /* Scaling factor
-							 0.8 */
+				                         0.8 */
 				h_Qmf->t_cos = qmf_phaseshift_cos40;
 				h_Qmf->t_sin = qmf_phaseshift_sin40;
 				h_Qmf->filterScale = 1;
@@ -816,7 +816,7 @@ static int qmfInitFilterBank(
 	h_Qmf->lsb = fMin( lsb, h_Qmf->no_channels );
 	h_Qmf->usb = synflag ? fMin( usb, h_Qmf->no_channels )
 			     : usb; /* was: h_Qmf->usb = fMin(usb,
-				       h_Qmf->no_channels); */
+	                               h_Qmf->no_channels); */
 
 	h_Qmf->FilterStates = (void *)pFilterStates;
 
@@ -827,7 +827,7 @@ static int qmfInitFilterBank(
 
 	h_Qmf->outGain_m =
 		(FIXP_DBL)0x80000000; /* default init value will be
-					 not applied */
+	                                 not applied */
 	h_Qmf->outGain_e = 0;
 
 	return ( 0 );
@@ -842,10 +842,10 @@ static int qmfInitFilterBank(
  */
 static inline void qmfAdaptFilterStates(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Filter Bank
-					*/
+                                        */
 	int scaleFactorDiff ) /*!< Scale factor difference to be
-			       * applied
-			       */
+                               * applied
+                               */
 {
 	if( synQmf == NULL || synQmf->FilterStates == NULL )
 	{
@@ -923,8 +923,8 @@ int qmfInitSynthesisFilterBank(
  */
 void qmfChangeOutScalefactor(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	int outScalefactor /*!< New scaling factor for output data */
 )
 {
@@ -963,7 +963,7 @@ void qmfChangeOutScalefactor(
  */
 int qmfGetOutScalefactor(
 	HANDLE_QMF_FILTER_BANK synQmf ) /*!< Handle of Qmf Synthesis
-					   Bank */
+                                           Bank */
 {
 	int scaleFactor = synQmf->outScalefactor
 		? ( synQmf->outScalefactor -
@@ -983,10 +983,10 @@ int qmfGetOutScalefactor(
  */
 void qmfChangeOutGain(
 	HANDLE_QMF_FILTER_BANK synQmf, /*!< Handle of Qmf Synthesis
-					* Bank
-					*/
+                                        * Bank
+                                        */
 	FIXP_DBL outputGain, /*!< New gain for output data (mantissa)
-			      */
+                              */
 	int outputGainScale /*!< New gain for output data (exponent) */
 )
 {

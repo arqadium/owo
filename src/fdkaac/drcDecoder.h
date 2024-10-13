@@ -111,6 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef DRCDECODER_H
 #define DRCDECODER_H
 
+#include "drcDec_types.h"
+
 /* drcDecoder.h: definitions used in all submodules */
 
 #define MAX_ACTIVE_DRCS 3

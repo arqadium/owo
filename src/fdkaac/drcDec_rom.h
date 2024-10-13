@@ -111,6 +111,10 @@ amm-info@iis.fraunhofer.de
 #ifndef DRCDEC_ROM_H
 #define DRCDEC_ROM_H
 
+#include <fdkaac/common_fix.h>
+
+#include "fdkaac/drcDec_types.h"
+
 extern const SCHAR deltaGain_codingProfile_0_1_huffman[24][2];
 extern const SCHAR deltaGain_codingProfile_2_huffman[48][2];
 

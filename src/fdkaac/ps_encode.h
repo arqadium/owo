@@ -117,6 +117,8 @@ amm-info@iis.fraunhofer.de
 #ifndef PS_ENCODE_H
 #define PS_ENCODE_H
 
+#include <fdkaac/common_fix.h>
+
 #include "fdkaac/ps_bitenc.h"
 #include "fdkaac/ps_const.h"
 

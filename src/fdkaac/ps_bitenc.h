@@ -109,7 +109,6 @@ amm-info@iis.fraunhofer.de
 *******************************************************************************/
 
 #include "fdkaac/ps_const.h"
-#include "fdkaac/ps_main.h"
 #include <fdkaac/FDK_bitstream.h>
 
 #ifndef PS_BITENC_H

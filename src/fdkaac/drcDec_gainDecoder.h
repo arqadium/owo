@@ -111,6 +111,8 @@ amm-info@iis.fraunhofer.de
 #ifndef DRCDEC_GAINDECODER_H
 #define DRCDEC_GAINDECODER_H
 
+#include <fdkaac/common_fix.h>
+
 #include "fdkaac/drcDecoder.h"
 
 /* Definitions common to gainDecoder submodule */

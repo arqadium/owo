@@ -109,6 +109,7 @@ int main( int ac, char * av[] )
 			{
 				running = 0;
 			}
+
 			if( event.type == SDL_KEYDOWN )
 			{
 				switch( event.key.keysym.sym )

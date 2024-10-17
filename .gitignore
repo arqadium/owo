@@ -10,7 +10,6 @@ vgcore*
 *.profdata
 *.profraw
 *.dSYM
-/.vscode/settings.json
 
 *.o
 *.obj

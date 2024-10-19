@@ -5,9 +5,6 @@
  *                        All rights reserved                        *
 \*********************************************************************/
 
-#ifndef INC__OWO_GLVIEW_H
-#define INC__OWO_GLVIEW_H
-
 #import <Cocoa/Cocoa.h>
 
 #include "glad.h"
@@ -24,5 +21,3 @@
 }
 - (void) drawRect: (NSRect) bounds;
 @end
-
-#endif /* INC__OWO_GLVIEW_H */

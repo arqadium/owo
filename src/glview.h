@@ -11,17 +11,13 @@
 
 #include "glad.h"
 
-@interface OwoOpenGLView : NSOpenGLView
+@interface owo_cocoa_openglview : NSOpenGLView
 {
-	GLuint shader;
-	GLuint verarr;
-	GLuint verbuf;
-
-	GLint pos_uniform;
-	GLint col_attrib;
-	GLint pos_attrib;
 }
-- (void)drawRect:(NSRect)bounds;
+
+- (id)init;
+- (void)draw;
+
 @end
 
 #endif /* __OBJC__ */

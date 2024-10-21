@@ -7,16 +7,33 @@
 
 #import "glview.h"
 
-#include "glad.h"
+@implementation owo_cocoa_openglview
 
-@implementation OwoOpenGLView
-
-- (void)drawRect:(NSRect)bounds
+- (id)init
 {
-	glClearColor( 0, 0, 0, 0 );
-	glClear( GL_COLOR_BUFFER_BIT );
-	drawAnObject( );
-	glFlush( );
+	NSOpenGLPixelFormatAttribute pelfmt_attr[] = {
+		NSOpenGLPFAOpenGLProfile,
+		NSOpenGLProfileVersionLegacy,
+		NSOpenGLPFAColorSize,
+		24,
+		NSOpenGLPFAAlphaSize,
+		8,
+		NSOpenGLPFADoubleBuffer,
+		NSOpenGLPFAAccelerated,
+		0 };
+	NSOpenGLPixelFormat * pelfmt = [[[NSOpenGLPixelFormat alloc]
+		initWithAttributes:pelfmt_attr] autorelease];
+
+	[self setView:[[[NSOpenGLView alloc]
+			      initWithFrame:[[[self window]
+						    contentView]
+						    bounds]
+				pixelFormat:pelfmt] autorelease]];
+
+	[[[self window] contentView] addSubview:[self view]];
+
+	[self setWantsBestResolutionOpenGLSurface:YES];
+	[[[self view] openGLContext] makeCurrentContext];
 }
 
 @end

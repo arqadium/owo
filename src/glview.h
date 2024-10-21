@@ -5,6 +5,8 @@
  *                        All rights reserved                        *
 \*********************************************************************/
 
+#ifdef __OBJC__
+
 #import <Cocoa/Cocoa.h>
 
 #include "glad.h"
@@ -19,5 +21,7 @@
 	GLint col_attrib;
 	GLint pos_attrib;
 }
-- (void) drawRect: (NSRect) bounds;
+- (void)drawRect:(NSRect)bounds;
 @end
+
+#endif /* __OBJC__ */

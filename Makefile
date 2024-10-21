@@ -26,14 +26,14 @@ INCLUDEL := src
 LIBS    := SDL2
 LIBDIRS :=
 
-CFILES    := \
+CFILES := \
 	src/owo/crc.c \
 	src/owo/log.c \
 	src/owo/repoman.c \
 	src/glad.c \
 	src/lodepng.c \
 	src/main.c
-CPPFILES  := \
+CPPFILES := \
 	src/fdkaac/arm/block_arm.cpp \
 	src/fdkaac/arm/fft_rad2_arm.cpp \
 	src/fdkaac/arm/scale_arm.cpp \
@@ -210,6 +210,8 @@ CPPFILES  := \
 	src/fdkaac/aacdec_pns.cpp \
 	src/fdkaac/sacenc_lib.cpp \
 	src/fdkaac/qmf.cpp
+MFILES := \
+	src/glview.m
 PUBHFILES := \
 	include/fdkaac/arm/clz_arm.h \
 	include/fdkaac/arm/cplx_mul_arm.h \
@@ -456,7 +458,8 @@ PRVHFILES := \
 	src/fdkaac/conceal_types.h \
 	src/fdkaac/drcGainDec_preprocess.h \
 	src/fdkaac/sbr_misc.h \
-	src/owo/repoman.h
+	src/owo/repoman.h \
+	src/glview.h
 
 DEFINES := \
 	LODEPNG_NO_COMPILE_ENCODER \

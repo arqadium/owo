@@ -36,7 +36,10 @@
 				"/Library/Frameworks"
 			],
 			"compilerPath": "/opt/homebrew/opt/llvm/bin/clang",
-			"intelliSenseMode": "clang-arm64"
+			"intelliSenseMode": "clang-arm64",
+			"browse": {
+				"limitSymbolsToIncludedHeaders": true
+			}
 		}, {
 			"name": "Linux",
 			"includePath": [
@@ -68,7 +71,10 @@
 			"cStandard": "c89",
 			"cppStandard": "c++11",
 			"compilerPath": "/usr/bin/gcc",
-			"intelliSenseMode": "gcc-x64"
+			"intelliSenseMode": "gcc-x64",
+			"browse": {
+				"limitSymbolsToIncludedHeaders": true
+			}
 		}
 	],
 	"version": 4

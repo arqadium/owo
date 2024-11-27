@@ -88,6 +88,17 @@ else
 .L_CXXFLAGS += $(CXXFLAGS)
 endif
 
+# OBJCFLAGS
+.L_OBJCFLAGS := $(OBJCFLAGS.ANY.$(TP))
+ifeq ($(origin OBJCFLAGS),undefined)
+# nop
+else ifeq ($(origin OBJCFLAGS),default)
+# nop
+else
+# environment [override], file, command line, override, automatic
+.L_OBJCFLAGS += $(OBJCFLAGS)
+endif
+
 # ARFLAGS
 .L_ARFLAGS := $(ARFLAGS.ANY.$(TP))
 ifeq ($(origin ARFLAGS),undefined)
@@ -166,6 +177,20 @@ else
 # environment [override], file, override, automatic
 # not empty
 .L_CXXFLAGS := $(CXXFLAGS)
+endif
+
+ifeq ($(origin OBJCFLAGS),undefined)
+# nop
+else ifeq ($(origin OBJCFLAGS),default)
+# nop
+else ifeq ($(origin OBJCFLAGS),command line)
+# nop
+else ifeq ($(strip $(OBJCFLAGS)),)
+# nop
+else
+# environment [override], file, override, automatic
+# not empty
+.L_OBJCFLAGS := $(OBJCFLAGS)
 endif
 
 ifeq ($(origin ARFLAGS),undefined)
@@ -358,6 +383,8 @@ SYNDEFS   := $(.L_SYNDEFS)
 .K_LIB := $(patsubst %,-L%,$(LIBDIRS) $(SYSROOT)/lib \
 	$(.K_LIBDIRS.$(HP).$(TP))) $(patsubst %,-l%,$(LIBS) \
 	$(.K_LIBS.$(HP).$(TP)))
+
+.K_FWORK := $(patsubst %,-framework %,$(FWORKS))
 
 ifeq ($(TP),IBMPC)
 .K_INCLUDE := -i=$(SYSROOT)/include $(patsubst %,-i=%,$(INCLUDES) \
@@ -656,6 +683,7 @@ debug: .L_DEFINE += -UNDEBUG
 endif
 debug: CFLAGS := $(CFLAGS.DEBUG.$(TP)) $(CFLAGS)
 debug: CXXFLAGS := $(CXXFLAGS.DEBUG.$(TP)) $(CXXFLAGS)
+debug: OBJCFLAGS := $(OBJCFLAGS.DEBUG.$(TP)) $(OBJCFLAGS)
 debug: LDFLAGS := $(LDFLAGS.DEBUG.$(TP)) $(LDFLAGS)
 # nop out when not used, as $(REALSTRIP) is called unconditionally
 debug: REALSTRIP := ':' ; # : is a no-op
@@ -680,6 +708,7 @@ release: .L_ASDEFINE += --defsym NDEBUG=1
 endif
 release: CFLAGS := $(CFLAGS.RELEASE.$(TP)) $(CFLAGS)
 release: CXXFLAGS := $(CXXFLAGS.RELEASE.$(TP)) $(CXXFLAGS)
+release: OBJCFLAGS := $(OBJCFLAGS.RELEASE.$(TP)) $(OBJCFLAGS)
 release: LDFLAGS := $(LDFLAGS.RELEASE.$(TP)) $(LDFLAGS)
 release: REALSTRIP := $(STRIP)
 release: $(.L_TARGETS)
@@ -699,6 +728,7 @@ check: .L_DEFINE += -UNDEBUG
 endif
 check: CFLAGS := $(CFLAGS.CHECK.$(TP)) $(CFLAGS)
 check: CXXFLAGS := $(CXXFLAGS.CHECK.$(TP)) $(CXXFLAGS)
+check: OBJCFLAGS := $(OBJCFLAGS.CHECK.$(TP)) $(OBJCFLAGS)
 check: LDFLAGS := $(LDFLAGS.CHECK.$(TP)) $(LDFLAGS)
 # nop out when not used, as $(REALSTRIP) is called unconditionally
 check: REALSTRIP := ':' ; # : is a no-op
@@ -766,7 +796,7 @@ endif
 $(.L_SOTARGET): $(.L_OFILES)
 ifneq ($(strip $(.L_OFILES)),)
 	$(call .FN_FILE,LD,$@)
-	@$(LD) $(LDFLAGS) -shared -o $@ $^ $(.K_LIB)
+	@$(LD) $(LDFLAGS) -shared -o $@ $^ $(.K_LIB) $(.K_FWORK)
 	$(call .FN_FILE,STRIP,$@)
 	@$(REALSTRIP) -s $@
 endif
@@ -777,7 +807,7 @@ $(.L_EXETARGET): $(.L_OFILES)
 ifneq ($(strip $(.L_OFILES)),)
 	$(call .FN_FILE,LD,$@)
 #	@$(ECHO) $^
-	@$(LD) $(LDFLAGS) -o $@ $^ $(.K_LIB)
+	@$(LD) $(LDFLAGS) -o $@ $^ $(.K_LIB) $(.K_FWORK)
 	$(call .FN_FILE,STRIP,$@)
 	@$(REALSTRIP) -s $@
 endif

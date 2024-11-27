@@ -907,11 +907,11 @@ ASFLAGS.WINNT64  := -march=x86-64 -mtune=x86-64
 # Form: CFLAGS.<RECIPE>.<TP>
 
 CFLAGS.ANY.AGBHB    := -ansi -frandom-seed=69420 -march=armv4t \
-	-mcpu=arm7tdmi -mthumb-interwork -pipe \
-	-Wno-builtin-declaration-mismatch -Wpedantic -Wno-long-long -x c
+	-mcpu=arm7tdmi -mthumb-interwork -pipe -Wpedantic \
+	-Wno-builtin-declaration-mismatch -Wno-long-long -x c
 CFLAGS.ANY.AGBSP    := -ansi -ffreestanding -fno-pie -fPIC \
 	-frandom-seed=69420 -march=armv4t -mcpu=arm7tdmi -nostdinc -pipe \
-	-Wno-long-long -Wpedantic -x c
+	-Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.DARWIN86 := -ansi -fPIC -frandom-seed=69420 -march=x86-64 \
 	-mtune=x86-64 -pipe -Wpedantic -Wno-long-long -x c
 CFLAGS.ANY.DARWINM1 := -ansi -fPIC -frandom-seed=69420 \
@@ -990,10 +990,9 @@ CFLAGS.CHECK.WINNT64  := -E -Wextra -Werror -Wno-unused-variable
 # C++ compiler flags.
 # Form: CXXFLAGS.<RECIPE>.<TP>
 
-CXXFLAGS.ANY.AGBHB    := -ansi -frandom-seed=69420 -march=armv4t \
-	-mcpu=arm7tdmi -mthumb-interwork -pipe \
-	-Wno-builtin-declaration-mismatch -Wpedantic -x c++
-CXXFLAGS.ANY.AGBSP    := -ansi -ffreestanding -fno-pie -fPIC \
+CXXFLAGS.ANY.AGBHB    := -std=c++11 -frandom-seed=69420 -march=armv4t \
+	-mcpu=arm7tdmi -mthumb-interwork -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.AGBSP    := -std=c++11 -ffreestanding -fno-pie -fPIC \
 	-frandom-seed=69420 -march=armv4t -mcpu=arm7tdmi -nostdinc -pipe \
 	-Wpedantic -x c++
 CXXFLAGS.ANY.DARWIN86 := -std=c++11 -fPIC -frandom-seed=69420 \
@@ -1004,10 +1003,10 @@ CXXFLAGS.ANY.FREEBSD  := -std=c++11 -fPIC -frandom-seed=69420 \
 	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x c++
 CXXFLAGS.ANY.IBMPC    := -2 -aa -ecw -ml -zA -zastd=c89 -zku8 -zl \
 	-zld -zls -zp2 -zu
-CXXFLAGS.ANY.ILLUMOS  := -std=c++11 -fPIC -frandom-seed=69420 -mcpu=v9 \
-	-mtune=niagara -pipe -Wpedantic -x c++
-CXXFLAGS.ANY.LINUX32  := -std=c++11 -fPIC -frandom-seed=69420 -march=i686 \
-	-mtune=x86-64 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.ILLUMOS  := -std=c++11 -fPIC -frandom-seed=69420 \
+	-mcpu=v9 -mtune=niagara -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.LINUX32  := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=i686 -mtune=x86-64 -pipe -Wpedantic -x c++
 CXXFLAGS.ANY.LINUX64  := -std=c++11 -fPIC -frandom-seed=69420 \
 	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x c++
 CXXFLAGS.ANY.OPENBSD  := -std=c++11 -fPIC -frandom-seed=69420 \
@@ -1016,10 +1015,10 @@ CXXFLAGS.ANY.PCDOS    := -2 -aa -bt=dos -ecp -ml -zastd=c89 -zku8 -zl \
 	-zld -zls -zp2 -zu
 CXXFLAGS.ANY.WIN311   := -2 -aa -bt=windows -ecp -ml -zastd=c89 -zku8 \
 	-zl -zld -zls -zp2 -zu -zW -zw -zws
-CXXFLAGS.ANY.WIN95    := -std=c++11 -fPIC -frandom-seed=69420 -march=i386 \
-	-mtune=i486 -pipe -Wpedantic -x c++
-CXXFLAGS.ANY.WINNT32  := -std=c++11 -fPIC -frandom-seed=69420 -march=i386 \
-	-mtune=i686 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.WIN95    := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=i386 -mtune=i486 -pipe -Wpedantic -x c++
+CXXFLAGS.ANY.WINNT32  := -std=c++11 -fPIC -frandom-seed=69420 \
+	-march=i386 -mtune=i686 -pipe -Wpedantic -x c++
 CXXFLAGS.ANY.WINNT64  := -std=c++11 -fPIC -frandom-seed=69420 \
 	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x c++
 
@@ -1070,6 +1069,74 @@ CXXFLAGS.CHECK.WIN311   := -wx -zs
 CXXFLAGS.CHECK.WIN95    := -E -Wextra -Werror -Wno-unused-variable
 CXXFLAGS.CHECK.WINNT32  := -E -Wextra -Werror -Wno-unused-variable
 CXXFLAGS.CHECK.WINNT64  := -E -Wextra -Werror -Wno-unused-variable
+
+# Objective-C compiler flags.
+# Form: OBJCFLAGS.<RECIPE>.<TP>
+
+OBJCFLAGS.ANY.AGBHB    := -ansi -frandom-seed=69420 -march=armv4t \
+	-mcpu=arm7tdmi -mthumb-interwork -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.AGBSP    := -ansi -ffreestanding -fno-pie -fPIC \
+	-frandom-seed=69420 -march=armv4t -mcpu=arm7tdmi -nostdinc -pipe \
+	-Wpedantic -x objective-c
+OBJCFLAGS.ANY.DARWIN86 := -ansi -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.DARWINM1 := -ansi -fPIC -frandom-seed=69420 \
+	-march=armv8.4-a -mcpu=apple-m1 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.FREEBSD  := -ansi -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.ILLUMOS  := -ansi -fPIC -frandom-seed=69420 -mcpu=v9 \
+	-mtune=niagara -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.LINUX32  := -ansi -fPIC -frandom-seed=69420 -march=i686 \
+	-mtune=x86-64 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.LINUX64  := -ansi -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.OPENBSD  := -ansi -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.WIN95    := -ansi -fPIC -frandom-seed=69420 -march=i386 \
+	-mtune=i486 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.WINNT32  := -ansi -fPIC -frandom-seed=69420 -march=i386 \
+	-mtune=i686 -pipe -Wpedantic -x objective-c
+OBJCFLAGS.ANY.WINNT64  := -ansi -fPIC -frandom-seed=69420 \
+	-march=x86-64 -mtune=x86-64 -pipe -Wpedantic -x objective-c
+
+OBJCFLAGS.DEBUG.AGBHB    := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.AGBSP    := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.DARWIN86 := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.DARWINM1 := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.FREEBSD  := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.ILLUMOS  := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.LINUX32  := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.LINUX64  := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.OPENBSD  := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.WIN95    := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.WINNT32  := -O0 -g3 -Wall
+OBJCFLAGS.DEBUG.WINNT64  := -O0 -g3 -Wall
+
+OBJCFLAGS.RELEASE.AGBHB    := -O3 -w
+OBJCFLAGS.RELEASE.AGBSP    := -O3 -w
+OBJCFLAGS.RELEASE.DARWIN86 := -O3 -w
+OBJCFLAGS.RELEASE.DARWINM1 := -O3 -w
+OBJCFLAGS.RELEASE.FREEBSD  := -O3 -w
+OBJCFLAGS.RELEASE.ILLUMOS  := -O3 -w
+OBJCFLAGS.RELEASE.LINUX32  := -O3 -w
+OBJCFLAGS.RELEASE.LINUX64  := -O3 -w
+OBJCFLAGS.RELEASE.OPENBSD  := -O3 -w
+OBJCFLAGS.RELEASE.WIN95    := -O3 -w
+OBJCFLAGS.RELEASE.WINNT32  := -O3 -w
+OBJCFLAGS.RELEASE.WINNT64  := -O3 -w
+
+OBJCFLAGS.CHECK.AGBHB    := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.AGBSP    := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.DARWIN86 := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.DARWINM1 := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.FREEBSD  := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.ILLUMOS  := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.LINUX32  := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.LINUX64  := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.OPENBSD  := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.WIN95    := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.WINNT32  := -E -Wextra -Werror -Wno-unused-variable
+OBJCFLAGS.CHECK.WINNT64  := -E -Wextra -Werror -Wno-unused-variable
 
 # Archiver flags.
 # Form: ARFLAGS.<RECIPE>.<TP>

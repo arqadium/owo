@@ -384,7 +384,8 @@ SYNDEFS   := $(.L_SYNDEFS)
 	$(.K_LIBDIRS.$(HP).$(TP))) $(patsubst %,-l%,$(LIBS) \
 	$(.K_LIBS.$(HP).$(TP)))
 
-.K_FWORK := $(patsubst %,-framework %,$(FWORKS))
+.K_FWORK := $(patsubst %,-F%,$(FWORKDIRS)) $(patsubst \
+	%,-framework %,$(FWORKS))
 
 ifeq ($(TP),IBMPC)
 .K_INCLUDE := -i=$(SYSROOT)/include $(patsubst %,-i=%,$(INCLUDES) \

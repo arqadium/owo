@@ -23,8 +23,10 @@ INCLUDEL := src
 
 # space-separated library name list for linking
 # libraries
-LIBS    := SDL2
-LIBDIRS :=
+LIBS      :=
+LIBDIRS   :=
+FWORKS    := SDL3
+FWORKDIRS := build/3rdparty
 
 CFILES := \
 	src/owo/crc.c \
@@ -210,8 +212,6 @@ CPPFILES := \
 	src/fdkaac/aacdec_pns.cpp \
 	src/fdkaac/sacenc_lib.cpp \
 	src/fdkaac/qmf.cpp
-MFILES := \
-	src/glview.m
 PUBHFILES := \
 	include/fdkaac/arm/clz_arm.h \
 	include/fdkaac/arm/cplx_mul_arm.h \
@@ -458,8 +458,7 @@ PRVHFILES := \
 	src/fdkaac/conceal_types.h \
 	src/fdkaac/drcGainDec_preprocess.h \
 	src/fdkaac/sbr_misc.h \
-	src/owo/repoman.h \
-	src/glview.h
+	src/owo/repoman.h
 
 DEFINES := \
 	LODEPNG_NO_COMPILE_ENCODER \

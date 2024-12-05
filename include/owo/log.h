@@ -10,6 +10,10 @@
 
 #include <hn/types/char.h>
 
+/* these macros are used by the engine itself, so NDEBUG is used to
+ * turn off all but the most necessary ones. the log{ln,} routines are
+ * still available in full for games to have their own distinct
+ * debug compilation switches separate from Thoth. */
 #define OWO_ERROR( s... ) owo_logln( OWO_LOG_LEVEL_ERROR, s )
 #ifndef NDEBUG
 #define OWO_WARN( s... ) owo_logln( OWO_LOG_LEVEL_WARN, s )

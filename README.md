@@ -71,12 +71,12 @@ Nintendo Entertainment System to an extent suprising for an ARM-powered
 handheld console with an LCD, and thereupon the Super Nintendo&rsquo;s
 more obvious contemporaneousness with the Genesis and their consumer
 television application. As a result, &Theta;&#974;&theta; deals with
-8&times;8 tiles, 15-bit RGB555 colour depth with 4-bit and/or 8-bit
+8&times;8 tiles, a reducible 30-bit RGB101010 colour depth with 4-bit
 paletting, and a sprite object and effects system that only leaves a
 minor difference in screen resolution to be designed around downstream.
-Sound is conveyed using 8-bit PCM samples with a supplemental suite of
-analogue processors, with the CPUs of each providing ample processing
-power to support a well-optimised run-time PCM sound mixer.
+Sound is conveyed using reducible 24-bit PCM samples with a supplemental
+suite of analogue processors, with the CPUs of each providing ample
+processing power to support a well-optimised run-time PCM sound mixer.
 
 From this common baseline, support is easy to extend since the Nintendo
 DS provides a superset of the Game Boy Advance&rsquo;s capabilities and

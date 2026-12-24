@@ -22,11 +22,6 @@ COMPILING text eol=lf
 *.s linguist-language=Assembly
 *.c linguist-language=C
 *.h linguist-language=C
-src/glview.h linguist-language=Objective-C
-src/fdkaac/**/*.h linguist-language=C++
-src/fdkaac/*.h linguist-language=C++
-include/fdkaac/**/*.h linguist-language=C++
-include/fdkaac/*.h linguist-language=C++
 
 *.pl linguist-vendored
 *.py linguist-vendored

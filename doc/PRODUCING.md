@@ -68,7 +68,7 @@ choice of ARB over GLSL also encourages quality shader authorship with
 its comparatively restricted programming model. &Theta;&#974;&theta;
 generates ARB assembly strings from a to-be-determined source code so
 they are deterministic in form, minified in size, and opaque in content
-when referring to them in C code.
+when referred to in C code.
 
 ### Authoring
 #### Colour
@@ -123,8 +123,8 @@ this as they are powerful enough to incorporate into the sound mixers.
 &Theta;&#974;&theta; is a general-purpose game engine. In contrast to
 the turnkey expectations the public has with game engine products such
 as Unity and Unreal Engine, &Theta;&#974;&theta; is not meant to have
-video game titles built on top of it _directly._ Instead, the engine is
-meant to be the target upon which a _game framework_ can be built, and
+video game titles built on top of it directly. Instead, the engine is
+meant to be the target upon which a game framework can be built, and
 then a title is produced using that framework. While in practise many
 games may end up requiring a framework built uniquely to them, the
 separation of concerns is worth stressing as &Theta;&#974;&theta; is not
@@ -140,21 +140,21 @@ dialect of ANSI C code and publishing it monolithically with
 ### Scripting
 
 While not a universal accommodation for game titles, game scripting is
-ubiquitous enough that it merits &Theta;&#974;&theta; for it to provide
-a constrained scripting engine intended to be used by title developers.
-To keep complexity minimal, an assembly-like command bytecode similar to
+ubiquitous enough that it merits &Theta;&#974;&theta; to provide a
+constrained scripting engine intended to be used by title developers. To
+keep complexity minimal, an assembly-like command bytecode similar to
 that of the Generation III Pok&eacute;mon core series games is provided.
 
-For the avoidance of doubt, framework developers should avoid using its
-furnishings directly. On the contrary, frameworks are to furnish the
-scripting engine with its suite of commands and their parameter forms,
+For the avoidance of doubt: framework developers should avoid using its
+furnishings directly. On the contrary, frameworks ought to furnish the
+scripting engine with a suite of commands and their parameter forms,
 which ultimately call into native code and do as desired.
 
 ### Save data
 
-&Theta;&#974;&theta; provisions 32KiB (exactly 32,768 bytes) for
-&lsquo;save data&rsquo; which persists after power-off. This capacity
-was chosen for two reasons:
+&Theta;&#974;&theta; provisions 32KiB (exactly 32,768 bytes) for save
+data which persists after power-off. This capacity was chosen for three
+reasons:
 
 1. it is the largest amount of save memory available to both the Mega
    Drive and the Game Boy Advance
